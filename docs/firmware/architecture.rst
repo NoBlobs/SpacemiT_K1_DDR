@@ -4,7 +4,7 @@
 Architecture
 ============
 
-The firmware is a small freestanding C23 program, split into four layers; each
+The firmware is a small freestanding GNU11 C program (``-std=gnu11``), split into four layers; each
 layer calls only the layers below it.
 
 .. code-block:: text
@@ -66,7 +66,7 @@ Files and public API
      - Shared helpers
      - ``k1_log``, ``k1_now``, ``k1_wait``, ``k1_wait_n``, ``k1_udelay``
    * - ``lib/k1_ddrt_regs.h``
-     - Register map as ``static constexpr`` constants
+     - Register map as typed ``#define`` constants
      - ``k1_freq_bank``, ``k1_cs_sel``, ``k1_ca_mr14``, ``k1_pack_vref`` inline helpers
    * - ``lib/k1_ddrt_io.h``
      - MMIO accessors
@@ -138,7 +138,7 @@ The environment is the only way the library reaches the outside world:
 * ``now_us`` is a monotonic microsecond clock. Without it, waits are bounded
   only by a poll count and delays are no-ops. ``k1_ddr_boot()`` refuses to run
   without it (resets, ZQ and MR writes are timed).
-* ``vlog`` is a printf-like sink; ``nullptr`` discards all output.
+* ``vlog`` is a printf-like sink; ``NULL`` discards all output.
 * ``poll_limit`` caps the number of status reads per wait (default
   100 000 000); it is the safety net when no clock is available.
 * ``verbose`` adds one log line per Vref step and rank.
@@ -237,5 +237,6 @@ Design principles
 * **Fail fast, report precisely.** A failing step returns immediately with its
   stage/step recorded; cleanup that protects the DRAM still runs (self-refresh
   exit after a failed pass, SR exit after a stuck DFC).
-* **C23.** ``constexpr``, ``nullptr``, ``[[nodiscard]]``, enums with fixed
-  underlying types, digit separators, ``static_assert`` on table layouts.
+* **GNU11 (``-std=gnu11``).** Matches mainline U-Boot's C standard, with
+  ``_Static_assert`` on register constants and table layouts, and
+  ``__attribute__((warn_unused_result))`` on fallible entry points.

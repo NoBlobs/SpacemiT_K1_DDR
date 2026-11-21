@@ -12,9 +12,11 @@
 #define K1_DDRT_H
 
 #include <stdarg.h>
+#include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 
-enum k1_ddrt_err : int32_t {
+enum k1_ddrt_err {
 	K1_DDRT_OK        = 0,
 	K1_DDRT_EIO       = -5,
 	K1_DDRT_EINVAL    = -22,
@@ -22,7 +24,7 @@ enum k1_ddrt_err : int32_t {
 	K1_DDRT_ETIMEDOUT = -110,
 };
 
-enum k1_ddrt_stage : uint8_t {
+enum k1_ddrt_stage {
 	K1_STAGE_NONE,
 	K1_STAGE_ARGS,
 	K1_STAGE_SR_ENTER,
@@ -36,9 +38,9 @@ enum k1_ddrt_stage : uint8_t {
 };
 
 struct k1_ddrt_env {
-	/* monotonic microseconds; nullptr means only poll_limit bounds waits */
+	/* monotonic microseconds; NULL means only poll_limit bounds waits */
 	uint64_t (*now_us)(void *ctx);
-	/* printf-like sink; nullptr discards */
+	/* printf-like sink; NULL discards */
 	void (*vlog)(void *ctx, const char *fmt, va_list ap);
 	void *ctx;
 	/* hard cap on status polls per wait; 0 selects the default */
@@ -87,22 +89,22 @@ struct k1_ddrt_result {
  * Train one frequency point. Returns K1_DDRT_OK only if the PHY training
  * status is 0 and every gate run passed. Any other value must stop boot.
  */
-[[nodiscard]] int k1_ddrt_train_pass(const struct k1_ddrt_cfg *cfg,
+__attribute__((warn_unused_result)) int k1_ddrt_train_pass(const struct k1_ddrt_cfg *cfg,
 				     const struct k1_ddrt_env *env,
 				     struct k1_ddrt_result *res);
 
 /* Mode register read; must not be called while in self-refresh. */
-[[nodiscard]] int k1_ddrt_mr_read(const struct k1_ddrt_cfg *cfg,
+__attribute__((warn_unused_result)) int k1_ddrt_mr_read(const struct k1_ddrt_cfg *cfg,
 				  const struct k1_ddrt_env *env,
 				  uint32_t cs, uint32_t ch, uint32_t mr,
 				  uint8_t *val);
 
 /* After the pass: MR14 on every (cs, ch) must equal CTL_TXVREF[21:16]. */
-[[nodiscard]] int k1_ddrt_check_mr14(const struct k1_ddrt_cfg *cfg,
+__attribute__((warn_unused_result)) int k1_ddrt_check_mr14(const struct k1_ddrt_cfg *cfg,
 				     const struct k1_ddrt_env *env);
 
 /* Fill only the register part of res (taps, gate, WL, Vref); no PI access. */
-[[nodiscard]] int k1_ddrt_snapshot(const struct k1_ddrt_cfg *cfg,
+__attribute__((warn_unused_result)) int k1_ddrt_snapshot(const struct k1_ddrt_cfg *cfg,
 				   struct k1_ddrt_result *res);
 
 /* max-min rule shared by Rx and Tx: first index holding the largest value */

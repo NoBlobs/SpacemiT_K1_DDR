@@ -128,9 +128,9 @@ Tables
 Resistance codes in the IO configurations: 1 = 240 Ω, 2 = 120 Ω, 3 = 80 Ω,
 4 = 60 Ω, 5 = 48 Ω, 6 = 40 Ω.
 
-Counts are declared as ``static constexpr size_t K1_N_*`` in the header and the
+Counts are declared as ``#define K1_N_*`` constants in the header and the
 arrays are declared with those sizes, so a missing or extra row is a compile
-error. The snapshot layout is additionally checked by ``static_assert``\ s in
+error. The snapshot layout is additionally checked by ``_Static_assert``\ s in
 ``k1_ddr_init.c``.
 
 Two copies of the banked-register list

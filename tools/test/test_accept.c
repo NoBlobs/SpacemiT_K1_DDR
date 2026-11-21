@@ -7,7 +7,7 @@
 #include "k1_ddr_accept.h"
 #include "../lib/k1_ddrt_regs.h"
 
-static constexpr uint32_t GATE_OK = (1u << 16) | (36u << 8) | 36u; /* 0x00012424 */
+#define GATE_OK ((uint32_t)((1u << 16) | (36u << 8) | 36u)) /* 0x00012424 */
 
 static struct k1_ddrt_result gold_pp2(void)
 {

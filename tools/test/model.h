@@ -9,9 +9,10 @@
 #ifndef K1_TEST_MODEL_H
 #define K1_TEST_MODEL_H
 
+#include <stdbool.h>
 #include <stdint.h>
 
-enum model_ev : uint8_t {
+enum model_ev {
 	EV_SR_ENTER,
 	EV_SR_EXIT,
 	EV_PHY_INIT,

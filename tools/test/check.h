@@ -9,9 +9,9 @@
 #include "k1_ddrt.h"
 #include "model.h"
 
-static constexpr uintptr_t DDR = 0xc000'0000;
-static constexpr uintptr_t PMU = 0xd428'2800;
-static constexpr uintptr_t WIN = 0xf000'0000;
+#define DDR ((uintptr_t)(0xc0000000))
+#define PMU ((uintptr_t)(0xd4282800))
+#define WIN ((uintptr_t)(0xf0000000))
 
 extern int g_checks, g_fails;
 extern bool g_log;
@@ -43,7 +43,7 @@ extern bool g_log;
 			printf("  first violation: %s\n", g_model.violation); \
 	} while (0)
 
-[[gnu::format(printf, 2, 0)]]
+__attribute__((format(printf, 2, 0)))
 void test_vlog(void *ctx, const char *fmt, va_list ap);
 struct k1_ddrt_env env_timed(void);
 /* everything test_vlog saw since the last log_clear(), first 64 KiB */

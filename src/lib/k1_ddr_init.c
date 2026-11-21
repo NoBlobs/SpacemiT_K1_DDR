@@ -10,44 +10,44 @@
 #include "k1_ddrt_priv.h"
 #include "k1_ddrt_regs.h"
 
-static constexpr uint32_t K1_LOCK_BUDGET_US = 1'000;
-static constexpr uint32_t K1_FC_BUDGET_US   = 10'000;	/* HW-DFC done in < 1 ms */
-static constexpr uint32_t K1_SR_BUDGET_US   = 10'000;
-static constexpr uint32_t K1_INIT_BUDGET_US = 10'000;
-static constexpr uint32_t K1_MC_RESET_US    = 100;
-static constexpr uint32_t K1_ZQ_START_US    = 2;
-static constexpr uint32_t K1_ZQ_LATCH_US    = 1;
-static constexpr uint32_t K1_MRW_US         = 1;
+#define K1_LOCK_BUDGET_US ((uint32_t)(1000))
+#define K1_FC_BUDGET_US ((uint32_t)(10000))	/* HW-DFC done in < 1 ms */
+#define K1_SR_BUDGET_US ((uint32_t)(10000))
+#define K1_INIT_BUDGET_US ((uint32_t)(10000))
+#define K1_MC_RESET_US ((uint32_t)(100))
+#define K1_ZQ_START_US ((uint32_t)(2))
+#define K1_ZQ_LATCH_US ((uint32_t)(1))
+#define K1_MRW_US ((uint32_t)(1))
 
 /* IO words of the timing banks (doc 26) */
-static constexpr uint32_t K1_IO_TXVREF_SEED = 0x4314;
-static constexpr uint32_t K1_IO_TXVREF_KEEP = 0x8fff;
-static constexpr uint32_t K1_IO_DS_SEED     = 0x0044'0000;
-static constexpr uint32_t K1_IO_DS_KEEP     = 0xff80'ffff;
-static constexpr uint32_t K1_IO_PU_SHIFT    = 17;
-static constexpr uint32_t K1_FREQ_AUX_KEEP  = 0xf00f'ffff;
-static constexpr uint32_t K1_FREQ_AUX_VAL   = 0x10u << 20;
+#define K1_IO_TXVREF_SEED ((uint32_t)(0x4314))
+#define K1_IO_TXVREF_KEEP ((uint32_t)(0x8fff))
+#define K1_IO_DS_SEED ((uint32_t)(0x00440000))
+#define K1_IO_DS_KEEP ((uint32_t)(0xff80ffff))
+#define K1_IO_PU_SHIFT ((uint32_t)(17))
+#define K1_FREQ_AUX_KEEP ((uint32_t)(0xf00fffff))
+#define K1_FREQ_AUX_VAL ((uint32_t)(0x10u << 20))
 
 /* COMMON words, offsets from C0 / C1 (doc 27) */
-static constexpr uint32_t K1_COM_ARM     = 0x00;
-static constexpr uint32_t K1_COM_VREF    = 0x04;
-static constexpr uint32_t K1_COM_DS      = 0x0c;
-static constexpr uint32_t K1_COM_10      = 0x10;
-static constexpr uint32_t K1_COM_14      = 0x14;
-static constexpr uint32_t K1_COM_PRE_KEEP = 0xffff'0fff;
-static constexpr uint32_t K1_COM_PRE_BITS = (1u << 11) | (1u << 13) | (1u << 15);
-static constexpr uint32_t K1_COM_TXDS_KEEP = 0xffff'00ff;
-static constexpr uint32_t K1_COM_RXODT_KEEP = 0xffc0'ffff;
-static constexpr uint32_t K1_COM_RXVREF_KEEP = 0x0000'ffff;
-static constexpr uint32_t K1_COM_14_KEEP = 0xff9f'ffef;
-static constexpr uint32_t K1_COM_14_VAL  = 3u << 21;
-static constexpr uint32_t K1_COM_10_BIT  = 0x1000'0000;
-static constexpr uint32_t K1_COM_A0_30_VAL = 0x1077;
-static constexpr uint32_t K1_DQ_CS0B0_VAL  = 0x4349;
-static constexpr uint32_t K1_PHY_INIT_POR  = 0x100;
+#define K1_COM_ARM ((uint32_t)(0x00))
+#define K1_COM_VREF ((uint32_t)(0x04))
+#define K1_COM_DS ((uint32_t)(0x0c))
+#define K1_COM_10 ((uint32_t)(0x10))
+#define K1_COM_14 ((uint32_t)(0x14))
+#define K1_COM_PRE_KEEP ((uint32_t)(0xffff0fff))
+#define K1_COM_PRE_BITS ((uint32_t)((1u << 11) | (1u << 13) | (1u << 15)))
+#define K1_COM_TXDS_KEEP ((uint32_t)(0xffff00ff))
+#define K1_COM_RXODT_KEEP ((uint32_t)(0xffc0ffff))
+#define K1_COM_RXVREF_KEEP ((uint32_t)(0x0000ffff))
+#define K1_COM_14_KEEP ((uint32_t)(0xff9fffef))
+#define K1_COM_14_VAL ((uint32_t)(3u << 21))
+#define K1_COM_10_BIT ((uint32_t)(0x10000000))
+#define K1_COM_A0_30_VAL ((uint32_t)(0x1077))
+#define K1_DQ_CS0B0_VAL ((uint32_t)(0x4349))
+#define K1_PHY_INIT_POR ((uint32_t)(0x100))
 
 /* DFC table: commands whose top byte carries the CS selection */
-static constexpr uint32_t K1_TBL_CS_BYTE_2CS = 0x13;
+#define K1_TBL_CS_BYTE_2CS ((uint32_t)(0x13))
 
 static uintptr_t k1_mc(const struct k1_ddr_hw *hw, uint32_t off)
 {
@@ -428,7 +428,7 @@ static uint32_t k1_tbl_data(const struct k1_ddr_hw *hw,
 
 	if (hw->cs_sel != 3 && (e->data >> 24) == K1_TBL_CS_BYTE_2CS &&
 	    (a == K1_MC_USER0 || a == K1_MC_CA_CMD || a == K1_MC_PI_CMD))
-		return (e->data & 0x00ff'ffff) |
+		return (e->data & 0x00ffffff) |
 		       ((0x10 | hw->cs_sel) << K1_CS_SEL_SHIFT);
 	return e->data;
 }
@@ -454,9 +454,10 @@ static void k1_tbl_seq(const struct k1_ddr_hw *hw,
 	}
 }
 
-static_assert(K1_TBL_SNAPSHOT + 1 + K1_N_SNAP_GLOBALS +
-	      (K1_MAX_PP + 1) * K1_N_SNAP_BANK == K1_TBL_SNAP_TAIL);
-static_assert(K1_TBL_SNAP_TAIL + K1_N_SNAP_TAIL == K1_TBL_SNAP_END);
+_Static_assert(K1_TBL_SNAPSHOT + 1 + K1_N_SNAP_GLOBALS +
+	       (K1_MAX_PP + 1) * K1_N_SNAP_BANK == K1_TBL_SNAP_TAIL,
+	       "DFC snapshot layout mismatch");
+_Static_assert(K1_TBL_SNAP_TAIL + K1_N_SNAP_TAIL == K1_TBL_SNAP_END, "K1_TBL_SNAP_TAIL + K1_N_SNAP_TAIL == K1_TBL_SNAP_END");
 
 void k1_ddr_dfc_table_load(const struct k1_ddr_hw *hw, bool mr21)
 {

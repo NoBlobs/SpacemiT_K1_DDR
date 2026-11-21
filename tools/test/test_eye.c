@@ -13,11 +13,11 @@ static uint32_t eye_tap(uint32_t fp, uint32_t cs, uint32_t b, uint32_t off)
 void test_cs1_cpu_buf(void)
 {
 	/* 16 GiB final map: CS1 at 10 GiB, buffer 128 MiB into the rank. */
-	CHECK_EQ(k1_eye_cs1_cpu(2, 0x0011'0001), 0x2'8800'0000ull);
+	CHECK_EQ(k1_eye_cs1_cpu(2, 0x00110001), 0x288000000ull);
 	/* 16 GiB default map during first fp0: CS1 at 6 GiB. */
-	CHECK_EQ(k1_eye_cs1_cpu(1, 0x0010'0001), 0x1'8800'0000ull);
+	CHECK_EQ(k1_eye_cs1_cpu(1, 0x00100001), 0x188000000ull);
 	/* 8 GiB final map: CS1 at 6 GiB. */
-	CHECK_EQ(k1_eye_cs1_cpu(1, 0x0010'0001), 0x1'8800'0000ull);
+	CHECK_EQ(k1_eye_cs1_cpu(1, 0x00100001), 0x188000000ull);
 }
 
 void test_indep_eye_2cs(void)

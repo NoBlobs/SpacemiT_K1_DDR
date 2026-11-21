@@ -9,16 +9,17 @@
  * The PI engine finds the edges; this code only arms it, sweeps Vref,
  * applies the max-min rule and re-runs the PI at the winning Vref.
  */
+#include <stddef.h>
 #include "k1_ddrt.h"
 #include "k1_ddrt_io.h"
 #include "k1_ddrt_priv.h"
 #include "k1_ddrt_regs.h"
 
 /* the PI has no hardware timeout; observed stages take 10..122 ms */
-static constexpr uint32_t K1_PI_BUDGET_US = 1'000'000;
-static constexpr uint32_t K1_SR_BUDGET_US = 10'000;
-static constexpr uint32_t K1_MR_BUDGET_US = 10'000;
-static constexpr uint32_t K1_DEFAULT_POLL_LIMIT = 100'000'000;
+#define K1_PI_BUDGET_US ((uint32_t)(1000000))
+#define K1_SR_BUDGET_US ((uint32_t)(10000))
+#define K1_MR_BUDGET_US ((uint32_t)(10000))
+#define K1_DEFAULT_POLL_LIMIT ((uint32_t)(100000000))
 
 struct k1_pass {
 	const struct k1_ddrt_env *env;
@@ -98,7 +99,7 @@ int k1_wait_n(const struct k1_ddrt_env *env, uintptr_t addr, uint32_t mask,
 int k1_wait(const struct k1_ddrt_env *env, uintptr_t addr, uint32_t mask,
 	    uint32_t want, uint32_t budget_us, uint32_t *last)
 {
-	return k1_wait_n(env, addr, mask, want, budget_us, last, nullptr);
+	return k1_wait_n(env, addr, mask, want, budget_us, last, NULL);
 }
 
 const char *k1_ddrt_stage_name(enum k1_ddrt_stage stage)
@@ -189,7 +190,7 @@ static int k1_sr_enter(struct k1_pass *p)
 	k1_w32(p->ddr + K1_MC_USER0, K1_SR_CMD | K1_SR_ENTER |
 	       (k1_sr_mode(p->cs_num) << K1_SR_MODE_SHIFT));
 	return k1_wait(p->env, p->ddr + K1_MC_STATUS, mask, mask,
-		       K1_SR_BUDGET_US, nullptr);
+		       K1_SR_BUDGET_US, NULL);
 }
 
 /* exit waits only for the SR bits to drop: STATUS goes 0x77 -> 0x11, not 0x33 */
@@ -200,7 +201,7 @@ static int k1_sr_exit(struct k1_pass *p)
 	k1_w32(p->ddr + K1_MC_USER0, K1_SR_CMD | K1_SR_EXIT |
 	       (k1_sr_mode(p->cs_num) << K1_SR_MODE_SHIFT));
 	return k1_wait(p->env, p->ddr + K1_MC_STATUS, mask, 0,
-		       K1_SR_BUDGET_US, nullptr);
+		       K1_SR_BUDGET_US, NULL);
 }
 
 /* the harvest latches only the last PI op: copy it before the next CS */
@@ -254,7 +255,7 @@ static int k1_stage_wl(struct k1_pass *p)
 	k1_w32(p->ddr + K1_MC_PI_WL_CFG, K1_PI_WL_CFG_VAL);
 	for (uint32_t cs = 1; cs <= p->cs_num; cs++) {
 		const int rc = k1_pi_op(p, K1_PI_OP_WL, cs, K1_PI_DONE_WL,
-					nullptr, nullptr);
+					NULL, NULL);
 
 		if (rc)
 			return k1_fail(p, rc, K1_STAGE_WL, cs);
@@ -360,8 +361,8 @@ static int k1_stage_rx(struct k1_pass *p)
 
 		k1_set_rx_vref(p, step);
 		for (uint32_t cs = 1; cs <= p->cs_num; cs++) {
-			rc = k1_pi_op(p, K1_PI_OP_RD, cs, K1_PI_DONE_RD, nullptr,
-				      nullptr);
+			rc = k1_pi_op(p, K1_PI_OP_RD, cs, K1_PI_DONE_RD, NULL,
+				      NULL);
 			if (rc)
 				return k1_fail(p, rc, K1_STAGE_RX, cs);
 
@@ -388,8 +389,8 @@ static int k1_stage_rx(struct k1_pass *p)
 	p->res->rx_vref_idx = (uint8_t)best;
 	k1_set_rx_vref(p, best);
 	for (uint32_t cs = 1; cs <= p->cs_num; cs++) {
-		rc = k1_pi_op(p, K1_PI_OP_RD, cs, K1_PI_DONE_RD, nullptr,
-				      nullptr);
+		rc = k1_pi_op(p, K1_PI_OP_RD, cs, K1_PI_DONE_RD, NULL,
+				      NULL);
 		if (rc)
 			return k1_fail(p, rc, K1_STAGE_RX, cs);
 	}
@@ -419,8 +420,8 @@ static int k1_stage_tx(struct k1_pass *p)
 
 		k1_set_mr14(p, K1_TX_VREF_SEED0 + i);
 		for (uint32_t cs = 1; cs <= p->cs_num; cs++) {
-			rc = k1_pi_op(p, K1_PI_OP_WR, cs, K1_PI_DONE_WR, nullptr,
-				      nullptr);
+			rc = k1_pi_op(p, K1_PI_OP_WR, cs, K1_PI_DONE_WR, NULL,
+				      NULL);
 			if (rc)
 				return k1_fail(p, rc, K1_STAGE_TX, cs);
 
@@ -447,8 +448,8 @@ static int k1_stage_tx(struct k1_pass *p)
 
 	k1_set_mr14(p, p->res->tx_vref_dq);
 	for (uint32_t cs = 1; cs <= p->cs_num; cs++) {
-		rc = k1_pi_op(p, K1_PI_OP_WR, cs, K1_PI_DONE_WR, nullptr,
-				      nullptr);
+		rc = k1_pi_op(p, K1_PI_OP_WR, cs, K1_PI_DONE_WR, NULL,
+				      NULL);
 		if (rc)
 			return k1_fail(p, rc, K1_STAGE_TX, cs);
 	}
@@ -509,7 +510,7 @@ int k1_ddrt_snapshot(const struct k1_ddrt_cfg *cfg, struct k1_ddrt_result *res)
 	*res = (struct k1_ddrt_result){};
 	if (!k1_cfg_ok(cfg))
 		return K1_DDRT_EINVAL;
-	p = k1_pass_init(cfg, nullptr, res);
+	p = k1_pass_init(cfg, NULL, res);
 	res->phy_status = k1_r32(p.phy + K1_PHY_TRAIN_STAT);
 	res->pi_status = k1_r32(p.ddr + K1_MC_PI_STATUS);
 	k1_collect(&p);
@@ -553,8 +554,9 @@ int k1_ddrt_train_pass(const struct k1_ddrt_cfg *cfg,
 
 	k1_w32(p.phy + K1_PHY_INIT, K1_PHY_INIT_VAL);
 
-	static_assert(sizeof(stages) / sizeof(stages[0]) ==
-		      sizeof(res->pi) / sizeof(res->pi[0]));
+	_Static_assert(sizeof(stages) / sizeof(stages[0]) ==
+		       sizeof(res->pi) / sizeof(res->pi[0]),
+		       "stages count must match res->pi");
 	for (uint32_t i = 0; i < sizeof(stages) / sizeof(stages[0]); i++) {
 		const uint64_t t0 = k1_now(env);
 
@@ -564,7 +566,7 @@ int k1_ddrt_train_pass(const struct k1_ddrt_cfg *cfg,
 		if (rc)
 			break;
 	}
-	p.pi = nullptr;
+	p.pi = NULL;
 
 	res->phy_status = k1_r32(p.phy + K1_PHY_TRAIN_STAT);
 	xrc = k1_sr_exit(&p);

@@ -24,14 +24,14 @@
 bool k1_mock_eye_fail(uint32_t fp);
 #endif
 
-static constexpr uintptr_t K1_EYE_RANK_OFF = 0x0800'0000;	/* 128 MiB into the rank */
-static constexpr uint64_t  K1_CPU_HOLE     = 0x8000'0000;	/* 2–4 GiB MMIO */
-static constexpr uint32_t  K1_EYE_COARSE_W = 16;		/* 64 B, Vref metric */
-static constexpr uint32_t  K1_EYE_RX_W     = 64;		/* 256 B, delay search */
-static constexpr uint32_t  K1_EYE_TX_W     = 32;		/* 128 B */
-static constexpr uint32_t  K1_EYE_FINE_W   = 1024;		/* 4 KiB, edge confirm */
-static constexpr uint32_t  K1_EYE_VFY_W    = 2048;		/* 8 KiB */
-static constexpr uint32_t  K1_EYE_MRW_US   = 1;
+#define K1_EYE_RANK_OFF ((uintptr_t)(0x08000000))	/* 128 MiB into the rank */
+#define K1_CPU_HOLE ((uint64_t)(0x80000000))	/* 2–4 GiB MMIO */
+#define K1_EYE_COARSE_W ((uint32_t)(16))		/* 64 B, Vref metric */
+#define K1_EYE_RX_W ((uint32_t)(64))		/* 256 B, delay search */
+#define K1_EYE_TX_W ((uint32_t)(32))		/* 128 B */
+#define K1_EYE_FINE_W ((uint32_t)(1024))		/* 4 KiB, edge confirm */
+#define K1_EYE_VFY_W ((uint32_t)(2048))		/* 8 KiB */
+#define K1_EYE_MRW_US ((uint32_t)(1))
 
 #ifdef K1_DDRT_MOCK
 static uint32_t k1_mock_rank[2][K1_EYE_VFY_W];
@@ -40,7 +40,7 @@ static uint32_t k1_mock_fp;
 
 static inline uint32_t k1_eye_pat(uint32_t i, uint32_t salt)
 {
-	uint32_t x = i ^ (salt * 0x9e37'79b9u);
+	uint32_t x = i ^ (salt * 0x9e3779b9u);
 
 	x *= 2654435761u;
 	x ^= x >> 15;

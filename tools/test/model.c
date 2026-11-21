@@ -8,16 +8,16 @@
 #include "../lib/k1_ddrt_io.h"
 #include "../lib/k1_ddrt_regs.h"
 
-static constexpr uint32_t MODEL_SPAN = 0x60000;
-static constexpr uint32_t PMU_SPAN = 0x400;
-static constexpr uint32_t TXVREF_INIT = 0x8019'1234;
-static constexpr uint32_t VREF_INIT = 0x5555'a937;
-static constexpr uint32_t VREF_POR = 0x0000'0127;
-static constexpr uint32_t COMMON_DS_POR = 0x36c0'0000;
-static constexpr uint32_t COMMON_14_POR = 0xffff'ffff;
-static constexpr uint32_t CC_AP_POR     = 0x0001'9249;	/* read on the BPI-F3 */
-static constexpr uint32_t PI_IDLE = 0x8000'8000;
-static constexpr uint32_t PHY_INIT_POR = 0x100;
+#define MODEL_SPAN ((uint32_t)(0x60000))
+#define PMU_SPAN ((uint32_t)(0x400))
+#define TXVREF_INIT ((uint32_t)(0x80191234))
+#define VREF_INIT ((uint32_t)(0x5555a937))
+#define VREF_POR ((uint32_t)(0x00000127))
+#define COMMON_DS_POR ((uint32_t)(0x36c00000))
+#define COMMON_14_POR ((uint32_t)(0xffffffff))
+#define CC_AP_POR ((uint32_t)(0x00019249))	/* read on the BPI-F3 */
+#define PI_IDLE ((uint32_t)(0x80008000))
+#define PHY_INIT_POR ((uint32_t)(0x100))
 
 /* per-fp words of the MC (doc 26) */
 static const uint16_t banked_off[] = {
@@ -30,7 +30,7 @@ static uint32_t regs[MODEL_SPAN / 4];
 static uint32_t pmu_regs[PMU_SPAN / 4];
 struct model g_model;
 
-[[gnu::format(printf, 1, 2)]]
+__attribute__((format(printf, 1, 2)))
 static void violate(const char *fmt, ...)
 {
 	va_list ap;
@@ -256,16 +256,16 @@ static void phy_defaults(uint32_t vref, bool por)
 		}
 	}
 	*phy(K1_PHY_INIT) = PHY_INIT_POR;
-	*phy(0x18004) = 0x0100'8870;
+	*phy(0x18004) = 0x01008870;
 }
 
 /* reset value not established (doc 26): only the seeds define these words */
 static void io_words_unknown(void)
 {
 	for (uint32_t fp = 0; fp <= K1_MAX_PP; fp++) {
-		*mc_bank(fp, K1_MC_TXVREF) = 0xa5a5'a5a5;
-		*mc_bank(fp, K1_MC_DS0) = 0xa5a5'a5a5;
-		*mc_bank(fp, K1_MC_DS1) = 0xa5a5'a5a5;
+		*mc_bank(fp, K1_MC_TXVREF) = 0xa5a5a5a5;
+		*mc_bank(fp, K1_MC_DS0) = 0xa5a5a5a5;
+		*mc_bank(fp, K1_MC_DS1) = 0xa5a5a5a5;
 	}
 }
 
@@ -276,8 +276,8 @@ static void base_reset(uintptr_t ddr, uint32_t real_cs)
 	memset(&g_model, 0, sizeof(g_model));
 
 	g_model.ddr = ddr;
-	g_model.pmu = 0xd428'2800;
-	g_model.win = 0xf000'0000;
+	g_model.pmu = 0xd4282800;
+	g_model.win = 0xf0000000;
 	g_model.real_cs = real_cs;
 	g_model.rx_margin = model_default_rx_margin;
 	g_model.tx_margin = model_default_tx_margin;
@@ -302,17 +302,17 @@ void model_reset(uintptr_t ddr, uint32_t boot_pp, uint32_t real_cs)
 
 	*mc(K1_MC_STATUS) = 0x33;
 	*mc(K1_MC_PI_STATUS) = PI_IDLE;
-	*mc(K1_MC_FREQ) = (boot_pp << 30) | (boot_pp << 28) | 0x0080'0400;
+	*mc(K1_MC_FREQ) = (boot_pp << 30) | (boot_pp << 28) | 0x00800400;
 	*mc(K1_MC_PI_CFG) = boot_pp << 2;
 	for (uint32_t fp = 0; fp <= K1_MAX_PP; fp++) {
 		*mc_bank(fp, K1_MC_TXVREF) = TXVREF_INIT;
-		*mc_bank(fp, K1_MC_PI_RD_CFG) = 0x0000'0480;
+		*mc_bank(fp, K1_MC_PI_RD_CFG) = 0x00000480;
 	}
-	*mc(K1_MC_PI_WL_CFG) = 0x0a30'1e44;
-	*mc(K1_MC_PI_WR_CFG) = 0x0000'0f10;
-	*mc(0x13f0) = 0x055d'74ff;
-	*mc(K1_MC_CS0_MAP) = 0x0010'0001;
-	*mc(K1_MC_CS1_MAP) = real_cs == 2 ? 0x0010'0001 : 0;
+	*mc(K1_MC_PI_WL_CFG) = 0x0a301e44;
+	*mc(K1_MC_PI_WR_CFG) = 0x00000f10;
+	*mc(0x13f0) = 0x055d74ff;
+	*mc(K1_MC_CS0_MAP) = 0x00100001;
+	*mc(K1_MC_CS1_MAP) = real_cs == 2 ? 0x00100001 : 0;
 	phy_defaults(VREF_INIT, false);
 	*pmu(K1_PMU_HW_SLP) = K1_HW_SLP_RESET;
 
@@ -330,7 +330,7 @@ void model_reset_por(uintptr_t ddr, uint32_t real_cs)
 	*pmu(K1_PMU_CC_AP) = CC_AP_POR;
 	*pmu(K1_PMU_PLL1_CTL1) = K1_PLL1_BOOTROM;
 	*pmu(K1_PMU_PLL1_CTL2) = K1_PLL1_BOOTROM_ANALOG;
-	*pmu(K1_PMU_CLKSEL) = 0x0007'3340;
+	*pmu(K1_PMU_CLKSEL) = 0x00073340;
 }
 
 uint64_t model_now_us(void *ctx)
@@ -396,7 +396,7 @@ static uint32_t active_rx_step(void)
 		violate("RD with VREF1 0x%08x != VREF0 0x%08x", v1, v0);
 	if (v0 & K1_VREF_BIT4)
 		violate("RD with VREF0 bit 4 set (0x%08x)", v0);
-	if ((v0 & 0xffff'0000) != k1_pack_vref(step))
+	if ((v0 & 0xffff0000) != k1_pack_vref(step))
 		violate("VREF0 high half not packed (0x%08x)", v0);
 	return step;
 }
@@ -565,14 +565,14 @@ static const uint16_t snap_timings[24] = {
 	0x3d8, 0x34c, 0x13e4, 0x13ec,
 };
 static const uint32_t snap_tail[15][2] = {
-	{ 0x0002'0200, 0x13e0 }, { 0x1300'0010, 0x13d0 }, { 0x0001'0000, 0x33fc },
-	{ 0x0001'0000, 0x33fc }, { 0x1300'0008, 0x0020 }, { 0x1300'0004, 0x0020 },
-	{ 0x1302'0000, 0x0028 }, { 0x1300'0001, 0x13d0 }, { 0x0000'8000, 0x33fc },
-	{ 0x0000'8000, 0x33fc }, { 0x1000'0100, 0x13d0 }, { 0x0000'8000, 0x33fc },
-	{ 0x0000'8000, 0x33fc }, { 0x1302'000d, 0x0024 }, { 0x1302'0003, 0x0024 },
+	{ 0x00020200, 0x13e0 }, { 0x13000010, 0x13d0 }, { 0x00010000, 0x33fc },
+	{ 0x00010000, 0x33fc }, { 0x13000008, 0x0020 }, { 0x13000004, 0x0020 },
+	{ 0x13020000, 0x0028 }, { 0x13000001, 0x13d0 }, { 0x00008000, 0x33fc },
+	{ 0x00008000, 0x33fc }, { 0x10000100, 0x13d0 }, { 0x00008000, 0x33fc },
+	{ 0x00008000, 0x33fc }, { 0x1302000d, 0x0024 }, { 0x13020003, 0x0024 },
 };
-static constexpr uint32_t ADDR_CTL0_REQ = 0x1'0044;
-static constexpr uint32_t ADDR_CTL0_EOP = 0x2'0044;
+#define ADDR_CTL0_REQ ((uint32_t)(0x10044))
+#define ADDR_CTL0_EOP ((uint32_t)(0x20044))
 
 static bool snap_ok(uint32_t idx, uint32_t data, uint32_t addr)
 {
@@ -590,13 +590,13 @@ static bool snap_ok(uint32_t idx, uint32_t data, uint32_t addr)
 		if (live >> 28 != ((n << 2) | n))
 			return false;
 		if (k == 0)
-			return addr == K1_MC_FREQ && data == (live & ~0x3000'0000u);
+			return addr == K1_MC_FREQ && data == (live & ~0x30000000u);
 		return addr == snap_timings[k - 1] && data == *mc(addr);
 	}
 	if (idx < 0x28a) {
 		const uint32_t d = snap_tail[idx - 0x27b][0];
 		const bool one_rank = g_model.real_cs == 1 && d >> 24 == 0x13 &&
-				      data == ((d & 0x00ff'ffff) | 0x1100'0000);
+				      data == ((d & 0x00ffffff) | 0x11000000);
 
 		return addr == snap_tail[idx - 0x27b][1] && (data == d || one_rank);
 	}
@@ -653,7 +653,7 @@ static bool eop(uint32_t idx)
 static bool table_complete(void)
 {
 	const struct model_tbl *t = g_model.tbl;
-	const char *why = nullptr;
+	const char *why = NULL;
 	uint32_t at = 0;
 
 	if (!t[0].set || !(eop(0x1b) || eop(0x1c)) || !eop(0x12e))
@@ -974,7 +974,7 @@ static void write_sr(uint32_t v)
 
 static void write_user0(uint32_t v)
 {
-	const uint32_t cmd = v & 0xf0ff'ffff;
+	const uint32_t cmd = v & 0xf0ffffff;
 	const uint32_t cs = (v >> K1_CS_SEL_SHIFT) & 0xf;
 
 	if (g_model.in_sr || g_model.strict ||
@@ -1021,7 +1021,7 @@ static void write_user0(uint32_t v)
 
 static void write_ca(uint32_t v)
 {
-	if ((v & 0xf0ff'00ff) == (K1_CA_MR_WRITE | 14) && g_model.in_sr) {
+	if ((v & 0xf0ff00ff) == (K1_CA_MR_WRITE | 14) && g_model.in_sr) {
 		const uint32_t sel = (v >> K1_CS_SEL_SHIFT) & 0xf;
 
 		if (!g_model.dram_ready)
@@ -1032,7 +1032,7 @@ static void write_ca(uint32_t v)
 		record(EV_MR14_SET);
 		return;
 	}
-	if ((v & 0xf0f3'ff00) == K1_CA_MR_READ) {
+	if ((v & 0xf0f3ff00) == K1_CA_MR_READ) {
 		const uint32_t cs = ((v >> 24) & 0xf) - 1;
 		const uint32_t ch = (v >> 18) & 3;
 		const uint32_t mr = v & 0xff;
@@ -1063,7 +1063,7 @@ static void write_ca(uint32_t v)
 		record(EV_MR_READ);
 		return;
 	}
-	if ((v & 0xf0ff'0000) == K1_CA_MR_WRITE && !g_model.in_sr &&
+	if ((v & 0xf0ff0000) == K1_CA_MR_WRITE && !g_model.in_sr &&
 	    (!g_model.strict || (v & 0xff) == 14)) {
 		const uint32_t mr = v & 0xff;
 		const uint32_t live = regs[K1_MC_FREQ / 4] >> K1_FREQ_PP_SHIFT;

@@ -9,6 +9,7 @@
 #define K1_DDR_TABLES_H
 
 #include <stddef.h>
+#include <stdbool.h>
 #include <stdint.h>
 
 struct k1_reg_val {
@@ -43,23 +44,23 @@ struct k1_io_cfg {
 	uint8_t rx_pu_cal;	/* ddr+0x2c8[17], VOH */
 };
 
-static constexpr size_t K1_N_MC_GLOBALS = 20;
-static constexpr size_t K1_N_MC_TIMING  = 24;
-static constexpr size_t K1_N_X8_OVERLAY = 2;
-static constexpr size_t K1_N_DFC_FLOW   = 29;
-static constexpr size_t K1_N_DFC_EXIT   = 15;
-static constexpr size_t K1_N_SNAP_GLOBALS = 22;
-static constexpr size_t K1_N_SNAP_BANK  = 25;
-static constexpr size_t K1_N_SNAP_TAIL  = 15;
-static constexpr size_t K1_N_MR_INIT1   = 5;
-static constexpr size_t K1_N_MR_INIT2   = 4;
-static constexpr size_t K1_N_DFC_MARKS  = 3;
+#define K1_N_MC_GLOBALS ((size_t)(20))
+#define K1_N_MC_TIMING ((size_t)(24))
+#define K1_N_X8_OVERLAY ((size_t)(2))
+#define K1_N_DFC_FLOW ((size_t)(29))
+#define K1_N_DFC_EXIT ((size_t)(15))
+#define K1_N_SNAP_GLOBALS ((size_t)(22))
+#define K1_N_SNAP_BANK ((size_t)(25))
+#define K1_N_SNAP_TAIL ((size_t)(15))
+#define K1_N_MR_INIT1 ((size_t)(5))
+#define K1_N_MR_INIT2 ((size_t)(4))
+#define K1_N_DFC_MARKS ((size_t)(3))
 
 /* where MR21 goes in each command sequence when the part is 16 GiB */
-static constexpr uint16_t K1_DFC_FLOW_MR21_AFTER = 0x18;
-static constexpr uint16_t K1_DFC_FLOW_RUN_END    = 0x1b;
-static constexpr uint16_t K1_DFC_EXIT_MR21_AFTER = 0x18b;
-static constexpr uint16_t K1_DFC_EXIT_RUN_END    = 0x18e;
+#define K1_DFC_FLOW_MR21_AFTER ((uint16_t)(0x18))
+#define K1_DFC_FLOW_RUN_END ((uint16_t)(0x1b))
+#define K1_DFC_EXIT_MR21_AFTER ((uint16_t)(0x18b))
+#define K1_DFC_EXIT_RUN_END ((uint16_t)(0x18e))
 
 extern const struct k1_reg_val k1_mc_globals[K1_N_MC_GLOBALS];
 extern const struct k1_bank_row k1_mc_timing[K1_N_MC_TIMING];

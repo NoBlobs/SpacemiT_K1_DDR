@@ -15,12 +15,12 @@
 
 #include "k1_ddrt.h"
 
-enum k1_ddr_type : uint8_t {
+enum k1_ddr_type {
 	K1_DDR_LPDDR4X,
 	K1_DDR_LPDDR4,
 };
 
-enum k1_ddr_step : uint8_t {
+enum k1_ddr_step {
 	K1_STEP_NONE,
 	K1_STEP_ARGS,
 	K1_STEP_PLL,		/* PLL lock */
@@ -77,7 +77,7 @@ struct k1_ddr_boot_report {
  * Full bring-up. env->now_us is required: resets, ZQCAL and MR writes are
  * timed. Returns K1_DDRT_OK with DRAM usable at the final frequency point.
  */
-[[nodiscard]] int k1_ddr_boot(const struct k1_ddr_boot_cfg *cfg,
+__attribute__((warn_unused_result)) int k1_ddr_boot(const struct k1_ddr_boot_cfg *cfg,
 			      const struct k1_ddrt_env *env,
 			      struct k1_ddr_boot_report *rep);
 
@@ -95,7 +95,7 @@ bool k1_ddr_can_fallback(int rc, enum k1_ddr_step step);
  * failure the ladder continues. cfg->data_rate becomes the rate of the
  * last attempt. MC is reset between attempts.
  */
-[[nodiscard]] int k1_ddr_boot_fallback(
+__attribute__((warn_unused_result)) int k1_ddr_boot_fallback(
 	struct k1_ddr_boot_cfg *cfg, const struct k1_ddrt_env *env,
 	struct k1_ddr_boot_report *rep,
 	void (*prepare)(void *ctx, uint32_t data_rate),

@@ -9,6 +9,7 @@
 #include <string.h>
 
 #include "check.h"
+#include <stddef.h>
 #include "k1_ddr_boot.h"
 
 int g_checks, g_fails;
@@ -43,7 +44,7 @@ void log_clear(void)
 
 bool log_has(const char *s)
 {
-	return strstr(g_logbuf, s) != nullptr;
+	return strstr(g_logbuf, s) != NULL;
 }
 
 int main(void)

@@ -4,7 +4,7 @@
 Firmware
 ========
 
-Implementation of the free DDR init firmware (``src/``). It is C23, freestanding,
+Implementation of the free DDR init firmware (``src/``). It is GNU11 C (``-std=gnu11``), freestanding,
 built into a position-dependent raw image that the SPL copies to SRAM and calls.
 These pages are written from the source. A hardware fact is cited from
 ``logsRefs/`` (this project's FDL runs). The read-only clean-room submodule is

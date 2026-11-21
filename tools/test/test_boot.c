@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "check.h"
+#include <stddef.h>
 #include "k1_ddr_boot.h"
 #include "../lib/k1_ddr_init.h"
 #include "../lib/k1_ddr_tables.h"
@@ -99,7 +100,7 @@ void test_gate_leftover_timeout(void)
 
 	/* after an RD or a DFC, bit 2 is still 1: (st & 6) == 6 even on TIMEOUT */
 	model_reset(DDR, 1, 2);
-	model_poke(DDR + K1_MC_PI_STATUS, 0x8000'8067);
+	model_poke(DDR + K1_MC_PI_STATUS, 0x80008067);
 	g_model.gate_timeout_cs = 1;
 	CHECK_EQ(k1_ddrt_train_pass(&cfg, &env, &r), K1_DDRT_EIO);
 	CHECK_CLEAN();
@@ -184,13 +185,13 @@ void test_pll_init(void)
 	model_reset_por(DDR, 2);
 	CHECK_EQ(k1_ddr_pll_init(&hw, 2400, &step), K1_DDRT_OK);
 	CHECK_CLEAN();
-	CHECK_EQ(pmur(K1_PMU_PLL1_CTL1), 0x2a20'3b00);
-	CHECK_EQ(pmur(K1_PMU_PLL1_CTL2), 0x50dd'6432);
-	CHECK_EQ(pmur(K1_PMU_PLL2_CTL1), 0x2023'8000);
-	CHECK_EQ(pmur(K1_PMU_PLL2_CTL2), 0x50dd'632c);
-	CHECK_EQ(pmur(K1_PMU_CLKSEL), 0x3'3b50);
-	CHECK_EQ(pmur(K1_PMU_HW_SLP), 0x4060'0400);
-	CHECK_EQ(pmur(K1_PMU_CC_AP), 0x0001'9249);
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL1), 0x2a203b00);
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL2), 0x50dd6432);
+	CHECK_EQ(pmur(K1_PMU_PLL2_CTL1), 0x20238000);
+	CHECK_EQ(pmur(K1_PMU_PLL2_CTL2), 0x50dd632c);
+	CHECK_EQ(pmur(K1_PMU_CLKSEL), 0x33b50);
+	CHECK_EQ(pmur(K1_PMU_HW_SLP), 0x40600400);
+	CHECK_EQ(pmur(K1_PMU_CC_AP), 0x00019249);
 	CHECK_EQ(pmur(K1_PMU_MCK_CTRL), 3);
 	CHECK_EQ(g_model.ev_count[EV_PLL_LOCK], 1);
 	CHECK_EQ(g_model.ev_count[EV_SWFC], 1);
@@ -201,19 +202,19 @@ void test_pll_init(void)
 	hw = k1_ddr_hw_init(&c26, &g_env);
 	CHECK_EQ(k1_ddr_pll_init(&hw, 2666, &step), K1_DDRT_OK);
 	CHECK_CLEAN();
-	CHECK_EQ(pmur(K1_PMU_PLL1_CTL1), 0x203c'5555);
-	CHECK_EQ(pmur(K1_PMU_PLL1_CTL2), 0x50dd'6538);
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL1), 0x203c5555);
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL2), 0x50dd6538);
 	CHECK_EQ(k1_ddr_pll_init(&hw, 2400, &step), K1_DDRT_OK);
 	CHECK_CLEAN();
-	CHECK_EQ(pmur(K1_PMU_PLL1_CTL1), 0x2a20'3b00);
-	CHECK_EQ(pmur(K1_PMU_PLL1_CTL2), 0x50dd'6432);
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL1), 0x2a203b00);
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL2), 0x50dd6432);
 
 	model_reset_por(DDR, 2);
 	hw = k1_ddr_hw_init(&c26, &g_env);
 	CHECK_EQ(k1_ddr_pll_init(&hw, 1333, &step), K1_DDRT_OK);
 	CHECK_CLEAN();
-	CHECK_EQ(pmur(K1_PMU_PLL1_CTL1), 0x203c'5555);
-	CHECK_EQ(pmur(K1_PMU_PLL1_CTL2), 0x50dd'6538);
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL1), 0x203c5555);
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL2), 0x50dd6538);
 
 	model_reset_por(DDR, 2);
 	g_model.pll_never_locks = true;
@@ -236,11 +237,11 @@ void test_pll_init(void)
 void test_device_init(void)
 {
 	static const uint32_t mr_want[9] = {
-		0x1302'0001, 0x1302'0002, 0x1302'000d, 0x1302'0003, 0x1302'0016,
-		0x1302'000c, 0x1302'000e, 0x1302'000b, 0x1302'0017,
+		0x13020001, 0x13020002, 0x1302000d, 0x13020003, 0x13020016,
+		0x1302000c, 0x1302000e, 0x1302000b, 0x13020017,
 	};
 	static const uint32_t zq_want[4] = {
-		0x1100'2000, 0x1100'1000, 0x1200'2000, 0x1200'1000,
+		0x11002000, 0x11001000, 0x12002000, 0x12001000,
 	};
 	const struct k1_ddr_boot_cfg cfg = cfg_for(2, 2400, K1_DDR_LPDDR4X);
 	const struct k1_ddrt_cfg mc = { .ddr = DDR, .cs_num = 2 };
@@ -251,30 +252,30 @@ void test_device_init(void)
 
 	for (size_t i = 0; i < K1_N_MC_GLOBALS; i++)
 		CHECK_EQ(mcr(k1_mc_globals[i].off), k1_mc_globals[i].val);
-	CHECK_EQ(mcr(K1_MC_CTL0), 0x0004'0300);
-	CHECK_EQ(mcr(K1_MC_IO_PU), 0x0000'ffff);
+	CHECK_EQ(mcr(K1_MC_CTL0), 0x00040300);
+	CHECK_EQ(mcr(K1_MC_IO_PU), 0x0000ffff);
 	for (uint32_t fp = 0; fp < 4; fp++) {
 		for (size_t i = 0; i < K1_N_MC_TIMING; i++)
 			if (!k1_mc_timing[i].io)
 				CHECK_EQ(model_peek_bank(fp, k1_mc_timing[i].off),
 					 k1_mc_timing[i].fp[fp]);
-		CHECK_EQ(model_peek_bank(fp, K1_MC_TXVREF), 0x9d19'4314);
-		CHECK_EQ(model_peek_bank(fp, K1_MC_DS0), 0x0034'0000);
-		CHECK_EQ(model_peek_bank(fp, K1_MC_DS1), 0x0034'0000);
+		CHECK_EQ(model_peek_bank(fp, K1_MC_TXVREF), 0x9d194314);
+		CHECK_EQ(model_peek_bank(fp, K1_MC_DS0), 0x00340000);
+		CHECK_EQ(model_peek_bank(fp, K1_MC_DS1), 0x00340000);
 		CHECK_EQ(model_peek_bank(fp, K1_MC_WDQS), 0);
 	}
-	CHECK_EQ(model_peek_bank(2, 0x13e4), 0x1300'0802);
-	CHECK_EQ(model_peek_bank(2, 0x3b4), 0x0800'0e00);
-	CHECK_EQ(model_peek_bank(0, 0x3c0), 0x0000'0002);
-	CHECK_EQ(model_peek_bank(3, 0x3fc), 0x000d'0065);
-	CHECK_EQ(mcr(K1_MC_FREQ), 0x0080'0400);
-	CHECK_EQ(mcr(K1_MC_FREQ_AUX), 0x0100'0000);
+	CHECK_EQ(model_peek_bank(2, 0x13e4), 0x13000802);
+	CHECK_EQ(model_peek_bank(2, 0x3b4), 0x08000e00);
+	CHECK_EQ(model_peek_bank(0, 0x3c0), 0x00000002);
+	CHECK_EQ(model_peek_bank(3, 0x3fc), 0x000d0065);
+	CHECK_EQ(mcr(K1_MC_FREQ), 0x00800400);
+	CHECK_EQ(mcr(K1_MC_FREQ_AUX), 0x01000000);
 	CHECK_EQ(mcr(K1_MC_PI_CFG), 0);
-	CHECK_EQ(mcr(K1_MC_REFRESH0), 0x0030'd400);
-	CHECK_EQ(mcr(K1_MC_REFRESH1), 0x0004'e200);
-	CHECK_EQ(mcr(K1_MC_REFRESH2), 0x0c80'0000);
+	CHECK_EQ(mcr(K1_MC_REFRESH0), 0x0030d400);
+	CHECK_EQ(mcr(K1_MC_REFRESH1), 0x0004e200);
+	CHECK_EQ(mcr(K1_MC_REFRESH2), 0x0c800000);
 	CHECK_EQ(mcr(K1_MC_STATUS), 0x33);
-	CHECK_EQ(mcr(K1_MC_PI_STATUS), 0x8000'8000);
+	CHECK_EQ(mcr(K1_MC_PI_STATUS), 0x80008000);
 	CHECK_EQ(mcr(K1_MC_DFC_PRE), 0);
 	CHECK_EQ(mcr(0x28), 0);
 
@@ -285,10 +286,10 @@ void test_device_init(void)
 			const uint32_t com = s + (c ? K1_SLICE_COMMON1 : K1_SLICE_COMMON0);
 
 			CHECK_EQ(phyr(com), 1);
-			CHECK_EQ(phyr(com + 0x4), 0x5555'a927);
-			CHECK_EQ(phyr(com + 0xc), 0x36e4'd800);
-			CHECK_EQ(phyr(com + 0x10), 0x1000'0000);
-			CHECK_EQ(phyr(com + 0x14), 0xffff'ffef);
+			CHECK_EQ(phyr(com + 0x4), 0x5555a927);
+			CHECK_EQ(phyr(com + 0xc), 0x36e4d800);
+			CHECK_EQ(phyr(com + 0x10), 0x10000000);
+			CHECK_EQ(phyr(com + 0x14), 0xffffffef);
 		}
 		CHECK_EQ(phyr(s + 0x64), 0x4349);
 		CHECK_EQ(phyr(s + 0x1064), 0);
@@ -335,7 +336,7 @@ void test_device_init_guards(void)
 	model_reset_por(DDR, 2);
 	step = K1_STEP_NONE;
 	CHECK_EQ(k1_ddr_pll_init(&hw, 2400, &step), K1_DDRT_OK);
-	g_model.freq_read_or = 0x1000'0000;
+	g_model.freq_read_or = 0x10000000;
 	CHECK_EQ(k1_ddr_device_init(&hw, false, &step), K1_DDRT_EIO);
 	CHECK_EQ(step, K1_STEP_MC);
 	CHECK_CLEAN();
@@ -348,16 +349,16 @@ void test_device_init_x8(void)
 	model_reset_por(DDR, 2);
 	(void)bring_up(&cfg, true);
 	CHECK_CLEAN();
-	CHECK_EQ(model_peek_bank(3, 0x13e4), 0x1900'0a02);
-	CHECK_EQ(model_peek_bank(3, 0x3b4), 0x0800'1400);
-	CHECK_EQ(model_peek_bank(2, 0x13e4), 0x1500'0802);
-	CHECK_EQ(model_peek_bank(2, 0x3b4), 0x0800'1000);
-	CHECK_EQ(model_peek_bank(1, 0x13e4), 0x0c00'0402);
-	CHECK_EQ(model_peek_bank(1, 0x3b4), 0x0800'0a00);
-	CHECK_EQ(model_peek_bank(0, 0x13e4), 0x0c00'0402);
-	CHECK_EQ(model_peek_bank(0, 0x3b4), 0x0800'0a00);
-	CHECK_EQ(model_peek_bank(2, 0x3b0), 0x1c18'0a18);
-	CHECK_EQ(mcr(K1_MC_FREQ), 0x0080'0400);
+	CHECK_EQ(model_peek_bank(3, 0x13e4), 0x19000a02);
+	CHECK_EQ(model_peek_bank(3, 0x3b4), 0x08001400);
+	CHECK_EQ(model_peek_bank(2, 0x13e4), 0x15000802);
+	CHECK_EQ(model_peek_bank(2, 0x3b4), 0x08001000);
+	CHECK_EQ(model_peek_bank(1, 0x13e4), 0x0c000402);
+	CHECK_EQ(model_peek_bank(1, 0x3b4), 0x08000a00);
+	CHECK_EQ(model_peek_bank(0, 0x13e4), 0x0c000402);
+	CHECK_EQ(model_peek_bank(0, 0x3b4), 0x08000a00);
+	CHECK_EQ(model_peek_bank(2, 0x3b0), 0x1c180a18);
+	CHECK_EQ(mcr(K1_MC_FREQ), 0x00800400);
 }
 
 void test_device_init_lpddr4(void)
@@ -368,16 +369,16 @@ void test_device_init_lpddr4(void)
 	(void)bring_up(&cfg, false);
 	CHECK_CLEAN();
 	for (uint32_t fp = 0; fp < 4; fp++) {
-		CHECK_EQ(model_peek_bank(fp, K1_MC_TXVREF), 0xb2a7'3314);
-		CHECK_EQ(model_peek_bank(fp, K1_MC_DS0), 0x0024'0000);
-		CHECK_EQ(model_peek_bank(fp, K1_MC_DS1), 0x0024'0000);
+		CHECK_EQ(model_peek_bank(fp, K1_MC_TXVREF), 0xb2a73314);
+		CHECK_EQ(model_peek_bank(fp, K1_MC_DS0), 0x00240000);
+		CHECK_EQ(model_peek_bank(fp, K1_MC_DS1), 0x00240000);
 	}
-	CHECK_EQ(model_peek_bank(3, K1_MC_WDQS), 0x8000'1e06);
-	CHECK_EQ(model_peek_bank(2, K1_MC_WDQS), 0x8000'1b04);
-	CHECK_EQ(model_peek_bank(1, K1_MC_WDQS), 0x8000'1500);
-	CHECK_EQ(model_peek_bank(0, K1_MC_WDQS), 0x8000'1500);
-	CHECK_EQ(phyr(K1_SLICE_COMMON0 + 0xc), 0x36d2'b000);
-	CHECK_EQ(phyr(K1_SLICE_COMMON1 + 0x4), 0x3333'a927);
+	CHECK_EQ(model_peek_bank(3, K1_MC_WDQS), 0x80001e06);
+	CHECK_EQ(model_peek_bank(2, K1_MC_WDQS), 0x80001b04);
+	CHECK_EQ(model_peek_bank(1, K1_MC_WDQS), 0x80001500);
+	CHECK_EQ(model_peek_bank(0, K1_MC_WDQS), 0x80001500);
+	CHECK_EQ(phyr(K1_SLICE_COMMON0 + 0xc), 0x36d2b000);
+	CHECK_EQ(phyr(K1_SLICE_COMMON1 + 0x4), 0x3333a927);
 	CHECK_EQ(pmur(K1_PMU_PHY_LDO), 0x3800);
 }
 
@@ -433,19 +434,19 @@ void test_map_apply(void)
 	CHECK_EQ(k1_ddr_geometry(0x52, &g), K1_DDRT_OK);
 	k1_ddr_map_apply(&hw, &g);
 	CHECK_CLEAN();
-	CHECK_EQ(mcr(K1_MC_CS0_MAP), 0x0010'0001);
+	CHECK_EQ(mcr(K1_MC_CS0_MAP), 0x00100001);
 	CHECK_EQ(mcr(0x204), 0);
-	CHECK_EQ(mcr(K1_MC_CS1_MAP), 0x0010'0001);
+	CHECK_EQ(mcr(K1_MC_CS1_MAP), 0x00100001);
 	CHECK_EQ(mcr(K1_MC_CS1_HI), 1);
-	CHECK_EQ(mcr(K1_MC_CS0_GEOM), 0x0503'0732);
-	CHECK_EQ(mcr(K1_MC_CS1_GEOM), 0x0503'0732);
+	CHECK_EQ(mcr(K1_MC_CS0_GEOM), 0x05030732);
+	CHECK_EQ(mcr(K1_MC_CS1_GEOM), 0x05030732);
 
 	CHECK_EQ(k1_ddr_geometry(0x58, &g), K1_DDRT_OK);
 	k1_ddr_map_apply(&hw, &g);
-	CHECK_EQ(mcr(K1_MC_CS0_MAP), 0x0011'0001);
-	CHECK_EQ(mcr(K1_MC_CS1_MAP), 0x0011'0001);
+	CHECK_EQ(mcr(K1_MC_CS0_MAP), 0x00110001);
+	CHECK_EQ(mcr(K1_MC_CS1_MAP), 0x00110001);
 	CHECK_EQ(mcr(K1_MC_CS1_HI), 2);
-	CHECK_EQ(mcr(K1_MC_CS0_GEOM), 0x0503'0832);
+	CHECK_EQ(mcr(K1_MC_CS0_GEOM), 0x05030832);
 
 	/* one rank: CS1 start still written, present cleared */
 	model_reset_por(DDR, 1);
@@ -453,28 +454,28 @@ void test_map_apply(void)
 	CHECK_EQ(k1_ddr_geometry(0x10, &g), K1_DDRT_OK);
 	k1_ddr_map_apply(&hw, &g);
 	CHECK_CLEAN();
-	CHECK_EQ(mcr(K1_MC_CS0_MAP), 0x000f'0001);
-	CHECK_EQ(mcr(K1_MC_CS1_MAP), 0x800f'0000);
+	CHECK_EQ(mcr(K1_MC_CS0_MAP), 0x000f0001);
+	CHECK_EQ(mcr(K1_MC_CS1_MAP), 0x800f0000);
 	CHECK_EQ(mcr(K1_MC_CS1_HI), 0);
-	CHECK_EQ(mcr(K1_MC_CS1_GEOM), 0x0503'0632);
+	CHECK_EQ(mcr(K1_MC_CS1_GEOM), 0x05030632);
 }
 
 void test_dfc_table(void)
 {
 	static const uint32_t tail[15][2] = {
-		{ 0x0002'0200, 0x13e0 }, { 0x1300'0010, 0x13d0 },
-		{ 0x0001'0000, 0x33fc }, { 0x0001'0000, 0x33fc },
-		{ 0x1300'0008, 0x0020 }, { 0x1300'0004, 0x0020 },
-		{ 0x1302'0000, 0x0028 }, { 0x1300'0001, 0x13d0 },
-		{ 0x0000'8000, 0x33fc }, { 0x0000'8000, 0x33fc },
-		{ 0x1000'0100, 0x13d0 }, { 0x0000'8000, 0x33fc },
-		{ 0x0000'8000, 0x33fc }, { 0x1302'000d, 0x0024 },
-		{ 0x1302'0003, 0x0024 },
+		{ 0x00020200, 0x13e0 }, { 0x13000010, 0x13d0 },
+		{ 0x00010000, 0x33fc }, { 0x00010000, 0x33fc },
+		{ 0x13000008, 0x0020 }, { 0x13000004, 0x0020 },
+		{ 0x13020000, 0x0028 }, { 0x13000001, 0x13d0 },
+		{ 0x00008000, 0x33fc }, { 0x00008000, 0x33fc },
+		{ 0x10000100, 0x13d0 }, { 0x00008000, 0x33fc },
+		{ 0x00008000, 0x33fc }, { 0x1302000d, 0x0024 },
+		{ 0x13020003, 0x0024 },
 	};
 	static const uint32_t marks[3][3] = {
-		{ 0x0000'1100, 0x0001'0000, 0x20 },
-		{ 0x0000'00ff, 0x0001'001c, 0x21 },
-		{ 0x0000'0000, 0x0005'001c, 0x22 },
+		{ 0x00001100, 0x00010000, 0x20 },
+		{ 0x000000ff, 0x0001001c, 0x21 },
+		{ 0x00000000, 0x0005001c, 0x22 },
 	};
 	const struct k1_ddr_boot_cfg cfg = cfg_for(2, 2400, K1_DDR_LPDDR4X);
 	struct k1_ddr_hw hw;
@@ -492,36 +493,36 @@ void test_dfc_table(void)
 			     k1_dfc_exit[i].addr));
 	CHECK(!g_model.tbl[0x1c].set);
 	CHECK(!g_model.tbl[0x18f].set);
-	CHECK(tbl_is(0x10, 0x1300'0001, 0x13d0));
-	CHECK(tbl_is(0x13, 0x0004'0303, 0x0001'0044));
+	CHECK(tbl_is(0x10, 0x13000001, 0x13d0));
+	CHECK(tbl_is(0x13, 0x00040303, 0x00010044));
 
 	/* doc 30: REQ_PMU on the first line, EOP on the last */
-	CHECK(tbl_is(0x200, 0x0004'1304, 0x0001'0044));
-	CHECK(tbl_is(0x201, 0x0000'0001, 0x48));
-	CHECK(tbl_is(0x208, 0x0010'0001, 0x200));
-	CHECK(tbl_is(0x216, 0xffff'ffff, 0xacc));
+	CHECK(tbl_is(0x200, 0x00041304, 0x00010044));
+	CHECK(tbl_is(0x201, 0x00000001, 0x48));
+	CHECK(tbl_is(0x208, 0x00100001, 0x200));
+	CHECK(tbl_is(0x216, 0xffffffff, 0xacc));
 	for (uint32_t n = 0; n < 4; n++) {
 		static const uint32_t ram[4] = {
-			0x0080'0400, 0x4080'0400, 0x8080'0400, 0xc080'0400,
+			0x00800400, 0x40800400, 0x80800400, 0xc0800400,
 		};
 		static const uint16_t at[4] = { 0x217, 0x230, 0x249, 0x262 };
 		const uint32_t base = at[n];
 
 		CHECK(tbl_is(base, ram[n], 0x304));
 		CHECK(tbl_is(base + 1, model_peek_bank(n, 0x300), 0x300));
-		CHECK(tbl_is(base + 2, 0x9d19'4314, 0x30c));
+		CHECK(tbl_is(base + 2, 0x9d194314, 0x30c));
 		CHECK(tbl_is(base + 23, model_peek_bank(n, 0x13e4), 0x13e4));
 		CHECK(tbl_is(base + 24, model_peek_bank(n, 0x13ec), 0x13ec));
 	}
-	CHECK(tbl_is(0x217 + 25 * 2 + 1, 0x0000'0c18, 0x300));
-	CHECK(tbl_is(0x217 + 25 * 1 + 23, 0x0a00'0402, 0x13e4));
+	CHECK(tbl_is(0x217 + 25 * 2 + 1, 0x00000c18, 0x300));
+	CHECK(tbl_is(0x217 + 25 * 1 + 23, 0x0a000402, 0x13e4));
 	for (uint32_t i = 0; i < 15; i++)
 		CHECK(tbl_is(0x27b + i, tail[i][0], tail[i][1]));
-	CHECK(tbl_is(0x28a, 0x0004'0300, 0x0002'0044));
+	CHECK(tbl_is(0x28a, 0x00040300, 0x00020044));
 	CHECK(!g_model.tbl[0x28b].set);
 	for (uint32_t i = 0x200; i <= 0x28a; i++)
 		CHECK(g_model.tbl[i].ok);
-	CHECK_EQ(mcr(K1_MC_FREQ), 0x0080'0400);
+	CHECK_EQ(mcr(K1_MC_FREQ), 0x00800400);
 
 	/* everything went through the window, nothing through the MC port */
 	CHECK_EQ(g_model.n_marks, 3);
@@ -543,19 +544,19 @@ void test_dfc_table_variants(void)
 	hw = bring_up(&c1, false);
 	k1_ddr_dfc_table_load(&hw, false);
 	CHECK_CLEAN();
-	CHECK(tbl_is(0x00, 0x0004'0303, 0x44));
-	CHECK(tbl_is(0x01, 0x1100'0008, 0x20));
-	CHECK(tbl_is(0x02, 0x1301'0000, 0x28));
-	CHECK(tbl_is(0x03, 0x1102'000d, 0x24));
-	CHECK(tbl_is(0x0b, 0x1300'8000, 0x28));
-	CHECK(tbl_is(0x10, 0x1100'0001, 0x13d0));
-	CHECK(tbl_is(0x14, 0x1000'0100, 0x13d0));
-	CHECK(tbl_is(0x17, 0x1100'0004, 0x20));
-	CHECK(tbl_is(0x184, 0x1100'0001, 0x13d0));
-	CHECK(tbl_is(0x27c, 0x1100'0010, 0x13d0));
-	CHECK(tbl_is(0x281, 0x1302'0000, 0x28));
-	CHECK(tbl_is(0x288, 0x1102'000d, 0x24));
-	CHECK(tbl_is(0x289, 0x1102'0003, 0x24));
+	CHECK(tbl_is(0x00, 0x00040303, 0x44));
+	CHECK(tbl_is(0x01, 0x11000008, 0x20));
+	CHECK(tbl_is(0x02, 0x13010000, 0x28));
+	CHECK(tbl_is(0x03, 0x1102000d, 0x24));
+	CHECK(tbl_is(0x0b, 0x13008000, 0x28));
+	CHECK(tbl_is(0x10, 0x11000001, 0x13d0));
+	CHECK(tbl_is(0x14, 0x10000100, 0x13d0));
+	CHECK(tbl_is(0x17, 0x11000004, 0x20));
+	CHECK(tbl_is(0x184, 0x11000001, 0x13d0));
+	CHECK(tbl_is(0x27c, 0x11000010, 0x13d0));
+	CHECK(tbl_is(0x281, 0x13020000, 0x28));
+	CHECK(tbl_is(0x288, 0x1102000d, 0x24));
+	CHECK(tbl_is(0x289, 0x11020003, 0x24));
 	CHECK(g_model.tbl[0x27c].ok && g_model.tbl[0x281].ok);
 
 	/* 16 GiB: MR21 after MR13, the rest of the run moves up by one */
@@ -563,21 +564,21 @@ void test_dfc_table_variants(void)
 	hw = bring_up(&c2, false);
 	k1_ddr_dfc_table_load(&hw, true);
 	CHECK_CLEAN();
-	CHECK(tbl_is(0x18, 0x1302'000d, 0x24));
-	CHECK(tbl_is(0x19, 0x1302'0095, 0x24));
-	CHECK(tbl_is(0x1a, 0x0000'0002, 0x2008));
-	CHECK(tbl_is(0x1b, 0x0000'0000, 0x2008));
-	CHECK(tbl_is(0x1c, 0x0004'0380, 0x0002'0044));
-	CHECK(tbl_is(0x12e, 0x0004'0380, 0x0002'0044));
+	CHECK(tbl_is(0x18, 0x1302000d, 0x24));
+	CHECK(tbl_is(0x19, 0x13020095, 0x24));
+	CHECK(tbl_is(0x1a, 0x00000002, 0x2008));
+	CHECK(tbl_is(0x1b, 0x00000000, 0x2008));
+	CHECK(tbl_is(0x1c, 0x00040380, 0x00020044));
+	CHECK(tbl_is(0x12e, 0x00040380, 0x00020044));
 	CHECK(!g_model.tbl[0x12f].set);
-	CHECK(tbl_is(0x18b, 0x1302'000d, 0x24));
-	CHECK(tbl_is(0x18c, 0x1302'0095, 0x24));
-	CHECK(tbl_is(0x18d, 0x0000'0002, 0x2008));
-	CHECK(tbl_is(0x18f, 0x0004'0b00, 0x0002'0044));
+	CHECK(tbl_is(0x18b, 0x1302000d, 0x24));
+	CHECK(tbl_is(0x18c, 0x13020095, 0x24));
+	CHECK(tbl_is(0x18d, 0x00000002, 0x2008));
+	CHECK(tbl_is(0x18f, 0x00040b00, 0x00020044));
 	/* the snapshot does not move */
-	CHECK(tbl_is(0x200, 0x0004'1304, 0x0001'0044));
-	CHECK(tbl_is(0x289, 0x1302'0003, 0x24));
-	CHECK(tbl_is(0x28a, 0x0004'0300, 0x0002'0044));
+	CHECK(tbl_is(0x200, 0x00041304, 0x00010044));
+	CHECK(tbl_is(0x289, 0x13020003, 0x24));
+	CHECK(tbl_is(0x28a, 0x00040300, 0x00020044));
 }
 
 void test_dfc(void)
@@ -591,19 +592,19 @@ void test_dfc(void)
 	CHECK_EQ(k1_ddr_dfc(&hw, 1), K1_DDRT_ETIMEDOUT);
 	CHECK_CLEAN();
 	CHECK(g_model.dfc_hung);
-	CHECK(strstr(g_model.tbl_why, "command flow") != nullptr);
+	CHECK(strstr(g_model.tbl_why, "command flow") != NULL);
 
 	model_reset_por(DDR, 2);
 	hw = bring_up(&cfg, false);
 	k1_ddr_dfc_table_load(&hw, false);
 	CHECK_EQ(k1_ddr_dfc(&hw, 1), K1_DDRT_OK);
 	CHECK_CLEAN();
-	CHECK_EQ(mcr(K1_MC_FREQ), 0x5080'0400);
+	CHECK_EQ(mcr(K1_MC_FREQ), 0x50800400);
 	CHECK_EQ(mcr(K1_MC_PI_CFG), 1 << 2);
 	CHECK_EQ(mcr(K1_MC_STATUS), 0x33);
-	CHECK_EQ(mcr(K1_MC_DFC_PRE), 0x80ac'0000);
-	CHECK_EQ(pmur(K1_PMU_CLKSEL), 0x3'3b04);
-	CHECK_EQ(pmur(K1_PMU_HW_SLP), 0x4020'0208);
+	CHECK_EQ(mcr(K1_MC_DFC_PRE), 0x80ac0000);
+	CHECK_EQ(pmur(K1_PMU_CLKSEL), 0x33b04);
+	CHECK_EQ(pmur(K1_PMU_HW_SLP), 0x40200208);
 	CHECK_EQ(pmur(K1_PMU_AP_IMR), 0x10);
 	CHECK_EQ(pmur(K1_PMU_CC_AP), 0);
 	CHECK_EQ(g_model.boot_pp, 1);
@@ -611,15 +612,15 @@ void test_dfc(void)
 
 	CHECK_EQ(k1_ddr_dfc(&hw, 2), K1_DDRT_OK);
 	CHECK_CLEAN();
-	CHECK_EQ(mcr(K1_MC_FREQ), 0xa080'0400);
+	CHECK_EQ(mcr(K1_MC_FREQ), 0xa0800400);
 	CHECK_EQ(mcr(K1_MC_PI_CFG), 2 << 2);
-	CHECK_EQ(pmur(K1_PMU_CLKSEL), 0x3'3b40);
-	CHECK_EQ(pmur(K1_PMU_HW_SLP), 0x4020'0210);
+	CHECK_EQ(pmur(K1_PMU_CLKSEL), 0x33b40);
+	CHECK_EQ(pmur(K1_PMU_HW_SLP), 0x40200210);
 	CHECK_EQ(g_model.dfc_fp[1], 2);
 
 	CHECK_EQ(k1_ddr_dfc(&hw, 4), K1_DDRT_EINVAL);
 	/* the engine did not land on the requested bank */
-	g_model.freq_read_or = 0x2000'0000;
+	g_model.freq_read_or = 0x20000000;
 	CHECK_EQ(k1_ddr_dfc(&hw, 1), K1_DDRT_EIO);
 	g_model.freq_read_or = 0;
 	CHECK_CLEAN();
@@ -650,7 +651,7 @@ void test_dfc_stuck(void)
 	CHECK_EQ(k1_ddr_dfc(&hw, 1), K1_DDRT_OK);
 	CHECK_CLEAN();
 	CHECK_EQ(g_model.n_marks, 3);
-	CHECK_EQ(mcr(K1_MC_FREQ), 0x5080'0400);
+	CHECK_EQ(mcr(K1_MC_FREQ), 0x50800400);
 
 	/*
 	 * Through the MC port of a separate window the RAM stays empty: the
@@ -666,7 +667,7 @@ void test_dfc_stuck(void)
 	CHECK(g_model.dfc_hung);
 	CHECK_EQ(mcr(K1_MC_STATUS) & 0x44, 0);
 	CHECK_EQ(pmur(K1_PMU_CC_AP), K1_CC_DFC_KICK);
-	CHECK_EQ(mcr(K1_MC_FREQ), 0x0080'0400);
+	CHECK_EQ(mcr(K1_MC_FREQ), 0x00800400);
 	CHECK_EQ(g_model.n_dfc, 0);
 	/* no second kick on top of a held bit 22 */
 	CHECK_EQ(k1_ddr_dfc(&hw, 1), K1_DDRT_EIO);
@@ -679,18 +680,18 @@ void test_dfc_stuck(void)
 	g_model.tbl[0x28a].set = false;
 	CHECK_EQ(k1_ddr_dfc(&hw, 1), K1_DDRT_ETIMEDOUT);
 	CHECK_CLEAN();
-	CHECK(strstr(g_model.tbl_why, "0x28a") != nullptr);
+	CHECK(strstr(g_model.tbl_why, "0x28a") != NULL);
 
 	/* the live CTL_FREQ of fp1 stored with its [29:28] */
 	model_reset_por(DDR, 2);
 	hw = bring_up(&cfg, false);
 	k1_ddr_dfc_table_load(&hw, false);
-	model_poke(DDR + K1_MC_FREQ, 0x5080'0400);
-	tbl_write(0x230, 0x5080'0400, K1_MC_FREQ);
-	model_poke(DDR + K1_MC_FREQ, 0x0080'0400);
+	model_poke(DDR + K1_MC_FREQ, 0x50800400);
+	tbl_write(0x230, 0x50800400, K1_MC_FREQ);
+	model_poke(DDR + K1_MC_FREQ, 0x00800400);
 	CHECK(!g_model.tbl[0x230].ok);
 	CHECK_EQ(k1_ddr_dfc(&hw, 1), K1_DDRT_ETIMEDOUT);
-	CHECK(strstr(g_model.tbl_why, "0x230") != nullptr);
+	CHECK(strstr(g_model.tbl_why, "0x230") != NULL);
 
 	/* one rank: the SR exit after the timeout is for CS0 only */
 	const struct k1_ddr_boot_cfg c1 = cfg_for(1, 2400, K1_DDR_LPDDR4X);
@@ -701,7 +702,7 @@ void test_dfc_stuck(void)
 	g_model.dfc_stuck = true;
 	CHECK_EQ(k1_ddr_dfc(&hw, 1), K1_DDRT_ETIMEDOUT);
 	CHECK_CLEAN();
-	CHECK_EQ(g_model.sr_exit_cmd, 0x1100'0080);
+	CHECK_EQ(g_model.sr_exit_cmd, 0x11000080);
 	CHECK_EQ(mcr(K1_MC_STATUS) & 0x04, 0);
 
 	/* ranks still parked: refused before anything is written */
@@ -741,9 +742,9 @@ void test_full_boot_8g(void)
 	CHECK(rep.byte_mode);
 	CHECK_EQ(rep.size_mb, 8192);
 	CHECK_EQ(rep.final_pp, 2);
-	CHECK_EQ(rep.ctl_freq, 0xa080'0400);
+	CHECK_EQ(rep.ctl_freq, 0xa0800400);
 	CHECK_EQ(rep.status, 0x33);
-	CHECK_EQ(rep.clksel, 0x3'3b40);
+	CHECK_EQ(rep.clksel, 0x33b40);
 	CHECK(rep.total_us > 0);
 
 	CHECK_EQ(g_model.ev_count[EV_PLL_LOCK], 1);
@@ -772,27 +773,27 @@ void test_full_boot_8g(void)
 	CHECK(nth(EV_SR_EXIT, 3) < nth(EV_DFC, 2));
 
 	/* x8 timings everywhere, trained Tx Vref and RD_CFG in the trained banks */
-	CHECK_EQ(model_peek_bank(2, 0x13e4), 0x1500'0802);
-	CHECK_EQ(model_peek_bank(0, 0x3b4), 0x0800'0a00);
+	CHECK_EQ(model_peek_bank(2, 0x13e4), 0x15000802);
+	CHECK_EQ(model_peek_bank(0, 0x3b4), 0x08000a00);
 	for (uint32_t fp = 0; fp <= 2; fp++) {
-		CHECK_EQ(model_peek_bank(fp, K1_MC_TXVREF), 0x9d1c'4314);
+		CHECK_EQ(model_peek_bank(fp, K1_MC_TXVREF), 0x9d1c4314);
 		CHECK_EQ(model_peek_bank(fp, K1_MC_PI_RD_CFG), 0x5070);
 	}
-	CHECK_EQ(model_peek_bank(3, K1_MC_TXVREF), 0x9d19'4314);
+	CHECK_EQ(model_peek_bank(3, K1_MC_TXVREF), 0x9d194314);
 	CHECK_EQ(model_peek_bank(3, K1_MC_PI_RD_CFG), 0x0480);
 	CHECK_EQ(g_model.die_mr14[1][1], 28);
 
-	CHECK_EQ(mcr(K1_MC_CS0_MAP), 0x0010'0001);
-	CHECK_EQ(mcr(K1_MC_CS1_MAP), 0x0010'0001);
+	CHECK_EQ(mcr(K1_MC_CS0_MAP), 0x00100001);
+	CHECK_EQ(mcr(K1_MC_CS1_MAP), 0x00100001);
 	CHECK_EQ(mcr(K1_MC_CS1_HI), 1);
-	CHECK_EQ(mcr(K1_MC_CS0_GEOM), 0x0503'0732);
+	CHECK_EQ(mcr(K1_MC_CS0_GEOM), 0x05030732);
 	for (uint32_t pp = 0; pp <= 2; pp++) {
 		CHECK_EQ(phyr((pp << K1_PHY_SLICE_SHIFT) + K1_SLICE_VREF0),
 			 k1_pack_vref(5) | 0xa937);
 		CHECK_EQ(phyr((pp << K1_PHY_SLICE_SHIFT) + K1_SLICE_VREF1),
 			 k1_pack_vref(5) | 0xa927);
 	}
-	CHECK_EQ(phyr((3 << K1_PHY_SLICE_SHIFT) + K1_SLICE_VREF0), 0x5555'a927);
+	CHECK_EQ(phyr((3 << K1_PHY_SLICE_SHIFT) + K1_SLICE_VREF0), 0x5555a927);
 }
 
 void test_full_boot_1cs(void)
@@ -808,19 +809,19 @@ void test_full_boot_1cs(void)
 	CHECK_EQ(g_model.ev_count[EV_DRAM_INIT], 1);
 	CHECK_EQ(rep.n_pass, 4);
 	CHECK_EQ(rep.size_mb, 4096);
-	CHECK_EQ(pmur(K1_PMU_PLL1_CTL1), 0x203c'5555);
-	CHECK_EQ(g_model.sr_enter_cmd, 0x1100'0040);
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL1), 0x203c5555);
+	CHECK_EQ(g_model.sr_enter_cmd, 0x11000040);
 	CHECK_EQ(g_model.n_zq, 2);
-	CHECK_EQ(g_model.zq_cmd[0], 0x1100'2000);
-	CHECK_EQ(g_model.zq_cmd[1], 0x1100'1000);
-	CHECK_EQ(g_model.mr_cmd[0], 0x1102'0001);
-	CHECK_EQ(mcr(K1_MC_CS0_MAP), 0x0010'0001);
-	CHECK_EQ(mcr(K1_MC_CS1_MAP), 0x0010'0000);
+	CHECK_EQ(g_model.zq_cmd[0], 0x11002000);
+	CHECK_EQ(g_model.zq_cmd[1], 0x11001000);
+	CHECK_EQ(g_model.mr_cmd[0], 0x11020001);
+	CHECK_EQ(mcr(K1_MC_CS0_MAP), 0x00100001);
+	CHECK_EQ(mcr(K1_MC_CS1_MAP), 0x00100000);
 	CHECK_EQ(mcr(K1_MC_CS1_HI), 1);
-	CHECK_EQ(mcr(K1_MC_CS0_GEOM), 0x0503'0732);
-	CHECK(tbl_is(0x01, 0x1100'0008, 0x20));
+	CHECK_EQ(mcr(K1_MC_CS0_GEOM), 0x05030732);
+	CHECK(tbl_is(0x01, 0x11000008, 0x20));
 	CHECK_EQ(rep.status, 0x03);
-	CHECK_EQ(rep.ctl_freq, 0xa080'0400);
+	CHECK_EQ(rep.ctl_freq, 0xa0800400);
 	CHECK_EQ(g_model.n_dfc, 3);
 	CHECK_EQ(g_model.dfc_fp[2], 2);
 }
@@ -833,8 +834,8 @@ void test_full_boot_1333(void)
 	CHECK_EQ(run_boot(2, 1333, &rep), K1_DDRT_OK);
 	CHECK_CLEAN();
 	CHECK_EQ(rep.final_pp, 0);
-	CHECK_EQ(pmur(K1_PMU_PLL1_CTL1), 0x203c'5555);
-	CHECK_EQ(pmur(K1_PMU_PLL1_CTL2), 0x50dd'6538);
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL1), 0x203c5555);
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL2), 0x50dd6538);
 	CHECK_EQ(g_model.n_dfc, 3);
 	CHECK_EQ(g_model.dfc_fp[2], 0);
 	CHECK_EQ(rep.ctl_freq, k1_freq_bank(0));
@@ -863,7 +864,7 @@ void test_full_boot_rates(void)
 		CHECK_EQ(g_model.dfc_fp[2], t[i].fp);
 		CHECK_EQ(rep.ctl_freq, k1_freq_bank(t[i].fp));
 		CHECK_EQ(rep.clksel & 0xffff, k1_clksel[t[i].fp]);
-		CHECK_EQ(pmur(K1_PMU_PLL1_CTL1), 0x2a20'3b00);
+		CHECK_EQ(pmur(K1_PMU_PLL1_CTL1), 0x2a203b00);
 	}
 }
 
@@ -877,14 +878,14 @@ void test_full_boot_16g(void)
 	CHECK_CLEAN();
 	CHECK_EQ(rep.size_mb, 16384);
 	CHECK(rep.byte_mode);
-	CHECK_EQ(mcr(K1_MC_CS0_MAP), 0x0011'0001);
-	CHECK_EQ(mcr(K1_MC_CS1_MAP), 0x0011'0001);
+	CHECK_EQ(mcr(K1_MC_CS0_MAP), 0x00110001);
+	CHECK_EQ(mcr(K1_MC_CS1_MAP), 0x00110001);
 	CHECK_EQ(mcr(K1_MC_CS1_HI), 2);
-	CHECK_EQ(mcr(K1_MC_CS0_GEOM), 0x0503'0832);
-	CHECK(tbl_is(0x19, 0x1302'0095, 0x24));
-	CHECK(tbl_is(0x18c, 0x1302'0095, 0x24));
+	CHECK_EQ(mcr(K1_MC_CS0_GEOM), 0x05030832);
+	CHECK(tbl_is(0x19, 0x13020095, 0x24));
+	CHECK(tbl_is(0x18c, 0x13020095, 0x24));
 	CHECK_EQ(g_model.n_mr, 19);
-	CHECK_EQ(g_model.mr_cmd[18], 0x1302'0095);
+	CHECK_EQ(g_model.mr_cmd[18], 0x13020095);
 	CHECK(last(EV_MR_WRITE) > last(EV_SR_EXIT));
 	CHECK(last(EV_MR_WRITE) < last(EV_DFC));
 }
@@ -1033,29 +1034,29 @@ void test_boot_fallback(void)
 
 	model_reset_por(DDR, 2);
 	log_clear();
-	CHECK_EQ(k1_ddr_boot_fallback(&cfg, &g_env, &rep, nullptr, nullptr,
-				      nullptr),
+	CHECK_EQ(k1_ddr_boot_fallback(&cfg, &g_env, &rep, NULL, NULL,
+				      NULL),
 		 K1_DDRT_OK);
 	CHECK_CLEAN();
 	CHECK_EQ(cfg.data_rate, 2666);
-	CHECK_EQ(pmur(K1_PMU_PLL1_CTL1), 0x203c'5555);
-	CHECK_EQ(pmur(K1_PMU_PLL1_CTL2), 0x50dd'6538);
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL1), 0x203c5555);
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL2), 0x50dd6538);
 	CHECK(!log_has("fallback"));
 
 	cfg = cfg_for(2, 2666, K1_DDR_LPDDR4X);
 	cfg.on_pass = fail_first_boot;
 	model_reset_por(DDR, 2);
 	log_clear();
-	CHECK_EQ(k1_ddr_boot_fallback(&cfg, &g_env, &rep, nullptr, nullptr,
-				      nullptr),
+	CHECK_EQ(k1_ddr_boot_fallback(&cfg, &g_env, &rep, NULL, NULL,
+				      NULL),
 		 K1_DDRT_OK);
 	CHECK_CLEAN();
 	CHECK_EQ(cfg.data_rate, 2400);
 	CHECK_EQ(rep.rc, K1_DDRT_OK);
 	CHECK_EQ(rep.fail_step, K1_STEP_NONE);
 	CHECK_EQ(rep.final_pp, 2);
-	CHECK_EQ(pmur(K1_PMU_PLL1_CTL1), 0x2a20'3b00);
-	CHECK_EQ(pmur(K1_PMU_PLL1_CTL2), 0x50dd'6432);
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL1), 0x2a203b00);
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL2), 0x50dd6432);
 	CHECK(log_has("k1-ddr: fallback 2666 -> 2400 MT/s"));
 	CHECK(log_has("k1-ddr: running at 2400 MT/s (asked 2666)"));
 	CHECK_EQ(g_model.ev_count[EV_PLL_LOCK], 2);
@@ -1064,14 +1065,14 @@ void test_boot_fallback(void)
 	cfg.on_pass = fail_first_boot;
 	model_reset_por(DDR, 2);
 	log_clear();
-	CHECK_EQ(k1_ddr_boot_fallback(&cfg, &g_env, &rep, nullptr, nullptr,
-				      nullptr),
+	CHECK_EQ(k1_ddr_boot_fallback(&cfg, &g_env, &rep, NULL, NULL,
+				      NULL),
 		 K1_DDRT_OK);
 	CHECK_CLEAN();
 	CHECK_EQ(cfg.data_rate, 1200);
 	CHECK_EQ(rep.final_pp, 0);
-	CHECK_EQ(pmur(K1_PMU_PLL1_CTL1), 0x2a20'3b00);
-	CHECK_EQ(pmur(K1_PMU_PLL1_CTL2), 0x50dd'6432);
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL1), 0x2a203b00);
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL2), 0x50dd6432);
 	CHECK(log_has("k1-ddr: fallback 1333 -> 1200 MT/s"));
 	CHECK(log_has("k1-ddr: running at 1200 MT/s (asked 1333)"));
 
@@ -1079,8 +1080,8 @@ void test_boot_fallback(void)
 	cfg.on_pass = fail_every_pass;
 	model_reset_por(DDR, 2);
 	log_clear();
-	CHECK_EQ(k1_ddr_boot_fallback(&cfg, &g_env, &rep, nullptr, nullptr,
-				      nullptr),
+	CHECK_EQ(k1_ddr_boot_fallback(&cfg, &g_env, &rep, NULL, NULL,
+				      NULL),
 		 K1_DDRT_EIO);
 	CHECK_CLEAN();
 	CHECK_EQ(cfg.data_rate, 1066);
@@ -1092,8 +1093,8 @@ void test_boot_fallback(void)
 	cfg.on_pass = fail_every_pass;
 	model_reset_por(DDR, 2);
 	log_clear();
-	CHECK_EQ(k1_ddr_boot_fallback(&cfg, &g_env, &rep, nullptr, nullptr,
-				      nullptr),
+	CHECK_EQ(k1_ddr_boot_fallback(&cfg, &g_env, &rep, NULL, NULL,
+				      NULL),
 		 K1_DDRT_EIO);
 	CHECK_CLEAN();
 	CHECK_EQ(cfg.data_rate, 1066);
@@ -1103,8 +1104,8 @@ void test_boot_fallback(void)
 	model_reset_por(DDR, 2);
 	g_model.pll_never_locks = true;
 	log_clear();
-	CHECK_EQ(k1_ddr_boot_fallback(&cfg, &g_env, &rep, nullptr, nullptr,
-				      nullptr),
+	CHECK_EQ(k1_ddr_boot_fallback(&cfg, &g_env, &rep, NULL, NULL,
+				      NULL),
 		 K1_DDRT_ETIMEDOUT);
 	CHECK_EQ(cfg.data_rate, 2666);
 	CHECK_EQ(rep.fail_step, K1_STEP_PLL);
@@ -1113,8 +1114,8 @@ void test_boot_fallback(void)
 	cfg = cfg_for(2, 2133, K1_DDR_LPDDR4);
 	model_reset_por(DDR, 2);
 	log_clear();
-	CHECK_EQ(k1_ddr_boot_fallback(&cfg, &g_env, &rep, nullptr, nullptr,
-				      nullptr),
+	CHECK_EQ(k1_ddr_boot_fallback(&cfg, &g_env, &rep, NULL, NULL,
+				      NULL),
 		 K1_DDRT_OK);
 	CHECK_CLEAN();
 	CHECK_EQ(rep.n_pass, 5);
@@ -1125,14 +1126,14 @@ void test_boot_fallback(void)
 	after_left = 1;
 	model_reset_por(DDR, 2);
 	log_clear();
-	CHECK_EQ(k1_ddr_boot_fallback(&cfg, &g_env, &rep, nullptr,
+	CHECK_EQ(k1_ddr_boot_fallback(&cfg, &g_env, &rep, NULL,
 				      after_fail_once, &after_left),
 		 K1_DDRT_OK);
 	CHECK_CLEAN();
 	CHECK_EQ(cfg.data_rate, 2400);
 	CHECK_EQ(after_left, 0);
 	CHECK(log_has("k1-ddr: fallback 2666 -> 2400 MT/s"));
-	CHECK_EQ(pmur(K1_PMU_PLL1_CTL2), 0x50dd'6432);
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL2), 0x50dd6432);
 }
 
 void test_boot_failures(void)
@@ -1197,7 +1198,7 @@ void test_boot_failures(void)
 	CHECK_EQ(rep.n_pass, 2);
 	/* the DRAM is handed back out of self-refresh, at fp0 */
 	CHECK_EQ(rep.status & 0x44, 0);
-	CHECK_EQ(rep.ctl_freq, 0x0080'0400);
+	CHECK_EQ(rep.ctl_freq, 0x00800400);
 
 	bad[2].ddr = 0;
 	bad[3].pmu = 0;
@@ -1208,8 +1209,8 @@ void test_boot_failures(void)
 		CHECK_EQ(rep.fail_step, K1_STEP_ARGS);
 	}
 	CHECK_EQ(k1_ddr_boot(&bad[2], &no_clock, &rep), K1_DDRT_EINVAL);
-	CHECK_EQ(k1_ddr_boot(nullptr, &g_env, &rep), K1_DDRT_EINVAL);
-	CHECK_EQ(k1_ddr_boot(&bad[0], &g_env, nullptr), K1_DDRT_EINVAL);
+	CHECK_EQ(k1_ddr_boot(NULL, &g_env, &rep), K1_DDRT_EINVAL);
+	CHECK_EQ(k1_ddr_boot(&bad[0], &g_env, NULL), K1_DDRT_EINVAL);
 	const struct k1_ddr_boot_cfg l4 = cfg_for(2, 2133, K1_DDR_LPDDR4);
 	model_reset_por(DDR, 2);
 	CHECK_EQ(k1_ddr_boot(&l4, &g_env, &rep), K1_DDRT_OK);

@@ -29,8 +29,7 @@ GCC only, three of them:
      - ``qemu-riscv64``
      - runs the rv64gc test binary
 
-The code needs a compiler with C23 support (``-std=c23``: ``constexpr``,
-``nullptr``, ``[[nodiscard]]``, typed enums, digit separators).
+The code builds with ``-std=gnu11`` (matching mainline U-Boot's C standard).
 
 Makefile targets
 ================
@@ -90,7 +89,7 @@ Compiler flags of the image
 
 .. code-block:: text
 
-   -std=c23 -march=rv64gc -mabi=lp64d -mcmodel=medany
+   -std=gnu11 -march=rv64gc -mabi=lp64d -mcmodel=medany
    -Wall -Wextra -Werror -Wshadow -Wundef -Wstrict-prototypes
    -Wmissing-prototypes -Wpointer-arith -Wvla -Wformat=2
    -Os -ffreestanding -fno-builtin -fno-pic -fno-pie -mno-relax

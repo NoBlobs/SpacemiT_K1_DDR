@@ -155,7 +155,9 @@ static int k1_boot_dfc(struct k1_boot *b, uint32_t fp)
 	if (rc)
 		return rc;
 	/* doc 08 (P-19): the first MRR after a HW-DFC may read 0, whatever the MR */
-	(void)k1_ddrt_mr_read(&mc, b->env, 0, 0, 14, &discard);
+	if (k1_ddrt_mr_read(&mc, b->env, 0, 0, 14, &discard)) {
+		/* intentionally discarded */
+	}
 	/* the engine re-sends MR14 from the new bank: a cheap check that it ran */
 	if (k1_ddrt_check_mr14(&mc, b->env))
 		k1_log(b->env, "k1-ddr: warning: MR14 differs from the fp%u bank\n",

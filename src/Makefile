@@ -21,7 +21,7 @@ HOSTCC    ?= gcc
 # Independent eye is the production data-eye path (PI: bring-up + DQS gate).
 BLOB_DEFS ?= -DK1_INDEP_EYE
 
-STD  := -std=c23
+STD  := -std=gnu11
 ARCH := -march=rv64gc -mabi=lp64d -mcmodel=medany
 WARN := -Wall -Wextra -Werror -Wshadow -Wundef -Wstrict-prototypes \
 	-Wmissing-prototypes -Wpointer-arith -Wvla -Wformat=2

@@ -6,7 +6,7 @@
 
 #include "k1_ddrt.h"
 
-[[gnu::format(printf, 2, 3)]]
+__attribute__((format(printf, 2, 3)))
 void k1_log(const struct k1_ddrt_env *env, const char *fmt, ...);
 
 /* 0 without env->now_us */

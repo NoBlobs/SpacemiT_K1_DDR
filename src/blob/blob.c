@@ -9,6 +9,7 @@
  * in M-mode, on its own SRAM stack, with puts == NULL when quiet.
  */
 #include "fmt.h"
+#include <stddef.h>
 #include "k1_ddr_accept.h"
 #include "k1_ddr_boot.h"
 #include "k1_ddrt.h"
@@ -24,18 +25,18 @@ int k1_blob_retrain(uint64_t ddr_base, uint32_t cs_num, k1_puts_fn puts,
 		    uint32_t flags);
 
 /* k1_blob_retrain() flags */
-static constexpr uint32_t K1_RETRAIN_VERBOSE = 1u << 0;
+#define K1_RETRAIN_VERBOSE ((uint32_t)(1u << 0))
 
 #ifdef K1_DDR_TYPE_LPDDR4
-static constexpr enum k1_ddr_type K1_BLOB_DDR_TYPE = K1_DDR_LPDDR4;
+#define K1_BLOB_DDR_TYPE ((enum k1_ddr_type)(K1_DDR_LPDDR4))
 #else
-static constexpr enum k1_ddr_type K1_BLOB_DDR_TYPE = K1_DDR_LPDDR4X;
+#define K1_BLOB_DDR_TYPE ((enum k1_ddr_type)(K1_DDR_LPDDR4X))
 #endif
 
-static constexpr uintptr_t K1_PMU_BASE = 0xd428'2800;
-static constexpr uintptr_t K1_DFC_WIN  = 0xf000'0000;
-static constexpr uintptr_t K1_CLINT_MTIME = 0xe400'0000 + 0xbff8;
-static constexpr uint64_t K1_MTIME_TICKS_PER_US = 24;
+#define K1_PMU_BASE ((uintptr_t)(0xd4282800))
+#define K1_DFC_WIN ((uintptr_t)(0xf0000000))
+#define K1_CLINT_MTIME ((uintptr_t)(0xe4000000 + 0xbff8))
+#define K1_MTIME_TICKS_PER_US ((uint64_t)(24))
 
 struct blob_ctx {
 	k1_puts_fn puts;
@@ -58,7 +59,7 @@ static void blob_vlog(void *ctx, const char *fmt, va_list ap)
 	c->puts(buf);
 }
 
-[[gnu::format(printf, 2, 3)]]
+__attribute__((format(printf, 2, 3)))
 static void out(const struct k1_ddrt_env *env, const char *fmt, ...)
 {
 	va_list ap;
@@ -248,14 +249,16 @@ int k1_blob_retrain(uint64_t ddr_base, uint32_t cs_num, k1_puts_fn puts,
 	uint8_t discard = 0;
 
 	/* the first MRR after a HW-DFC may read 0, whatever the MR */
-	(void)k1_ddrt_mr_read(&cfg, &env, 0, 0, 14, &discard);
+	if (k1_ddrt_mr_read(&cfg, &env, 0, 0, 14, &discard)) {
+		/* intentionally discarded */
+	}
 	k1_ddr_print_mrs(&env, &cfg);
 	if (k1_ddrt_snapshot(&cfg, &before) == K1_DDRT_OK)
 		k1_ddr_print_result(&env, "before", &before, cs_num);
 
-	t0 = blob_now_us(nullptr);
+	t0 = blob_now_us(NULL);
 	rc = k1_ddrt_train_pass(&cfg, &env, &res);
-	dt = blob_now_us(nullptr) - t0;
+	dt = blob_now_us(NULL) - t0;
 
 	out(&env, "  pass rc %d stage %s cs %u in %u us (wl %u gate %u rx %u tx %u)\n",
 	    rc, k1_ddrt_stage_name(res.fail_stage), res.fail_cs, (uint32_t)dt,

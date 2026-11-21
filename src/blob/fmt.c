@@ -4,6 +4,7 @@
  * Freestanding runtime for the DDR blob: a small vsnprintf and the
  * mem* functions GCC may emit for struct copies and zeroing.
  */
+#include <stdbool.h>
 #include <stdint.h>
 
 #include "fmt.h"
@@ -147,10 +148,10 @@ int k1_vsnprintf(char *buf, size_t size, const char *fmt, va_list ap)
 			break;
 		case 'X':
 			upper = true;
-			[[fallthrough]];
+			__attribute__((fallthrough));
 		case 'x':
 			base = 16;
-			[[fallthrough]];
+			__attribute__((fallthrough));
 		case 'u':
 			v = lng ? va_arg(ap, uint64_t) : va_arg(ap, unsigned int);
 			break;

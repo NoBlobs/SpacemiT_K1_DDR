@@ -5,6 +5,7 @@
 #include <string.h>
 
 #include "check.h"
+#include <stddef.h>
 #include "k1_ddr_boot.h"
 #include "k1_ddrt.h"
 #include "model.h"
@@ -44,7 +45,7 @@ void log_clear(void)
 
 bool log_has(const char *s)
 {
-	return strstr(g_logbuf, s) != nullptr;
+	return strstr(g_logbuf, s) != NULL;
 }
 
 struct k1_ddrt_env env_timed(void)
@@ -160,16 +161,16 @@ static void test_happy_2cs(void)
 
 	CHECK_EQ(model_peek(slice_reg(K1_SLICE_VREF0)), k1_pack_vref(rx) | 0xa937);
 	CHECK_EQ(model_peek(slice_reg(K1_SLICE_VREF1)), k1_pack_vref(rx) | 0xa927);
-	CHECK_EQ(model_peek(DDR + K1_MC_PI_WL_CFG), 0x0a64'1e44);
+	CHECK_EQ(model_peek(DDR + K1_MC_PI_WL_CFG), 0x0a641e44);
 	CHECK_EQ(model_peek(DDR + K1_MC_PI_RD_CFG), 0x5070);
 	CHECK_EQ(model_peek(DDR + K1_MC_PI_WR_CFG), 0x1810);
 	CHECK_EQ(model_peek(DDR + K1_MC_PI_CFG), 2 << 2);
-	CHECK_EQ(model_peek(DDR + K1_MC_TXVREF), 0x8000'1234 | ((21 + tx) << 16));
+	CHECK_EQ(model_peek(DDR + K1_MC_TXVREF), 0x80001234 | ((21 + tx) << 16));
 	CHECK_EQ(g_model.die_mr14[1][1], 21 + tx);
 	CHECK_EQ(model_peek(DDR + K1_MC_CA_CMD), K1_CA_OP_TXVREF);
 
-	CHECK_EQ(g_model.sr_enter_cmd, 0x1300'0040);
-	CHECK_EQ(g_model.sr_exit_cmd, 0x1300'0080);
+	CHECK_EQ(g_model.sr_enter_cmd, 0x13000040);
+	CHECK_EQ(g_model.sr_exit_cmd, 0x13000080);
 	CHECK_EQ(model_peek(DDR + K1_MC_STATUS), 0x11);
 	CHECK(!g_model.in_sr);
 
@@ -186,8 +187,8 @@ static void test_happy_2cs(void)
 	CHECK_EQ(r.rx_dq[0][0][1], 11 + rx);
 	CHECK_EQ(r.tx_dq[1][2][0], 20 + tx);
 	CHECK_EQ(r.tx_dm[0][1], 21 + tx);
-	CHECK_EQ(r.gate[0][0], 0x0001'2323);
-	CHECK_EQ(r.gate[1][3], 0x0001'2727);
+	CHECK_EQ(r.gate[0][0], 0x00012323);
+	CHECK_EQ(r.gate[1][3], 0x00012727);
 	CHECK_EQ(r.wl[0][1], 19);
 	CHECK_EQ(r.wl[1][1], 20);
 	CHECK_EQ(r.vref0, k1_pack_vref(rx) | 0xa937);
@@ -206,8 +207,8 @@ static void test_happy_1cs(void)
 	CHECK_EQ(run_pass(1, &r), K1_DDRT_OK);
 	CHECK_CLEAN();
 	CHECK_EQ(model_peek(DDR + K1_MC_CA_CMD), k1_ca_mr14(1));
-	CHECK_EQ(g_model.sr_enter_cmd, 0x1100'0040);
-	CHECK_EQ(g_model.sr_exit_cmd, 0x1100'0080);
+	CHECK_EQ(g_model.sr_enter_cmd, 0x11000040);
+	CHECK_EQ(g_model.sr_exit_cmd, 0x11000080);
 	CHECK_EQ(model_peek(DDR + K1_MC_STATUS), 0x31);
 	CHECK_EQ(g_model.op_cs_count[EV_OP_RD][1], 17);
 	CHECK_EQ(g_model.op_cs_count[EV_OP_RD][2], 0);
@@ -221,13 +222,13 @@ static void test_leftover_status(void)
 	struct k1_ddrt_result r;
 
 	model_reset(DDR, 1, 2);
-	model_poke(DDR + K1_MC_PI_STATUS, 0x8000'8067);
+	model_poke(DDR + K1_MC_PI_STATUS, 0x80008067);
 	g_model.latency = 20;
 	CHECK_EQ(run_pass(2, &r), K1_DDRT_OK);
 	CHECK_CLEAN();
 	CHECK_EQ(r.rx_vref_idx, 5);
 	CHECK_EQ(r.tx_vref_dq, 28);
-	CHECK_EQ(model_peek(DDR + K1_MC_PI_STATUS), 0x8000'8067);
+	CHECK_EQ(model_peek(DDR + K1_MC_PI_STATUS), 0x80008067);
 }
 
 /* per-stage PI counters, and the stale-read detector they carry */
@@ -236,7 +237,7 @@ static void test_pi_stats(void)
 	struct k1_ddrt_result r;
 
 	model_reset(DDR, 2, 2);
-	model_poke(DDR + K1_MC_PI_STATUS, 0x8000'8067);
+	model_poke(DDR + K1_MC_PI_STATUS, 0x80008067);
 	g_model.latency = 20;
 	CHECK_EQ(run_pass(2, &r), K1_DDRT_OK);
 	CHECK_CLEAN();
@@ -258,7 +259,7 @@ static void test_pi_stats(void)
 
 	/* silicon that drops done late would end the wait on the leftover */
 	model_reset(DDR, 2, 2);
-	model_poke(DDR + K1_MC_PI_STATUS, 0x8000'8067);
+	model_poke(DDR + K1_MC_PI_STATUS, 0x80008067);
 	g_model.clear_delay = 3;
 	g_model.latency = 20;
 	(void)run_pass(2, &r);
@@ -380,7 +381,7 @@ static void test_gate_timeout(void)
 	/* re-train: an older pass left valid-looking codes, only PI_STATUS tells */
 	for (uint32_t b = 0; b < 4; b++)
 		model_poke(slice_reg(K1_BYTE_OFF[b] + (1u << K1_PHY_CS_SHIFT) +
-				     K1_BYTE_GATE), 0x0001'2525);
+				     K1_BYTE_GATE), 0x00012525);
 	CHECK_EQ(run_pass(2, &r), K1_DDRT_EIO);
 	CHECK_CLEAN();
 	CHECK_EQ(r.fail_stage, K1_STAGE_GATE);
@@ -457,21 +458,21 @@ static void test_bad_args(void)
 		CHECK_EQ(k1_ddrt_train_pass(&bad[i], &env, &r), K1_DDRT_EINVAL);
 		CHECK_EQ(r.fail_stage, K1_STAGE_ARGS);
 	}
-	CHECK_EQ(k1_ddrt_train_pass(&bad[0], &env, nullptr), K1_DDRT_EINVAL);
+	CHECK_EQ(k1_ddrt_train_pass(&bad[0], &env, NULL), K1_DDRT_EINVAL);
 	CHECK_EQ(g_model.mmio_writes, 0);
 }
 
 static void test_other_base(void)
 {
 	struct k1_ddrt_result r;
-	constexpr uintptr_t base = 0x2000'0000;
+	const uintptr_t base = 0x20000000;
 
 	model_reset(base, 1, 2);
 	CHECK_EQ(run_pass(2, &r), K1_DDRT_OK);
 	CHECK_CLEAN();
 	CHECK_EQ(model_peek(base + K1_PHY_OFF + 0x4000 + K1_SLICE_VREF0),
 		 k1_pack_vref(5) | 0xa937);
-	CHECK_EQ(model_peek(base + K1_PHY_OFF + K1_SLICE_VREF0), 0x5555'a937);
+	CHECK_EQ(model_peek(base + K1_PHY_OFF + K1_SLICE_VREF0), 0x5555a937);
 }
 
 static void test_mr_read(void)
