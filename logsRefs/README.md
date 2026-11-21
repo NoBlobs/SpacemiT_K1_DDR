@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # logsRefs — experiment reference logs
 
 One directory per hardware experiment whose result matters for the

@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # 052 — Linux 6.6.63 `mem=12G` PA[34] test at 2400 MT/s (16 GiB Micron)
 
 ## Goal

@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* SPDX-License-Identifier: GPL-2.0-or-later */
 /* Copyright (C) 2026 Thalles Campagnani */
 /*
  * The SPL copies the raw image to 0xc082d000 and only flushes the icache,

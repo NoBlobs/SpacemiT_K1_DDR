@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # 018 — Independent eye with cs_num 1 on the 16 GiB Micron (2-rank package)
 
 - **Date:** 2026-11-20

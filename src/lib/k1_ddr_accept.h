@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* SPDX-License-Identifier: GPL-2.0-or-later */
 /* Copyright (C) 2026 Thalles Campagnani */
 /* Doc 21 ranges and the blob's UART dump of a training pass. */
 #ifndef K1_DDR_ACCEPT_H

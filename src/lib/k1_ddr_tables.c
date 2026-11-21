@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Thalles Campagnani
 /*
  * Silicon tables of the K1 DDR bring-up. Per-fp rows list fp3, fp2, fp1,

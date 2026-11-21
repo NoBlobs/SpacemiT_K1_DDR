@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # 037 — isolated 16 at 2666, 8 GiB Samsung
 
 - **Date:** 2026-11-20

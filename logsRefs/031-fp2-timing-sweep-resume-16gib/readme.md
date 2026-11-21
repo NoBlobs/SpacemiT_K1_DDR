@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # 031 — fp2 timing-byte sweep resume (16 GiB Micron)
 
 - **Date:** 2026-11-20

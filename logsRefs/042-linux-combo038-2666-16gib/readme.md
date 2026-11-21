@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # 042 — Linux 6.6.63 with 038 combo at 2666, 16 GiB
 
 - **Date:** 2026-11-21

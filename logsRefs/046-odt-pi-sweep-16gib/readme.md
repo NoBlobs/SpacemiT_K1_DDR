@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # 046 — PI training pass ODT sweep at 2666 MT/s (16 GiB Micron)
 
 - **Date:** 2026-11-21

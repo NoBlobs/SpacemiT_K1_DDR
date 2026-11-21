@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Thalles Campagnani
 /*
  * Host check of one silicon-injection flag (K1_EXP_*). Compiled on its

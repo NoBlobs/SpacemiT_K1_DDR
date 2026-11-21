@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # 049 — Linux 6.6.63 stock 2400 MT/s SSH soak with SPL `vdd_core = 1.05 V`, 16 GiB
 
 - **Date:** 2026-11-21

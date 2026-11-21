@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* SPDX-License-Identifier: GPL-2.0-or-later */
 /* Copyright (C) 2026 Thalles Campagnani */
 /* Helpers shared by the training pass and the controller bring-up. */
 #ifndef K1_DDRT_PRIV_H

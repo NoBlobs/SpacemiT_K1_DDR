@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # 020 — EEPROM `cs_num` (no vehicle override) on the 16 GiB Micron
 
 - **Date:** 2026-11-20

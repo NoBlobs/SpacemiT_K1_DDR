@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Thalles Campagnani
 /*
  * Prints the silicon tables of the bring-up, one fact per line, in the

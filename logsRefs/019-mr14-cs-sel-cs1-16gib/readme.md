@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # 019 — PI MR14 CA command follows cs_sel (`cs_num 1`, 16 GiB Micron)
 
 - **Date:** 2026-11-20

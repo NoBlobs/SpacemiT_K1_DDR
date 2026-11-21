@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # 054 — Linux 6.6.63 with mainline U-Boot + vendor OpenSBI at 2400 MT/s (16 GiB Micron)
 
 ## Goal

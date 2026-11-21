@@ -1,4 +1,4 @@
-.. SPDX-License-Identifier: GPL-3.0-or-later
+.. SPDX-License-Identifier: GPL-2.0-or-later
 
 =========================================
 MC timing: accepted ranges and optima

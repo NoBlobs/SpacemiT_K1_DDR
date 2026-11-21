@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* SPDX-License-Identifier: GPL-2.0-or-later */
 /* DRAM write/read/copy + pointer-chase (docsClean Linux probe). */
 #define _GNU_SOURCE
 #include <errno.h>

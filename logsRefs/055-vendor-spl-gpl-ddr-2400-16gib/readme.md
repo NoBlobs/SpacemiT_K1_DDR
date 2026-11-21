@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # 055 — Vendor SPL calling GPL `k1_ddr_fw.bin` at 2400 MT/s (16 GiB Micron)
 
 ## Goal

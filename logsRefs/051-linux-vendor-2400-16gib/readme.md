@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # 051 — Linux 6.6.63 vendor baseline at 2400 MT/s (16 GiB Micron)
 
 ## Goal

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Sphinx configuration. Build the HTML with `make` in this folder.
 import subprocess
 from pathlib import Path

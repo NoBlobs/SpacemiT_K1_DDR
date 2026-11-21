@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2026 Thalles Campagnani
 """Minimal YMODEM sender (1 KiB blocks, CRC-16) for the SPL receiver."""
 

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Thalles Campagnani
 /*
  * SpacemiT K1 LPDDR4X boot sequence (doc 31): which passes run, at which

@@ -1,9 +1,9 @@
-<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 <!-- Copyright (C) 2026 Thalles Campagnani -->
 
 # SpacemiT K1 — Free DDR Initialization for Mainline U-Boot
 
-This project aims to produces a free (GPLv3) DDR initialization firmware for the
+This project aims to produces a free (GPLv2+) DDR initialization firmware for the
 **SpacemiT K1** RISC-V SoC: the code that, at boot, brings up the LPDDR4/4X
 memory controller and PHY, trains the data eye and hands a usable RAM to the
 boot loader.
@@ -56,7 +56,7 @@ docsClean/               hardware specification (clean-room side, submodule)
 src/                     DDR firmware source code (builds ddr_fw.bin)
 docs/                    documentation of the implementation
 tools/                   helper code that is not part of the firmware blob
-LICENSE                  GNU GPL version 3
+LICENSE                  GNU GPL version 2
 ```
 
 ### `docsClean/` — what the hardware does
@@ -171,14 +171,13 @@ Copyright (C) 2026 Thalles Campagnani
 
 This project is free software: you can redistribute it and/or modify it under
 the terms of the GNU General Public License as published by the Free Software
-Foundation, either version 3 of the License, or (at your option) any later
+Foundation, either version 2 of the License, or (at your option) any later
 version. It is distributed in the hope that it will be useful, but WITHOUT ANY
 WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
 PARTICULAR PURPOSE. See [LICENSE](LICENSE) for details.
 
-Each file carries an `SPDX-License-Identifier` line. The U-Boot patch in
-`tools/vehicle/u-boot/` is licensed GPL-2.0-or-later, like the
-U-Boot code it modifies.
+Each file carries an `SPDX-License-Identifier` line (code and project docs are
+`GPL-2.0-or-later`; hardware specification pages are `CC-BY-SA-4.0`).
 
 This project is not affiliated with or endorsed by SpacemiT, Banana Pi or
 Samsung; product names belong to their owners. Programming DRAM controllers is

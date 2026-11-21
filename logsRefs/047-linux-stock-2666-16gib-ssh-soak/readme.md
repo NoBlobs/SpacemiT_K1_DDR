@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # 047 — Linux 6.6.63 stock 2666 MT/s SSH soak, 16 GiB (`k1-x_MUSE-Pi-Pro.dtb`)
 
 - **Date:** 2026-11-21

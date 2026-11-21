@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # 040 — Linux stock 2666, 16 GiB (programmed fp2)
 
 - **Date:** 2026-11-20

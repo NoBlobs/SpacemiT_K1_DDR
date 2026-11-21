@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* SPDX-License-Identifier: GPL-2.0-or-later */
 /* Copyright (C) 2026 Thalles Campagnani */
 /* Building blocks of the K1 DDR bring-up, sequenced by k1_ddr_boot(). */
 #ifndef K1_DDR_INIT_H

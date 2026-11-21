@@ -1,4 +1,4 @@
-.. SPDX-License-Identifier: GPL-3.0-or-later
+.. SPDX-License-Identifier: GPL-2.0-or-later
 
 =========================================================
 SpacemiT K1 — free LPDDR4/4X DDR init: documentation

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Thalles Campagnani
 /*
  * SpacemiT K1 LPDDR4/4X training pass.

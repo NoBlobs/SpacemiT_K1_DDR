@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # 027 — True 1333 MT/s (2666 VCO at fp0) on 16 GiB Micron
 
 - **Date:** 2026-11-20

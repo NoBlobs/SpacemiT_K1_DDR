@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2026 Thalles Campagnani
 #
 # Validation vehicle for "fastboot stage" in BootROM download mode, a signed

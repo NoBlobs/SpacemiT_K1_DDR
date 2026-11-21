@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # 033 — fp2 16 GiB optima on 8 GiB Samsung (crash)
 
 - **Date:** 2026-11-20

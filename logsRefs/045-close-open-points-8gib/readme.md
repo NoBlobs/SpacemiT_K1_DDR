@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # 045 — Close open points on 8 GiB Samsung at 2666 MT/s
 
 - **Date:** 2026-11-21
