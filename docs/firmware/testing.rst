@@ -21,15 +21,17 @@ the model and the scripts live in ``tools/test/``.
        ISA and ABI as the image)
    * - ``make host-test-exp``
      - each error-injection flag produces exactly the failure it is meant to
-       produce
+       produce (``PLL_NO_LOCK`` and ``GATE_TIMEOUT`` also ``[measured]`` on
+       silicon in ``logsRefs/045-close-open-points-8gib/readme.md``;
+       ``K1_EXP_DFC_TIMEOUT`` remains ``[open]`` on silicon, :dc:`dfc-engine`)
    * - ``make mutate``
-     - the suite actually detects deliberate bugs (123 mutants)
+     - the suite actually detects deliberate bugs (130 mutants)
    * - ``make check-tables SPEC_DOCS=…``
      - every register value in the code matches the specification tables
        (265 facts)
 
 A full run of the suite prints one ``ok``/``FAIL`` line per test and ends with
-``1580 checks, 0 failures``. Independent-eye cases include a 2-rank train, a
+``1665 checks, 0 failures``. Independent-eye cases include a 2-rank train, a
 linear fallback from a seed outside the window, and a forced pattern mismatch
 that must return ``K1_DDRT_EIO``.
 
@@ -180,7 +182,7 @@ for the board (``EXP=…``, :doc:`../uboot-spl/validation`).
 Mutation testing (``mutate.py``)
 ================================
 
-123 mutants, each a ``(name, file, old text, new text)`` substitution in one
+130 mutants, each a ``(name, file, old text, new text)`` substitution in one
 source file. For each mutant the runner copies ``src/`` and ``tools/`` to a
 temporary directory, applies the substitution under ``src/``, and runs
 ``make test`` there (with ``WARN=`` so a mutant that only triggers a warning
@@ -205,4 +207,4 @@ Table check (``dump_tables.c``, ``check_tables.py``)
 the code was written against, ignoring implementer notes), and reports facts
 present only in the code, only in the specification, or duplicated. ``make
 check-tables`` needs ``SPEC_DOCS`` pointing to that source; the parser does not
-read the Markdown in :dc:`docsClean/ <README>`.
+read the Markdown files in ``docsClean/``.

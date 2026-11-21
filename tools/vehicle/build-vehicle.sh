@@ -23,6 +23,9 @@
 #                 2 without EEPROM)              -> FSBL-gpl-<mode>...-csN.bin
 #   LAT=1         DRAM load latency (pointer chase) before K1DDRT-DONE
 #                                                -> FSBL-gpl-<mode>...-lat.bin
+#   TIMING=1      after bring-up, apply isolated fp2 latency optima
+#                 together (logsRefs/032); log pattern + ns/load
+#                                                -> FSBL-gpl-<mode>...-timing.bin
 #   RESET=        no reset after the run (default: on, off for emmc and
 #                 uboot); with
 #                 it the board goes back to the BootROM (doc 32)
@@ -69,6 +72,10 @@ fi
 LAT=${LAT:-}
 if [ -n "$LAT" ]; then
 	SUFFIX=$SUFFIX-lat
+fi
+TIMING=${TIMING:-}
+if [ -n "$TIMING" ]; then
+	SUFFIX=$SUFFIX-timing
 fi
 GPL_FW=$IMPL/src/$BLOB_BUILD/blob/k1_ddr_fw.bin
 EMMC=
@@ -160,7 +167,7 @@ make -C "$WORK/u-boot" O="$WORK/out" ARCH=riscv CROSS_COMPILE="$CROSS" \
 	DDR_FW_FILE="$WORK/ddr_fw.bin" DDR_GPL_FILE="$WORK/ddr_gpl.bin" \
 	DDR_GPL_FULL="$FULL" K1_EMMC_TOOL="$EMMC" K1_VEHICLE_RESET="$RESET" \
 	K1_VEHICLE_UART="$UART" K1_VEHICLE_RATE="$RATE" K1_VEHICLE_CS="$CS" \
-	K1_VEHICLE_LAT="$LAT" \
+	K1_VEHICLE_LAT="$LAT" K1_VEHICLE_TIMING="$TIMING" \
 	BINMAN_ALLOW_MISSING=1 -j"$(nproc)"
 
 SIGN=$WORK/sign

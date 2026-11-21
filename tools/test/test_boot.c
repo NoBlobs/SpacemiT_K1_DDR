@@ -157,6 +157,21 @@ void test_rate_plan(void)
 	CHECK_EQ(f[0], 1);
 	CHECK_EQ(f[1], 3);
 	CHECK_EQ(f[2], 2);
+
+	CHECK_EQ(k1_ddr_fallback_rate(2666), 2400);
+	CHECK_EQ(k1_ddr_fallback_rate(1333), 1200);
+	CHECK_EQ(k1_ddr_fallback_rate(2400), 1066);
+	CHECK_EQ(k1_ddr_fallback_rate(1200), 1066);
+	CHECK_EQ(k1_ddr_fallback_rate(1066), 0);
+	CHECK_EQ(k1_ddr_fallback_rate(0), 0);
+	CHECK_EQ(k1_ddr_fallback_rate(2133), 1200);
+	CHECK(!k1_ddr_can_fallback(K1_DDRT_OK, K1_STEP_NONE));
+	CHECK(!k1_ddr_can_fallback(K1_DDRT_EINVAL, K1_STEP_ARGS));
+	CHECK(!k1_ddr_can_fallback(K1_DDRT_ENOSYS, K1_STEP_ARGS));
+	CHECK(!k1_ddr_can_fallback(K1_DDRT_ETIMEDOUT, K1_STEP_PLL));
+	CHECK(!k1_ddr_can_fallback(K1_DDRT_ETIMEDOUT, K1_STEP_SWFC));
+	CHECK(k1_ddr_can_fallback(K1_DDRT_EIO, K1_STEP_TRAIN));
+	CHECK(k1_ddr_can_fallback(K1_DDRT_ETIMEDOUT, K1_STEP_DFC));
 }
 
 void test_pll_init(void)
@@ -188,6 +203,10 @@ void test_pll_init(void)
 	CHECK_CLEAN();
 	CHECK_EQ(pmur(K1_PMU_PLL1_CTL1), 0x203c'5555);
 	CHECK_EQ(pmur(K1_PMU_PLL1_CTL2), 0x50dd'6538);
+	CHECK_EQ(k1_ddr_pll_init(&hw, 2400, &step), K1_DDRT_OK);
+	CHECK_CLEAN();
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL1), 0x2a20'3b00);
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL2), 0x50dd'6432);
 
 	model_reset_por(DDR, 2);
 	hw = k1_ddr_hw_init(&c26, &g_env);
@@ -897,8 +916,8 @@ static bool mr14_after_dfc(uint32_t k, uint8_t first, uint8_t want)
 }
 
 /* after pp2 the fp2 bank asks for a Vref the dies were never given */
-static void move_fp2_txvref(void *ctx, const struct k1_ddrt_result *res,
-			    uint32_t pp)
+static int move_fp2_txvref(void *ctx, const struct k1_ddrt_result *res,
+			   uint32_t pp)
 {
 	const uintptr_t a = DDR + K1_MC_TXVREF;
 
@@ -906,6 +925,26 @@ static void move_fp2_txvref(void *ctx, const struct k1_ddrt_result *res,
 	(void)res;
 	if (pp == 2)
 		model_poke(a, (model_peek(a) & K1_TXVREF_MASK) | (30u << K1_TXVREF_SHIFT));
+	return 0;
+}
+
+static int fail_every_pass(void *ctx, const struct k1_ddrt_result *res,
+			   uint32_t pp)
+{
+	(void)ctx;
+	(void)res;
+	(void)pp;
+	return K1_DDRT_EIO;
+}
+
+/* first k1_ddr_boot of a fallback loop: PLL has locked once */
+static int fail_first_boot(void *ctx, const struct k1_ddrt_result *res,
+			   uint32_t pp)
+{
+	(void)ctx;
+	(void)res;
+	(void)pp;
+	return g_model.ev_count[EV_PLL_LOCK] <= 1 ? K1_DDRT_EIO : 0;
 }
 
 /* doc 08 (P-19): after the first DFC(2) the first MRR reads 0, then the bank */
@@ -954,6 +993,146 @@ void test_full_boot_fsp(void)
 	CHECK_CLEAN();
 	CHECK(mr14_after_dfc(3, 28, 28));
 	CHECK(log_has("k1-ddr: warning: MR14 differs from the fp2 bank"));
+}
+
+void test_on_pass_aborts(void)
+{
+	struct k1_ddr_boot_cfg cfg = cfg_for(2, 2400, K1_DDR_LPDDR4X);
+	struct k1_ddr_boot_report rep;
+
+	cfg.on_pass = fail_every_pass;
+	model_reset_por(DDR, 2);
+	CHECK_EQ(k1_ddr_boot(&cfg, &g_env, &rep), K1_DDRT_EIO);
+	CHECK_CLEAN();
+	CHECK_EQ(rep.fail_step, K1_STEP_TRAIN);
+	CHECK_EQ(rep.n_pass, 1);
+	CHECK_EQ(g_model.ev_count[EV_DFC], 0);
+}
+
+static int after_fail_once(void *ctx, const struct k1_ddr_boot_cfg *cfg,
+			   const struct k1_ddrt_env *env,
+			   struct k1_ddr_boot_report *rep)
+{
+	int *left = ctx;
+
+	(void)cfg;
+	(void)env;
+	(void)rep;
+	if (*left) {
+		(*left)--;
+		return K1_DDRT_EIO;
+	}
+	return 0;
+}
+
+void test_boot_fallback(void)
+{
+	struct k1_ddr_boot_cfg cfg = cfg_for(2, 2666, K1_DDR_LPDDR4X);
+	struct k1_ddr_boot_report rep;
+	int after_left;
+
+	model_reset_por(DDR, 2);
+	log_clear();
+	CHECK_EQ(k1_ddr_boot_fallback(&cfg, &g_env, &rep, nullptr, nullptr,
+				      nullptr),
+		 K1_DDRT_OK);
+	CHECK_CLEAN();
+	CHECK_EQ(cfg.data_rate, 2666);
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL1), 0x203c'5555);
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL2), 0x50dd'6538);
+	CHECK(!log_has("fallback"));
+
+	cfg = cfg_for(2, 2666, K1_DDR_LPDDR4X);
+	cfg.on_pass = fail_first_boot;
+	model_reset_por(DDR, 2);
+	log_clear();
+	CHECK_EQ(k1_ddr_boot_fallback(&cfg, &g_env, &rep, nullptr, nullptr,
+				      nullptr),
+		 K1_DDRT_OK);
+	CHECK_CLEAN();
+	CHECK_EQ(cfg.data_rate, 2400);
+	CHECK_EQ(rep.rc, K1_DDRT_OK);
+	CHECK_EQ(rep.fail_step, K1_STEP_NONE);
+	CHECK_EQ(rep.final_pp, 2);
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL1), 0x2a20'3b00);
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL2), 0x50dd'6432);
+	CHECK(log_has("k1-ddr: fallback 2666 -> 2400 MT/s"));
+	CHECK(log_has("k1-ddr: running at 2400 MT/s (asked 2666)"));
+	CHECK_EQ(g_model.ev_count[EV_PLL_LOCK], 2);
+
+	cfg = cfg_for(2, 1333, K1_DDR_LPDDR4X);
+	cfg.on_pass = fail_first_boot;
+	model_reset_por(DDR, 2);
+	log_clear();
+	CHECK_EQ(k1_ddr_boot_fallback(&cfg, &g_env, &rep, nullptr, nullptr,
+				      nullptr),
+		 K1_DDRT_OK);
+	CHECK_CLEAN();
+	CHECK_EQ(cfg.data_rate, 1200);
+	CHECK_EQ(rep.final_pp, 0);
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL1), 0x2a20'3b00);
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL2), 0x50dd'6432);
+	CHECK(log_has("k1-ddr: fallback 1333 -> 1200 MT/s"));
+	CHECK(log_has("k1-ddr: running at 1200 MT/s (asked 1333)"));
+
+	cfg = cfg_for(2, 2400, K1_DDR_LPDDR4X);
+	cfg.on_pass = fail_every_pass;
+	model_reset_por(DDR, 2);
+	log_clear();
+	CHECK_EQ(k1_ddr_boot_fallback(&cfg, &g_env, &rep, nullptr, nullptr,
+				      nullptr),
+		 K1_DDRT_EIO);
+	CHECK_CLEAN();
+	CHECK_EQ(cfg.data_rate, 1066);
+	CHECK_EQ(rep.fail_step, K1_STEP_TRAIN);
+	CHECK(log_has("k1-ddr: fallback 2400 -> 1066 MT/s"));
+	CHECK(!log_has("running at"));
+
+	cfg = cfg_for(2, 1066, K1_DDR_LPDDR4X);
+	cfg.on_pass = fail_every_pass;
+	model_reset_por(DDR, 2);
+	log_clear();
+	CHECK_EQ(k1_ddr_boot_fallback(&cfg, &g_env, &rep, nullptr, nullptr,
+				      nullptr),
+		 K1_DDRT_EIO);
+	CHECK_CLEAN();
+	CHECK_EQ(cfg.data_rate, 1066);
+	CHECK(!log_has("fallback"));
+
+	cfg = cfg_for(2, 2666, K1_DDR_LPDDR4X);
+	model_reset_por(DDR, 2);
+	g_model.pll_never_locks = true;
+	log_clear();
+	CHECK_EQ(k1_ddr_boot_fallback(&cfg, &g_env, &rep, nullptr, nullptr,
+				      nullptr),
+		 K1_DDRT_ETIMEDOUT);
+	CHECK_EQ(cfg.data_rate, 2666);
+	CHECK_EQ(rep.fail_step, K1_STEP_PLL);
+	CHECK(!log_has("fallback"));
+
+	cfg = cfg_for(2, 2133, K1_DDR_LPDDR4);
+	model_reset_por(DDR, 2);
+	log_clear();
+	CHECK_EQ(k1_ddr_boot_fallback(&cfg, &g_env, &rep, nullptr, nullptr,
+				      nullptr),
+		 K1_DDRT_OK);
+	CHECK_CLEAN();
+	CHECK_EQ(rep.n_pass, 5);
+	CHECK_EQ(rep.final_pp, 3);
+	CHECK(!log_has("fallback"));
+
+	cfg = cfg_for(2, 2666, K1_DDR_LPDDR4X);
+	after_left = 1;
+	model_reset_por(DDR, 2);
+	log_clear();
+	CHECK_EQ(k1_ddr_boot_fallback(&cfg, &g_env, &rep, nullptr,
+				      after_fail_once, &after_left),
+		 K1_DDRT_OK);
+	CHECK_CLEAN();
+	CHECK_EQ(cfg.data_rate, 2400);
+	CHECK_EQ(after_left, 0);
+	CHECK(log_has("k1-ddr: fallback 2666 -> 2400 MT/s"));
+	CHECK_EQ(pmur(K1_PMU_PLL1_CTL2), 0x50dd'6432);
 }
 
 void test_boot_failures(void)
@@ -1032,7 +1211,9 @@ void test_boot_failures(void)
 	CHECK_EQ(k1_ddr_boot(nullptr, &g_env, &rep), K1_DDRT_EINVAL);
 	CHECK_EQ(k1_ddr_boot(&bad[0], &g_env, nullptr), K1_DDRT_EINVAL);
 	const struct k1_ddr_boot_cfg l4 = cfg_for(2, 2133, K1_DDR_LPDDR4);
-	CHECK_EQ(k1_ddr_boot(&l4, &g_env, &rep), K1_DDRT_ENOSYS);
-	CHECK_EQ(g_model.mmio_writes, 0);
+	model_reset_por(DDR, 2);
+	CHECK_EQ(k1_ddr_boot(&l4, &g_env, &rep), K1_DDRT_OK);
+	CHECK_EQ(rep.n_pass, 5);
+	CHECK_EQ(rep.final_pp, 3);
 	CHECK_CLEAN();
 }

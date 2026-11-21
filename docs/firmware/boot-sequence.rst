@@ -7,14 +7,19 @@ Boot sequence
 ``k1_ddr_boot()`` (``lib/k1_ddr_boot.c``) decides **what** happens and **in
 which order**. It owns no register knowledge beyond reading a few status words
 for the report: every hardware action is a call into ``k1_ddr_init.c`` or
-``k1_ddrt.c``. The order it follows is the clean-room boot sequence
-[spec: :dc:`boot-sequence`].
+``k1_ddrt.c``. The sequence is ``[measured]`` end-to-end on both reference
+boards (``logsRefs/020-eeprom-cs-num-16gib/readme.md``,
+``logsRefs/021-eeprom-cs-num-8gib/readme.md``). The image wraps it in
+``k1_ddr_boot_fallback()`` so a training (or independent-eye) failure retries at
+a safer rate (``logsRefs/029-fallback-2666-to-2400-16gib/readme.md``).
 
 .. code-block:: c
 
    int k1_ddr_boot(const struct k1_ddr_boot_cfg *cfg,
                    const struct k1_ddrt_env *env,
                    struct k1_ddr_boot_report *rep);
+
+   int k1_ddr_boot_fallback(struct k1_ddr_boot_cfg *cfg, ...);
 
 Steps
 =====
@@ -31,10 +36,6 @@ Steps
      - validate arguments
      - —
      - ``args`` (−EINVAL)
-   * - 0b
-     - refuse LPDDR4 (non-X)
-     - —
-     - ``args`` (−ENOSYS)
    * - 1
      - build the hardware context, compute the final fp
      - ``k1_ddr_hw_init``, ``k1_ddr_final_fp``
@@ -100,9 +101,9 @@ is not 1 or 2, ``env`` is ``NULL``, or ``env->now_us`` is ``NULL``. No register
 is touched in any of these cases (a test checks that the model saw zero MMIO
 writes).
 
-``type == K1_DDR_LPDDR4`` returns ``-ENOSYS`` before touching hardware. The
-lower layers already implement the LPDDR4 IO table, WDQS words, PHY LDO setting
-and the fp3 pass plan, but the boot keeps them disabled (:doc:`notes`).
+``type == K1_DDR_LPDDR4`` is enabled in ``k1_ddr_boot()`` (using the LPDDR4 IO
+table, WDQS words, PHY LDO setting and the fp3 pass plan), but remains untested
+on silicon (:doc:`notes`).
 
 Rate handling — ``k1_ddr_final_fp()``
 -------------------------------------
@@ -162,16 +163,42 @@ x16 timings on purpose: it only has to make MR8 readable.
 
 Runs ``k1_ddrt_train_pass()`` with ``{ ddr, cs_num, boot_pp = pp }``, appends a
 ``k1_ddr_pass_summary`` to the report, calls ``cfg->on_pass(pass_ctx, &res, pp)``
-when set, and returns the pass result. The full ``struct k1_ddrt_result`` lives
-in this function's frame and is discarded after the observer returns.
+when set, and returns the pass result. ``on_pass`` returns ``int``: if the PI
+pass succeeded, a non-zero observer code becomes the pass result (so the first
+independent-eye FAIL stops the remaining frequency points). The full
+``struct k1_ddrt_result`` lives in this function's frame and is discarded after
+the observer returns.
+
+Rate fallback
+-------------
+
+``k1_ddr_boot()`` is one attempt at ``cfg->data_rate``.
+``k1_ddr_boot_fallback()`` repeats it down a ladder when the failure is
+retryable:
+
+* 2666 → 2400 → 1066
+* 2133 or 1333 → 1200 → 1066
+* 2400 or 1200 → 1066
+* 1066: no next rate
+
+``EINVAL`` / ``ENOSYS`` (bad arguments, unsupported MR8) and
+``ETIMEDOUT`` at PLL lock or SW-FC are not retried. Training ``EIO``, a
+DFC timeout, and a non-zero ``after()`` (the final independent eye) are.
+An MC reset sits between attempts so the next ``k1_ddr_pll_init()`` starts
+from a cold controller; falling to a 2400 VCO also restores the BootROM
+PLL1 analog word (:doc:`controller-init`). ``cfg->data_rate`` is left at
+the rate of the last attempt. Success after a retry still returns 0.
 
 ``k1_boot_dfc()``
 -----------------
 
 #. ``k1_ddr_dfc(hw, fp)``; on failure returns its code.
 #. one **discarded** MR14 read on rank 0 / channel 0. After a hardware
-   frequency change the first mode-register read may return 0 whatever the
-   register; this read absorbs it [spec: :dc:`mode-registers`].
+   frequency change to fp2 the first mode-register read returns ``0x00`` while
+   the second returns the actual value; this read absorbs it (``[measured]``
+   ``mr14_1st 0:0x00 mr14_2nd 0:0x19`` on both boards in
+   ``logsRefs/043-docsclean-claims-sweep/readme.md`` and
+   ``logsRefs/044-docsclean-claims-sweep-8gib/readme.md``).
 #. ``k1_ddrt_check_mr14()`` on every (rank, channel). A mismatch is only a
    warning (``k1-ddr: warning: MR14 differs from the fp<N> bank``): the DFC
    engine re-sends MR14 from the new bank, so this is a cheap check that the
@@ -216,6 +243,9 @@ Besides the per-pass observer, the boot logs:
 * ``k1-ddr: LPDDR4X, cs_num N, R MT/s, final fpF``
 * ``k1-ddr: MR5 0x.. MR8 0x..``
 * ``k1-ddr: <MB> MB (x8|x16, ROW_n), cs0 0x.. cs1 0x.. 0x.. geom 0x..``
+* ``k1-ddr: fallback A -> B MT/s (step rc N)`` before a retry
+* ``k1-ddr: running at B MT/s (asked A)`` when the successful rate is not
+  the one the SPL requested
 * every line of the lower layers (PLL, Device_Init, DFC; see
   :doc:`acceptance-and-logging`).
 

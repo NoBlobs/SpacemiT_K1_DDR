@@ -1,0 +1,122 @@
+=== MODEL ===
+spacemit k1-x MUSE-Pi-Pro board
+=== SVT-DRO ===
+0000000 7f000000
+0000004
+=== RESERVED MEMORY ===
+total 0
+drwxr-xr-x 12 root root  0 Nov 21 21:47 .
+drwxr-xr-x 26 root root  0 Nov 21 21:45 ..
+-r--r--r--  1 root root  4 Nov 21 21:47 #address-cells
+drwxr-xr-x  2 root root  0 Nov 21 21:47 dpu_reserved@2ff40000
+drwxr-xr-x  2 root root  0 Nov 21 21:47 framebuffer@7f000000
+drwxr-xr-x  2 root root  0 Nov 21 21:47 linux,cma
+drwxr-xr-x  2 root root  0 Nov 21 21:47 mmode_resv0@0
+-r--r--r--  1 root root 16 Nov 21 21:47 name
+-r--r--r--  1 root root  0 Nov 21 21:47 ranges
+drwxr-xr-x  2 root root  0 Nov 21 21:47 rcpu_mem_0@400000
+drwxr-xr-x  2 root root  0 Nov 21 21:47 rcpu_mem_heap@100000
+drwxr-xr-x  2 root root  0 Nov 21 21:47 rsc_table@3fc000
+-r--r--r--  1 root root  4 Nov 21 21:47 #size-cells
+drwxr-xr-x  2 root root  0 Nov 21 21:47 vdev0buffer@306000
+drwxr-xr-x  2 root root  0 Nov 21 21:47 vdev0vring0@300000
+drwxr-xr-x  2 root root  0 Nov 21 21:47 vdev0vring1@303000
+--- /proc/device-tree/reserved-memory/dpu_reserved@2ff40000/ ---
+0000000 00 00 00 00 2f f4 00 00 00 00 00 00 00 0c 00 00
+0000020
+--- /proc/device-tree/reserved-memory/framebuffer@7f000000/ ---
+0000000 00 00 00 00 7f 00 00 00 00 00 00 00 01 00 00 00
+0000020
+--- /proc/device-tree/reserved-memory/linux,cma/ ---
+--- /proc/device-tree/reserved-memory/mmode_resv0@0/ ---
+0000000 00 00 00 00 00 00 00 00 00 00 00 00 00 08 00 00
+0000020
+--- /proc/device-tree/reserved-memory/rcpu_mem_0@400000/ ---
+0000000 00 00 00 00 00 40 00 00 00 00 00 00 00 20 00 00
+0000020
+--- /proc/device-tree/reserved-memory/rcpu_mem_heap@100000/ ---
+0000000 00 00 00 00 00 10 00 00 00 00 00 00 00 20 00 00
+0000020
+--- /proc/device-tree/reserved-memory/rsc_table@3fc000/ ---
+0000000 00 00 00 00 00 3f c0 00 00 00 00 00 00 00 40 00
+0000020
+--- /proc/device-tree/reserved-memory/vdev0buffer@306000/ ---
+0000000 00 00 00 00 00 30 60 00 00 00 00 00 00 0f 60 00
+0000020
+--- /proc/device-tree/reserved-memory/vdev0vring0@300000/ ---
+0000000 00 00 00 00 00 30 00 00 00 00 00 00 00 00 30 00
+0000020
+--- /proc/device-tree/reserved-memory/vdev0vring1@303000/ ---
+0000000 00 00 00 00 00 30 30 00 00 00 00 00 00 00 30 00
+0000020
+=== IOMEM ===
+00000000-00000000 : Reserved
+00000000-00000000 : System RAM
+00000000-00000000 : Reserved
+00000000-00000000 : System RAM
+00000000-00000000 : Reserved
+00000000-00000000 : System RAM
+  00000000-00000000 : Kernel image
+    00000000-00000000 : Kernel code
+    00000000-00000000 : Kernel rodata
+    00000000-00000000 : Kernel data
+    00000000-00000000 : Kernel bss
+00000000-00000000 : Reserved
+00000000-00000000 : System RAM
+00000000-00000000 : Reserved
+00000000-00000000 : System RAM
+00000000-00000000 : Reserved
+00000000-00000000 : System RAM
+00000000-00000000 : Reserved
+00000000-00000000 : System RAM
+00000000-00000000 : Reserved
+00000000-00000000 : System RAM
+00000000-00000000 : pcie@ca400000
+  00000000-00000000 : 0001:00:00.0
+  00000000-00000000 : 0001:00:00.0
+00000000-00000000 : ca400000.pcie config
+00000000-00000000 : pcie@ca800000
+  00000000-00000000 : 0002:00:00.0
+  00000000-00000000 : 0002:00:00.0
+00000000-00000000 : ca800000.pcie config
+00000000-00000000 : d420c000.spi qspi-mmap
+00000000-00000000 : c0230000.vi vi
+00000000-00000000 : c02f0000.cpp cpp
+00000000-00000000 : c02f8000.jpu jpu@c02f8000
+00000000-00000000 : c0340000.display-subsystem-dsi display-subsystem-dsi
+00000000-00000000 : c0400500.hdmi hdmi@C0400500
+00000000-00000000 : c0440000.display-subsystem-hdmi display-subsystem-hdmi
+00000000-00000000 : c0500000.linlon-v5
+00000000-00000000 : c088c000.rcpu_rproc rcpu_rproc@0
+00000000-00000000 : c0883900.spacemit_snd_sspa spacemit_snd_sspa@C0883900
+00000000-00000000 : c0883800.adma ctrl_reg
+=== CPUFREQ / REGULATORS ===
+1600000
+1600000
+regulator-dummy:  uV ()
+dc_12v: 12000000 uV ()
+ldo2: 500000 uV (disabled)
+ldo3: 500000 uV (disabled)
+ldo4: 500000 uV (disabled)
+ldo5: 1200000 uV (disabled)
+ldo6: 500000 uV (disabled)
+ldo7: 500000 uV (disabled)
+ldo8: 1800000 uV (enabled)
+ldo9: 500000 uV (disabled)
+ldo10: 1800000 uV (enabled)
+ldo11: 500000 uV (disabled)
+vcc4v0_baseboard: 4000000 uV ()
+switch1:  uV (disabled)
+dcdc1: 1050000 uV (enabled)
+dcdc2: 900000 uV (enabled)
+dcdc3: 1800000 uV (enabled)
+dcdc4: 3300000 uV (enabled)
+dcdc5: 2100000 uV (enabled)
+dcdc6: 1100000 uV (enabled)
+ldo1: 3300000 uV (enabled)
+=== MEMBENCH 1P ===
+1 proc 256 MiB
+write 6.383 GB/s
+read  1.630 GB/s
+copy  2.889 GB/s
+lat  212.83 ns

@@ -6,9 +6,11 @@ DFC table and hardware freq. change
 
 Two functions in ``lib/k1_ddr_init.c``: ``k1_ddr_dfc_table_load()`` writes the
 command table the hardware DFC engine executes, once, after the address map;
-``k1_ddr_dfc()`` kicks one frequency change and verifies it. The table layout
-and the kick protocol come from the clean-room specification
-[spec: :dc:`dfc-engine`].
+``k1_ddr_dfc()`` kicks one frequency change and verifies it. The table entries
+and kick sequence live in ``src/lib/k1_ddr_tables.c`` and
+``src/lib/k1_ddr_init.c`` (:doc:`../hardware/dfc-engine`); silicon execution is
+``[measured]`` in ``logsRefs/015``–``017``, ``020``–``021``, ``023``–``027``
+and ``logsRefs/043-docsclean-claims-sweep/readme.md``.
 
 Writing one table entry
 =======================
@@ -141,9 +143,10 @@ Timeout path
    ("MC reset before any DFC").
 #. Returns ``-ETIMEDOUT``.
 
-After a timeout the boot stops (``k1_ddr_boot()`` returns step ``dfc``). The
-guard on bit 22 makes sure a later caller cannot kick another DFC on top of a
-stuck one; only an MC reset would clear it.
+After a timeout that attempt stops (``k1_ddr_boot()`` returns step ``dfc``).
+``k1_ddr_boot_fallback()`` may then reset the MC and retry at a safer rate.
+The guard on bit 22 makes sure a later caller cannot kick another DFC on top
+of a stuck one; only an MC reset would clear it.
 
 How the boot uses it
 ====================

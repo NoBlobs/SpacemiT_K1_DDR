@@ -1,0 +1,56 @@
+Linux k1 6.6.63 #2.2.9.2 SMP PREEMPT Tue Jan 27 21:48:13 UTC 2026 riscv64 riscv64 riscv64 GNU/Linux
+               total        used        free      shared  buff/cache   available
+Mem:           15965         501       15371           2         299       15464
+Swap:              0           0           0
+BOOT_IMAGE=/vmlinuz-6.6.63 root=UUID=c66668f9-02ec-42e2-9d18-da0d977d3f62
+=== /proc/device-tree/memory@0/reg ===
+0000000 00 00 00 00 00 00 00 00 00 00 00 00 80 00 00 00
+0000020
+=== /proc/device-tree/memory@100000000/reg ===
+0000000 00 00 00 01 00 00 00 00 00 00 00 03 80 00 00 00
+0000020
+Node 0, zone    DMA32
+  per-node stats
+      nr_inactive_anon 0
+      nr_active_anon 36353
+      nr_inactive_file 20318
+      nr_active_file 48960
+      nr_unevictable 0
+      nr_slab_reclaimable 6728
+      nr_slab_unreclaimable 13522
+      nr_isolated_anon 0
+      nr_isolated_file 0
+      workingset_nodes 0
+      workingset_refault_anon 0
+      workingset_refault_file 0
+      workingset_activate_anon 0
+      workingset_activate_file 0
+      workingset_restore_anon 0
+      workingset_restore_file 0
+      workingset_nodereclaim 0
+      nr_anon_pages 35732
+      nr_mapped    32574
+      nr_file_pages 69928
+      nr_dirty     1470
+      nr_writeback 0
+      nr_writeback_temp 0
+      nr_shmem     646
+      nr_shmem_hugepages 0
+      nr_shmem_pmdmapped 0
+      nr_file_hugepages 0
+      nr_file_pmdmapped 0
+      nr_anon_transparent_hugepages 0
+      nr_vmscan_write 0
+      nr_vmscan_immediate_reclaim 0
+      nr_dirtied   3933
+      nr_written   2463
+      nr_throttled_written 0
+      nr_kernel_misc_reclaimable 0
+      nr_foll_pin_acquired 0
+      nr_foll_pin_released 0
+      nr_kernel_stack 7076
+      nr_page_table_pages 1568
+      nr_sec_page_table_pages 0
+      nr_swapcached 0
+  pages free     494737
+        boost    0

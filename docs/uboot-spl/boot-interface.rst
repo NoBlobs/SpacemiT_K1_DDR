@@ -5,8 +5,9 @@ The boot interface
 ====================
 
 The firmware fits the slot mainline U-Boot already provides for the proprietary
-``ddr_fw.bin``: same file name, same load address, same entry point, same
-calling convention [spec: :dc:`boot-interface`].
+``ddr_fw.bin``: same file name, same load address (``0xc082d000``), same entry
+point (offset 0), same calling convention (mainline ``board/spacemit/k1/spl.c``,
+``src/blob/start.S``, ``src/blob/blob.ld``).
 
 The ABI
 =======
@@ -88,9 +89,8 @@ What the ABI does not carry
 ===========================
 
 The SPL reads the memory type (LPDDR4 vs LPDDR4X) and the Tx ODT from the EEPROM
-but does not pass them, and the silicon offers no way to recover them (no mode
-register, strap, PMU bit or eFuse distinguishes the two before Device_Init)
-[spec: :dc:`boot-interface`]. Consequences:
+but does not pass them, and no silicon selector is used by the firmware before
+Device_Init (``[design]``, ``src/blob/blob.c``). Consequences:
 
 * **one image per memory type** — this image is LPDDR4X with Tx ODT 80 Ω; an
   LPDDR4 board would need a different build (and the firmware disables LPDDR4

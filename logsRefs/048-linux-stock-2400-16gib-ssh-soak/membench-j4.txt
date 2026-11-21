@@ -1,0 +1,21 @@
+4 proc 64 MiB each
+write 1.969 GB/s
+read  1.354 GB/s
+copy  0.847 GB/s
+lat  219.44 ns
+4 proc 64 MiB each
+write 1.971 GB/s
+read  1.360 GB/s
+copy  0.853 GB/s
+lat  221.62 ns
+4 proc 64 MiB each
+write 1.847 GB/s
+read  1.376 GB/s
+copy  0.870 GB/s
+lat  215.48 ns
+4 proc 64 MiB each
+write 1.845 GB/s
+read  1.364 GB/s
+copy  0.864 GB/s
+lat  216.61 ns
+4 proc 64 MiB each

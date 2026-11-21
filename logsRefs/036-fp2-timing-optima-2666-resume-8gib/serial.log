@@ -1,0 +1,398 @@
+fastboot_handle_command: 0002a580
+Starting download of 173440 bytes
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+usb_rx_bytes : len= 173440 pBuf= 0xc0800000
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+usb_rx_bytes : len= 4096 pBuf= 0xc0838720
+fastboot_handle_command: continue
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+j...
+
+<debug_uart>
+
+U-Boot SPL 2027.01-rc1 (Nov 20 2026 - 22:05:52 -0300)
+Fail to detect board:-2
+vdd_core, value:900000
+vdd_1v8, value:1800000
+vdd_1v8_mmc, value:1800000
+DDR firmware: [0xc0824b40]:0x1c40006f, size:0x5938
+k1-ddr: open firmware, ddr 0xc0000000 cs_num 2, 2666 MT/s
+k1-ddr: LPDDR4X, cs_num 2, 2666 MT/s, final fp2
+k1-ddr: pmu before: cc_ap 0x00019249 hw_slp 0xa0610c00 clksel 0x00073340 pll1 0x2a200000 0x50dd6432 mck 0x40001000
+k1-ddr: PLL locked, fp0 up: clksel 0x00033b50 hw_slp 0x40600400 mck 0x40001003
+k1-ddr: pll1 0x203c5555 0x50dd6538
+k1-ddr: device init: status 0x33 ctl_freq 0x00800400 pi_cfg 0x0 phy_init 0x100 pi_status 0x80008000 common 0x36e4d800
+k1-ddrt: pass pp0 cs_num 2
+k1-ddrt: pp0 ok: rx vref idx 5 (min 21), tx mr14 28 (min 17)
+k1-ddr: pass 0 pp0 rc 0 stage none cs 0: rx idx 5, mr14 28, phy_status 0x0, 9315 us
+  sr_stat before 0x33 after-enter 0x77 after-exit 0x33
+  pi wl   ops 2 stale-first 0 max-polls 1 max-us 13 stage-us 47
+  pi gate ops 2 stale-first 0 max-polls 6 max-us 32 stage-us 103
+  pi rx   ops 34 stale-first 0 max-polls 2 max-us 17 stage-us 4447
+  pi tx   ops 34 stale-first 0 max-polls 4 max-us 25 stage-us 4718
+  rx min cs1 19 19 19 20 20 21 21 22 21 21 21 20 19 16 15 14
+  tx min cs1 16 16 16 16 16 16 16 17 17 17 17 17 17 17 17 17
+  rx min cs2 19 19 19 20 21 21 21 21 21 21 20 19 19 16 15 14
+  tx min cs2 16 16 16 16 16 17 17 17 17 17 17 17 17 17 17 17
+  state: vref0 0x5555a937 vref1 0x5555a927 txvref 0x9d1c4314 (mr14 field 28) phy_status 0x0 pi_status 0x80008067
+   cs0 wl     17  20  16  21   gate 0x00016c6d 0x00016a6b 0x00016c6d 0x00016869
+    rx dq0   b0:18 b1:18 b2:19 b3:17
+    tx dq0   b0:30 b1:33 b2:30 b3:34
+    tx dm    b0:31 b1:33 b2:30 b3:34
+   cs1 wl     17  20  17  21   gate 0x00016c6b 0x00016a6b 0x00016c6d 0x00016a69
+    rx dq0   b0:18 b1:18 b2:19 b3:17
+    tx dq0   b0:31 b1:33 b2:31 b3:34
+    tx dm    b0:31 b1:33 b2:31 b3:34
+k1-ddr: MR5 0x01 MR8 0x52
+k1-ddr: device init x8: status 0x33 ctl_freq 0x00800400 pi_cfg 0x0 phy_init 0x100 pi_status 0x80008000 common 0x36e4d800
+k1-ddr: 8192 MB (x8, ROW_17), cs0 0x00100001 cs1 0x00100001 0x1 geom 0x05030732
+k1-ddr: DFC window ctl0 0x00040300, ddr ctl0 0x00040300 (alias)
+k1-ddr: DFC table loaded: snapshot 0x200..0x28a
+k1-ddrt: pass pp0 cs_num 2
+k1-ddrt: pp0 ok: rx vref idx 5 (min 21), tx mr14 28 (min 17)
+k1-ddr: pass 1 pp0 rc 0 stage none cs 0: rx idx 5, mr14 28, phy_status 0x0, 9252 us
+  sr_stat before 0x33 after-enter 0x77 after-exit 0x33
+  pi wl   ops 2 stale-first 0 max-polls 1 max-us 13 stage-us 48
+  pi gate ops 2 stale-first 0 max-polls 2 max-us 17 stage-us 71
+  pi rx   ops 34 stale-first 0 max-polls 2 max-us 17 stage-us 4423
+  pi tx   ops 34 stale-first 0 max-polls 4 max-us 25 stage-us 4710
+  rx min cs1 18 19 20 20 20 21 22 21 21 21 20 20 19 16 15 13
+  tx min cs1 16 16 16 16 16 16 16 17 17 17 17 17 17 17 17 17
+  rx min cs2 19 19 19 20 20 21 21 21 21 20 20 20 19 15 14 14
+  tx min cs2 16 16 16 16 16 16 17 17 17 17 17 17 17 17 17 17
+  state: vref0 0x5555a937 vref1 0x5555a927 txvref 0x9d1c4314 (mr14 field 28) phy_status 0x0 pi_status 0x80008067
+   cs0 wl     17  20  16  21   gate 0x00012425 0x00012223 0x00012425 0x00012021
+    rx dq0   b0:18 b1:18 b2:19 b3:18
+    tx dq0   b0:31 b1:33 b2:30 b3:34
+    tx dm    b0:31 b1:33 b2:30 b3:34
+   cs1 wl     16  20  17  21   gate 0x00012324 0x00012322 0x00012526 0x00012122
+    rx dq0   b0:18 b1:18 b2:19 b3:17
+    tx dq0   b0:30 b1:33 b2:31 b3:34
+    tx dm    b0:30 b1:33 b2:31 b3:34
+indep: eye training at fp0, 2 rank(s)
+indep: fp0 cs0 wl centre 17 21 16 21 width 18 18 18 18
+indep: fp0 cs1 wl centre 16 20 17 21 width 18 18 18 17
+indep: fp0 rx vref A best 5 (min window 22) widths 19 20 20 21 21 22 22 22 21 21 21 20 19 16 15 14
+indep: fp0 rx vref B best 6 (min window 22) widths 18 19 19 20 20 21 22 22 22 21 20 20 19 16 15 13
+indep: fp0 tx mr14 best 36 (min window 20) widths 18 18 18 18 18 19 18 19 19 19 19 19 19 19 19 20
+indep: fp0 cs0 buf 0x8000000
+indep: fp0 cs0 rx b0 centre 18 17 18 17 18 18 18 18
+indep: fp0 cs0 rx b0 width  20 21 20 21 21 21 21 21
+indep: fp0 cs0 rx b1 centre 18 18 18 18 18 17 18 18
+indep: fp0 cs0 rx b1 width  21 21 22 21 22 21 22 21
+indep: fp0 cs0 rx b2 centre 19 19 19 19 19 19 20 20
+indep: fp0 cs0 rx b2 width  21 21 21 20 21 21 22 22
+indep: fp0 cs0 rx b3 centre 17 18 18 18 18 17 18 18
+indep: fp0 cs0 rx b3 width  21 22 22 22 21 21 22 21
+indep: fp0 cs0 tx b0 centre 32 32 32 31 32 32 33 32
+indep: fp0 cs0 tx b0 width  26 26 20 21 20 21 20 21
+indep: fp0 cs0 tx b1 centre 35 35 35 35 36 34 35 35
+indep: fp0 cs0 tx b1 width  25 25 19 19 20 21 20 21
+indep: fp0 cs0 tx b2 centre 31 31 31 31 32 31 32 31
+indep: fp0 cs0 tx b2 width  25 25 20 20 20 21 20 19
+indep: fp0 cs0 tx b3 centre 35 35 34 35 35 34 35 34
+indep: fp0 cs0 tx b3 width  24 24 19 19 20 20 20 19
+indep: fp0 cs0 verify OK (0/3 patterns bad)
+indep: fp0 cs1 buf 0x188000000
+indep: fp0 cs1 rx b0 centre 18 18 18 17 19 18 19 18
+indep: fp0 cs1 rx b0 width  20 20 20 21 20 21 20 21
+indep: fp0 cs1 rx b1 centre 18 18 18 18 18 17 18 18
+indep: fp0 cs1 rx b1 width  21 21 22 21 22 21 22 21
+indep: fp0 cs1 rx b2 centre 19 19 19 19 19 19 20 20
+indep: fp0 cs1 rx b2 width  21 21 21 20 21 22 22 22
+indep: fp0 cs1 rx b3 centre 18 18 18 18 18 17 18 18
+indep: fp0 cs1 rx b3 width  22 22 22 22 22 21 22 21
+indep: fp0 cs1 tx b0 centre 31 31 31 30 31 32 32 32
+indep: fp0 cs1 tx b0 width  25 25 20 21 21 20 20 20
+indep: fp0 cs1 tx b1 centre 34 34 34 34 35 34 34 34
+indep: fp0 cs1 tx b1 width  25 25 20 19 20 20 19 20
+indep: fp0 cs1 tx b2 centre 32 32 32 32 33 33 33 33
+indep: fp0 cs1 tx b2 width  25 25 19 21 20 20 20 20
+indep: fp0 cs1 tx b3 centre 35 35 35 35 35 34 35 35
+indep: fp0 cs1 tx b3 width  24 25 18 19 18 19 20 20
+indep: fp0 cs1 verify OK (0/3 patterns bad)
+indep: eye training done in 1415326 us, verify OK (0 rank-fails), MR14 check rc 0
+k1-ddr: DFC fp1 in 26 us: ctl_freq 0x50800400 pi_cfg 0x4 status 0x33 clksel 0x00033b04
+k1-ddrt: pass pp1 cs_num 2
+k1-ddrt: pp1 ok: rx vref idx 3 (min 26), tx mr14 33 (min 24)
+k1-ddr: pass 2 pp1 rc 0 stage none cs 0: rx idx 3, mr14 33, phy_status 0x0, 9263 us
+  sr_stat before 0x33 after-enter 0x77 after-exit 0x11
+  pi wl   ops 2 stale-first 0 max-polls 1 max-us 13 stage-us 48
+  pi gate ops 2 stale-first 0 max-polls 3 max-us 20 stage-us 75
+  pi rx   ops 34 stale-first 0 max-polls 2 max-us 17 stage-us 4418
+  pi tx   ops 34 stale-first 0 max-polls 4 max-us 25 stage-us 4722
+  rx min cs1 24 25 25 26 26 26 26 25 25 24 24 23 22 19 18 17
+  tx min cs1 22 22 22 22 23 23 23 23 23 23 24 24 24 24 24 24
+  rx min cs2 24 24 25 26 26 26 26 25 25 24 24 23 22 19 18 17
+  tx min cs2 22 23 23 23 23 23 23 23 23 23 23 23 24 24 24 24
+  state: vref0 0x3333a937 vref1 0x3333a927 txvref 0x9d214314 (mr14 field 33) phy_status 0x0 pi_status 0x80008067
+   cs0 wl     18  20  17  22   gate 0x00012423 0x00012221 0x00012425 0x00012021
+    rx dq0   b0:18 b1:18 b2:18 b3:17
+    tx dq0   b0:31 b1:33 b2:30 b3:35
+    tx dm    b0:32 b1:34 b2:31 b3:35
+   cs1 wl     17  20  18  21   gate 0x00012324 0x00012122 0x00012526 0x00012122
+    rx dq0   b0:18 b1:18 b2:18 b3:17
+    tx dq0   b0:30 b1:33 b2:32 b3:34
+    tx dm    b0:31 b1:34 b2:32 b3:34
+indep: eye training at fp1, 2 rank(s)
+indep: fp1 cs0 wl centre 18 20 17 21 width 25 24 24 21
+indep: fp1 cs1 wl centre 17 20 18 21 width 25 24 25 22
+indep: fp1 rx vref A best 3 (min window 27) widths 25 26 26 27 27 27 27 26 26 25 25 24 24 20 19 18
+indep: fp1 rx vref B best 3 (min window 26) widths 24 25 25 26 26 26 26 26 25 25 24 24 23 20 19 18
+indep: fp1 tx mr14 best 31 (min window 25) widths 23 23 23 23 23 24 24 24 24 24 25 24 25 25 25 25
+indep: fp1 cs0 buf 0x8000000
+indep: fp1 cs0 rx b0 centre 17 17 18 17 19 18 19 18
+indep: fp1 cs0 rx b0 width  25 25 26 25 26 25 26 26
+indep: fp1 cs0 rx b1 centre 18 18 18 18 18 18 18 18
+indep: fp1 cs0 rx b1 width  26 26 26 27 27 26 27 26
+indep: fp1 cs0 rx b2 centre 19 18 18 18 19 19 19 19
+indep: fp1 cs0 rx b2 width  26 25 25 25 26 26 26 26
+indep: fp1 cs0 rx b3 centre 17 17 17 18 18 17 18 18
+indep: fp1 cs0 rx b3 width  26 27 27 26 26 26 26 26
+indep: fp1 cs0 tx b0 centre 32 32 32 31 33 33 33 33
+indep: fp1 cs0 tx b0 width  31 31 25 25 26 26 25 26
+indep: fp1 cs0 tx b1 centre 33 33 34 34 34 34 34 34
+indep: fp1 cs0 tx b1 width  29 29 25 25 25 26 26 25
+indep: fp1 cs0 tx b2 centre 32 32 31 31 32 32 31 32
+indep: fp1 cs0 tx b2 width  32 32 25 25 26 26 25 24
+indep: fp1 cs0 tx b3 centre 33 33 35 35 35 34 35 35
+indep: fp1 cs0 tx b3 width  29 29 24 24 24 25 25 24
+indep: fp1 cs0 verify OK (0/3 patterns bad)
+indep: fp1 cs1 buf 0x188000000
+indep: fp1 cs1 rx b0 centre 18 18 18 17 18 18 19 18
+indep: fp1 cs1 rx b0 width  25 25 26 25 25 25 26 26
+indep: fp1 cs1 rx b1 centre 18 18 18 18 18 17 18 18
+indep: fp1 cs1 rx b1 width  26 26 26 27 27 27 26 26
+indep: fp1 cs1 rx b2 centre 18 18 18 18 19 18 19 19
+indep: fp1 cs1 rx b2 width  25 25 25 25 26 27 26 26
+indep: fp1 cs1 rx b3 centre 17 17 18 18 17 17 18 18
+indep: fp1 cs1 rx b3 width  27 27 26 26 27 26 26 26
+indep: fp1 cs1 tx b0 centre 32 32 31 31 32 32 32 32
+indep: fp1 cs1 tx b0 width  32 32 25 26 26 26 25 26
+indep: fp1 cs1 tx b1 centre 33 33 34 34 34 34 34 34
+indep: fp1 cs1 tx b1 width  29 29 26 25 25 26 26 26
+indep: fp1 cs1 tx b2 centre 33 33 32 33 33 33 33 33
+indep: fp1 cs1 tx b2 width  30 30 25 26 25 25 25 25
+indep: fp1 cs1 tx b3 centre 33 34 35 35 35 34 35 35
+indep: fp1 cs1 tx b3 width  29 28 24 25 24 25 25 24
+indep: fp1 cs1 verify OK (0/3 patterns bad)
+indep: eye training done in 1402039 us, verify OK (0 rank-fails), MR14 check rc 0
+k1-ddr: DFC fp2 in 26 us: ctl_freq 0xa0800400 pi_cfg 0x8 status 0x33 clksel 0x00033b40
+k1-ddrt: pass pp2 cs_num 2
+k1-ddrt: pp2 ok: rx vref idx 3 (min 8), tx mr14 24 (min 8)
+k1-ddr: pass 3 pp2 rc 0 stage none cs 0: rx idx 3, mr14 24, phy_status 0x0, 8990 us
+  sr_stat before 0x33 after-enter 0x77 after-exit 0x11
+  pi wl   ops 2 stale-first 0 max-polls 1 max-us 13 stage-us 48
+  pi gate ops 2 stale-first 0 max-polls 1 max-us 13 stage-us 64
+  pi rx   ops 34 stale-first 0 max-polls 1 max-us 13 stage-us 4355
+  pi tx   ops 34 stale-first 0 max-polls 2 max-us 17 stage-us 4523
+  rx min cs1  5  6  5  8  7  8  8  8  7  7  7  6  4  0  0  0
+  tx min cs1  7  7  7  8  8  8  8  8  8  8  8  8  8  9  9  8
+  rx min cs2  6  5  6  8  8  8  9  9  7  7  7  6  6  0  0  0
+  tx min cs2  7  8  8  8  8  8  8  8  8  8  8  8  8  8  8  8
+  state: vref0 0x3333a937 vref1 0x3333a927 txvref 0x9d184314 (mr14 field 24) phy_status 0x0 pi_status 0x80008067
+   cs0 wl     19  21  19  22   gate 0x00012524 0x00012324 0x00012526 0x00012122
+    rx dq0   b0:17 b1:18 b2:17 b3:17
+    tx dq0   b0:32 b1:34 b2:32 b3:35
+    tx dm    b0:32 b1:33 b2:31 b3:35
+   cs1 wl     19  21  19  22   gate 0x00012425 0x00012223 0x00012627 0x00012223
+    rx dq0   b0:17 b1:18 b2:17 b3:17
+    tx dq0   b0:32 b1:34 b2:32 b3:35
+    tx dm    b0:32 b1:33 b2:32 b3:35
+k1-ddr: DFC fp2 in 25 us: ctl_freq 0xa0800400 pi_cfg 0x8 status 0x33 clksel 0x00033b40
+  cs0 ch0 MR5:0x01 MR6:0x08 MR8:0x52 MR12:0x5d MR14:0x18
+  cs0 ch1 MR5:0x01 MR6:0x08 MR8:0x52 MR12:0x5d MR14:0x18
+  cs1 ch0 MR5:0x01 MR6:0x08 MR8:0x52 MR12:0x5d MR14:0x18
+  cs1 ch1 MR5:0x01 MR6:0x08 MR8:0x52 MR12:0x5d MR14:0x18
+indep: eye training at fp2, 2 rank(s)
+indep: fp2 cs0 wl centre 18 20 19 22 width 9 9 8 8
+indep: fp2 cs1 wl centre 18 20 18 22 width 9 9 9 8
+indep: fp2 rx vref A best 6 (min window 10) widths 6 7 7 8 8 9 10 9 8 8 8 0 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 6 7 7 8 8 9 8 8 7 7 3 0 0 0 0
+indep: fp2 tx mr14 best 29 (min window 10) widths 8 9 9 9 9 9 9 9 10 10 10 10 10 10 9 9
+indep: fp2 cs0 buf 0x8000000
+indep: fp2 cs0 rx b0 centre 18 18 18 18 19 18 19 18
+indep: fp2 cs0 rx b0 width  8 8 8 7 9 9 8 8
+indep: fp2 cs0 rx b1 centre 18 19 18 19 19 18 19 19
+indep: fp2 cs0 rx b1 width  9 9 9 9 9 9 8 8
+indep: fp2 cs0 rx b2 centre 19 19 19 18 19 19 19 19
+indep: fp2 cs0 rx b2 width  8 8 8 7 8 8 8 9
+indep: fp2 cs0 rx b3 centre 18 18 19 18 19 18 19 19
+indep: fp2 cs0 rx b3 width  9 9 8 9 8 8 10 8
+indep: fp2 cs0 tx b0 centre 32 32 31 31 32 32 33 32
+indep: fp2 cs0 tx b0 width  10 10 11 11 10 11 10 11
+indep: fp2 cs0 tx b1 centre 34 34 34 35 35 33 34 35
+indep: fp2 cs0 tx b1 width  11 11 11 10 10 11 11 10
+indep: fp2 cs0 tx b2 centre 33 33 33 32 33 33 33 33
+indep: fp2 cs0 tx b2 width  10 10 10 9 10 10 10 10
+indep: fp2 cs0 tx b3 centre 36 36 36 36 36 35 36 36
+indep: fp2 cs0 tx b3 width  10 10 10 10 10 10 10 10
+indep: fp2 cs0 verify OK (0/3 patterns bad)
+indep: fp2 cs1 buf 0x188000000
+indep: fp2 cs1 rx b0 centre 18 18 18 18 19 19 19 19
+indep: fp2 cs1 rx b0 width  7 7 7 8 7 8 8 8
+indep: fp2 cs1 rx b1 centre 19 19 18 19 19 18 18 19
+indep: fp2 cs1 rx b1 width  8 8 9 9 9 9 9 8
+indep: fp2 cs1 rx b2 centre 18 18 19 18 19 18 19 19
+indep: fp2 cs1 rx b2 width  8 7 8 8 8 9 8 8
+indep: fp2 cs1 rx b3 centre 18 18 19 19 19 18 19 19
+indep: fp2 cs1 rx b3 width  9 9 8 9 8 8 9 8
+indep: fp2 cs1 tx b0 centre 32 32 32 31 32 33 33 32
+indep: fp2 cs1 tx b0 width  10 10 10 11 11 10 10 11
+indep: fp2 cs1 tx b1 centre 34 35 34 35 35 34 34 34
+indep: fp2 cs1 tx b1 width  11 10 11 10 10 10 11 11
+indep: fp2 cs1 tx b2 centre 32 32 32 31 32 32 32 32
+indep: fp2 cs1 tx b2 width  10 10 10 11 11 10 10 11
+indep: fp2 cs1 tx b3 centre 36 36 36 36 36 36 36 36
+indep: fp2 cs1 tx b3 width  9 10 10 10 10 10 10 10
+indep: fp2 cs1 verify OK (0/3 patterns bad)
+indep: eye training done in 1444180 us, verify OK (0 rank-fails), MR14 check rc 0
+k1-ddr: rc 0 (none) in 3395002 us: 4 passes, MR5 0x01 MR8 0x52 x8, 8192 MB, fp2 ctl_freq 0xa0800400 status 0x33 clksel 0x00033b40, 0 item(s) out of range
+K1DDRT: ddr_init rc 0
+DDR is ready
+K1DDRT: open firmware 22840 bytes, cs_num 2
+K1DDRT: pll1 0x203c5555 0x50dd6538 pll2 0x20238000 clksel 0x00033b40
+K1DDRT: 8192 MiB mapped
+K1DDRT: dram 0x10000 kept-errors 0 fresh-errors 0
+K1DDRT: dram 0x40000000 kept-errors 0 fresh-errors 0
+K1DDRT: dram 0x7fff0000 kept-errors 0 fresh-errors 0
+K1DDRT: dram 0x100000000 kept-errors 0 fresh-errors 0
+K1DDRT: dram 0x1c0000000 kept-errors 0 fresh-errors 0
+K1DDRT: dram 0x27fff0000 kept-errors 0 fresh-errors 0
+k1-ddrt retrain: ddr 0xc0000000 cs_num 2 flags 0x0
+  CTL_FREQ 0xa0800400 (pp 2 sel 2) PI_CFG 0x00000008 SR_STAT 0x00000033 CS0 0x00100001 CS1 0x00100001
+  cs0 ch0 MR5:0x01 MR6:0x08 MR8:0x52 MR12:0x5d MR14:0x1d
+  cs0 ch1 MR5:0x01 MR6:0x08 MR8:0x52 MR12:0x5d MR14:0x1d
+  cs1 ch0 MR5:0x01 MR6:0x08 MR8:0x52 MR12:0x5d MR14:0x1d
+  cs1 ch1 MR5:0x01 MR6:0x08 MR8:0x52 MR12:0x5d MR14:0x1d
+  before: vref0 0x6666a937 vref1 0x6666a927 txvref 0x9d1d4314 (mr14 field 29) phy_status 0x0 pi_status 0x80008067
+   cs0 wl     18  20  19  22   gate 0x00012424 0x00012224 0x00012426 0x00012222
+    rx dq0   b0:18 b1:18 b2:19 b3:18
+    tx dq0   b0:32 b1:34 b2:33 b3:36
+    tx dm    b0:32 b1:33 b2:31 b3:35
+   cs1 wl     18  20  18  22   gate 0x00012425 0x00012223 0x00012627 0x00012223
+    rx dq0   b0:18 b1:19 b2:18 b3:18
+    tx dq0   b0:32 b1:34 b2:32 b3:36
+    tx dm    b0:32 b1:33 b2:32 b3:35
+k1-ddrt: pass pp2 cs_num 2
+k1-ddrt: pp2 ok: rx vref idx 7 (min 9), tx mr14 25 (min 8)
+  pass rc 0 stage none cs 0 in 14287 us (wl 48 gate 64 rx 4353 tx 4519)
+  rx min: 5 6 6 7 7 7 8 9 8 8 7 6 5 0 0 0  -> idx 7
+  tx min: 7 7 7 7 8 8 8 8 8 8 8 8 8 8 8 8  -> mr14 25 (0x19)
+  sr_stat before 0x33 after-enter 0x77 after-exit 0x33
+  pi wl   ops 2 stale-first 0 max-polls 1 max-us 13 stage-us 48
+  pi gate ops 2 stale-first 0 max-polls 1 max-us 12 stage-us 64
+  pi rx   ops 34 stale-first 0 max-polls 1 max-us 13 stage-us 4353
+  pi tx   ops 34 stale-first 0 max-polls 2 max-us 17 stage-us 4519
+  rx min cs1  5  6  6  7  7  8  8  9  8  8  7  6  5  0  0  0
+  tx min cs1  7  7  7  7  8  8  8  8  8  8  8  8  8  8  8  8
+  rx min cs2  5  6  6  7  7  7  9 10  8  8  8  6  6  0  0  0
+  tx min cs2  8  8  8  8  8  8  8  8  8  8  8  8  8  8  8  8
+  after: vref0 0x7777a937 vref1 0x7777a927 txvref 0x9d194314 (mr14 field 25) phy_status 0x0 pi_status 0x80008067
+   cs0 wl     19  21  19  22   gate 0x00012425 0x00012423 0x00012627 0x00012223
+    rx dq0   b0:19 b1:19 b2:19 b3:19
+    tx dq0   b0:32 b1:34 b2:32 b3:35
+    tx dm    b0:32 b1:33 b2:31 b3:35
+   cs1 wl     19  21  19  22   gate 0x00012425 0x00012423 0x00012627 0x00012223
+    rx dq0   b0:19 b1:19 b2:19 b3:19
+    tx dq0   b0:32 b1:34 b2:32 b3:35
+    tx dm    b0:32 b1:33 b2:32 b3:35
+  MR14 check rc 0
+  cs0 ch0 MR5:0x01 MR6:0x08 MR8:0x52 MR12:0x5d MR14:0x19
+  cs0 ch1 MR5:0x01 MR6:0x08 MR8:0x52 MR12:0x5d MR14:0x19
+  cs1 ch0 MR5:0x01 MR6:0x08 MR8:0x52 MR12:0x5d MR14:0x19
+  cs1 ch1 MR5:0x01 MR6:0x08 MR8:0x52 MR12:0x5d MR14:0x19
+k1-ddrt retrain: rc 0
+K1DDRT: round 0 rc 0
+K1DDRT: dram 0x10000 kept-errors 0 fresh-errors 0
+K1DDRT: dram 0x40000000 kept-errors 0 fresh-errors 0
+K1DDRT: dram 0x7fff0000 kept-errors 0 fresh-errors 0
+K1DDRT: dram 0x100000000 kept-errors 0 fresh-errors 0
+K1DDRT: dram 0x1c0000000 kept-errors 0 fresh-errors 0
+K1DDRT: dram 0x27fff0000 kept-errors 0 fresh-errors 0
+K1DDRT: timing sweep CTL_FREQ 0xa0800400
+K1DDRT: timing baseline errors 0 lat 276.64 ns
+K1DDRT: timing off=0x3b0 orig 0x1c180a18 0x3b0[7:0] live 0x18 max-7
+K1DDRT: timing try 0x3b0[7:0] -1 0x17 0x1c180a17
+K1DDRT: timing OK 0x3b0[7:0] -1 lat 276.69 ns delta 5
+K1DDRT: timing try 0x3b0[7:0] -2 0x16 0x1c180a16
+K1DDRT: timing OK 0x3b0[7:0] -2 lat 275.83 ns delta -81
+K1DDRT: timing try 0x3b0[7:0] -3 0x15 0x1c180a15
+K1DDRT: timing OK 0x3b0[7:0] -3 lat 275.90 ns delta -74
+K1DDRT: timing try 0x3b0[7:0] -4 0x14 0x1c180a14
+K1DDRT: timing OK 0x3b0[7:0] -4 lat 275.19 ns delta -145
+K1DDRT: timing try 0x3b0[7:0] -5 0x13 0x1c180a13
+K1DDRT: timing OK 0x3b0[7:0] -5 lat 275.11 ns delta -153
+K1DDRT: timing try 0x3b0[7:0] -6 0x12 0x1c180a12
+K1DDRT: timing OK 0x3b0[7:0] -6 lat 273.73 ns delta -291
+K1DDRT: timing try 0x3b0[7:0] -7 0x11 0x1c180a11
+K1DDRT: timing OK 0x3b0[7:0] -7 lat 273.74 ns delta -290
+K1DDRT: timing best 0x3b0[7:0] 0x12 lat 273.73 ns
+K1DDRT: timing off=0x3a0 orig 0x07140a0a 0x3a0[15:8] live 0x0a max-8
+K1DDRT: timing try 0x3a0[15:8] -1 0x09 0x0714090a
+K1DDRT: timing OK 0x3a0[15:8] -1 lat 276.72 ns delta 8
+K1DDRT: timing try 0x3a0[15:8] -2 0x08 0x0714080a
+K1DDRT: timing OK 0x3a0[15:8] -2 lat 275.50 ns delta -114
+K1DDRT: timing try 0x3a0[15:8] -3 0x07 0x0714070a
+K1DDRT: timing OK 0x3a0[15:8] -3 lat 275.43 ns delta -121
+K1DDRT: timing try 0x3a0[15:8] -4 0x06 0x0714060a
+K1DDRT: timing OK 0x3a0[15:8] -4 lat 274.41 ns delta -223
+K1DDRT: timing try 0x3a0[15:8] -5 0x05 0x0714050a
+K1DDRT: timing OK 0x3a0[15:8] -5 lat 274.44 ns delta -220
+K1DDRT: timing try 0x3a0[15:8] -6 0x04 0x0714040a
+K1DDRT: timing OK 0x3a0[15:8] -6 lat 273.10 ns delta -354
+K1DDRT: timing try 0x3a0[15:8] -7 0x03 0x0714030a
+K1DDRT: timing OK 0x3a0[15:8] -7 lat 273.10 ns delta -354
+K1DDRT: timing try 0x3a0[15:8] -8 0x02 0x0714020a
+K1DDRT: timing FAIL 0x3a0[15:8] -8 errors 8186
+K1DDRT: timing best 0x3a0[15:8] 0x04 lat 273.10 ns
+K1DDRT: timing off=0x3fc orig 0x000c005e 0x3fc[23:16] live 0x0c max-8
+K1DDRT: timing try 0x3fc[23:16] -1 0x0b 0x000b005e
+K1DDRT: timing OK 0x3fc[23:16] -1 lat 276.20 ns delta -44
+K1DDRT: timing try 0x3fc[23:16] -2 0x0a 0x000a005e
+K1DDRT: timing OK 0x3fc[23:16] -2 lat 277.63 ns delta 99
+K1DDRT: timing try 0x3fc[23:16] -3 0x09 0x0009005e
+K1DDRT: timing OK 0x3fc[23:16] -3 lat 275.79 ns delta -85
+K1DDRT: timing try 0x3fc[23:16] -4 0x08 0x0008005e
+K1DDRT: timing OK 0x3fc[23:16] -4 lat 276.69 ns delta 5
+K1DDRT: timing try 0x3fc[23:16] -5 0x07 0x0007005e
+K1DDRT: timing OK 0x3fc[23:16] -5 lat 277.14 ns delta 50
+K1DDRT: timing try 0x3fc[23:16] -6 0x06 0x0006005e
+K1DDRT: timing OK 0x3fc[23:16] -6 lat 275.08 ns delta -156
+K1DDRT: timing try 0x3fc[23:16] -7 0x05 0x0005005e
+K1DDRT: timing OK 0x3fc[23:16] -7 lat 275.48 ns delta -116
+K1DDRT: timing try 0x3fc[23:16] -8 0x04 0x0004005e
+K1DDRT: timing OK 0x3fc[23:16] -8 lat 272.71 ns delta -393
+K1DDRT: timing best 0x3fc[23:16] 0x04 lat 272.71 ns
+K1DDRT: timing off=0x3ac orig 0x36541838 0x3ac[15:8] live 0x18 max-7
+K1DDRT: timing try 0x3ac[15:8] -1 0x17 0x36541738
+K1DDRT: timing OK 0x3ac[15:8] -1 lat 276.68 ns delta 4
+K1DDRT: timing try 0x3ac[15:8] -2 0x16 0x36541638
+K1DDRT: timing OK 0x3ac[15:8] -2 lat 274.87 ns delta -177
+K1DDRT: timing try 0x3ac[15:8] -3 0x15 0x36541538
+K1DDRT: timing OK 0x3ac[15:8] -3 lat 274.74 ns delta -190
+K1DDRT: timing try 0x3ac[15:8] -4 0x14 0x36541438
+K1DDRT: timing OK 0x3ac[15:8] -4 lat 273.19 ns delta -345
+K1DDRT: timing try 0x3ac[15:8] -5 0x13 0x36541338
+K1DDRT: timing OK 0x3ac[15:8] -5 lat 273.32 ns delta -332
+K1DDRT: timing try 0x3ac[15:8] -6 0x12 0x36541238
+K1DDRT: timing OK 0x3ac[15:8] -6 lat 271.67 ns delta -497
+K1DDRT: timing try 0x3ac[15:8] -7 0x11 0x36541138
+K1DDRT: timing OK 0x3ac[15:8] -7 lat 271.69 ns delta -495
+K1DDRT: timing best 0x3ac[15:8] 0x12 lat 271.67 ns
+K1DDRT: timing combo 8g 0x3b0=0x12 0x3a0=0x04 0x3fc=0x04 0x3ac=0x12
+K1DDRT: timing try combo 0x3b0[7:0] ->0x12 0x1c180a12
+K1DDRT: timing try combo 0x3a0[15:8] ->0x04 0x0714040a
+K1DDRT: timing try combo 0x3fc[23:16] ->0x04 0x0004005e
+K1DDRT: timing try combo 0x3ac[15:8] ->0x12 0x36541238
+K1DDRT: timing combo applied
+K1DDRT: timing OK combo 8g lat 264.63 ns delta -1201
+K1DDRT: timing restored errors 0 lat 276.68 ns
+K1DDRT-DONE
+K1VEH: sys 0x0000055a
+K1VEH: reset? p = PMIC, w = SoC WDT, h = halt
+K1VEH: no reset
+jedec_spi_nor flash@0: unrecognized JEDEC id bytes: 00, 00, 00
+Fail to detect spi nor flash.
+SPL: Unsupported Boot Device!
+Trying to boot from MMC1

@@ -41,9 +41,10 @@ struct k1_ddr_boot_cfg {
 	uint32_t cs_num;	/* 1 or 2 */
 	uint32_t data_rate;	/* MT/s as passed by the SPL */
 	enum k1_ddr_type type;
-	/* optional observer, called after every training pass */
-	void (*on_pass)(void *ctx, const struct k1_ddrt_result *res,
-			uint32_t pp);
+	/* optional observer, called after every training pass; a non-zero
+	 * return fails that pass (and the boot) once PI itself succeeded */
+	int (*on_pass)(void *ctx, const struct k1_ddrt_result *res,
+		       uint32_t pp);
 	void *pass_ctx;
 };
 
@@ -79,6 +80,29 @@ struct k1_ddr_boot_report {
 [[nodiscard]] int k1_ddr_boot(const struct k1_ddr_boot_cfg *cfg,
 			      const struct k1_ddrt_env *env,
 			      struct k1_ddr_boot_report *rep);
+
+/* next safer data_rate, or 0 when this request has no fallback */
+uint32_t k1_ddr_fallback_rate(uint32_t data_rate);
+
+/* EINVAL / ENOSYS / PLL and SW-FC timeouts are not retried */
+bool k1_ddr_can_fallback(int rc, enum k1_ddr_step step);
+
+/*
+ * k1_ddr_boot() at cfg->data_rate, then the rate ladder on a retryable
+ * failure (2666→2400→1066, 1333→1200→1066, 2400/1200→1066). prepare()
+ * runs before each attempt; after() runs only when that attempt's boot
+ * returned 0 (final independent eye lives here). On a retryable after()
+ * failure the ladder continues. cfg->data_rate becomes the rate of the
+ * last attempt. MC is reset between attempts.
+ */
+[[nodiscard]] int k1_ddr_boot_fallback(
+	struct k1_ddr_boot_cfg *cfg, const struct k1_ddrt_env *env,
+	struct k1_ddr_boot_report *rep,
+	void (*prepare)(void *ctx, uint32_t data_rate),
+	int (*after)(void *ctx, const struct k1_ddr_boot_cfg *cfg,
+		     const struct k1_ddrt_env *env,
+		     struct k1_ddr_boot_report *rep),
+	void *ctx);
 
 /* data_rate -> fp left running at the end (doc 30) */
 uint32_t k1_ddr_final_fp(enum k1_ddr_type type, uint32_t data_rate);

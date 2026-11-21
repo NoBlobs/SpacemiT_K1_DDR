@@ -1,0 +1,44 @@
+soak pid 1788 progress loops 1 errors 0
+soak pid 1789 progress loops 1 errors 0
+soak pid 1787 progress loops 1 errors 0
+soak pid 1790 progress loops 1 errors 0
+soak pid 1787 progress loops 20 errors 0
+soak pid 1790 progress loops 20 errors 0
+soak pid 1789 progress loops 20 errors 0
+soak pid 1788 progress loops 20 errors 0
+soak pid 1787 progress loops 40 errors 0
+soak pid 1790 progress loops 40 errors 0
+soak pid 1788 progress loops 40 errors 0
+soak pid 1789 progress loops 40 errors 0
+soak pid 1787 progress loops 60 errors 0
+soak pid 1790 progress loops 60 errors 0
+soak pid 1788 progress loops 60 errors 0
+soak pid 1789 progress loops 60 errors 0
+soak pid 1787 progress loops 80 errors 0
+soak pid 1790 progress loops 80 errors 0
+soak pid 1788 progress loops 80 errors 0
+soak pid 1789 progress loops 80 errors 0
+soak pid 1787 progress loops 100 errors 0
+soak pid 1790 progress loops 100 errors 0
+soak pid 1788 progress loops 100 errors 0
+soak pid 1789 progress loops 100 errors 0
+soak pid 1788 progress loops 120 errors 0
+soak pid 1787 progress loops 120 errors 0
+soak pid 1790 progress loops 120 errors 0
+soak pid 1789 progress loops 120 errors 0
+soak pid 1788 progress loops 140 errors 0
+soak pid 1788 progress loops 160 errors 0
+soak pid 1787 progress loops 140 errors 0
+soak pid 1790 progress loops 140 errors 0
+soak pid 1789 progress loops 140 errors 0
+soak pid 1788 progress loops 180 errors 0
+soak pid 1788 progress loops 200 errors 0
+soak pid 1787 progress loops 160 errors 0
+soak pid 1790 progress loops 160 errors 0
+soak pid 1789 progress loops 160 errors 0
+soak pid 1788 progress loops 220 errors 0
+soak pid 1788 progress loops 240 errors 0
+soak pid 1789 loops 173 errors 0
+soak pid 1788 loops 242 errors 0
+soak pid 1787 loops 174 errors 0
+soak pid 1790 loops 174 errors 0

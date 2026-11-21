@@ -1,0 +1,27 @@
+Linux k1 6.6.63 #2.2.9.2 SMP PREEMPT Tue Jan 27 21:48:13 UTC 2026 riscv64 riscv64 riscv64 GNU/Linux
+               total        used        free      shared  buff/cache   available
+Mem:           15900         494       15317           2         295       15406
+Swap:              0           0           0
+regulator-dummy: uV
+dc_12v: 12000000 uV
+ldo2: 500000 uV disabled
+ldo3: 500000 uV disabled
+ldo4: 500000 uV disabled
+ldo5: 1200000 uV disabled
+ldo6: 500000 uV disabled
+ldo7: 500000 uV disabled
+ldo8: 1800000 uV enabled
+ldo9: 500000 uV disabled
+ldo10: 1800000 uV enabled
+ldo11: 500000 uV disabled
+vcc4v0_baseboard: 4000000 uV
+switch1: uV disabled
+dcdc1: 1050000 uV enabled
+dcdc2: 900000 uV enabled
+dcdc3: 1800000 uV enabled
+dcdc4: 3300000 uV enabled
+dcdc5: 2100000 uV enabled
+dcdc6: 1100000 uV enabled
+ldo1: 3300000 uV enabled
+614400 819000 1000000 1228800 1600000 
+1600000

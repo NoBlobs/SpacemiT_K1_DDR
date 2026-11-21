@@ -12,7 +12,7 @@ diff --git a/board/spacemit/k1/Makefile b/board/spacemit/k1/Makefile
 index a57af2e..2527e19 100644
 --- a/board/spacemit/k1/Makefile
 +++ b/board/spacemit/k1/Makefile
-@@ -26,3 +26,54 @@ $(FW_TARGET): FORCE
+@@ -26,3 +26,58 @@ $(FW_TARGET): FORCE
  	fi
  
  clean-files += $(FW_TARGET)
@@ -36,6 +36,10 @@ index a57af2e..2527e19 100644
 +# DRAM load latency before K1DDRT-DONE
 +ifneq ($(K1_VEHICLE_LAT),)
 +CFLAGS_ddr_gpl_test.o += -DK1_VEHICLE_LAT
++endif
++# live fp2 timing-byte sweep (implies the latency helpers)
++ifneq ($(K1_VEHICLE_TIMING),)
++CFLAGS_ddr_gpl_test.o += -DK1_VEHICLE_TIMING -DK1_VEHICLE_LAT
 +endif
 +GPL_TARGET = $(objtree)/ddr_gpl.bin
 +
@@ -88,7 +92,7 @@ new file mode 100644
 index 0000000..c97e51b
 --- /dev/null
 +++ b/board/spacemit/k1/ddr_gpl_test.c
-@@ -0,0 +1,246 @@
+@@ -0,0 +1,373 @@
 +// SPDX-License-Identifier: GPL-2.0-or-later
 +// Copyright (C) 2026 Thalles Campagnani
 +/*
@@ -292,7 +296,132 @@ index 0000000..c97e51b
 +	lat_run("seq", (32 << 20) / LAT_NODE, false);
 +	lat_run("rand", (32 << 20) / LAT_NODE, true);
 +}
-+#endif
++
++#ifdef K1_VEHICLE_TIMING
++/* Four 16 GiB latency knobs. max drop 8 (16 GiB accepted 16 at 2400).
++ * 8 GiB 2666: 16 faults (035/037); print before write. */
++#define SWEEP_LOADS		(1U << 17)
++#define SWEEP_PROBE		0x40000000ULL
++
++struct timing_knob {
++	u16 off;
++	u8 byte;
++	u8 max_drop;
++	const char *name;
++};
++
++static const struct timing_knob knobs[] = {
++	{ 0x3b0, 0, 8, "0x3b0[7:0]" },
++	{ 0x3a0, 1, 8, "0x3a0[15:8]" },
++	{ 0x3fc, 2, 8, "0x3fc[23:16]" },
++	{ 0x3ac, 1, 8, "0x3ac[15:8]" },
++};
++
++static u32 sweep_lat_ns(void)
++{
++	u64 p, t0, dt;
++
++	lat_build((1 << 20) / LAT_NODE, true);
++	p = lat_chase(LAT_BASE, SWEEP_LOADS);
++	t0 = readq((void __iomem *)CLINT_MTIME);
++	p = lat_chase(p, SWEEP_LOADS);
++	(void)p;
++	dt = readq((void __iomem *)CLINT_MTIME) - t0;
++	return (u32)(dt * 100000 / MTIME_PER_US / SWEEP_LOADS);
++}
++
++static u32 sweep_fresh_errors(void)
++{
++	fill(SWEEP_PROBE, 0xc11a0001);
++	return verify(SWEEP_PROBE, 0xc11a0001);
++}
++
++static void k1_timing_sweep(void)
++{
++	unsigned i, d;
++	u32 orig[4], best_val[4], best_ns[4], base_ns, ns, err;
++
++	printf("K1DDRT: timing sweep CTL_FREQ 0x%08x\n",
++	       readl((void __iomem *)(DDR_CTRL_BASE + 0x304)));
++	err = sweep_fresh_errors();
++	base_ns = sweep_lat_ns();
++	printf("K1DDRT: timing baseline errors %u lat %u.%02u ns\n",
++	       err, base_ns / 100, base_ns % 100);
++	if (err)
++		return;
++
++	for (i = 0; i < 4; i++) {
++		void __iomem *reg =
++			(void __iomem *)(DDR_CTRL_BASE + knobs[i].off);
++		u32 o, field, b = knobs[i].byte;
++
++		orig[i] = o = readl(reg);
++		field = (o >> (b * 8)) & 0xff;
++		best_val[i] = field;
++		best_ns[i] = base_ns;
++		printf("K1DDRT: timing off=0x%x orig 0x%08x %s live 0x%02x max-%u\n",
++		       knobs[i].off, o, knobs[i].name, field, knobs[i].max_drop);
++		for (d = 1; d <= knobs[i].max_drop && d <= field; d++) {
++			u32 nval = (o & ~(0xffu << (b * 8))) |
++				   ((field - d) << (b * 8));
++
++			printf("K1DDRT: timing try %s -%u 0x%02x 0x%08x\n",
++			       knobs[i].name, d, field - d, nval);
++			writel(nval, reg);
++			err = sweep_fresh_errors();
++			if (err) {
++				printf("K1DDRT: timing FAIL %s -%u errors %u\n",
++				       knobs[i].name, d, err);
++				writel(o, reg);
++				break;
++			}
++			ns = sweep_lat_ns();
++			printf("K1DDRT: timing OK %s -%u lat %u.%02u ns delta %d\n",
++			       knobs[i].name, d, ns / 100, ns % 100,
++			       (int)ns - (int)base_ns);
++			if (ns < best_ns[i]) {
++				best_ns[i] = ns;
++				best_val[i] = field - d;
++			}
++			writel(o, reg);
++		}
++		printf("K1DDRT: timing best %s 0x%02x lat %u.%02u ns\n",
++		       knobs[i].name, best_val[i],
++		       best_ns[i] / 100, best_ns[i] % 100);
++	}
++
++	printf("K1DDRT: timing combo 8g 0x3b0=0x%02x 0x3a0=0x%02x 0x3fc=0x%02x 0x3ac=0x%02x\n",
++	       best_val[0], best_val[1], best_val[2], best_val[3]);
++	for (i = 0; i < 4; i++) {
++		void __iomem *reg =
++			(void __iomem *)(DDR_CTRL_BASE + knobs[i].off);
++		u32 b = knobs[i].byte, o = orig[i];
++		u32 nval = (o & ~(0xffu << (b * 8))) |
++			   ((u32)best_val[i] << (b * 8));
++
++		printf("K1DDRT: timing try combo %s ->0x%02x 0x%08x\n",
++		       knobs[i].name, best_val[i], nval);
++		writel(nval, reg);
++	}
++	printf("K1DDRT: timing combo applied\n");
++	err = sweep_fresh_errors();
++	if (err) {
++		printf("K1DDRT: timing FAIL combo 8g errors %u\n", err);
++	} else {
++		ns = sweep_lat_ns();
++		printf("K1DDRT: timing OK combo 8g lat %u.%02u ns delta %d\n",
++		       ns / 100, ns % 100, (int)ns - (int)base_ns);
++	}
++	for (i = 0; i < 4; i++)
++		writel(orig[i],
++		       (void __iomem *)(DDR_CTRL_BASE + knobs[i].off));
++	err = sweep_fresh_errors();
++	ns = sweep_lat_ns();
++	printf("K1DDRT: timing restored errors %u lat %u.%02u ns\n",
++	       err, ns / 100, ns % 100);
++}
++#endif /* K1_VEHICLE_TIMING */
++#endif /* K1_VEHICLE_LAT */
 +
 +void k1_ddr_gpl_retrain_test(u32 cs_num)
 +{
@@ -327,7 +456,9 @@ index 0000000..c97e51b
 +		check_dram(probe, n, seed, seed + 1);
 +		seed++;
 +	}
-+#ifdef K1_VEHICLE_LAT
++#ifdef K1_VEHICLE_TIMING
++	k1_timing_sweep();
++#elif defined(K1_VEHICLE_LAT)
 +	lat_test();
 +#endif
 +	printf("K1DDRT-DONE\n");

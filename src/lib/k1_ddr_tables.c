@@ -34,7 +34,15 @@ const struct k1_reg_val k1_mc_globals[K1_N_MC_GLOBALS] = {
 	{ 0x2cc, 0x0000'0000 },
 };
 
-/* doc 26, timing banks (LPDDR4X) */
+/*
+ * Programmed LPDDR4X timing banks (fp3, fp2, fp1, fp0). These are the
+ * boot words, not measured optima. Isolated fp2 accepted ranges and
+ * latency optima: docs/firmware/timing-sweep.rst (logsRefs/031).
+ * Must-keep on 16 GiB live fp2: +0x300[15:8]=12, +0x3fc[7:0]=0x5e,
+ * +0x13e4 overlay bytes, +0x3b4[31:24] >= 5. 8 GiB: +0x3ac[15:8]
+ * 24→16 load-faults (logsRefs/033). Candidate intersection (not shipped):
+ * +0x3b0[7:0]=16, +0x3a0[15:8]=3, +0x3fc[23:16]=4, +0x3ac[15:8]=17.
+ */
 const struct k1_bank_row k1_mc_timing[K1_N_MC_TIMING] = {
 	ROW(0x300,  0x0000'0c18, 0x0000'0c18, 0x0000'080e, 0x0000'080e),
 	IO_ROW(0x30c),
@@ -46,18 +54,32 @@ const struct k1_bank_row k1_mc_timing[K1_N_MC_TIMING] = {
 	ROW(0x394,  0x8096'012b, 0x80a8'0151, 0x8070'00e0, 0x8054'00a8),
 	ROW(0x398,  0x0133'0133, 0x017f'017f, 0x00e6'00e6, 0x00e6'00e6),
 	ROW(0x39c,  0x0010'1010, 0x0014'1414, 0x000c'0c0c, 0x000c'0c0c),
+#ifdef K1_EXP_FP2_COMBO038
+	/* logsRefs/038 live combo; experiment image only */
+	ROW(0x3a0,  0x0610'0808, 0x0714'030a, 0x050c'0606, 0x050c'0606),
+#else
 	ROW(0x3a0,  0x0610'0808, 0x0714'0a0a, 0x050c'0606, 0x050c'0606),
+#endif
 	ROW(0x3a4,  0x0000'0003, 0x0000'0003, 0x0000'0003, 0x0000'0003),
 	ROW(0x3a8,  0x0000'020f, 0x0000'0213, 0x0000'020c, 0x0000'020c),
+#ifdef K1_EXP_FP2_COMBO038
+	ROW(0x3ac,  0x2044'142d, 0x3654'1038, 0x1833'0f22, 0x1833'0f22),
+	ROW(0x3b0,  0x1714'0814, 0x1c18'0a10, 0x110f'080f, 0x110f'080f),
+#else
 	ROW(0x3ac,  0x2044'142d, 0x3654'1838, 0x1833'0f22, 0x1833'0f22),
 	ROW(0x3b0,  0x1714'0814, 0x1c18'0a18, 0x110f'080f, 0x110f'080f),
+#endif
 	ROW(0x3b4,  0x0800'0b00, 0x0800'0e00, 0x0800'0800, 0x0800'0800),
 	ROW(0x3b8,  0x0000'0800, 0x0000'0e00, 0x0000'0600, 0x0000'0600),
 	ROW(0x3bc,  0x0202'0404, 0x0202'0404, 0x0202'0404, 0x0202'0404),
 	ROW(0x3c0,  0x0000'0004, 0x1000'0004, 0x0000'0003, 0x0000'0002),
 	ROW(0x3c4,  0x0000'0004, 0x0000'0004, 0x0000'0003, 0x0000'0003),
 	ROW(0x3d8,  0x0000'8190, 0x0000'd94e, 0x0000'8190, 0x0000'8190),
+#ifdef K1_EXP_FP2_COMBO038
+	ROW(0x3fc,  0x000d'0065, 0x0004'005e, 0x000c'005e, 0x000c'005e),
+#else
 	ROW(0x3fc,  0x000d'0065, 0x000c'005e, 0x000c'005e, 0x000c'005e),
+#endif
 	ROW(0x13e4, 0x1300'0802, 0x1300'0802, 0x0a00'0402, 0x0a00'0402),
 	ROW(0x13ec, 0x0000'0480, 0x0000'0450, 0x0000'0480, 0x0000'0480),
 };

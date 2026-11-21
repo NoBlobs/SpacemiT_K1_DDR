@@ -4,10 +4,11 @@
 Hardware
 ========
 
-Hardware of the SpacemiT K1 LPDDR4/4X DDR subsystem as the firmware needs it.
-These pages summarize and cross-reference the clean-room specification in
-:dc:`docsClean/ <README>` (CC-BY-SA-4.0, hence the license of this part); the
-exhaustive register-level facts live there and are cited per topic.
+Hardware of the SpacemiT K1 LPDDR4/4X DDR subsystem as programmed by ``src/``
+and verified on silicon in ``logsRefs/``. Register offsets and programmed
+tables live in ``src/lib/k1_ddrt_regs.h`` and ``src/lib/k1_ddr_tables.c``;
+each page below links hardware behaviours to the experiment logs that observed
+them and marks unisolated assumptions ``[open]``.
 
 .. toctree::
    :maxdepth: 1

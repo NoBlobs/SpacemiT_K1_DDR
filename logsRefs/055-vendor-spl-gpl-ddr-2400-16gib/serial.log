@@ -1,0 +1,142 @@
+fastboot_handle_command: 0002eb20
+Starting download of 191264 bytes
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+usb_rx_bytes : len= 191264 pBuf= 0xc0800000
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+usb_rx_bytes : len= 4096 pBuf= 0xc0838720
+fastboot_handle_command: continue
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+j...
+
+U-Boot SPL 2022.10spacemit (Nov 21 2026 - 12:48:26 -0300)
+[  47.007] DDR type LPDDR4X
+[  47.007] GPL-DDR-AB: copying 20760 bytes to 0xc0831000 (cs=2 rate=2400)
+k1-ddr: open firmware, ddr 0xc0000000 cs_num 2, 2400 MT/s
+k1-ddr: LPDDR4X, cs_num 2, 2400 MT/s, final fp2
+k1-ddr: pmu before: cc_ap 0x00019249 hw_slp 0xa0610c00 clksel 0x00073340 pll1 0x2a200000 0x50dd6432 mck 0x40001000
+k1-ddr: PLL locked, fp0 up: clksel 0x00033b50 hw_slp 0x40600400 mck 0x40001003
+k1-ddr: pll1 0x2a203b00 0x50dd6432
+k1-ddr: device init: status 0x13 ctl_freq 0x00800400 pi_cfg 0x0 phy_init 0x100 pi_status 0x80008000 common 0x36e4d800
+k1-ddrt: pass pp0 cs_num 2
+k1-ddrt: pp0 ok: rx vref idx 5 (min 25), tx mr14 21 (min 23)
+k1-ddr: pass 0 pp0 rc 0 stage none cs 0: rx idx 5, mr14 21, phy_status 0x0, 1288 us
+  sr_stat before 0x33 after-enter 0x77 after-exit 0x11
+  pi wl   ops 2 stale-first 0 max-polls 6 max-us 2 stage-us 5
+  pi gate ops 2 stale-first 0 max-polls 134 max-us 29 stage-us 59
+  pi rx   ops 34 stale-first 0 max-polls 36 max-us 9 stage-us 485
+  pi tx   ops 34 stale-first 0 max-polls 73 max-us 16 stage-us 739
+  rx min cs1 22 23 23 24 24 25 24 24 23 23 22 21 21 16 14 11
+  tx min cs1 23 22 23 23 23 23 23 23 23 23 23 23 23 23 23 23
+  rx min cs2 22 23 23 24 24 25 24 24 23 23 22 21 21 16 14 13
+  tx min cs2 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23
+  state: vref0 0x5555a937 vref1 0x5555a927 txvref 0x9d154314 (mr14 field 21) phy_status 0x0 pi_status 0x80008067
+   cs0 wl     20  22  19  22   gate 0x0001706f 0x00016e6d 0x00017273 0x0001706f
+    rx dq0   b0:18 b1:18 b2:19 b3:17
+    tx dq0   b0:34 b1:35 b2:33 b3:35
+    tx dm    b0:34 b1:36 b2:33 b3:35
+   cs1 wl     19  22  19  22   gate 0x00017271 0x00016e6d 0x00017273 0x0001706f
+    rx dq0   b0:18 b1:18 b2:19 b3:18
+    tx dq0   b0:33 b1:35 b2:33 b3:35
+    tx dm    b0:33 b1:36 b2:33 b3:36
+k1-ddr: MR5 0xff MR8 0x58
+k1-ddr: device init x8: status 0x13 ctl_freq 0x00800400 pi_cfg 0x0 phy_init 0x100 pi_status 0x80008000 common 0x36e4d800
+k1-ddr: 16384 MB (x8, ROW_18), cs0 0x00110001 cs1 0x00110001 0x2 geom 0x05030832
+k1-ddr: DFC window ctl0 0x00040300, ddr ctl0 0x00040300 (alias)
+k1-ddr: DFC table loaded: snapshot 0x200..0x28a, MR21
+k1-ddrt: pass pp0 cs_num 2
+k1-ddrt: pp0 ok: rx vref idx 4 (min 24), tx mr14 21 (min 23)
+k1-ddr: pass 1 pp0 rc 0 stage none cs 0: rx idx 4, mr14 21, phy_status 0x0, 1253 us
+  sr_stat before 0x33 after-enter 0x77 after-exit 0x11
+  pi wl   ops 2 stale-first 0 max-polls 6 max-us 2 stage-us 4
+  pi gate ops 2 stale-first 0 max-polls 42 max-us 10 stage-us 20
+  pi rx   ops 34 stale-first 0 max-polls 36 max-us 8 stage-us 483
+  pi tx   ops 34 stale-first 0 max-polls 74 max-us 16 stage-us 746
+  rx min cs1 22 23 23 24 24 25 25 24 24 23 22 22 21 17 14 12
+  tx min cs1 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23
+  rx min cs2 22 22 23 23 24 24 24 24 24 23 22 22 21 17 16 14
+  tx min cs2 23 22 23 23 23 23 23 23 23 23 23 23 23 23 23 23
+  state: vref0 0x4444a937 vref1 0x4444a927 txvref 0x9d154314 (mr14 field 21) phy_status 0x0 pi_status 0x80008067
+   cs0 wl     20  22  19  22   gate 0x00011f20 0x00011d1e 0x00012120 0x00011d1e
+    rx dq0   b0:17 b1:17 b2:18 b3:17
+    tx dq0   b0:34 b1:35 b2:33 b3:35
+    tx dm    b0:34 b1:36 b2:33 b3:35
+   cs1 wl     19  22  19  22   gate 0x00012122 0x00011d1e 0x00012122 0x00011d1e
+    rx dq0   b0:18 b1:17 b2:18 b3:17
+    tx dq0   b0:33 b1:35 b2:33 b3:35
+    tx dm    b0:33 b1:36 b2:33 b3:36
+  second pp0: cs0 b0 gate 0x00011f20 not ~32..40
+  second pp0: cs0 b1 gate 0x00011d1e not ~32..40
+  second pp0: cs0 b3 gate 0x00011d1e not ~32..40
+  second pp0: cs1 b1 gate 0x00011d1e not ~32..40
+  second pp0: cs1 b3 gate 0x00011d1e not ~32..40
+k1-ddr: DFC fp1 in 11 us: ctl_freq 0x50800400 pi_cfg 0x4 status 0x11 clksel 0x00033b04
+k1-ddrt: pass pp1 cs_num 2
+k1-ddrt: pp1 ok: rx vref idx 3 (min 27), tx mr14 25 (min 27)
+k1-ddr: pass 2 pp1 rc 0 stage none cs 0: rx idx 3, mr14 25, phy_status 0x0, 1356 us
+  sr_stat before 0x33 after-enter 0x77 after-exit 0x11
+  pi wl   ops 2 stale-first 0 max-polls 7 max-us 2 stage-us 4
+  pi gate ops 2 stale-first 0 max-polls 40 max-us 9 stage-us 19
+  pi rx   ops 34 stale-first 0 max-polls 40 max-us 10 stage-us 519
+  pi tx   ops 34 stale-first 0 max-polls 82 max-us 19 stage-us 814
+  rx min cs1 26 26 26 27 27 27 27 26 26 25 25 24 23 19 18 16
+  tx min cs1 26 26 26 27 27 26 27 27 27 27 27 27 27 27 27 27
+  rx min cs2 25 26 26 27 27 27 27 26 26 25 24 24 23 19 18 17
+  tx min cs2 26 26 27 26 27 27 27 27 27 27 27 27 27 27 27 26
+  state: vref0 0x3333a937 vref1 0x3333a927 txvref 0x9d194314 (mr14 field 25) phy_status 0x0 pi_status 0x80008067
+   cs0 wl     20  23  19  22   gate 0x00011f20 0x00011d1e 0x00012122 0x00011d1e
+    rx dq0   b0:17 b1:17 b2:18 b3:16
+    tx dq0   b0:34 b1:36 b2:33 b3:35
+    tx dm    b0:35 b1:37 b2:33 b3:35
+   cs1 wl     20  23  19  22   gate 0x00012122 0x00011d1e 0x00012122 0x00011d1e
+    rx dq0   b0:17 b1:16 b2:18 b3:16
+    tx dq0   b0:34 b1:36 b2:33 b3:35
+    tx dm    b0:35 b1:37 b2:33 b3:36
+k1-ddr: DFC fp2 in 11 us: ctl_freq 0xa0800400 pi_cfg 0x8 status 0x11 clksel 0x00033b40
+k1-ddrt: pass pp2 cs_num 2
+k1-ddrt: pp2 ok: rx vref idx 5 (min 11), tx mr14 30 (min 10)
+k1-ddr: pass 3 pp2 rc 0 stage none cs 0: rx idx 5, mr14 30, phy_status 0x0, 832 us
+  sr_stat before 0x33 after-enter 0x77 after-exit 0x11
+  pi wl   ops 2 stale-first 0 max-polls 4 max-us 2 stage-us 3
+  pi gate ops 2 stale-first 0 max-polls 19 max-us 4 stage-us 10
+  pi rx   ops 34 stale-first 0 max-polls 19 max-us 5 stage-us 344
+  pi tx   ops 34 stale-first 0 max-polls 38 max-us 9 stage-us 475
+  rx min cs1  8  9  9 10 10 11 11 10 10  9  9  7  6  0  0  0
+  tx min cs1  8  8  9  9  9  9  9  9  9 10 10 10 10 10 10 10
+  rx min cs2  9  9 10 10 11 11 11 10 10  9  8  8  6  0  0  0
+  tx min cs2  8  9  9  9  9  9  9  9  9 10 10 10 10  9 10 10
+  state: vref0 0x5555a937 vref1 0x5555a927 txvref 0x9d1e4314 (mr14 field 30) phy_status 0x0 pi_status 0x80008067
+   cs0 wl     21  24  20  23   gate 0x00012221 0x0001201f 0x00012223 0x0001201f
+    rx dq0   b0:17 b1:17 b2:18 b3:17
+    tx dq0   b0:35 b1:37 b2:34 b3:36
+    tx dm    b0:35 b1:37 b2:34 b3:36
+   cs1 wl     21  24  20  23   gate 0x00012324 0x00012120 0x00012322 0x00011f20
+    rx dq0   b0:18 b1:17 b2:18 b3:18
+    tx dq0   b0:35 b1:37 b2:34 b3:36
+    tx dm    b0:35 b1:37 b2:34 b3:37
+  out of range: cs0 b1 WL 24 (17..23)
+  out of range: cs0 b1 gate 0x0001201f (0x0001ggtg, 33..40)
+  out of range: cs0 b1 Tx DQ0 37 (30..36)
+  out of range: cs0 b3 gate 0x0001201f (0x0001ggtg, 33..40)
+  out of range: cs1 b1 WL 24 (17..23)
+  out of range: cs1 b1 gate 0x00012120 (0x0001ggtg, 33..40)
+  out of range: cs1 b1 Tx DQ0 37 (30..36)
+  out of range: cs1 b3 gate 0x00011f20 (0x0001ggtg, 33..40)
+k1-ddr: DFC fp2 in 8 us: ctl_freq 0xa0800400 pi_cfg 0x8 status 0x11 clksel 0x00033b40
+  cs0 ch0 MR5:0xff MR6:0x07 MR8:0x58 MR12:0x5d MR14:0x1e
+  cs0 ch1 MR5:0xff MR6:0x07 MR8:0x58 MR12:0x5d MR14:0x1e
+  cs1 ch0 MR5:0xff MR6:0x07 MR8:0x58 MR12:0x5d MR14:0x1e
+  cs1 ch1 MR5:0xff MR6:0x07 MR8:0x58 MR12:0x5d MR14:0x1e
+k1-ddr: rc 0 (none) in 593102 us: 4 passes, MR5 0xff MR8 0x58 x8, 16384 MB, fp2 ctl_freq 0xa0800400 status 0x13 clksel 0x00033b40, 13 item(s) out of range
+[  47.645] GPL-DDR-AB: ddr_init rc=0
+[  47.649] lpddr silicon init consume 642ms
+[  47.653] Change DDR data rate to 2400MT/s
+[  47.817] Boot from fit configuration k1-x_deb1
+[  47.818] ## Checking hash(es) for config conf_1 ... OK
+[  47.824] ## Checking hash(es) for Image uboot ... crc32+ OK
+[  47.835] ## Checking hash(es) for Image fdt_1 ... crc32+ OK
+[  47.856] ## Checking hash(es) for config config_1 ... OK
+[  47.859] ## Checking hash(es) for Image opensbi ... crc32+ OK
+[  47.864] SPL->OpenSBI: entry=0x0 next=0x200000 fdt=0000000000341c48
+[  47.870] 
+
+### ERROR ### Please RESET the board ###

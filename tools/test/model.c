@@ -544,8 +544,9 @@ static bool pll_programmed(void)
 
 	const bool pll1_ok = (p1 == K1_PLL1_2666 &&
 			      *pmu(K1_PMU_PLL1_CTL2) == K1_PLL1_ANALOG) ||
-			     ((p1 & ~K1_PLL1_2400_KEEP) ==
-			      (K1_PLL1_2400_BYTE << 8));
+			     (((p1 & ~K1_PLL1_2400_KEEP) ==
+			       (K1_PLL1_2400_BYTE << 8)) &&
+			      *pmu(K1_PMU_PLL1_CTL2) == K1_PLL1_BOOTROM_ANALOG);
 
 	return pll1_ok &&
 	       *pmu(K1_PMU_PLL2_CTL1) == K1_PLL2_VCO &&

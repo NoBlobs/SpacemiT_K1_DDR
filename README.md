@@ -153,7 +153,8 @@ tree that holds the signing tool (`VENDOR_UBOOT=`), which is only executed.
   1200, 1333, 2400 and 2666. `data_rate` 1333 programmes the 2666 PLL1 VCO
   and parks at fp0 (≈1333 MT/s; 026/027). Logs 015/023 used the 2400 VCO at
   that request. `ddr_init` returns an error if that verify
-  fails. The DQS read-gate stays with the PI. `cs_num 1` on this two-rank
+  fails, then retries at a safer rate (2666→2400→1066, 1333→1200→1066,
+  2400/1200→1066) before giving up. The DQS read-gate stays with the PI. `cs_num 1` on this two-rank
   package trains CS0 only (8 GiB mapped); a following PI pass does not keep
   DRAM at two mid-window addresses.
 - 1-rank / x16 (4 GiB) and LPDDR4 (non-X) configurations are described from

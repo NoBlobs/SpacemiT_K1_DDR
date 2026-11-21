@@ -1,0 +1,144 @@
+=== BENCH 1x256 MiB ===
+1 proc 256 MiB
+write 6.272 GB/s
+read  1.628 GB/s
+copy  2.827 GB/s
+lat  213.41 ns
+=== SOAK 4x2048 MiB (8 GiB total) 30s ===
+map pid 2068   64/2048 MiB
+map pid 2069   64/2048 MiB
+map pid 2070   64/2048 MiB
+map pid 2071   64/2048 MiB
+map pid 2068  128/2048 MiB
+map pid 2069  128/2048 MiB
+map pid 2070  128/2048 MiB
+map pid 2071  128/2048 MiB
+map pid 2068  192/2048 MiB
+map pid 2069  192/2048 MiB
+map pid 2070  192/2048 MiB
+map pid 2071  192/2048 MiB
+map pid 2068  256/2048 MiB
+map pid 2070  256/2048 MiB
+map pid 2069  256/2048 MiB
+map pid 2071  256/2048 MiB
+map pid 2069  320/2048 MiB
+map pid 2068  320/2048 MiB
+map pid 2070  320/2048 MiB
+map pid 2071  320/2048 MiB
+map pid 2069  384/2048 MiB
+map pid 2068  384/2048 MiB
+map pid 2070  384/2048 MiB
+map pid 2071  384/2048 MiB
+map pid 2069  448/2048 MiB
+map pid 2068  448/2048 MiB
+map pid 2070  448/2048 MiB
+map pid 2071  448/2048 MiB
+map pid 2069  512/2048 MiB
+map pid 2068  512/2048 MiB
+map pid 2070  512/2048 MiB
+map pid 2071  512/2048 MiB
+map pid 2069  576/2048 MiB
+map pid 2068  576/2048 MiB
+map pid 2070  576/2048 MiB
+map pid 2071  576/2048 MiB
+map pid 2069  640/2048 MiB
+map pid 2068  640/2048 MiB
+map pid 2070  640/2048 MiB
+map pid 2071  640/2048 MiB
+map pid 2069  704/2048 MiB
+map pid 2068  704/2048 MiB
+map pid 2070  704/2048 MiB
+map pid 2071  704/2048 MiB
+map pid 2069  768/2048 MiB
+map pid 2068  768/2048 MiB
+map pid 2070  768/2048 MiB
+map pid 2071  768/2048 MiB
+map pid 2069  832/2048 MiB
+map pid 2068  832/2048 MiB
+map pid 2070  832/2048 MiB
+map pid 2071  832/2048 MiB
+map pid 2069  896/2048 MiB
+map pid 2068  896/2048 MiB
+map pid 2070  896/2048 MiB
+map pid 2071  896/2048 MiB
+map pid 2069  960/2048 MiB
+map pid 2068  960/2048 MiB
+map pid 2070  960/2048 MiB
+map pid 2071  960/2048 MiB
+map pid 2069 1024/2048 MiB
+map pid 2068 1024/2048 MiB
+map pid 2070 1024/2048 MiB
+map pid 2071 1024/2048 MiB
+map pid 2069 1088/2048 MiB
+map pid 2068 1088/2048 MiB
+map pid 2070 1088/2048 MiB
+map pid 2071 1088/2048 MiB
+map pid 2069 1152/2048 MiB
+map pid 2068 1152/2048 MiB
+map pid 2070 1152/2048 MiB
+map pid 2071 1152/2048 MiB
+map pid 2069 1216/2048 MiB
+map pid 2068 1216/2048 MiB
+map pid 2070 1216/2048 MiB
+map pid 2071 1216/2048 MiB
+map pid 2069 1280/2048 MiB
+map pid 2068 1280/2048 MiB
+map pid 2070 1280/2048 MiB
+map pid 2071 1280/2048 MiB
+map pid 2069 1344/2048 MiB
+map pid 2068 1344/2048 MiB
+map pid 2070 1344/2048 MiB
+map pid 2071 1344/2048 MiB
+map pid 2069 1408/2048 MiB
+map pid 2068 1408/2048 MiB
+map pid 2070 1408/2048 MiB
+map pid 2071 1408/2048 MiB
+map pid 2069 1472/2048 MiB
+map pid 2068 1472/2048 MiB
+map pid 2070 1472/2048 MiB
+map pid 2071 1472/2048 MiB
+map pid 2069 1536/2048 MiB
+map pid 2068 1536/2048 MiB
+map pid 2070 1536/2048 MiB
+map pid 2071 1536/2048 MiB
+map pid 2069 1600/2048 MiB
+map pid 2068 1600/2048 MiB
+map pid 2070 1600/2048 MiB
+map pid 2071 1600/2048 MiB
+map pid 2069 1664/2048 MiB
+map pid 2068 1664/2048 MiB
+map pid 2070 1664/2048 MiB
+map pid 2071 1664/2048 MiB
+map pid 2069 1728/2048 MiB
+map pid 2068 1728/2048 MiB
+map pid 2070 1728/2048 MiB
+map pid 2071 1728/2048 MiB
+map pid 2069 1792/2048 MiB
+map pid 2068 1792/2048 MiB
+map pid 2070 1792/2048 MiB
+map pid 2071 1792/2048 MiB
+map pid 2069 1856/2048 MiB
+map pid 2068 1856/2048 MiB
+map pid 2070 1856/2048 MiB
+map pid 2071 1856/2048 MiB
+map pid 2069 1920/2048 MiB
+map pid 2068 1920/2048 MiB
+map pid 2070 1920/2048 MiB
+map pid 2071 1920/2048 MiB
+map pid 2069 1984/2048 MiB
+map pid 2068 1984/2048 MiB
+map pid 2070 1984/2048 MiB
+map pid 2071 1984/2048 MiB
+map pid 2069 2048/2048 MiB
+map pid 2068 2048/2048 MiB
+map pid 2070 2048/2048 MiB
+map pid 2071 2048/2048 MiB
+soak pid 2069 progress loops 1 errors 0
+soak pid 2071 progress loops 1 errors 0
+soak pid 2068 progress loops 1 errors 0
+soak pid 2070 progress loops 1 errors 0
+soak pid 2068 loops 12 errors 0
+soak pid 2070 loops 12 errors 0
+soak pid 2069 loops 14 errors 0
+soak pid 2071 loops 14 errors 0
+RC8G=0

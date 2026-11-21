@@ -543,6 +543,8 @@ int main(int argc, char **argv)
 		{ "full boot at every data rate", test_full_boot_rates },
 		{ "full boot 16 GiB adds MR21", test_full_boot_16g },
 		{ "full boot: first MRR after DFC(2)", test_full_boot_fsp },
+		{ "on_pass EIO stops remaining DFC", test_on_pass_aborts },
+		{ "rate fallback on training failure", test_boot_fallback },
 		{ "boot failures stop at their step", test_boot_failures },
 		{ "doc 21 acceptance: final pp ranges", test_accept_final },
 		{ "doc 21 acceptance: 2400 first pp2 (incl. 2666 eye)", test_accept_pp2_2400 },

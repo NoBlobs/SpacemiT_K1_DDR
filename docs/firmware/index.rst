@@ -6,8 +6,9 @@ Firmware
 
 Implementation of the free DDR init firmware (``src/``). It is C23, freestanding,
 built into a position-dependent raw image that the SPL copies to SRAM and calls.
-These pages are written from the source and improve on the earlier notes; where
-they state a hardware fact they cite :dc:`docsClean/ <README>`.
+These pages are written from the source. A hardware fact is cited from
+``logsRefs/`` (this project's FDL runs). The read-only clean-room submodule is
+not the evidence for a claim until that run exists.
 
 .. toctree::
    :maxdepth: 1
@@ -20,6 +21,7 @@ they state a hardware fact they cite :dc:`docsClean/ <README>`.
    dfc
    training-pass
    tables
+   timing-sweep
    acceptance-and-logging
    testing
    notes

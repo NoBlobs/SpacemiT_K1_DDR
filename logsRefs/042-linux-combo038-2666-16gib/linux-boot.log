@@ -1,0 +1,577 @@
+
+Testing 10000000 ... 12000000:
+Iteration:      1Pattern 0000000000000001  Writing...            Reading...
+Tested 1 iteration(s) with 0 errors.
+=> ext4ls mmc 0:8
+            ./
+            ../
+            lost+found/
+  6139509   System.map-6.6.63
+   262266   bianbu.bmp
+   263525   config-6.6.63
+       99   env_k1-x.txt
+ 14875330   initrd.img-6.6.63
+            spacemit/
+ 36731904   vmlinuz-6.6.63
+            efi/
+            grub/
+
+6 file(s), 6 dir(s)
+
+=> setenv bootargs root=UUID=c66668f9-02ec-42e2-9d18-da0d977d3f62 rootwait rw console=ttyS0,115200 earlycon
+=> ext4load mmc 0:8 0x50000000 vmlinuz-6.6.63
+36731904 bytes read in 2054 ms (17.1 MiB/s)
+=> ext4load mmc 0:8 0x31000000 spacemit/6.6.63/k1-x_deb1.dtb
+88932 bytes read in 25 ms (3.4 MiB/s)
+=> ext4load mmc 0:8 0x40000000 initrd.img-6.6.63
+14875330 bytes read in 1060 ms (13.4 MiB/s)
+=> booti 0x50000000 0x40000000:${filesize} 0x31000000
+Moving Image from 0x50000000 to 0x600000, end=0x299d000
+## Flattened Device Tree blob at 31000000
+   Booting using the fdt blob at 0x31000000
+Working FDT set to 31000000
+   Loading Ramdisk to 7dff1000, end 7ee20ac2 ... OK
+   Loading Device Tree to 000000007dfd8000, end 000000007dff0b63 ... OK
+Working FDT set to 7dfd8000
+
+Starting kernel ...
+
+[    0.000000] Linux version 6.6.63 (root@bianbu-24.04-build-bsp-tbkh6-7wd47) (gcc (Bianbu 13.2.0-23ubuntu4bb4) 13.2.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #2.2.9.2 SMP PREEMPT Tue Jan 27 21:48:13 UTC 2026
+[    0.000000] Machine model: spacemit k1-x deb1 board
+[    0.000000] SBI specification v3.0 detected
+[    0.000000] SBI implementation ID=0x1 Version=0x10009
+[    0.000000] SBI TIME extension detected
+[    0.000000] SBI IPI extension detected
+[    0.000000] SBI RFENCE extension detected
+[    0.000000] SBI SRST extension detected
+[    0.000000] earlycon: pxa_serial0 at MMIO32 0x00000000d4017000 (options '115200n8')
+[    0.000000] printk: bootconsole [pxa_serial0] enabled
+[    0.000000] efi: UEFI not found.
+[    0.000000] Reserved memory: created CMA memory pool at 0x0000000058000000, size 384 MiB
+[    0.000000] OF: reserved mem: initialized node linux,cma, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x0000000058000000..0x000000006fffffff (393216 KiB) map reusable linux,cma
+[    0.000000] OF: reserved mem: 0x0000000000000000..0x000000000003ffff (256 KiB) nomap non-reusable mmode_resv0@0
+[    0.000000] OF: reserved mem: 0x0000000000040000..0x000000000007ffff (256 KiB) nomap non-reusable mmode_resv1@40000
+[    0.000000] OF: reserved mem: 0x0000000000100000..0x00000000002fffff (2048 KiB) nomap non-reusable rcpu_mem_heap@100000
+[    0.000000] OF: reserved mem: 0x0000000000300000..0x0000000000302fff (12 KiB) nomap non-reusable vdev0vring0@300000
+[    0.000000] OF: reserved mem: 0x0000000000303000..0x0000000000305fff (12 KiB) nomap non-reusable vdev0vring1@303000
+[    0.000000] Reserved memory: created DMA memory pool at 0x0000000000306000, size 0 MiB
+[    0.000000] OF: reserved mem: initialized node vdev0buffer@306000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x0000000000306000..0x00000000003fbfff (984 KiB) nomap non-reusable vdev0buffer@306000
+[    0.000000] OF: reserved mem: 0x00000000003fc000..0x00000000003fffff (16 KiB) nomap non-reusable rsc_table@3fc000
+[    0.000000] OF: reserved mem: 0x0000000000400000..0x00000000005fffff (2048 KiB) nomap non-reusable rcpu_mem_0@400000
+[    0.000000] Reserved memory: created DMA memory pool at 0x000000002ff40000, size 0 MiB
+[    0.000000] OF: reserved mem: initialized node dpu_reserved@2ff40000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x000000002ff40000..0x000000002fffffff (768 KiB) nomap non-reusable dpu_reserved@2ff40000
+[    0.000000] Zone ranges:
+[    0.000000]   DMA32    [mem 0x0000000000000000-0x000000007fffffff]
+[    0.000000]   Normal   [mem 0x0000000080000000-0x000000047fffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000000000-0x000000000007ffff]
+[    0.000000]   node   0: [mem 0x0000000000080000-0x00000000000fffff]
+[    0.000000]   node   0: [mem 0x0000000000100000-0x00000000005fffff]
+[    0.000000]   node   0: [mem 0x0000000000600000-0x000000002ff3ffff]
+[    0.000000]   node   0: [mem 0x000000002ff40000-0x000000002fffffff]
+[    0.000000]   node   0: [mem 0x0000000030000000-0x000000007fffffff]
+[    0.000000]   node   0: [mem 0x0000000100000000-0x000000047fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000000000-0x000000047fffffff]
+[    0.000000] On node 0, zone Normal: 524288 pages in unavailable ranges
+[    0.000000] SBI HSM extension detected
+[    0.000000] riscv: base ISA extensions acdfimv
+[    0.000000] riscv: ELF capabilities acdfimv
+[    0.000000] percpu: Embedded 29 pages/cpu s80872 r8192 d29720 u118784
+[    0.000000] pcpu-alloc: s80872 r8192 d29720 u118784 alloc=29*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+[    0.000000] Kernel command line: root=UUID=c66668f9-02ec-42e2-9d18-da0d977d3f62 rootwait rw console=ttyS0,115200 earlycon
+[    0.000000] Dentry cache hash table entries: 2097152 (order: 12, 16777216 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 4120576
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] software IO TLB: area num 8.
+[    0.000000] software IO TLB: mapped [mem 0x0000000079fd8000-0x000000007dfd8000] (64MB)
+[    0.000000] Memory: 15938848K/16777216K available (16539K kernel code, 6939K rwdata, 8192K rodata, 2307K init, 592K bss, 445152K reserved, 393216K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+[    0.000000] 
+[    0.000000] **********************************************************
+[    0.000000] **   NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE   **
+[    0.000000] **                                                      **
+[    0.000000] ** trace_printk() being used. Allocating extra memory.  **
+[    0.000000] **                                                      **
+[    0.000000] ** This means that this is a DEBUG kernel and it is     **
+[    0.000000] ** unsafe for production use.                           **
+[    0.000000] **                                                      **
+[    0.000000] ** If you see this message and you are not debugging    **
+[    0.000000] ** the kernel, report this immediately to your vendor!  **
+[    0.000000] **                                                      **
+[    0.000000] **   NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE   **
+[    0.000000] **********************************************************
+[    0.000000] trace event string verifier disabled
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] riscv-intc: 64 local interrupts mapped
+[    0.000000] plic: interrupt-controller@e0000000: mapped 159 interrupts with 8 handlers for 16 contexts.
+[    0.000000] riscv: providing IPIs using SBI IPI extension
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] Unknown rate for clock dpll1
+[    0.000000] Unknown rate for clock dpll2
+[    0.000000] riscv-timer: Timer interrupt in S-mode is available via sstc extension
+[    0.000000] clocksource: riscv_clocksource: mask: 0xffffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[    0.000002] sched_clock: 64 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[    0.009164] Console: colour dummy device 80x25
+[    0.013809] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=96000)
+[    0.024205] pid_max: default: 32768 minimum: 301
+[    0.029128] LSM: initializing lsm=capability,landlock,apparmor,integrity
+[    0.036091] landlock: Up and running.
+[    0.039906] AppArmor: AppArmor initialized
+[    0.044404] Mount-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.052188] Mountpoint-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.067228] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.076435] RCU Tasks Trace: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.086080] riscv: ELF compat mode unsupported
+[    0.086177] ASID allocator using 16 bits (65536 entries)
+[    0.096446] rcu: Hierarchical SRCU implementation.
+[    0.101275] rcu: 	Max phase no-delay instances is 1000.
+[    0.108534] EFI services will not be available.
+[    0.114924] smp: Bringing up secondary CPUs ...
+[    0.150431] smp: Brought up 1 node, 8 CPUs
+[    0.169211] devtmpfs: initialized
+[    0.220883] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.230844] futex hash table entries: 2048 (order: 5, 131072 bytes, linear)
+[    0.252148] pinctrl core: initialized pinctrl subsystem
+[    0.265926] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.274188] DMA: preallocated 2048 KiB GFP_KERNEL pool for atomic allocations
+[    0.282680] DMA: preallocated 2048 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.290897] audit: initializing netlink subsys (disabled)
+[    0.297024] audit: type=2000 audit(0.212:1): state=initialized audit_enabled=0 res=1
+[    0.297881] display class register
+[    0.308940] thermal_sys: Registered thermal governor 'step_wise'
+[    0.309104] cpuidle: using governor menu
+[    0.343310] cpu1: Ratio of byte access time to unaligned word access is 8.10, unaligned accesses are fast
+[    0.343311] cpu2: Ratio of byte access time to unaligned word access is 9.02, unaligned accesses are fast
+[    0.343311] cpu3: Ratio of byte access time to unaligned word access is 8.10, unaligned accesses are fast
+[    0.343312] cpu5: Ratio of byte access time to unaligned word access is 6.68, unaligned accesses are fast
+[    0.343312] cpu6: Ratio of byte access time to unaligned word access is 6.32, unaligned accesses are fast
+[    0.343312] cpu4: Ratio of byte access time to unaligned word access is 5.79, unaligned accesses are fast
+[    0.343312] cpu7: Ratio of byte access time to unaligned word access is 5.54, unaligned accesses are fast
+[    0.431583] cpu0: Ratio of byte access time to unaligned word access is 10.36, unaligned accesses are fast
+[    0.441422] The real ratio of byte access time to unaligned word access should refer to the value of CPU0
+[    0.451096] Cpu0 unaligned access is more efficient than nonboot cores, because of system bandwidth preemption.
+[    0.461308] Nonboot cpus' unaligned access ratio measured simultaneously, but cpu0's measure is separately
+[    0.493619] platform soc: Fixed dependency cycle(s) with /soc/hdmi@C0400500
+[    0.507674] platform d401e000.pinctrl: Fixed dependency cycle(s) with /soc/interrupt-controller@e0000000
+[    0.517361] platform d401e000.pinctrl: Fixed dependency cycle(s) with /soc/reset-controller@d4050000
+[    0.526650] platform d401e000.pinctrl: Fixed dependency cycle(s) with /soc/clock-controller@d4050000
+[    0.541648] pinctrl-single d401e000.pinctrl: 159 pins, size 636
+[    0.589543] platform soc: Fixed dependency cycle(s) with /soc/hdmi@C0400500
+[    0.596949] platform c0400500.hdmi: Fixed dependency cycle(s) with /soc
+[    0.603981] platform c0400500.hdmi: Fixed dependency cycle(s) with /soc/reset-controller@d4050000
+[    0.612989] platform c0400500.hdmi: Fixed dependency cycle(s) with /soc/clock-controller@d4050000
+[    0.621994] platform c0400500.hdmi: Fixed dependency cycle(s) with /soc/interrupt-controller@e0000000
+[    0.656418] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.663316] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.669636] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.676501] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.682887] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.689729] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.701308] gpio gpiochip0: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.716392] mmp-pdma d4000000.pdma: PM domain power-domain@SPT_PD_BUS will not be powered off
+[    0.723870] SCSI subsystem initialized
+[    0.729632] libata version 3.00 loaded.
+[    0.734023] usbcore: registered new interface driver usbfs
+[    0.739745] usbcore: registered new interface driver hub
+[    0.745240] usbcore: registered new device driver usb
+[    0.758068] i2c 8-0041: Fixed dependency cycle(s) with /soc/i2c@d401d800/spm8821@41/regulators/DCDC_REG5
+[    0.783912] raid6: int64x8  gen()   293 MB/s
+[    0.790263] spacemit-regulator spacemit-regulator@spm8821: DMA mask not set
+[    0.860040] spacemit-pmic 8-0041: Fixed dependency cycle(s) with /soc/i2c@d401d800/spm8821@41/regulators
+[    0.869698] raid6: int64x4  gen()   355 MB/s
+[    0.873074] mc: Linux media interface: v0.10
+[    0.878626] videodev: Linux video capture interface: v2.00
+[    0.884344] pps_core: LinuxPPS API ver. 1 registered
+[    0.889418] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.898693] PTP clock support registered
+[    0.905043] Advanced Linux Sound Architecture Driver Initialized.
+[    0.913122] NET: Registered PF_INET protocol family
+[    0.919435] IP idents hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.963416] raid6: int64x2  gen()   428 MB/s
+[    0.985119] tcp_listen_portaddr_hash hash table entries: 8192 (order: 5, 131072 bytes, linear)
+[    0.994313] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    1.002777] TCP established hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    1.013215] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[    1.028555] TCP: Hash tables configured (established 131072 bind 65536)
+[    1.036204] MPTCP token hash table entries: 16384 (order: 6, 393216 bytes, linear)
+[    1.044753] UDP hash table entries: 8192 (order: 6, 262144 bytes, linear)
+[    1.052222] UDP-Lite hash table entries: 8192 (order: 6, 262144 bytes, linear)
+[    1.060691] Bluetooth: Core ver 2.22
+[    1.064452] NET: Registered PF_BLUETOOTH protocol family
+[    1.069878] Bluetooth: HCI device and connection manager initialized
+[    1.076299] Bluetooth: HCI socket layer initialized
+[    1.081296] Bluetooth: L2CAP socket layer initialized
+[    1.081419] raid6: int64x1  gen()   446 MB/s
+[    1.086875] Bluetooth: SCO socket layer initialized
+[    1.090835] raid6: using algorithm int64x1 gen() 446 MB/s
+[    1.102267] mctp: management component transport protocol core
+[    1.108162] NET: Registered PF_MCTP protocol family
+[    1.113519] vgaarb: loaded
+[    1.165315] raid6: .... xor() 141 MB/s, rmw enabled
+[    1.165326] clocksource: Switched to clocksource riscv_clocksource
+[    1.167020] VFS: Disk quotas dquot_6.6.0
+[    1.170254] raid6: using intx1 recovery algorithm
+[    1.185817] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    1.194605] AppArmor: AppArmor Filesystem Enabled
+[    1.224637] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    1.232252] RPC: Registered named UNIX socket transport module.
+[    1.238360] RPC: Registered udp transport module.
+[    1.243097] RPC: Registered tcp transport module.
+[    1.247848] RPC: Registered tcp-with-tls transport module.
+[    1.253400] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    1.263738] NET: Registered PF_XDP protocol family
+[    1.268608] PCI: CLS 0 bytes, default 64
+[    1.274698] Unpacking initramfs...
+[    1.276327] Initialise system trusted keyrings
+[    1.283428] workingset: timestamp_bits=46 max_order=22 bucket_order=0
+[    1.295416] NFS: Registering the id_resolver key type
+[    1.300717] Key type id_resolver registered
+[    1.304928] Key type id_legacy registered
+[    1.309063] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    1.315891] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    3.162794] Freeing initrd memory: 14524K
+[    3.230582] Key type cifs.spnego registered
+[    3.234979] Key type cifs.idmap registered
+[    3.240171] ntfs: driver 2.1.32 [Flags: R/W].
+[    3.244696] ntfs3: Enabled Linux POSIX ACLs support
+[    3.249612] ntfs3: Read-only LZX/Xpress compression included
+[    3.255416] fuse: init (API version 7.39)
+[    3.388972] jitterentropy: Initialization failed with host not compliant with requirements: 9
+[    3.397605] xor: measuring software checksum speed
+[    3.406043]    8regs           :   910 MB/sec
+[    3.414503]    32regs          :   802 MB/sec
+[    3.421916]    rvv             :  1076 MB/sec
+[    3.426288] xor: using function: rvv (1076 MB/sec)
+[    3.431141] async_tx: api initialized (async)
+[    3.435564] Key type asymmetric registered
+[    3.439687] Asymmetric key parser 'x509' registered
+[    3.445325] io scheduler mq-deadline registered
+[    3.449884] io scheduler kyber registered
+[    3.454046] io scheduler bfq registered
+[    3.467340] spacemit-pmic-pinctrl spacemit-pinctrl@spm8821: DMA mask not set
+[    3.480604] k1x-dwc-pcie ca400000.pcie: has no power on gpio.
+[    3.489212] k1x-dwc-pcie ca400000.pcie: host bridge /soc/pcie@ca400000 ranges:
+[    3.496648] k1x-dwc-pcie ca400000.pcie:       IO 0x009f002000..0x009f101fff -> 0x009f002000
+[    3.505151] k1x-dwc-pcie ca400000.pcie:      MEM 0x0090000000..0x009effffff -> 0x0090000000
+[    3.613864] k1x-dwc-pcie ca400000.pcie: iATU: unroll T, 8 ob, 8 ib, align 4K, limit 4G
+[    4.622501] k1x-dwc-pcie ca400000.pcie: Phy link never came up
+[    4.629696] k1x-dwc-pcie ca400000.pcie: PCI host bridge to bus 0001:00
+[    4.636315] pci_bus 0001:00: root bus resource [bus 00-ff]
+[    4.641866] pci_bus 0001:00: root bus resource [io  0x0000-0xfffff] (bus address [0x9f002000-0x9f101fff])
+[    4.651553] pci_bus 0001:00: root bus resource [mem 0x90000000-0x9effffff]
+[    4.658581] pci 0001:00:00.0: [201f:0001] type 01 class 0x060400
+[    4.664667] pci 0001:00:00.0: reg 0x10: [mem 0x00000000-0x000fffff]
+[    4.671001] pci 0001:00:00.0: reg 0x14: [mem 0x00000000-0x000fffff]
+[    4.677459] pci 0001:00:00.0: supports D1
+[    4.681495] pci 0001:00:00.0: PME# supported from D0 D1 D3hot D3cold
+[    4.703953] pci_bus 0001:01: busn_res: [bus 01-ff] end is updated to 01
+[    4.710727] pci 0001:00:00.0: BAR 0: assigned [mem 0x90000000-0x900fffff]
+[    4.717600] pci 0001:00:00.0: BAR 1: assigned [mem 0x90100000-0x901fffff]
+[    4.724472] pci 0001:00:00.0: PCI bridge to [bus 01]
+[    4.736942] pcieport 0001:00:00.0: PME: Signaling with IRQ 65
+[    4.743853] pcieport 0001:00:00.0: AER: enabled with IRQ 65
+[    4.751352] k1x-dwc-pcie ca800000.pcie: has no power on gpio.
+[    4.759762] k1x-dwc-pcie ca800000.pcie: host bridge /soc/pcie@ca800000 ranges:
+[    4.767997] k1x-dwc-pcie ca800000.pcie:       IO 0x00b7002000..0x00b7101fff -> 0x00b7002000
+[    4.776510] k1x-dwc-pcie ca800000.pcie:      MEM 0x00a0000000..0x00b6ffffff -> 0x00a0000000
+[    4.885236] k1x-dwc-pcie ca800000.pcie: iATU: unroll T, 8 ob, 8 ib, align 4K, limit 4G
+[    5.893739] k1x-dwc-pcie ca800000.pcie: Phy link never came up
+[    5.900040] k1x-dwc-pcie ca800000.pcie: PCI host bridge to bus 0002:00
+[    5.906658] pci_bus 0002:00: root bus resource [bus 00-ff]
+[    5.912205] pci_bus 0002:00: root bus resource [io  0x100000-0x1fffff] (bus address [0xb7002000-0xb7101fff])
+[    5.922159] pci_bus 0002:00: root bus resource [mem 0xa0000000-0xb6ffffff]
+[    5.929183] pci 0002:00:00.0: [201f:0001] type 01 class 0x060400
+[    5.935295] pci 0002:00:00.0: reg 0x10: [mem 0x00000000-0x000fffff]
+[    5.941637] pci 0002:00:00.0: reg 0x14: [mem 0x00000000-0x000fffff]
+[    5.948092] pci 0002:00:00.0: supports D1
+[    5.952127] pci 0002:00:00.0: PME# supported from D0 D1 D3hot D3cold
+[    5.974595] pci_bus 0002:01: busn_res: [bus 01-ff] end is updated to 01
+[    5.981389] pci 0002:00:00.0: BAR 0: assigned [mem 0xa0000000-0xa00fffff]
+[    5.988265] pci 0002:00:00.0: BAR 1: assigned [mem 0xa0100000-0xa01fffff]
+[    5.995140] pci 0002:00:00.0: PCI bridge to [bus 01]
+[    6.007968] pcieport 0002:00:00.0: PME: Signaling with IRQ 69
+[    6.014839] pcieport 0002:00:00.0: AER: enabled with IRQ 69
+[    6.042156] [ddrbw] MAJOR is 243
+[    6.045671] [ddrbw] MINOR is 0
+[    6.053405] d4017000.serial: ttyS0 at MMIO 0xd4017000 (irq = 73, base_baud = 906875) is a UART1
+[    6.062550] printk: console [ttyS0] enabled
+[    6.062550] printk: console [ttyS0] enabled
+[    6.071344] printk: bootconsole [pxa_serial0] disabled
+[    6.071344] printk: bootconsole [pxa_serial0] disabled
+[    6.088865] d4017100.uart: ttyS2 at MMIO 0xd4017100 (irq = 74, base_baud = 3600000) is a UART3
+[    6.108431] spacemit_hwcrng f0703800.crng: registered RNG driver
+[    6.109654] random: crng init done
+[    6.146782] PVR_K:  1: Read BVNC 36.29.52.182 from HW device registers
+[    6.154060] PVR_K:  1: RGX Device registered BVNC 36.29.52.182 with 1 core in the system
+[    6.165006] [drm] Initialized pvr 24.2.6603887 20170530 for cac00000.imggpu on minor 0
+[    6.198677] loop: module loaded
+[    6.209928] Rounding down aligned max_sectors from 4294967295 to 4294967288
+[    6.218068] db_root: cannot open: /etc/target
+[    6.225805] k1x-qspi d420c000.spi: config mfp for cs:[0]
+[    6.231981] k1x-qspi d420c000.spi: AHB buf size: 512
+[    6.238749] spi-nor spi4.0: unrecognized JEDEC id bytes: 00 00 00 00 00 00
+[    6.246161] k1x-qspi d420c000.spi: Runtime PM usage count underflow!
+[    6.256325] tun: Universal TUN/TAP device driver, 1.6
+[    6.262345] CAN device driver interface
+[    6.269388] k1x_emac cac80000.ethernet: failed to config dt
+[    6.275352] k1x_emac cac80000.ethernet: emac_probe failed ret = -517.
+[    6.283386] k1x_emac cac81000.ethernet: failed to config dt
+[    6.289369] k1x_emac cac81000.ethernet: emac_probe failed ret = -517.
+[    6.296702] PPP generic driver version 2.4.2
+[    6.301999] usbcore: registered new interface driver cdc_ether
+[    6.308331] usbcore: registered new interface driver cdc_subset
+[    6.314713] usbcore: registered new interface driver zaurus
+[    6.321423] mv-usb2-phy c0940000.usbphy: phy-k1x-ci-usb2: will select HS parallel data path
+[    6.330676] mv-usb2-phy c09c0000.usbphy1: phy-k1x-ci-usb2: will select HS parallel data path
+[    6.339969] mv-usb2-phy c0a30000.usb2phy: phy-k1x-ci-usb2: will select HS parallel data path
+[    6.352539] spacemit-k1x-combphy c0b10000.phy: USB3 PHY init.
+[    6.358669] spacemit-k1x-combphy c0b10000.phy: USB3 PHY init lfps thres 3
+[    6.370943] mv-ehci mv-ehci1: Spacemit EHCI
+[    6.375515] mv-ehci mv-ehci1: new USB bus registered, assigned bus number 1
+[    6.383316] mv-ehci mv-ehci1: irq 81, io mem 0xc0980100
+[    6.401369] mv-ehci mv-ehci1: USB 2.0 started, EHCI 1.00
+[    6.407674] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.06
+[    6.416443] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    6.424093] usb usb1: Product: Spacemit EHCI
+[    6.428625] usb usb1: Manufacturer: Linux 6.6.63 ehci_hcd
+[    6.434342] usb usb1: SerialNumber: mv-ehci1
+[    6.440375] hub 1-0:1.0: USB hub found
+[    6.444534] hub 1-0:1.0: 1 port detected
+[    6.452090] xhci-hcd xhci-hcd.0.auto: xHCI Host Controller
+[    6.458086] xhci-hcd xhci-hcd.0.auto: new USB bus registered, assigned bus number 2
+[    6.466766] xhci-hcd xhci-hcd.0.auto: hcc params 0x0220fe6d hci version 0x110 quirks 0x0000008000000090
+[    6.477101] xhci-hcd xhci-hcd.0.auto: irq 80, io mem 0xc0a00000
+[    6.484594] xhci-hcd xhci-hcd.0.auto: xHCI Host Controller
+[    6.490489] xhci-hcd xhci-hcd.0.auto: new USB bus registered, assigned bus number 3
+[    6.498616] xhci-hcd xhci-hcd.0.auto: Host supports USB 3.0 SuperSpeed
+[    6.505939] usb usb2: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.06
+[    6.514704] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    6.522374] usb usb2: Product: xHCI Host Controller
+[    6.527546] usb usb2: Manufacturer: Linux 6.6.63 xhci-hcd
+[    6.533267] usb usb2: SerialNumber: xhci-hcd.0.auto
+[    6.539924] hub 2-0:1.0: USB hub found
+[    6.544041] hub 2-0:1.0: 1 port detected
+[    6.549437] usb usb3: We don't know the algorithms for LPM for this host, disabling LPM.
+[    6.558339] usb usb3: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 6.06
+[    6.567110] usb usb3: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    6.575005] usb usb3: Product: xHCI Host Controller
+[    6.580189] usb usb3: Manufacturer: Linux 6.6.63 xhci-hcd
+[    6.585947] usb usb3: SerialNumber: xhci-hcd.0.auto
+[    6.592741] hub 3-0:1.0: USB hub found
+[    6.596874] hub 3-0:1.0: 1 port detected
+[    6.602942] usbcore: registered new interface driver uas
+[    6.609172] usbcore: registered new interface driver usb-storage
+[    6.616026] spacemit-usb3-hub soc:usb3hub@0: v1.0.2
+[    6.829450] spacemit-usb3-hub soc:usb3hub@0: onboard usb hub driver probed, hub configured
+[    6.839876] mv-udc c0900100.udc: mv_udc_probe enter ...Driver: v2
+[    6.846883] mv-udc mv-udc:  use 32bit DMA mask
+[    6.851782] mv-udc mv-udc: dqh size = 0x800  udc->ep_dqh_dma = 0x7e03f000
+[    6.860508] mv-udc mv-udc: successful probe UDC device without clock gating.
+[    6.868549] f_tcm: UAS support multiple cmds
+[    6.873920] Gt9xx driver installing..
+[    6.878158] <I>CTS-SPIDrv Chipone touch driver init, version: v3.7.0-sz
+[    6.885178] <I>CTS-SPIDrv  - Register spi driver
+[    6.890217] <I>CTS-SPIDrv  - Register touch driver successfully
+[    6.897663] spacemit-pmic-pwrkey spacemit-pwrkey@spm8821: DMA mask not set
+[    6.966968] input: spacemit pwrkey as /devices/platform/soc/d401d800.i2c/i2c-8/8-0041/spacemit-pwrkey@spm8821/input/input0
+[    6.981960] spacemit-pmic-rtc spacemit-rtc@spm8821: DMA mask not set
+[    7.021234] spacemit-pmic-rtc spacemit-rtc@spm8821: registered as rtc0
+[    7.034400] spacemit-pmic-rtc spacemit-rtc@spm8821: setting system clock to 2026-11-21T03:13:41 UTC (1795230821)
+[    7.046450] i2c_dev: i2c /dev entries driver
+[    7.059681] MVX dev: Linlon v5276 identified. cores=2, nlsid=4, id=0, fuse=00000000, hw_id=00005276, hw_rev=00000050
+[    7.073925] d420a000.csiphy begin to probe
+[    7.078509] d420a000.csiphy probed
+[    7.078906] d4206000.csiphy begin to probe
+[    7.086974] d4206000.csiphy probed
+[    7.089859] d420a000.ccic probed in k1x_ccic_probe
+[    7.095837] d420a800.ccic probed in k1x_ccic_probe
+[    7.102997] d4206000.ccic probed in k1x_ccic_probe
+[    7.123719] acquire ccic0 ctrl dev succeed
+[    7.133278] acquire ccic1 ctrl dev succeed
+[    7.137691] acquire ccic2 ctrl dev succeed
+[    7.165566] vcam_inf: svivi_probe 1115: svivi probe ok.
+[    7.171499] usbcore: registered new interface driver uvcvideo
+[    7.193140] device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+[    7.206156] device-mapper: uevent: version 1.0.3
+[    7.211761] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@redhat.com
+[    7.222334] device-mapper: multipath round-robin: version 1.2.0 loaded
+[    7.229320] device-mapper: multipath queue-length: version 0.2.0 loaded
+[    7.236323] device-mapper: multipath service-time: version 0.3.0 loaded
+[    7.243354] device-mapper: multipath historical-service-time: version 0.1.1 loaded
+[    7.251586] Bluetooth: HCI UART driver ver 2.3
+[    7.256324] Bluetooth: HCI UART protocol H4 registered
+[    7.261870] Bluetooth: HCI UART protocol Three-wire (H5) registered
+[    7.268669] Spacemit Platform with no 'svt-dro' in DTS, using defualt frequency Table0
+[    7.277056] Spacemit Platform with no 'product-id' in DTS
+[    7.282756] Spacemit Platform with no 'product-id' in DTS
+[    7.297987] sdhci: Secure Digital Host Controller Interface driver
+[    7.304344] sdhci: Copyright(c) Pierre Ossman
+[    7.308804] sdhci-pltfm: SDHCI platform and OF driver helper
+[    7.315153] sdhci-spacemit d4280000.sdh: Got CD GPIO
+[    7.359772] mmc0: SDHCI controller on d4280000.sdh [d4280000.sdh] using ADMA
+[    7.367721] mmc1: init tx delaycode: 0x8f
+[    7.397829] mmc1: SDHCI controller on d4280800.sdh [d4280800.sdh] using ADMA
+[    7.405095] sdio: save sdio_host <- 00000000e32134ce
+[    7.489314] usb 2-1: new high-speed USB device number 2 using xhci-hcd
+[    7.549018] mmc2: new HS400 Enhanced strobe MMC card at address 0001
+[    7.556137] mmcblk2: mmc2:0001 A3V012 116 GiB
+[    7.563867]  mmcblk2: p1 p2 p3 p4 p5 p6 p7 p8 p9
+[    7.570065] mmcblk2boot0: mmc2:0001 A3V012 4.00 MiB
+[    7.576066] mmcblk2boot1: mmc2:0001 A3V012 4.00 MiB
+[    7.581936] mmcblk2rpmb: mmc2:0001 A3V012 16.0 MiB, chardev (239:0)
+[    7.588427] mmc2: SDHCI controller on d4281000.sdh [d4281000.sdh] using ADMA
+[    7.597945] hid: raw HID events driver (C) Jiri Kosina
+[    7.603495] usbcore: registered new interface driver usbhid
+[    7.609225] usbhid: USB HID core driver
+[    7.614521] remoteproc remoteproc0: rcpu_rproc is available
+[    7.621349] remoteproc remoteproc0: powering up rcpu_rproc
+[    7.631897] remoteproc remoteproc0: Booting fw image esos.elf, size 290248
+[    7.639308] rproc-virtio rproc-virtio.2.auto: Failed to set DMA mask 3fffffff. Trying to continue... (-EIO)
+[    7.651319] usb 2-1: New USB device found, idVendor=2109, idProduct=2817, bcdDevice= 7.00
+[    7.659749] usb 2-1: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[    7.661217] the firmare version id is:k1-x:22a8416f07c2
+[    7.667085] usb 2-1: Product: USB2.0 Hub             
+[    7.667091] usb 2-1: Manufacturer: VIA Labs, Inc.         
+[    7.683285] rproc-virtio rproc-virtio.2.auto: vdev 0 buffer already mapped
+[    7.721801] hub 2-1:1.0: USB hub found
+[    7.725805] hub 2-1:1.0: 5 ports detected
+[    7.785617] usb 3-1: new SuperSpeed USB device number 2 using xhci-hcd
+[    7.789312] virtio_rpmsg_bus virtio0: creating channel rcpu-pwr-management-service addr 0x400
+[    7.792328] virtio_rpmsg_bus virtio0: rpmsg host is online
+[    7.801133] virtio_rpmsg_bus virtio0: creating channel i2c-service addr 0x401
+[    7.806715] rproc-virtio rproc-virtio.2.auto: registered virtio0 (type 7)
+[    7.814092] i2c_k1x virtio0.i2c-service.-1.1025: new channel: 0x400 -> 0x401!
+[    7.820954] remoteproc remoteproc0: remote processor rcpu_rproc is now up
+[    7.821276] k1x_rproc virtio0.rcpu-pwr-management-service.-1.1024: new channel: 0x401 -> 0x400!
+[    7.829558] virtio_rpmsg_bus virtio0: creating channel rir-service addr 0x402
+[    7.835857] spacemit-pmic-adc spacemit-adc@spm8821: DMA mask not set
+[    7.844316] ir_spacemit virtio0.rir-service.-1.1026: new channel: 0x402 -> 0x402!
+[    7.865891] virtio_rpmsg_bus virtio0: creating channel ruart-service0 addr 0x403
+[    7.867388] riscv-pmu-sbi: SBI PMU extension is available
+[    7.873581] pxa_k1x virtio0.ruart-service0.-1.1027: new channel: 0x403 -> 0x403!
+[    7.879059] riscv-pmu-sbi: 16 firmware and 18 hardware counters
+[    7.886831] virtio_rpmsg_bus virtio0: creating channel ruart-service1 addr 0x404
+[    7.900362] pxa_k1x virtio0.ruart-service1.-1.1028: new channel: 0x404 -> 0x404!
+[    7.908151] virtio_rpmsg_bus virtio0: creating channel adma-service addr 0x405
+[    7.915679] adma_spacemit virtio0.adma-service.-1.1029: new channel: 0x405 -> 0x405!
+[    7.915828] usbcore: registered new interface driver snd-usb-audio
+[    7.924187] Connection create success
+[    7.930411] es7243l_modinit enter
+[    7.937663] es8326 2-0019: Can not read property hp-detect-gpio
+[    7.941313] usb 3-1: New USB device found, idVendor=2109, idProduct=0817, bcdDevice= 7.00
+[    7.943740] es8326 2-0019: Can not read property mic-detect-gpio
+[    7.952129] usb 3-1: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[    7.958296] es8326 2-0019: assuming static mclk
+[    7.965600] usb 3-1: Product: USB3.0 Hub             
+[    7.971765] NET: Registered PF_INET6 protocol family
+[    7.975423] usb 3-1: Manufacturer: VIA Labs, Inc.         
+[    8.004103] Segment Routing with IPv6
+[    8.007945] In-situ OAM (IOAM) with IPv6
+[    8.009878] hub 3-1:1.0: USB hub found
+[    8.012066] NET: Registered PF_PACKET protocol family
+[    8.016011] hub 3-1:1.0: 4 ports detected
+[    8.021017] can: controller area network core
+[    8.021062] NET: Registered PF_CAN protocol family
+[    8.034538] can: raw protocol
+[    8.037588] can: broadcast manager protocol
+[    8.041897] can: netlink gateway - max_hops=1
+[    8.046574] Bluetooth: RFCOMM TTY layer initialized
+[    8.051620] Bluetooth: RFCOMM socket layer initialized
+[    8.056921] Bluetooth: RFCOMM ver 1.11
+[    8.060789] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+[    8.066235] Bluetooth: BNEP filters: protocol multicast
+[    8.071590] Bluetooth: BNEP socket layer initialized
+[    8.076684] Bluetooth: HIDP (Human Interface Emulation) ver 1.2
+[    8.082756] Bluetooth: HIDP socket layer initialized
+[    8.088056] Key type dns_resolver registered
+[    8.102110] registered taskstats version 1
+[    8.106591] Loading compiled-in X.509 certificates
+[    8.119502] Key type .fscrypt registered
+[    8.123595] Key type fscrypt-provisioning registered
+[    8.129451] AppArmor: AppArmor sha1 policy hashing enabled
+[    8.135129] ima: No TPM chip found, activating TPM-bypass!
+[    8.140761] Loading compiled-in module X.509 certificates
+[    8.148719] Loaded X.509 cert 'Build time autogenerated kernel key: 85a69c8623f711f2c86c7f4ec61b865d02d707f9'
+[    8.158931] ima: Allocated hash algorithm: sha1
+[    8.163592] ima: No architecture policies found
+[    8.179639] [drm] spacemit_dpu_bind()
+[    8.183730] spacemit-dpu-drv soc:port@c0440000: assigned reserved memory node dpu_reserved@2ff40000
+[    8.193404] [drm] dpu plane init ok
+[    8.197023] spacemit-drm-drv c0440000.display-subsystem-hdmi: bound soc:port@c0440000 (ops dpu_component_ops)
+[    8.207384] [drm] set hdmi mclk=491520000
+[    8.211754] spacemit-drm-drv c0440000.display-subsystem-hdmi: bound c0400500.hdmi (ops spacemit_hdmi_ops)
+[    8.222125] [drm] Initialized spacemit 1.0.0 20231115 for c0440000.display-subsystem-hdmi on minor 1
+[    8.231530] [drm] spacemit_hdmi_connector_detect() hdmi status disconnected
+[    8.238742] spacemit-drm-drv c0440000.display-subsystem-hdmi: [drm] Cannot find any crtc or sizes
+[    8.247934] [drm] spacemit_hdmi_connector_detect() hdmi status disconnected
+[    8.255114] spacemit-drm-drv c0440000.display-subsystem-hdmi: [drm] Cannot find any crtc or sizes
+[    8.256149] spacemit-socinfo soc:socinfo@0: Spacemit: CPU[K1-6370] REV[C] DRO[127] Detected
+[    8.273436] k1x_emac cac80000.ethernet: failed to config dt
+[    8.279283] k1x_emac cac80000.ethernet: emac_probe failed ret = -517.
+[    8.286530] k1x_emac cac81000.ethernet: failed to config dt
+[    8.292314] k1x_emac cac81000.ethernet: emac_probe failed ret = -517.
+[    8.300789] k1x_emac cac80000.ethernet: failed to config dt
+[    8.306546] k1x_emac cac80000.ethernet: emac_probe failed ret = -517.
+[    8.313711] k1x_emac cac81000.ethernet: failed to config dt
+[    8.319459] k1x_emac cac81000.ethernet: emac_probe failed ret = -517.
+[    8.326574] k1x_emac cac80000.ethernet: failed to config dt
+[    8.332362] k1x_emac cac80000.ethernet: emac_probe failed ret = -517.
+[    8.339430] k1x_emac cac81000.ethernet: failed to config dt
+[    8.345299] k1x_emac cac81000.ethernet: emac_probe failed ret = -517.
+[    8.353819] cam_inf:snr (cam_sensor_probe 1555): camera sensor0 probed
+[    8.361134] enter spacemit_snd_sspa_pdev_probe
+[    8.361808] k1x_emac cac80000.ethernet: failed to config dt
+[    8.371628] k1x_emac cac80000.ethernet: emac_probe failed ret = -517.
+[    8.378961] k1x_emac cac81000.ethernet: failed to config dt
+[    8.384739] k1x_emac cac81000.ethernet: emac_probe failed ret = -517.
+[    8.391819] k1x_emac cac80000.ethernet: failed to config dt
+[    8.397545] k1x_emac cac80000.ethernet: emac_probe failed ret = -517.
+[    8.481308] usb 2-1.5: new high-speed USB device number 3 using xhci-hcd
+[    8.586275] usb 2-1.5: New USB device found, idVendor=2109, idProduct=8817, bcdDevice= 0.01
+[    8.594857] usb 2-1.5: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[    8.602375] usb 2-1.5: Product: USB Billboard Device   
+[    8.607748] usb 2-1.5: Manufacturer: VIA Labs, Inc.         
+[    8.613571] usb 2-1.5: SerialNumber: 0000000000000001
+[    8.620020] k1x_emac cac81000.ethernet: failed to config dt
+[    8.625786] k1x_emac cac81000.ethernet: emac_probe failed ret = -517.
+[    8.632884] k1x_emac cac80000.ethernet: failed to config dt
+[    8.638691] k1x_emac cac80000.ethernet: emac_probe failed ret = -517.
+[    9.018301] input: snd-es8326 Headset Jack as /devices/platform/snd-card@1/sound/card1/input1
+[    9.027859] k1x_emac cac81000.ethernet: failed to config dt
+[    9.033726] k1x_emac cac81000.ethernet: emac_probe failed ret = -517.
+[    9.033813] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    9.041683] k1x_emac cac80000.ethernet: failed to config dt
+[    9.049356] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    9.054033] k1x_emac cac80000.ethernet: emac_probe failed ret = -517.
+[    9.060484] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    9.076323] clk: Disabling unused clocks
+[    9.080624] ALSA device list:
+[    9.083699]   #1: snd-es8326
+[    9.087547] Freeing unused kernel image (initmem) memory: 2304K
+[    9.096540] Checked W+X mappings: passed, no W+X pages found
+[    9.102412] Run /init as init process
+[    9.106189]   with arguments:
+[    9.109221]     /init
+[    9.111551]   with environment:
+[    9.114762]     HOME=/
+[    9.117157]     TERM=linux
+Loading, please wait...
+Starting systemd-udevd version 255.4-1ubuntu8bb2
+[    9.325480] codec got the chain event: HEADSET_EVENT_DISCONNECTED
+[   19.113908] k1x_emac cac81000.ethernet: failed to config dt
+[   19.119612] k1x_emac cac81000.ethernet: emac_probe failed ret = -517.
+[   19.126721] k1x_emac cac80000.ethernet: failed to config dt
+[   19.132422] k1x_emac cac80000.ethernet: emac_probe failed ret = -517.
+[   19.139149] platform cac81000.ethernet: deferred probe pending
+[   19.145095] platform cac80000.ethernet: deferred probe pending
+[   40.107100] ldo5: disabling

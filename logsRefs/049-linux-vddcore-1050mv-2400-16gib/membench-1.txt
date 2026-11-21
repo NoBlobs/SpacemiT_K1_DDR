@@ -1,0 +1,5 @@
+1 proc 256 MiB
+write 6.382 GB/s
+read  1.616 GB/s
+copy  2.926 GB/s
+lat  213.49 ns

@@ -52,13 +52,19 @@ This is the function mainline U-Boot's SPL calls as ``ddr_init``
 #. Registers ``boot_on_pass`` as the ``on_pass`` observer, with a small
    ``struct boot_obs`` context (pass counter, an "out of range" counter, and
    with ``K1_INDEP_EYE`` the independent-eye return code).
-#. Calls ``k1_ddr_boot()``.
-#. On success, prints MR5/6/8/12/14 of every (rank, channel). With
-   ``K1_INDEP_EYE``, re-centres the live frequency point
-   (``k1_ddr_eye_measure``) unless an earlier independent train already
-   failed, then replaces a 0 from ``k1_ddr_boot()`` with that eye return
-   code if it is non-zero.
+#. Calls ``k1_ddr_boot_fallback()``. ``prepare`` zeros the observer between
+   attempts and copies the rate being tried; ``after`` prints the mode
+   registers and, with ``K1_INDEP_EYE``, re-centres the live frequency
+   point unless an earlier independent train already failed.
+#. A retryable failure (independent-eye or PI ``EIO``, not PLL/SW-FC
+   timeout or ``EINVAL``/``ENOSYS``) repeats the boot at the next safer
+   rate (:doc:`boot-sequence`). Success after a retry still returns 0.
 #. Prints a one-line summary and returns that ``rc``.
+
+``K1_EXP_FORCE_EYE_FAIL`` (vehicle ``EXP=``, never in the production image)
+makes ``after`` return ``-EIO`` on the first attempt only, so the rate
+ladder can be measured on silicon. The counter lives in ``boot_obs`` on
+the stack (the blob has no ``.bss``).
 
 The pass observer
 -----------------
@@ -77,10 +83,10 @@ The pass observer
   (:doc:`acceptance-and-logging`).
 * with ``K1_INDEP_EYE``: skip those harvest counts. After every mapped pass
   whose ``pp`` is not the final frequency point, run
-  ``k1_ddr_eye_measure``. A non-zero return is stored and counted as an
-  "out of range" item; later independent trains on this boot are skipped,
-  but the PI sequence continues. The live fp is trained after the last DFC
-  (see above).
+  ``k1_ddr_eye_measure``. A non-zero return is stored, counted as an
+  "out of range" item, and returned from the observer so ``k1_boot_pass()``
+  stops the remaining frequency points. The live fp is trained in
+  ``after`` (see above). Either failure is retryable at the next safer rate.
 
 Final summary line
 ------------------
@@ -118,8 +124,9 @@ Sequence:
 #. Warns when ``cs_num == 2`` but CS1 is not enabled in the map, and when the
    self-refresh bits of STATUS are already set (the SR handshake would not be
    observable).
-#. Prints all mode registers and a register snapshot (``k1_ddrt_snapshot``,
-   "before").
+#. Issues a discarded ``MR14`` read (in case the controller just completed a
+   hardware DFC), then prints all mode registers and a register snapshot
+   (``k1_ddrt_snapshot``, "before").
 #. Runs ``k1_ddrt_train_pass()`` and prints its duration, the 16 Rx and 16 Tx
    per-step minima with the winners, the PI statistics and the "after" state.
 #. Checks MR14 on every (rank, channel) against ``CTL_TXVREF[21:16]``

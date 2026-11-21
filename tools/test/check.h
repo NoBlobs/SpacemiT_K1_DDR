@@ -71,6 +71,8 @@ void test_full_boot_1333(void);
 void test_full_boot_rates(void);
 void test_full_boot_16g(void);
 void test_full_boot_fsp(void);
+void test_on_pass_aborts(void);
+void test_boot_fallback(void);
 void test_boot_failures(void);
 void test_accept_final(void);
 void test_accept_pp2_2400(void);

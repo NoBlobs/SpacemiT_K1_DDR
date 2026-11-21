@@ -1,0 +1,47 @@
+Node 0, zone    DMA32
+        spanned  524288
+        present  524288
+        managed  481257
+      nr_free_pages 478377
+  start_pfn:           0
+Node 0, zone   Normal
+        spanned  4194304
+        present  3670016
+        managed  3589390
+      nr_free_pages 3444108
+  start_pfn:           524288
+Node 0, zone  Movable
+        spanned  0
+        present  0
+        managed  0
+---
+MemTotal:       16282588 kB
+MemFree:        15689940 kB
+MemAvailable:   15784820 kB
+Buffers:           24416 kB
+Cached:           254788 kB
+SwapCached:            0 kB
+Active:           320428 kB
+Inactive:          81416 kB
+Active(anon):     125168 kB
+Inactive(anon):        0 kB
+Active(file):     195260 kB
+Inactive(file):    81416 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+Dirty:               632 kB
+Writeback:             0 kB
+AnonPages:        123020 kB
+Mapped:           128484 kB
+Shmem:              2528 kB
+KReclaimable:      26624 kB
+Slab:              80228 kB
+SReclaimable:      26624 kB
+SUnreclaim:        53604 kB
+KernelStack:        5948 kB
+PageTables:         5552 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB

@@ -1,0 +1,84 @@
+=== 1x2048 MiB 10s ===
+map pid 1911   64/2048 MiB
+map pid 1911  128/2048 MiB
+map pid 1911  192/2048 MiB
+map pid 1911  256/2048 MiB
+map pid 1911  320/2048 MiB
+map pid 1911  384/2048 MiB
+map pid 1911  448/2048 MiB
+map pid 1911  512/2048 MiB
+map pid 1911  576/2048 MiB
+map pid 1911  640/2048 MiB
+map pid 1911  704/2048 MiB
+map pid 1911  768/2048 MiB
+map pid 1911  832/2048 MiB
+map pid 1911  896/2048 MiB
+map pid 1911  960/2048 MiB
+map pid 1911 1024/2048 MiB
+map pid 1911 1088/2048 MiB
+map pid 1911 1152/2048 MiB
+map pid 1911 1216/2048 MiB
+map pid 1911 1280/2048 MiB
+map pid 1911 1344/2048 MiB
+map pid 1911 1408/2048 MiB
+map pid 1911 1472/2048 MiB
+map pid 1911 1536/2048 MiB
+map pid 1911 1600/2048 MiB
+map pid 1911 1664/2048 MiB
+map pid 1911 1728/2048 MiB
+map pid 1911 1792/2048 MiB
+map pid 1911 1856/2048 MiB
+map pid 1911 1920/2048 MiB
+map pid 1911 1984/2048 MiB
+map pid 1911 2048/2048 MiB
+soak pid 1911 progress loops 1 errors 0
+soak pid 1911 loops 9 errors 0
+RC1=0
+=== 4x512 MiB 30s ===
+map pid 1924   64/ 512 MiB
+map pid 1925   64/ 512 MiB
+map pid 1926   64/ 512 MiB
+map pid 1927   64/ 512 MiB
+map pid 1925  128/ 512 MiB
+map pid 1925  192/ 512 MiB
+map pid 1924  128/ 512 MiB
+map pid 1926  128/ 512 MiB
+map pid 1927  128/ 512 MiB
+map pid 1925  256/ 512 MiB
+map pid 1925  320/ 512 MiB
+map pid 1924  192/ 512 MiB
+map pid 1927  192/ 512 MiB
+map pid 1925  384/ 512 MiB
+map pid 1926  192/ 512 MiB
+map pid 1925  448/ 512 MiB
+map pid 1925  512/ 512 MiB
+map pid 1924  256/ 512 MiB
+map pid 1927  256/ 512 MiB
+map pid 1926  256/ 512 MiB
+map pid 1924  320/ 512 MiB
+map pid 1927  320/ 512 MiB
+map pid 1926  320/ 512 MiB
+map pid 1924  384/ 512 MiB
+map pid 1927  384/ 512 MiB
+map pid 1926  384/ 512 MiB
+map pid 1924  448/ 512 MiB
+map pid 1927  448/ 512 MiB
+map pid 1926  448/ 512 MiB
+map pid 1924  512/ 512 MiB
+map pid 1927  512/ 512 MiB
+map pid 1926  512/ 512 MiB
+soak pid 1925 progress loops 1 errors 0
+soak pid 1924 progress loops 1 errors 0
+soak pid 1927 progress loops 1 errors 0
+soak pid 1926 progress loops 1 errors 0
+soak pid 1925 progress loops 20 errors 0
+soak pid 1926 progress loops 20 errors 0
+soak pid 1924 progress loops 20 errors 0
+soak pid 1927 progress loops 20 errors 0
+soak pid 1925 progress loops 40 errors 0
+soak pid 1925 progress loops 60 errors 0
+soak pid 1925 loops 73 errors 0
+soak pid 1927 loops 37 errors 0
+soak pid 1926 loops 38 errors 0
+soak pid 1924 loops 38 errors 0
+RC4=0

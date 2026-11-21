@@ -3,7 +3,8 @@
 
 - **Date:**
 - **Goal:**
-- **Hypothesis / docsClean claim tested:** (file and section)
+- **Hypothesis / claim tested:** (our `docs/` page or table word; cite
+  `docsClean` only if that is what we are checking, not as evidence)
 - **Firmware:** commit `…` (or "working tree"), blob SHA-256 `…` (`ddr_fw.sha256`)
 - **FSBL:** U-Boot rev `…`, build fragment, SHA-256 `…` (`fsbl.sha256`, `uboot.rev`)
 - **Configuration:** memory type, ranks, width, data rate / final fp, other inputs

@@ -79,26 +79,31 @@ Call flow of a cold boot
 
    SPL --jump 0xc082d000--> _start (start.S)
        k1_blob_ddr_init (blob.c)            builds env + cfg
-         k1_ddr_boot (k1_ddr_boot.c)
-           k1_ddr_hw_init
-           k1_ddr_pll_init        PLL1/PLL2, SW-FC fp0, MCK
-           k1_ddr_device_init     MC, PHY analog, DFI, JEDEC, MR, ZQ
-           k1_boot_pass(0)  -> k1_ddrt_train_pass
-           k1_ddrt_mr_read MR5, MR8
-           k1_ddr_geometry
-           [x8] k1_ddr_mc_reset + k1_ddr_device_init(x8)
-           k1_ddr_map_apply
-           k1_ddr_dfc_table_load
-           k1_boot_pass(0)
-           for fp in plan: k1_boot_dfc(fp) + k1_boot_pass(fp)
-           [16 GiB] k1_ddr_mr_write(MR21)
-           k1_boot_dfc(final fp)
+         k1_ddr_boot_fallback
+           [prepare observer]
+           k1_ddr_boot (k1_ddr_boot.c)
+             k1_ddr_hw_init
+             k1_ddr_pll_init        PLL1/PLL2, SW-FC fp0, MCK
+             k1_ddr_device_init     MC, PHY analog, DFI, JEDEC, MR, ZQ
+             k1_boot_pass(0)  -> k1_ddrt_train_pass
+             k1_ddrt_mr_read MR5, MR8
+             k1_ddr_geometry
+             [x8] k1_ddr_mc_reset + k1_ddr_device_init(x8)
+             k1_ddr_map_apply
+             k1_ddr_dfc_table_load
+             k1_boot_pass(0)
+             for fp in plan: k1_boot_dfc(fp) + k1_boot_pass(fp)
+             [16 GiB] k1_ddr_mr_write(MR21)
+             k1_boot_dfc(final fp)
+           [after: print MRs, independent eye at the live fp]
+           on retryable fail: MC reset, next rate, loop
 
-After every pass the boot sequence calls the optional ``on_pass`` observer; the
-image uses it to print the pass and, depending on ``K1_INDEP_EYE``, either the
-PI-harvest range checks or the independent eye (:doc:`entry-points`). The
-order of the sequence and the hardware steps it drives are the clean-room
-boot sequence [spec: :dc:`boot-sequence`].
+After every pass the boot sequence calls the optional ``on_pass`` observer; a
+non-zero return fails that pass. The image uses it to print the pass and,
+depending on ``K1_INDEP_EYE``, either the PI-harvest range checks or the
+independent eye (:doc:`entry-points`). The boot order and hardware steps match
+those exercised on silicon in ``logsRefs/020-eeprom-cs-num-16gib/readme.md`` and
+``logsRefs/021-eeprom-cs-num-8gib/readme.md``.
 
 Data types
 ==========
@@ -186,7 +191,7 @@ All functions return an ``int`` from ``enum k1_ddrt_err``:
      - bad arguments, or an MR8 the address map does not support
    * - ``K1_DDRT_ENOSYS``
      - −38
-     - LPDDR4 (non-X) requested: not enabled in ``k1_ddr_boot()``
+     - reserved / unimplemented operation (never retried by rate fallback)
    * - ``K1_DDRT_ETIMEDOUT``
      - −110
      - a wait expired (PLL lock, SW-FC, DFI init, JEDEC init, SR, PI op, MR

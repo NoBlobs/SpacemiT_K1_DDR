@@ -26,6 +26,12 @@ int k1_blob_retrain(uint64_t ddr_base, uint32_t cs_num, k1_puts_fn puts,
 /* k1_blob_retrain() flags */
 static constexpr uint32_t K1_RETRAIN_VERBOSE = 1u << 0;
 
+#ifdef K1_DDR_TYPE_LPDDR4
+static constexpr enum k1_ddr_type K1_BLOB_DDR_TYPE = K1_DDR_LPDDR4;
+#else
+static constexpr enum k1_ddr_type K1_BLOB_DDR_TYPE = K1_DDR_LPDDR4X;
+#endif
+
 static constexpr uintptr_t K1_PMU_BASE = 0xd428'2800;
 static constexpr uintptr_t K1_DFC_WIN  = 0xf000'0000;
 static constexpr uintptr_t K1_CLINT_MTIME = 0xe400'0000 + 0xbff8;
@@ -69,11 +75,12 @@ struct boot_obs {
 	uint32_t data_rate;
 	uint32_t n;
 	uint32_t bad;
+	uint32_t attempts;	/* not cleared by prepare: counts fallback tries */
 	int eye_rc;
 };
 
 /* gate after the x8 re-init and the doc 21 ranges at the final pp */
-static void boot_on_pass(void *ctx, const struct k1_ddrt_result *r, uint32_t pp)
+static int boot_on_pass(void *ctx, const struct k1_ddrt_result *r, uint32_t pp)
 {
 	struct boot_obs *o = ctx;
 	const struct k1_ddrt_env *env = o->env;
@@ -90,7 +97,7 @@ static void boot_on_pass(void *ctx, const struct k1_ddrt_result *r, uint32_t pp)
 	 * is the independent memory-pattern verify (and PHY_STATUS on the PI
 	 * pass, which already fails r->rc). */
 	if (!r->rc && !o->eye_rc && o->n >= 1 &&
-	    pp != k1_ddr_final_fp(K1_DDR_LPDDR4X, o->data_rate)) {
+	    pp != k1_ddr_final_fp(K1_BLOB_DDR_TYPE, o->data_rate)) {
 		o->eye_rc = k1_ddr_eye_measure(o->ddr, o->cs_num, pp, env);
 		if (o->eye_rc)
 			o->bad++;
@@ -105,6 +112,55 @@ static void boot_on_pass(void *ctx, const struct k1_ddrt_result *r, uint32_t pp)
 	}
 #endif
 	o->n++;
+#ifdef K1_INDEP_EYE
+	return o->eye_rc;
+#else
+	return 0;
+#endif
+}
+
+static void boot_prepare(void *ctx, uint32_t data_rate)
+{
+	struct boot_obs *o = ctx;
+
+	o->n = 0;
+	o->bad = 0;
+	o->eye_rc = 0;
+	o->data_rate = data_rate;
+	o->attempts++;
+}
+
+static int boot_after(void *ctx, const struct k1_ddr_boot_cfg *cfg,
+		      const struct k1_ddrt_env *env,
+		      struct k1_ddr_boot_report *rep)
+{
+	struct boot_obs *o = ctx;
+	const struct k1_ddrt_cfg mc = { .ddr = cfg->ddr, .cs_num = o->cs_num };
+
+	k1_ddr_print_mrs(env, &mc);
+#ifdef K1_EXP_FORCE_EYE_FAIL
+	/* first attempt only: stack counter, no .bss. Production image omits this. */
+	if (o->attempts == 1) {
+		out(env, "k1-ddr: EXP FORCE_EYE_FAIL at %u MT/s fp%u\n",
+		    o->data_rate, rep->final_pp);
+		o->eye_rc = K1_DDRT_EIO;
+		o->bad++;
+		return o->eye_rc;
+	}
+#endif
+#ifdef K1_INDEP_EYE
+	/* final DFC re-sends MR14 from the bank; re-centre at the live fp */
+	if (!o->eye_rc) {
+		o->eye_rc = k1_ddr_eye_measure(cfg->ddr, o->cs_num,
+					       rep->final_pp, env);
+		if (o->eye_rc)
+			o->bad++;
+	}
+	return o->eye_rc;
+#else
+	(void)rep;
+	return 0;
+#endif
 }
 
 int k1_blob_ddr_init(uint64_t ddr_base, uint32_t cs_num, uint32_t data_rate,
@@ -122,14 +178,14 @@ int k1_blob_ddr_init(uint64_t ddr_base, uint32_t cs_num, uint32_t data_rate,
 		.cs_num = cs_num,
 		.data_rate = data_rate,
 	};
-	/* P-22: no silicon selector; drop-in is LPDDR4X / Tx ODT 80 ohm */
-	const struct k1_ddr_boot_cfg cfg = {
+	/* Default drop-in is LPDDR4X; define K1_DDR_TYPE_LPDDR4 for LPDDR4 (untested on silicon) */
+	struct k1_ddr_boot_cfg cfg = {
 		.ddr = (uintptr_t)ddr_base,
 		.pmu = K1_PMU_BASE,
 		.dfc_win = K1_DFC_WIN,
 		.cs_num = cs_num,
 		.data_rate = data_rate,
-		.type = K1_DDR_LPDDR4X,
+		.type = K1_BLOB_DDR_TYPE,
 		.on_pass = boot_on_pass,
 		.pass_ctx = &obs,
 	};
@@ -138,23 +194,8 @@ int k1_blob_ddr_init(uint64_t ddr_base, uint32_t cs_num, uint32_t data_rate,
 
 	out(&env, "k1-ddr: open firmware, ddr 0x%lx cs_num %u, %u MT/s\n",
 	    (unsigned long)ddr_base, cs_num, data_rate);
-	rc = k1_ddr_boot(&cfg, &env, &rep);
-	if (!rc) {
-		const struct k1_ddrt_cfg mc = { .ddr = cfg.ddr, .cs_num = cs_num };
-
-		k1_ddr_print_mrs(&env, &mc);
-#ifdef K1_INDEP_EYE
-		/* final DFC re-sends MR14 from the bank; re-centre at the live fp */
-		if (!obs.eye_rc) {
-			obs.eye_rc = k1_ddr_eye_measure(cfg.ddr, cs_num,
-							rep.final_pp, &env);
-			if (obs.eye_rc)
-				obs.bad++;
-		}
-		if (!rc && obs.eye_rc)
-			rc = obs.eye_rc;
-#endif
-	}
+	rc = k1_ddr_boot_fallback(&cfg, &env, &rep, boot_prepare, boot_after,
+				  &obs);
 	out(&env, "k1-ddr: rc %d (%s) in %u us: %u passes, MR5 0x%02x MR8 0x%02x%s, %u MB, fp%u ctl_freq 0x%08x status 0x%02x clksel 0x%08x, %u item(s) out of range\n",
 	    rc, k1_ddr_step_name(rep.fail_step), rep.total_us, rep.n_pass,
 	    rep.mr5, rep.mr8, rep.byte_mode ? " x8" : "", rep.size_mb,
@@ -204,6 +245,10 @@ int k1_blob_retrain(uint64_t ddr_base, uint32_t cs_num, k1_puts_fn puts,
 		out(&env, "  precondition: SR_STAT 0x%02x already has 0x%02x set; the self-refresh handshake is not observable\n",
 		    sr_stat, sr_mask);
 
+	uint8_t discard = 0;
+
+	/* the first MRR after a HW-DFC may read 0, whatever the MR */
+	(void)k1_ddrt_mr_read(&cfg, &env, 0, 0, 14, &discard);
 	k1_ddr_print_mrs(&env, &cfg);
 	if (k1_ddrt_snapshot(&cfg, &before) == K1_DDRT_OK)
 		k1_ddr_print_result(&env, "before", &before, cs_num);

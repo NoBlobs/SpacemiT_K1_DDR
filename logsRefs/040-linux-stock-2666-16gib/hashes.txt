@@ -1,0 +1,2 @@
+efc820516178b8ea2a33eaf87003fe096bb330cf7fb6efc135fdd3ec8e3dceeb  /home/thalles/k1-eye-build/ddr_gpl.bin
+35660545d3deb8e6b89585dbd34f1a15f0f680b1574e2bf29a0c8f09b0548d11  /home/thalles/0-git/NoBlobs/SpacemiT_K1_DDR/build/vehicle/FSBL-gpl-uboot-2666.bin

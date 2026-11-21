@@ -1,0 +1,27 @@
+               total        used        free      shared  buff/cache   available
+Mem:           11868         467       11272           2         307       11401
+Swap:              0           0           0
+console=ttyS0,115200 earlycon loglevel=8 clk_ignore_unused swiotlb=65536 workqueue.default_affinity_scope=system root=UUID=c66668f9-02ec-42e2-9d18-da0d977d3f62 rootwait rw rootfstype=ext4 mem=12G
+=== 1x2048 MiB 10s ===
+map pid 1820   64/2048 MiB
+map pid 1820  128/2048 MiB
+map pid 1820  192/2048 MiB
+map pid 1820  256/2048 MiB
+map pid 1820  320/2048 MiB
+map pid 1820  384/2048 MiB
+map pid 1820  448/2048 MiB
+map pid 1820  512/2048 MiB
+map pid 1820  576/2048 MiB
+map pid 1820  640/2048 MiB
+map pid 1820  704/2048 MiB
+map pid 1820  768/2048 MiB
+map pid 1820  832/2048 MiB
+map pid 1820  896/2048 MiB
+map pid 1820  960/2048 MiB
+map pid 1820 1024/2048 MiB
+map pid 1820 1088/2048 MiB
+map pid 1820 1152/2048 MiB
+map pid 1820 1216/2048 MiB
+map pid 1820 1280/2048 MiB
+map pid 1820 1344/2048 MiB
+map pid 1820 1408/2048 MiB

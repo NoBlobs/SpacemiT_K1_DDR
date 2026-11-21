@@ -53,7 +53,9 @@ When the EEPROM cannot be read (common under FDL; the SPL prints
 
 Because the type and Tx ODT never reach the firmware, the image is built for a
 fixed memory type (LPDDR4X, Tx ODT 80 Ω); see :doc:`boot-interface` and
-:dc:`boot-interface`.
+``src/blob/blob.c``. When EEPROM is present (e.g. ``logsRefs/020-eeprom-cs-num-16gib/readme.md``
+and ``logsRefs/021-eeprom-cs-num-8gib/readme.md``), the DDR TLV still supplies
+``cs_num`` even if board detection prints ``Fail to detect board:-2``.
 
 The ``puts`` argument
 =====================

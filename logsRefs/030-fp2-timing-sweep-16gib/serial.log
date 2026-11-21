@@ -1,0 +1,752 @@
+fastboot_handle_command: 0002a2c0
+Starting download of 172736 bytes
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+usb_rx_bytes : len= 172736 pBuf= 0xc0800000
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+usb_rx_bytes : len= 4096 pBuf= 0xc0838720
+fastboot_handle_command: continue
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+j...
+
+<debug_uart>
+
+U-Boot SPL 2027.01-rc1 (Nov 20 2026 - 20:47:54 -0300)
+Fail to detect board:-2
+vdd_core, value:900000
+vdd_1v8, value:1800000
+vdd_1v8_mmc, value:1800000
+DDR firmware: [0xc0824880]:0x1c40006f, size:0x5938
+k1-ddr: open firmware, ddr 0xc0000000 cs_num 2, 2400 MT/s
+k1-ddr: LPDDR4X, cs_num 2, 2400 MT/s, final fp2
+k1-ddr: pmu before: cc_ap 0x00019249 hw_slp 0xa0610c00 clksel 0x00073340 pll1 0x2a200000 0x50dd6432 mck 0x40001000
+k1-ddr: PLL locked, fp0 up: clksel 0x00033b50 hw_slp 0x40600400 mck 0x40001003
+k1-ddr: pll1 0x2a203b00 0x50dd6432
+k1-ddr: device init: status 0x33 ctl_freq 0x00800400 pi_cfg 0x0 phy_init 0x100 pi_status 0x80008000 common 0x36e4d800
+k1-ddrt: pass pp0 cs_num 2
+k1-ddrt: pp0 ok: rx vref idx 4 (min 24), tx mr14 21 (min 23)
+k1-ddr: pass 0 pp0 rc 0 stage none cs 0: rx idx 4, mr14 21, phy_status 0x0, 9231 us
+  sr_stat before 0x33 after-enter 0x77 after-exit 0x33
+  pi wl   ops 2 stale-first 0 max-polls 1 max-us 12 stage-us 47
+  pi gate ops 2 stale-first 0 max-polls 7 max-us 36 stage-us 110
+  pi rx   ops 34 stale-first 0 max-polls 2 max-us 17 stage-us 4432
+  pi tx   ops 34 stale-first 0 max-polls 4 max-us 25 stage-us 4642
+  rx min cs1 22 23 23 24 24 25 25 24 24 23 22 21 20 16 15 12
+  tx min cs1 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23
+  rx min cs2 21 23 22 23 24 24 24 24 24 23 22 21 20 17 15 12
+  tx min cs2 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23
+  state: vref0 0x4444a937 vref1 0x4444a927 txvref 0x9d154314 (mr14 field 21) phy_status 0x0 pi_status 0x80008067
+   cs0 wl     19  22  18  22   gate 0x0001706f 0x00016e6d 0x00017273 0x00016e6f
+    rx dq0   b0:17 b1:17 b2:18 b3:17
+    tx dq0   b0:33 b1:35 b2:32 b3:35
+    tx dm    b0:33 b1:36 b2:32 b3:36
+   cs1 wl     19  22  18  22   gate 0x00017071 0x00016e6f 0x00017273 0x00016e6f
+    rx dq0   b0:18 b1:18 b2:18 b3:17
+    tx dq0   b0:33 b1:35 b2:32 b3:35
+    tx dm    b0:34 b1:36 b2:32 b3:36
+k1-ddr: MR5 0xff MR8 0x58
+k1-ddr: device init x8: status 0x33 ctl_freq 0x00800400 pi_cfg 0x0 phy_init 0x100 pi_status 0x80008000 common 0x36e4d800
+k1-ddr: 16384 MB (x8, ROW_18), cs0 0x00110001 cs1 0x00110001 0x2 geom 0x05030832
+k1-ddr: DFC window ctl0 0x00040300, ddr ctl0 0x00040300 (alias)
+k1-ddr: DFC table loaded: snapshot 0x200..0x28a, MR21
+k1-ddrt: pass pp0 cs_num 2
+k1-ddrt: pp0 ok: rx vref idx 3 (min 24), tx mr14 22 (min 23)
+k1-ddr: pass 1 pp0 rc 0 stage none cs 0: rx idx 3, mr14 22, phy_status 0x0, 9181 us
+  sr_stat before 0x33 after-enter 0x77 after-exit 0x33
+  pi wl   ops 2 stale-first 0 max-polls 1 max-us 12 stage-us 47
+  pi gate ops 2 stale-first 0 max-polls 2 max-us 17 stage-us 71
+  pi rx   ops 34 stale-first 0 max-polls 2 max-us 17 stage-us 4425
+  pi tx   ops 34 stale-first 0 max-polls 4 max-us 25 stage-us 4638
+  rx min cs1 22 23 23 24 24 25 24 24 23 23 22 21 20 16 14 12
+  tx min cs1 22 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23
+  rx min cs2 21 23 23 24 23 24 24 23 23 23 22 21 20 16 15 12
+  tx min cs2 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23 23
+  state: vref0 0x3333a937 vref1 0x3333a927 txvref 0x9d164314 (mr14 field 22) phy_status 0x0 pi_status 0x80008067
+   cs0 wl     19  22  18  22   gate 0x0001201f 0x00011e1d 0x00012021 0x00011e1d
+    rx dq0   b0:17 b1:17 b2:18 b3:17
+    tx dq0   b0:33 b1:35 b2:32 b3:35
+    tx dm    b0:34 b1:36 b2:32 b3:35
+   cs1 wl     19  22  18  22   gate 0x00012122 0x00011f1e 0x00012122 0x00011d1e
+    rx dq0   b0:18 b1:17 b2:18 b3:17
+    tx dq0   b0:33 b1:36 b2:32 b3:35
+    tx dm    b0:34 b1:36 b2:32 b3:36
+indep: eye training at fp0, 2 rank(s)
+indep: fp0 cs0 wl centre 19 21 18 21 width 24 21 23 21
+indep: fp0 cs1 wl centre 19 21 18 21 width 24 21 23 21
+indep: fp0 rx vref A best 4 (min window 25) widths 22 23 23 24 25 25 25 25 24 24 23 22 22 18 17 16
+indep: fp0 rx vref B best 6 (min window 25) widths 22 22 23 23 24 24 25 24 23 23 22 21 20 16 14 1
+indep: fp0 tx mr14 best 30 (min window 25) widths 24 24 24 24 24 24 24 24 24 25 25 24 24 25 24 24
+indep: fp0 cs0 buf 0x8000000
+indep: fp0 cs0 rx b0 centre 18 18 18 17 18 18 19 18
+indep: fp0 cs0 rx b0 width  24 24 24 24 24 25 24 25
+indep: fp0 cs0 rx b1 centre 18 18 17 18 18 18 18 18
+indep: fp0 cs0 rx b1 width  24 24 23 24 24 24 24 24
+indep: fp0 cs0 rx b2 centre 19 19 19 19 19 20 20 20
+indep: fp0 cs0 rx b2 width  25 23 24 25 25 24 24 24
+indep: fp0 cs0 rx b3 centre 18 18 18 18 19 18 19 18
+indep: fp0 cs0 rx b3 width  24 24 25 25 24 24 24 25
+indep: fp0 cs0 tx b0 centre 34 35 34 34 35 34 34 35
+indep: fp0 cs0 tx b0 width  25 26 26 26 26 25 25 26
+indep: fp0 cs0 tx b1 centre 35 35 35 36 36 35 36 35
+indep: fp0 cs0 tx b1 width  25 25 25 24 24 25 24 25
+indep: fp0 cs0 tx b2 centre 32 33 33 32 33 33 33 33
+indep: fp0 cs0 tx b2 width  25 24 26 25 25 26 26 25
+indep: fp0 cs0 tx b3 centre 35 35 35 35 35 35 35 35
+indep: fp0 cs0 tx b3 width  25 25 25 25 25 26 25 25
+indep: fp0 cs0 verify OK (0/3 patterns bad)
+indep: fp0 cs1 buf 0x288000000
+indep: fp0 cs1 rx b0 centre 18 18 18 17 19 19 19 18
+indep: fp0 cs1 rx b0 width  24 24 24 24 24 24 24 25
+indep: fp0 cs1 rx b1 centre 18 18 17 18 18 18 18 18
+indep: fp0 cs1 rx b1 width  24 24 23 24 24 24 24 24
+indep: fp0 cs1 rx b2 centre 19 19 19 19 20 20 20 20
+indep: fp0 cs1 rx b2 width  25 23 24 25 24 24 24 24
+indep: fp0 cs1 rx b3 centre 18 18 18 18 19 19 19 18
+indep: fp0 cs1 rx b3 width  23 25 25 25 24 24 24 25
+indep: fp0 cs1 tx b0 centre 34 34 34 34 35 35 35 35
+indep: fp0 cs1 tx b0 width  25 25 26 26 26 26 26 26
+indep: fp0 cs1 tx b1 centre 35 35 35 36 36 35 36 35
+indep: fp0 cs1 tx b1 width  25 25 25 24 24 25 24 25
+indep: fp0 cs1 tx b2 centre 32 33 33 32 33 33 32 33
+indep: fp0 cs1 tx b2 width  25 24 26 25 25 25 25 25
+indep: fp0 cs1 tx b3 centre 36 35 35 35 35 35 35 35
+indep: fp0 cs1 tx b3 width  24 25 25 25 25 26 25 25
+indep: fp0 cs1 verify OK (0/3 patterns bad)
+indep: eye training done in 1361518 us, verify OK (0 rank-fails), MR14 check rc 0
+k1-ddr: DFC fp1 in 26 us: ctl_freq 0x50800400 pi_cfg 0x4 status 0x33 clksel 0x00033b04
+k1-ddrt: pass pp1 cs_num 2
+k1-ddrt: pp1 ok: rx vref idx 3 (min 27), tx mr14 28 (min 27)
+k1-ddr: pass 2 pp1 rc 0 stage none cs 0: rx idx 3, mr14 28, phy_status 0x0, 9203 us
+  sr_stat before 0x33 after-enter 0x77 after-exit 0x33
+  pi wl   ops 2 stale-first 0 max-polls 1 max-us 13 stage-us 47
+  pi gate ops 2 stale-first 0 max-polls 2 max-us 17 stage-us 71
+  pi rx   ops 34 stale-first 0 max-polls 2 max-us 17 stage-us 4438
+  pi tx   ops 34 stale-first 0 max-polls 4 max-us 25 stage-us 4647
+  rx min cs1 25 26 26 27 27 27 26 26 25 24 24 23 22 18 16 15
+  tx min cs1 26 26 26 26 26 26 26 27 27 27 27 27 27 27 26 26
+  rx min cs2 25 25 26 27 27 27 26 25 25 24 24 23 22 18 16 15
+  tx min cs2 26 26 26 26 26 27 27 27 27 27 27 27 27 27 26 26
+  state: vref0 0x3333a937 vref1 0x3333a927 txvref 0x9d1c4314 (mr14 field 28) phy_status 0x0 pi_status 0x80008067
+   cs0 wl     19  22  19  22   gate 0x00011f20 0x00011d1e 0x00012122 0x00011d1e
+    rx dq0   b0:17 b1:17 b2:18 b3:17
+    tx dq0   b0:33 b1:36 b2:33 b3:35
+    tx dm    b0:34 b1:36 b2:33 b3:36
+   cs1 wl     19  22  19  22   gate 0x00012122 0x00011d1e 0x00012122 0x00011d1e
+    rx dq0   b0:18 b1:17 b2:18 b3:17
+    tx dq0   b0:33 b1:36 b2:33 b3:35
+    tx dm    b0:34 b1:36 b2:33 b3:36
+indep: eye training at fp1, 2 rank(s)
+indep: fp1 cs0 wl centre 19 20 19 20 width 26 23 25 23
+indep: fp1 cs1 wl centre 19 20 19 20 width 26 23 26 23
+indep: fp1 rx vref A best 2 (min window 27) widths 25 26 27 27 27 27 27 27 26 26 25 24 24 20 19 17
+indep: fp1 rx vref B best 4 (min window 27) widths 25 26 26 26 27 27 26 26 25 25 24 23 22 18 17 15
+indep: fp1 tx mr14 best 21 (min window 27) widths 27 27 27 27 27 27 27 27 27 27 27 27 27 27 27 27
+indep: fp1 cs0 buf 0x8000000
+indep: fp1 cs0 rx b0 centre 17 17 17 16 18 18 18 18
+indep: fp1 cs0 rx b0 width  26 26 26 27 26 26 26 27
+indep: fp1 cs0 rx b1 centre 17 17 17 17 18 17 18 17
+indep: fp1 cs0 rx b1 width  26 26 26 27 26 26 26 27
+indep: fp1 cs0 rx b2 centre 18 18 18 18 18 19 18 18
+indep: fp1 cs0 rx b2 width  27 27 27 27 27 26 27 27
+indep: fp1 cs0 rx b3 centre 17 17 17 17 18 17 17 18
+indep: fp1 cs0 rx b3 width  27 27 27 27 27 27 27 28
+indep: fp1 cs0 tx b0 centre 34 34 34 34 34 34 34 34
+indep: fp1 cs0 tx b0 width  28 28 28 28 27 27 27 28
+indep: fp1 cs0 tx b1 centre 34 34 34 34 34 34 34 34
+indep: fp1 cs0 tx b1 width  28 28 27 27 27 27 27 27
+indep: fp1 cs0 tx b2 centre 33 34 34 33 34 34 34 34
+indep: fp1 cs0 tx b2 width  29 28 28 27 27 28 28 27
+indep: fp1 cs0 tx b3 centre 34 34 34 34 34 34 34 34
+indep: fp1 cs0 tx b3 width  28 28 27 27 27 28 27 27
+indep: fp1 cs0 verify OK (0/3 patterns bad)
+indep: fp1 cs1 buf 0x288000000
+indep: fp1 cs1 rx b0 centre 18 17 17 17 18 18 18 18
+indep: fp1 cs1 rx b0 width  26 27 25 26 26 27 26 27
+indep: fp1 cs1 rx b1 centre 17 17 17 17 18 17 17 17
+indep: fp1 cs1 rx b1 width  27 26 26 27 26 26 27 27
+indep: fp1 cs1 rx b2 centre 18 18 18 18 18 19 19 19
+indep: fp1 cs1 rx b2 width  27 27 27 27 27 26 26 26
+indep: fp1 cs1 rx b3 centre 17 17 18 18 18 17 18 18
+indep: fp1 cs1 rx b3 width  27 27 28 28 27 27 26 27
+indep: fp1 cs1 tx b0 centre 34 34 34 34 34 34 34 34
+indep: fp1 cs1 tx b0 width  28 28 28 28 27 27 27 28
+indep: fp1 cs1 tx b1 centre 34 34 34 34 35 34 34 34
+indep: fp1 cs1 tx b1 width  28 28 27 27 26 27 27 27
+indep: fp1 cs1 tx b2 centre 33 34 34 33 34 34 34 34
+indep: fp1 cs1 tx b2 width  29 28 28 27 27 27 27 27
+indep: fp1 cs1 tx b3 centre 34 34 34 34 34 34 34 34
+indep: fp1 cs1 tx b3 width  28 28 27 27 27 28 27 27
+indep: fp1 cs1 verify OK (0/3 patterns bad)
+indep: eye training done in 1341973 us, verify OK (0 rank-fails), MR14 check rc 0
+k1-ddr: DFC fp2 in 26 us: ctl_freq 0xa0800400 pi_cfg 0x8 status 0x33 clksel 0x00033b40
+k1-ddrt: pass pp2 cs_num 2
+k1-ddrt: pp2 ok: rx vref idx 5 (min 11), tx mr14 30 (min 10)
+k1-ddr: pass 3 pp2 rc 0 stage none cs 0: rx idx 5, mr14 30, phy_status 0x0, 8857 us
+  sr_stat before 0x33 after-enter 0x77 after-exit 0x33
+  pi wl   ops 2 stale-first 0 max-polls 1 max-us 12 stage-us 48
+  pi gate ops 2 stale-first 0 max-polls 1 max-us 12 stage-us 64
+  pi rx   ops 34 stale-first 0 max-polls 1 max-us 13 stage-us 4318
+  pi tx   ops 34 stale-first 0 max-polls 2 max-us 17 stage-us 4427
+  rx min cs1  8  9  9 10 10 11 11 10 10  9  8  8  7  0  0  0
+  tx min cs1  9  9  9  9  9  9  9 10 10 10 10 10 10 10 10  9
+  rx min cs2  8  9  9 10 10 11 10 10  9  9  8  7  6  0  0  0
+  tx min cs2  9  9  9  9  9  9  9  9  9 10 10 10 10 10  9  9
+  state: vref0 0x5555a937 vref1 0x5555a927 txvref 0x9d1e4314 (mr14 field 30) phy_status 0x0 pi_status 0x80008067
+   cs0 wl     20  23  19  22   gate 0x00012122 0x00012120 0x00012322 0x00011f20
+    rx dq0   b0:18 b1:17 b2:18 b3:18
+    tx dq0   b0:34 b1:37 b2:33 b3:35
+    tx dm    b0:34 b1:36 b2:33 b3:36
+   cs1 wl     20  24  19  23   gate 0x00012324 0x00012120 0x00012324 0x00011f20
+    rx dq0   b0:18 b1:17 b2:19 b3:18
+    tx dq0   b0:34 b1:38 b2:33 b3:37
+    tx dm    b0:34 b1:37 b2:33 b3:37
+k1-ddr: DFC fp2 in 25 us: ctl_freq 0xa0800400 pi_cfg 0x8 status 0x33 clksel 0x00033b40
+  cs0 ch0 MR5:0xff MR6:0x07 MR8:0x58 MR12:0x5d MR14:0x1e
+  cs0 ch1 MR5:0xff MR6:0x07 MR8:0x58 MR12:0x5d MR14:0x1e
+  cs1 ch0 MR5:0xff MR6:0x07 MR8:0x58 MR12:0x5d MR14:0x1e
+  cs1 ch1 MR5:0xff MR6:0x07 MR8:0x58 MR12:0x5d MR14:0x1e
+indep: eye training at fp2, 2 rank(s)
+indep: fp2 cs0 wl centre 20 22 19 22 width 10 9 10 10
+indep: fp2 cs1 wl centre 20 23 19 23 width 10 9 10 10
+indep: fp2 rx vref A best 7 (min window 12) widths 8 9 9 10 11 11 11 12 11 10 10 9 8 0 0 0
+indep: fp2 rx vref B best 5 (min window 11) widths 8 9 9 10 10 11 11 11 10 9 8 8 7 0 0 0
+indep: fp2 tx mr14 best 23 (min window 11) widths 10 10 11 11 11 11 11 11 11 11 11 11 11 11 11 11
+indep: fp2 cs0 buf 0x8000000
+indep: fp2 cs0 rx b0 centre 18 18 19 18 19 19 19 19
+indep: fp2 cs0 rx b0 width  11 11 10 10 11 11 11 11
+indep: fp2 cs0 rx b1 centre 18 18 18 18 18 18 19 18
+indep: fp2 cs0 rx b1 width  11 11 11 11 11 11 12 11
+indep: fp2 cs0 rx b2 centre 18 18 18 18 18 19 19 19
+indep: fp2 cs0 rx b2 width  11 11 10 12 11 10 12 12
+indep: fp2 cs0 rx b3 centre 18 18 18 18 18 18 18 18
+indep: fp2 cs0 rx b3 width  10 10 10 10 11 10 10 10
+indep: fp2 cs0 tx b0 centre 35 35 35 35 36 36 35 36
+indep: fp2 cs0 tx b0 width  13 13 11 12 11 11 11 12
+indep: fp2 cs0 tx b1 centre 37 37 37 37 37 36 37 37
+indep: fp2 cs0 tx b1 width  12 13 10 11 10 11 11 11
+indep: fp2 cs0 tx b2 centre 34 34 34 33 34 34 34 34
+indep: fp2 cs0 tx b2 width  12 12 11 11 11 11 11 11
+indep: fp2 cs0 tx b3 centre 36 37 36 37 36 36 36 36
+indep: fp2 cs0 tx b3 width  13 14 11 12 11 11 11 11
+indep: fp2 cs0 verify OK (0/3 patterns bad)
+indep: fp2 cs1 buf 0x288000000
+indep: fp2 cs1 rx b0 centre 19 19 19 18 19 20 20 19
+indep: fp2 cs1 rx b0 width  10 10 10 9 11 10 10 9
+indep: fp2 cs1 rx b1 centre 18 18 18 18 19 18 18 18
+indep: fp2 cs1 rx b1 width  11 11 11 11 10 11 11 11
+indep: fp2 cs1 rx b2 centre 18 18 18 18 18 19 19 19
+indep: fp2 cs1 rx b2 width  11 11 10 10 11 10 10 11
+indep: fp2 cs1 rx b3 centre 18 17 18 18 18 18 18 18
+indep: fp2 cs1 rx b3 width  10 11 11 10 11 10 11 12
+indep: fp2 cs1 tx b0 centre 35 35 35 35 36 36 35 36
+indep: fp2 cs1 tx b0 width  13 13 11 12 11 10 11 12
+indep: fp2 cs1 tx b1 centre 38 38 38 38 38 37 38 38
+indep: fp2 cs1 tx b1 width  12 13 10 11 10 11 11 11
+indep: fp2 cs1 tx b2 centre 34 34 34 33 34 34 34 34
+indep: fp2 cs1 tx b2 width  12 11 11 11 11 11 11 11
+indep: fp2 cs1 tx b3 centre 38 37 37 38 37 37 37 38
+indep: fp2 cs1 tx b3 width  12 13 11 12 11 11 11 10
+indep: fp2 cs1 verify OK (0/3 patterns bad)
+indep: eye training done in 1413773 us, verify OK (0 rank-fails), MR14 check rc 0
+k1-ddr: rc 0 (none) in 3282762 us: 4 passes, MR5 0xff MR8 0x58 x8, 16384 MB, fp2 ctl_freq 0xa0800400 status 0x33 clksel 0x00033b40, 0 item(s) out of range
+K1DDRT: ddr_init rc 0
+DDR is ready
+K1DDRT: open firmware 22840 bytes, cs_num 2
+K1DDRT: pll1 0x2a203b00 0x50dd6432 pll2 0x20238000 clksel 0x00033b40
+K1DDRT: 16384 MiB mapped
+K1DDRT: dram 0x10000 kept-errors 0 fresh-errors 0
+K1DDRT: dram 0x40000000 kept-errors 0 fresh-errors 0
+K1DDRT: dram 0x7fff0000 kept-errors 0 fresh-errors 0
+K1DDRT: dram 0x100000000 kept-errors 0 fresh-errors 0
+K1DDRT: dram 0x2c0000000 kept-errors 0 fresh-errors 0
+K1DDRT: dram 0x47fff0000 kept-errors 0 fresh-errors 0
+k1-ddrt retrain: ddr 0xc0000000 cs_num 2 flags 0x0
+  CTL_FREQ 0xa0800400 (pp 2 sel 2) PI_CFG 0x00000008 SR_STAT 0x00000033 CS0 0x00110001 CS1 0x00110001
+  cs0 ch0 MR5:0xff MR6:0x07 MR8:0x58 MR12:0x5d MR14:0x17
+  cs0 ch1 MR5:0xff MR6:0x07 MR8:0x58 MR12:0x5d MR14:0x17
+  cs1 ch0 MR5:0xff MR6:0x07 MR8:0x58 MR12:0x5d MR14:0x17
+  cs1 ch1 MR5:0xff MR6:0x07 MR8:0x58 MR12:0x5d MR14:0x17
+  before: vref0 0x7777a937 vref1 0x5555a927 txvref 0x9d174314 (mr14 field 23) phy_status 0x0 pi_status 0x80008067
+   cs0 wl     20  22  19  22   gate 0x00012222 0x00012020 0x00012222 0x00011e20
+    rx dq0   b0:18 b1:18 b2:18 b3:18
+    tx dq0   b0:35 b1:37 b2:34 b3:36
+    tx dm    b0:34 b1:36 b2:33 b3:36
+   cs1 wl     20  23  19  23   gate 0x00012224 0x00012020 0x00012224 0x00011e20
+    rx dq0   b0:19 b1:18 b2:18 b3:18
+    tx dq0   b0:35 b1:38 b2:34 b3:38
+    tx dm    b0:34 b1:37 b2:33 b3:37
+k1-ddrt: pass pp2 cs_num 2
+k1-ddrt: pp2 ok: rx vref idx 5 (min 11), tx mr14 30 (min 10)
+  pass rc 0 stage none cs 0 in 14345 us (wl 47 gate 63 rx 4311 tx 4428)
+  rx min: 8 9 9 10 10 11 10 10 9 9 8 7 6 0 0 0  -> idx 5
+  tx min: 9 9 9 9 9 9 9 9 9 10 10 10 10 10 9 9  -> mr14 30 (0x1e)
+  sr_stat before 0x33 after-enter 0x77 after-exit 0x33
+  pi wl   ops 2 stale-first 0 max-polls 1 max-us 13 stage-us 47
+  pi gate ops 2 stale-first 0 max-polls 1 max-us 13 stage-us 63
+  pi rx   ops 34 stale-first 0 max-polls 1 max-us 13 stage-us 4311
+  pi tx   ops 34 stale-first 0 max-polls 2 max-us 17 stage-us 4428
+  rx min cs1  8  9  9 10 10 11 11 10 10  9  8  8  6  0  0  0
+  tx min cs1  9  9  9  9  9  9  9  9 10 10 10 10 10 10  9  9
+  rx min cs2  8  9  9 10 11 11 10 10  9  9  8  7  6  0  0  0
+  tx min cs2  9  9  9  9  9  9  9  9  9 10 10 10 10 10  9  9
+  after: vref0 0x5555a937 vref1 0x5555a927 txvref 0x9d1e4314 (mr14 field 30) phy_status 0x0 pi_status 0x80008067
+   cs0 wl     20  24  19  22   gate 0x00012223 0x00012021 0x00012223 0x0001201f
+    rx dq0   b0:18 b1:18 b2:18 b3:18
+    tx dq0   b0:34 b1:37 b2:33 b3:36
+    tx dm    b0:34 b1:37 b2:33 b3:36
+   cs1 wl     20  24  19  23   gate 0x00012223 0x00012021 0x00012223 0x0001201f
+    rx dq0   b0:18 b1:17 b2:19 b3:18
+    tx dq0   b0:34 b1:38 b2:33 b3:37
+    tx dm    b0:34 b1:37 b2:33 b3:37
+  MR14 check rc 0
+  cs0 ch0 MR5:0xff MR6:0x07 MR8:0x58 MR12:0x5d MR14:0x1e
+  cs0 ch1 MR5:0xff MR6:0x07 MR8:0x58 MR12:0x5d MR14:0x1e
+  cs1 ch0 MR5:0xff MR6:0x07 MR8:0x58 MR12:0x5d MR14:0x1e
+  cs1 ch1 MR5:0xff MR6:0x07 MR8:0x58 MR12:0x5d MR14:0x1e
+k1-ddrt retrain: rc 0
+K1DDRT: round 0 rc 0
+K1DDRT: dram 0x10000 kept-errors 0 fresh-errors 0
+K1DDRT: dram 0x40000000 kept-errors 0 fresh-errors 0
+K1DDRT: dram 0x7fff0000 kept-errors 0 fresh-errors 0
+K1DDRT: dram 0x100000000 kept-errors 0 fresh-errors 0
+K1DDRT: dram 0x2c0000000 kept-errors 0 fresh-errors 0
+K1DDRT: dram 0x47fff0000 kept-errors 0 fresh-errors 0
+K1DDRT: timing sweep CTL_FREQ 0xa0800400
+K1DDRT: timing baseline errors 0 lat 291.16 ns
+K1DDRT: timing off=0x38c orig 0x00430000
+K1DDRT: timing try off=0x38c byte=2 -1 0x00420000
+K1DDRT: timing OK off=0x38c byte=2 -1 lat 291.01 ns (?d)
+K1DDRT: timing try off=0x38c byte=2 -2 0x00410000
+K1DDRT: timing OK off=0x38c byte=2 -2 lat 290.98 ns (?d)
+K1DDRT: timing try off=0x38c byte=2 -3 0x00400000
+K1DDRT: timing OK off=0x38c byte=2 -3 lat 291.00 ns (?d)
+K1DDRT: timing try off=0x38c byte=2 -4 0x003f0000
+K1DDRT: timing OK off=0x38c byte=2 -4 lat 291.01 ns (?d)
+K1DDRT: timing try off=0x38c byte=2 -5 0x003e0000
+K1DDRT: timing OK off=0x38c byte=2 -5 lat 291.04 ns (?d)
+K1DDRT: timing try off=0x38c byte=2 -6 0x003d0000
+K1DDRT: timing OK off=0x38c byte=2 -6 lat 290.91 ns (?d)
+K1DDRT: timing try off=0x38c byte=2 -7 0x003c0000
+K1DDRT: timing OK off=0x38c byte=2 -7 lat 290.95 ns (?d)
+K1DDRT: timing try off=0x38c byte=2 -8 0x003b0000
+K1DDRT: timing OK off=0x38c byte=2 -8 lat 290.96 ns (?d)
+K1DDRT: timing off=0x390 orig 0x05350028
+K1DDRT: timing try off=0x390 byte=0 -1 0x05350027
+K1DDRT: timing OK off=0x390 byte=0 -1 lat 290.89 ns (?d)
+K1DDRT: timing try off=0x390 byte=0 -2 0x05350026
+K1DDRT: timing OK off=0x390 byte=0 -2 lat 291.01 ns (?d)
+K1DDRT: timing try off=0x390 byte=0 -3 0x05350025
+K1DDRT: timing OK off=0x390 byte=0 -3 lat 291.25 ns (?d)
+K1DDRT: timing try off=0x390 byte=0 -4 0x05350024
+K1DDRT: timing OK off=0x390 byte=0 -4 lat 291.13 ns (?d)
+K1DDRT: timing try off=0x390 byte=0 -5 0x05350023
+K1DDRT: timing OK off=0x390 byte=0 -5 lat 291.16 ns (?d)
+K1DDRT: timing try off=0x390 byte=0 -6 0x05350022
+K1DDRT: timing OK off=0x390 byte=0 -6 lat 291.00 ns (?d)
+K1DDRT: timing try off=0x390 byte=0 -7 0x05350021
+K1DDRT: timing OK off=0x390 byte=0 -7 lat 291.13 ns (?d)
+K1DDRT: timing try off=0x390 byte=0 -8 0x05350020
+K1DDRT: timing OK off=0x390 byte=0 -8 lat 291.01 ns (?d)
+K1DDRT: timing try off=0x390 byte=2 -1 0x05340028
+K1DDRT: timing OK off=0x390 byte=2 -1 lat 290.95 ns (?d)
+K1DDRT: timing try off=0x390 byte=2 -2 0x05330028
+K1DDRT: timing OK off=0x390 byte=2 -2 lat 291.13 ns (?d)
+K1DDRT: timing try off=0x390 byte=2 -3 0x05320028
+K1DDRT: timing OK off=0x390 byte=2 -3 lat 291.13 ns (?d)
+K1DDRT: timing try off=0x390 byte=2 -4 0x05310028
+K1DDRT: timing OK off=0x390 byte=2 -4 lat 290.95 ns (?d)
+K1DDRT: timing try off=0x390 byte=2 -5 0x05300028
+K1DDRT: timing OK off=0x390 byte=2 -5 lat 290.98 ns (?d)
+K1DDRT: timing try off=0x390 byte=2 -6 0x052f0028
+K1DDRT: timing OK off=0x390 byte=2 -6 lat 291.07 ns (?d)
+K1DDRT: timing try off=0x390 byte=2 -7 0x052e0028
+K1DDRT: timing OK off=0x390 byte=2 -7 lat 291.11 ns (?d)
+K1DDRT: timing try off=0x390 byte=2 -8 0x052d0028
+K1DDRT: timing OK off=0x390 byte=2 -8 lat 291.10 ns (?d)
+K1DDRT: timing try off=0x390 byte=3 -1 0x04350028
+K1DDRT: timing OK off=0x390 byte=3 -1 lat 291.02 ns (?d)
+K1DDRT: timing try off=0x390 byte=3 -2 0x03350028
+K1DDRT: timing OK off=0x390 byte=3 -2 lat 290.95 ns (?d)
+K1DDRT: timing try off=0x390 byte=3 -3 0x02350028
+K1DDRT: timing OK off=0x390 byte=3 -3 lat 290.92 ns (?d)
+K1DDRT: timing try off=0x390 byte=3 -4 0x01350028
+K1DDRT: timing OK off=0x390 byte=3 -4 lat 291.16 ns (?d)
+K1DDRT: timing try off=0x390 byte=3 -5 0x00350028
+K1DDRT: timing OK off=0x390 byte=3 -5 lat 290.92 ns (?d)
+K1DDRT: timing off=0x398 orig 0x017f017f
+K1DDRT: timing try off=0x398 byte=0 -1 0x017f017e
+K1DDRT: timing OK off=0x398 byte=0 -1 lat 290.95 ns (?d)
+K1DDRT: timing try off=0x398 byte=0 -2 0x017f017d
+K1DDRT: timing OK off=0x398 byte=0 -2 lat 291.04 ns (?d)
+K1DDRT: timing try off=0x398 byte=0 -3 0x017f017c
+K1DDRT: timing OK off=0x398 byte=0 -3 lat 290.96 ns (?d)
+K1DDRT: timing try off=0x398 byte=0 -4 0x017f017b
+K1DDRT: timing OK off=0x398 byte=0 -4 lat 291.01 ns (?d)
+K1DDRT: timing try off=0x398 byte=0 -5 0x017f017a
+K1DDRT: timing OK off=0x398 byte=0 -5 lat 291.05 ns (?d)
+K1DDRT: timing try off=0x398 byte=0 -6 0x017f0179
+K1DDRT: timing OK off=0x398 byte=0 -6 lat 290.92 ns (?d)
+K1DDRT: timing try off=0x398 byte=0 -7 0x017f0178
+K1DDRT: timing OK off=0x398 byte=0 -7 lat 290.98 ns (?d)
+K1DDRT: timing try off=0x398 byte=0 -8 0x017f0177
+K1DDRT: timing OK off=0x398 byte=0 -8 lat 291.04 ns (?d)
+K1DDRT: timing try off=0x398 byte=1 -1 0x017f007f
+K1DDRT: timing OK off=0x398 byte=1 -1 lat 291.10 ns (?d)
+K1DDRT: timing try off=0x398 byte=2 -1 0x017e017f
+K1DDRT: timing OK off=0x398 byte=2 -1 lat 291.18 ns (?d)
+K1DDRT: timing try off=0x398 byte=2 -2 0x017d017f
+K1DDRT: timing OK off=0x398 byte=2 -2 lat 290.96 ns (?d)
+K1DDRT: timing try off=0x398 byte=2 -3 0x017c017f
+K1DDRT: timing OK off=0x398 byte=2 -3 lat 291.03 ns (?d)
+K1DDRT: timing try off=0x398 byte=2 -4 0x017b017f
+K1DDRT: timing OK off=0x398 byte=2 -4 lat 291.06 ns (?d)
+K1DDRT: timing try off=0x398 byte=2 -5 0x017a017f
+K1DDRT: timing OK off=0x398 byte=2 -5 lat 291.19 ns (?d)
+K1DDRT: timing try off=0x398 byte=2 -6 0x0179017f
+K1DDRT: timing OK off=0x398 byte=2 -6 lat 290.97 ns (?d)
+K1DDRT: timing try off=0x398 byte=2 -7 0x0178017f
+K1DDRT: timing OK off=0x398 byte=2 -7 lat 290.92 ns (?d)
+K1DDRT: timing try off=0x398 byte=2 -8 0x0177017f
+K1DDRT: timing OK off=0x398 byte=2 -8 lat 291.11 ns (?d)
+K1DDRT: timing try off=0x398 byte=3 -1 0x007f017f
+K1DDRT: timing OK off=0x398 byte=3 -1 lat 291.09 ns (?d)
+K1DDRT: timing off=0x39c orig 0x00141414
+K1DDRT: timing try off=0x39c byte=0 -1 0x00141413
+K1DDRT: timing OK off=0x39c byte=0 -1 lat 291.11 ns (?d)
+K1DDRT: timing try off=0x39c byte=0 -2 0x00141412
+K1DDRT: timing OK off=0x39c byte=0 -2 lat 290.88 ns (?d)
+K1DDRT: timing try off=0x39c byte=0 -3 0x00141411
+K1DDRT: timing OK off=0x39c byte=0 -3 lat 290.82 ns (?d)
+K1DDRT: timing try off=0x39c byte=0 -4 0x00141410
+K1DDRT: timing OK off=0x39c byte=0 -4 lat 290.45 ns (?d)
+K1DDRT: timing try off=0x39c byte=0 -5 0x0014140f
+K1DDRT: timing OK off=0x39c byte=0 -5 lat 290.61 ns (?d)
+K1DDRT: timing try off=0x39c byte=0 -6 0x0014140e
+K1DDRT: timing OK off=0x39c byte=0 -6 lat 290.55 ns (?d)
+K1DDRT: timing try off=0x39c byte=0 -7 0x0014140d
+K1DDRT: timing OK off=0x39c byte=0 -7 lat 290.43 ns (?d)
+K1DDRT: timing try off=0x39c byte=0 -8 0x0014140c
+K1DDRT: timing OK off=0x39c byte=0 -8 lat 290.66 ns (?d)
+K1DDRT: timing try off=0x39c byte=1 -1 0x00141314
+K1DDRT: timing OK off=0x39c byte=1 -1 lat 291.02 ns (?d)
+K1DDRT: timing try off=0x39c byte=1 -2 0x00141214
+K1DDRT: timing OK off=0x39c byte=1 -2 lat 290.98 ns (?d)
+K1DDRT: timing try off=0x39c byte=1 -3 0x00141114
+K1DDRT: timing OK off=0x39c byte=1 -3 lat 290.95 ns (?d)
+K1DDRT: timing try off=0x39c byte=1 -4 0x00141014
+K1DDRT: timing OK off=0x39c byte=1 -4 lat 290.98 ns (?d)
+K1DDRT: timing try off=0x39c byte=1 -5 0x00140f14
+K1DDRT: timing OK off=0x39c byte=1 -5 lat 290.95 ns (?d)
+K1DDRT: timing try off=0x39c byte=1 -6 0x00140e14
+K1DDRT: timing OK off=0x39c byte=1 -6 lat 291.05 ns (?d)
+K1DDRT: timing try off=0x39c byte=1 -7 0x00140d14
+K1DDRT: timing OK off=0x39c byte=1 -7 lat 290.98 ns (?d)
+K1DDRT: timing try off=0x39c byte=1 -8 0x00140c14
+K1DDRT: timing OK off=0x39c byte=1 -8 lat 291.07 ns (?d)
+K1DDRT: timing try off=0x39c byte=2 -1 0x00131414
+K1DDRT: timing OK off=0x39c byte=2 -1 lat 291.13 ns (?d)
+K1DDRT: timing try off=0x39c byte=2 -2 0x00121414
+K1DDRT: timing OK off=0x39c byte=2 -2 lat 290.89 ns (?d)
+K1DDRT: timing try off=0x39c byte=2 -3 0x00111414
+K1DDRT: timing OK off=0x39c byte=2 -3 lat 291.01 ns (?d)
+K1DDRT: timing try off=0x39c byte=2 -4 0x00101414
+K1DDRT: timing OK off=0x39c byte=2 -4 lat 291.13 ns (?d)
+K1DDRT: timing try off=0x39c byte=2 -5 0x000f1414
+K1DDRT: timing OK off=0x39c byte=2 -5 lat 291.09 ns (?d)
+K1DDRT: timing try off=0x39c byte=2 -6 0x000e1414
+K1DDRT: timing OK off=0x39c byte=2 -6 lat 291.07 ns (?d)
+K1DDRT: timing try off=0x39c byte=2 -7 0x000d1414
+K1DDRT: timing OK off=0x39c byte=2 -7 lat 290.91 ns (?d)
+K1DDRT: timing try off=0x39c byte=2 -8 0x000c1414
+K1DDRT: timing OK off=0x39c byte=2 -8 lat 291.06 ns (?d)
+K1DDRT: timing off=0x3a0 orig 0x07140a0a
+K1DDRT: timing try off=0x3a0 byte=0 -1 0x07140a09
+K1DDRT: timing OK off=0x3a0 byte=0 -1 lat 291.07 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=0 -2 0x07140a08
+K1DDRT: timing OK off=0x3a0 byte=0 -2 lat 290.78 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=0 -3 0x07140a07
+K1DDRT: timing OK off=0x3a0 byte=0 -3 lat 291.08 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=0 -4 0x07140a06
+K1DDRT: timing OK off=0x3a0 byte=0 -4 lat 291.07 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=0 -5 0x07140a05
+K1DDRT: timing OK off=0x3a0 byte=0 -5 lat 290.98 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=0 -6 0x07140a04
+K1DDRT: timing OK off=0x3a0 byte=0 -6 lat 290.92 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=0 -7 0x07140a03
+K1DDRT: timing OK off=0x3a0 byte=0 -7 lat 291.07 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=0 -8 0x07140a02
+K1DDRT: timing OK off=0x3a0 byte=0 -8 lat 290.95 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=1 -1 0x0714090a
+K1DDRT: timing OK off=0x3a0 byte=1 -1 lat 290.98 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=1 -2 0x0714080a
+K1DDRT: timing OK off=0x3a0 byte=1 -2 lat 290.23 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=1 -3 0x0714070a
+K1DDRT: timing OK off=0x3a0 byte=1 -3 lat 290.28 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=1 -4 0x0714060a
+K1DDRT: timing OK off=0x3a0 byte=1 -4 lat 289.89 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=1 -5 0x0714050a
+K1DDRT: timing OK off=0x3a0 byte=1 -5 lat 290.02 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=1 -6 0x0714040a
+K1DDRT: timing OK off=0x3a0 byte=1 -6 lat 287.85 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=1 -7 0x0714030a
+K1DDRT: timing OK off=0x3a0 byte=1 -7 lat 287.74 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=1 -8 0x0714020a
+K1DDRT: timing FAIL off=0x3a0 byte=1 -8 errors 6
+K1DDRT: timing try off=0x3a0 byte=2 -1 0x07130a0a
+K1DDRT: timing OK off=0x3a0 byte=2 -1 lat 291.01 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=2 -2 0x07120a0a
+K1DDRT: timing OK off=0x3a0 byte=2 -2 lat 291.07 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=2 -3 0x07110a0a
+K1DDRT: timing OK off=0x3a0 byte=2 -3 lat 291.05 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=2 -4 0x07100a0a
+K1DDRT: timing OK off=0x3a0 byte=2 -4 lat 290.98 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=2 -5 0x070f0a0a
+K1DDRT: timing OK off=0x3a0 byte=2 -5 lat 291.06 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=2 -6 0x070e0a0a
+K1DDRT: timing OK off=0x3a0 byte=2 -6 lat 290.95 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=2 -7 0x070d0a0a
+K1DDRT: timing OK off=0x3a0 byte=2 -7 lat 290.92 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=2 -8 0x070c0a0a
+K1DDRT: timing OK off=0x3a0 byte=2 -8 lat 290.97 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=3 -1 0x06140a0a
+K1DDRT: timing OK off=0x3a0 byte=3 -1 lat 291.06 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=3 -2 0x05140a0a
+K1DDRT: timing OK off=0x3a0 byte=3 -2 lat 291.00 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=3 -3 0x04140a0a
+K1DDRT: timing OK off=0x3a0 byte=3 -3 lat 290.95 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=3 -4 0x03140a0a
+K1DDRT: timing OK off=0x3a0 byte=3 -4 lat 290.92 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=3 -5 0x02140a0a
+K1DDRT: timing OK off=0x3a0 byte=3 -5 lat 291.01 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=3 -6 0x01140a0a
+K1DDRT: timing OK off=0x3a0 byte=3 -6 lat 290.96 ns (?d)
+K1DDRT: timing try off=0x3a0 byte=3 -7 0x00140a0a
+K1DDRT: timing OK off=0x3a0 byte=3 -7 lat 291.13 ns (?d)
+K1DDRT: timing off=0x3a8 orig 0x00000213
+K1DDRT: timing try off=0x3a8 byte=0 -1 0x00000212
+K1DDRT: timing OK off=0x3a8 byte=0 -1 lat 291.08 ns (?d)
+K1DDRT: timing try off=0x3a8 byte=0 -2 0x00000211
+K1DDRT: timing OK off=0x3a8 byte=0 -2 lat 291.11 ns (?d)
+K1DDRT: timing try off=0x3a8 byte=0 -3 0x00000210
+K1DDRT: timing OK off=0x3a8 byte=0 -3 lat 291.14 ns (?d)
+K1DDRT: timing try off=0x3a8 byte=0 -4 0x0000020f
+K1DDRT: timing OK off=0x3a8 byte=0 -4 lat 291.06 ns (?d)
+K1DDRT: timing try off=0x3a8 byte=0 -5 0x0000020e
+K1DDRT: timing OK off=0x3a8 byte=0 -5 lat 291.00 ns (?d)
+K1DDRT: timing try off=0x3a8 byte=0 -6 0x0000020d
+K1DDRT: timing OK off=0x3a8 byte=0 -6 lat 291.02 ns (?d)
+K1DDRT: timing try off=0x3a8 byte=0 -7 0x0000020c
+K1DDRT: timing OK off=0x3a8 byte=0 -7 lat 290.96 ns (?d)
+K1DDRT: timing try off=0x3a8 byte=0 -8 0x0000020b
+K1DDRT: timing OK off=0x3a8 byte=0 -8 lat 291.05 ns (?d)
+K1DDRT: timing try off=0x3a8 byte=1 -1 0x00000113
+K1DDRT: timing OK off=0x3a8 byte=1 -1 lat 290.92 ns (?d)
+K1DDRT: timing try off=0x3a8 byte=1 -2 0x00000013
+K1DDRT: timing OK off=0x3a8 byte=1 -2 lat 291.07 ns (?d)
+K1DDRT: timing off=0x3ac orig 0x36541838
+K1DDRT: timing try off=0x3ac byte=0 -1 0x36541837
+K1DDRT: timing OK off=0x3ac byte=0 -1 lat 291.04 ns (?d)
+K1DDRT: timing try off=0x3ac byte=0 -2 0x36541836
+K1DDRT: timing OK off=0x3ac byte=0 -2 lat 291.16 ns (?d)
+K1DDRT: timing try off=0x3ac byte=0 -3 0x36541835
+K1DDRT: timing OK off=0x3ac byte=0 -3 lat 291.13 ns (?d)
+K1DDRT: timing try off=0x3ac byte=0 -4 0x36541834
+K1DDRT: timing OK off=0x3ac byte=0 -4 lat 290.92 ns (?d)
+K1DDRT: timing try off=0x3ac byte=0 -5 0x36541833
+K1DDRT: timing OK off=0x3ac byte=0 -5 lat 290.95 ns (?d)
+K1DDRT: timing try off=0x3ac byte=0 -6 0x36541832
+K1DDRT: timing OK off=0x3ac byte=0 -6 lat 291.04 ns (?d)
+K1DDRT: timing try off=0x3ac byte=0 -7 0x36541831
+K1DDRT: timing OK off=0x3ac byte=0 -7 lat 290.98 ns (?d)
+K1DDRT: timing try off=0x3ac byte=0 -8 0x36541830
+K1DDRT: timing OK off=0x3ac byte=0 -8 lat 290.89 ns (?d)
+K1DDRT: timing try off=0x3ac byte=1 -1 0x36541738
+K1DDRT: timing OK off=0x3ac byte=1 -1 lat 291.16 ns (?d)
+K1DDRT: timing try off=0x3ac byte=1 -2 0x36541638
+K1DDRT: timing OK off=0x3ac byte=1 -2 lat 289.35 ns (?d)
+K1DDRT: timing try off=0x3ac byte=1 -3 0x36541538
+K1DDRT: timing OK off=0x3ac byte=1 -3 lat 289.36 ns (?d)
+K1DDRT: timing try off=0x3ac byte=1 -4 0x36541438
+K1DDRT: timing OK off=0x3ac byte=1 -4 lat 288.87 ns (?d)
+K1DDRT: timing try off=0x3ac byte=1 -5 0x36541338
+K1DDRT: timing OK off=0x3ac byte=1 -5 lat 288.75 ns (?d)
+K1DDRT: timing try off=0x3ac byte=1 -6 0x36541238
+K1DDRT: timing OK off=0x3ac byte=1 -6 lat 286.04 ns (?d)
+K1DDRT: timing try off=0x3ac byte=1 -7 0x36541138
+K1DDRT: timing OK off=0x3ac byte=1 -7 lat 286.05 ns (?d)
+K1DDRT: timing try off=0x3ac byte=1 -8 0x36541038
+K1DDRT: timing OK off=0x3ac byte=1 -8 lat 283.48 ns (?d)
+K1DDRT: timing try off=0x3ac byte=2 -1 0x36531838
+K1DDRT: timing OK off=0x3ac byte=2 -1 lat 291.08 ns (?d)
+K1DDRT: timing try off=0x3ac byte=2 -2 0x36521838
+K1DDRT: timing OK off=0x3ac byte=2 -2 lat 291.03 ns (?d)
+K1DDRT: timing try off=0x3ac byte=2 -3 0x36511838
+K1DDRT: timing OK off=0x3ac byte=2 -3 lat 291.02 ns (?d)
+K1DDRT: timing try off=0x3ac byte=2 -4 0x36501838
+K1DDRT: timing OK off=0x3ac byte=2 -4 lat 291.00 ns (?d)
+K1DDRT: timing try off=0x3ac byte=2 -5 0x364f1838
+K1DDRT: timing OK off=0x3ac byte=2 -5 lat 291.09 ns (?d)
+K1DDRT: timing try off=0x3ac byte=2 -6 0x364e1838
+K1DDRT: timing OK off=0x3ac byte=2 -6 lat 291.01 ns (?d)
+K1DDRT: timing try off=0x3ac byte=2 -7 0x364d1838
+K1DDRT: timing OK off=0x3ac byte=2 -7 lat 291.19 ns (?d)
+K1DDRT: timing try off=0x3ac byte=2 -8 0x364c1838
+K1DDRT: timing OK off=0x3ac byte=2 -8 lat 290.95 ns (?d)
+K1DDRT: timing try off=0x3ac byte=3 -1 0x35541838
+K1DDRT: timing OK off=0x3ac byte=3 -1 lat 291.05 ns (?d)
+K1DDRT: timing try off=0x3ac byte=3 -2 0x34541838
+K1DDRT: timing OK off=0x3ac byte=3 -2 lat 291.10 ns (?d)
+K1DDRT: timing try off=0x3ac byte=3 -3 0x33541838
+K1DDRT: timing OK off=0x3ac byte=3 -3 lat 291.13 ns (?d)
+K1DDRT: timing try off=0x3ac byte=3 -4 0x32541838
+K1DDRT: timing OK off=0x3ac byte=3 -4 lat 290.89 ns (?d)
+K1DDRT: timing try off=0x3ac byte=3 -5 0x31541838
+K1DDRT: timing OK off=0x3ac byte=3 -5 lat 291.15 ns (?d)
+K1DDRT: timing try off=0x3ac byte=3 -6 0x30541838
+K1DDRT: timing OK off=0x3ac byte=3 -6 lat 291.07 ns (?d)
+K1DDRT: timing try off=0x3ac byte=3 -7 0x2f541838
+K1DDRT: timing OK off=0x3ac byte=3 -7 lat 291.09 ns (?d)
+K1DDRT: timing try off=0x3ac byte=3 -8 0x2e541838
+K1DDRT: timing OK off=0x3ac byte=3 -8 lat 291.05 ns (?d)
+K1DDRT: timing off=0x3b0 orig 0x1c180a18
+K1DDRT: timing try off=0x3b0 byte=0 -1 0x1c180a17
+K1DDRT: timing OK off=0x3b0 byte=0 -1 lat 290.95 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=0 -2 0x1c180a16
+K1DDRT: timing OK off=0x3b0 byte=0 -2 lat 290.31 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=0 -3 0x1c180a15
+K1DDRT: timing OK off=0x3b0 byte=0 -3 lat 290.37 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=0 -4 0x1c180a14
+K1DDRT: timing OK off=0x3b0 byte=0 -4 lat 290.00 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=0 -5 0x1c180a13
+K1DDRT: timing OK off=0x3b0 byte=0 -5 lat 290.04 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=0 -6 0x1c180a12
+K1DDRT: timing OK off=0x3b0 byte=0 -6 lat 287.83 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=0 -7 0x1c180a11
+K1DDRT: timing OK off=0x3b0 byte=0 -7 lat 287.82 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=0 -8 0x1c180a10
+K1DDRT: timing OK off=0x3b0 byte=0 -8 lat 286.65 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=1 -1 0x1c180918
+K1DDRT: timing OK off=0x3b0 byte=1 -1 lat 291.06 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=1 -2 0x1c180818
+K1DDRT: timing OK off=0x3b0 byte=1 -2 lat 290.95 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=1 -3 0x1c180718
+K1DDRT: timing OK off=0x3b0 byte=1 -3 lat 291.13 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=1 -4 0x1c180618
+K1DDRT: timing OK off=0x3b0 byte=1 -4 lat 290.95 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=1 -5 0x1c180518
+K1DDRT: timing OK off=0x3b0 byte=1 -5 lat 291.23 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=1 -6 0x1c180418
+K1DDRT: timing OK off=0x3b0 byte=1 -6 lat 291.10 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=1 -7 0x1c180318
+K1DDRT: timing OK off=0x3b0 byte=1 -7 lat 291.12 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=1 -8 0x1c180218
+K1DDRT: timing OK off=0x3b0 byte=1 -8 lat 291.13 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=2 -1 0x1c170a18
+K1DDRT: timing OK off=0x3b0 byte=2 -1 lat 291.01 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=2 -2 0x1c160a18
+K1DDRT: timing OK off=0x3b0 byte=2 -2 lat 290.97 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=2 -3 0x1c150a18
+K1DDRT: timing OK off=0x3b0 byte=2 -3 lat 290.98 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=2 -4 0x1c140a18
+K1DDRT: timing OK off=0x3b0 byte=2 -4 lat 290.95 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=2 -5 0x1c130a18
+K1DDRT: timing OK off=0x3b0 byte=2 -5 lat 290.97 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=2 -6 0x1c120a18
+K1DDRT: timing OK off=0x3b0 byte=2 -6 lat 291.07 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=2 -7 0x1c110a18
+K1DDRT: timing OK off=0x3b0 byte=2 -7 lat 291.01 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=2 -8 0x1c100a18
+K1DDRT: timing OK off=0x3b0 byte=2 -8 lat 291.06 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=3 -1 0x1b180a18
+K1DDRT: timing OK off=0x3b0 byte=3 -1 lat 291.04 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=3 -2 0x1a180a18
+K1DDRT: timing OK off=0x3b0 byte=3 -2 lat 291.13 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=3 -3 0x19180a18
+K1DDRT: timing OK off=0x3b0 byte=3 -3 lat 291.10 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=3 -4 0x18180a18
+K1DDRT: timing OK off=0x3b0 byte=3 -4 lat 290.95 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=3 -5 0x17180a18
+K1DDRT: timing OK off=0x3b0 byte=3 -5 lat 291.08 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=3 -6 0x16180a18
+K1DDRT: timing OK off=0x3b0 byte=3 -6 lat 290.95 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=3 -7 0x15180a18
+K1DDRT: timing OK off=0x3b0 byte=3 -7 lat 290.98 ns (?d)
+K1DDRT: timing try off=0x3b0 byte=3 -8 0x14180a18
+K1DDRT: timing OK off=0x3b0 byte=3 -8 lat 291.16 ns (?d)
+K1DDRT: timing off=0x34c orig 0x0007204a
+K1DDRT: timing try off=0x34c byte=0 -1 0x00072049
+K1DDRT: timing OK off=0x34c byte=0 -1 lat 291.10 ns (?d)
+K1DDRT: timing try off=0x34c byte=0 -2 0x00072048
+K1DDRT: timing OK off=0x34c byte=0 -2 lat 290.98 ns (?d)
+K1DDRT: timing try off=0x34c byte=0 -3 0x00072047
+K1DDRT: timing OK off=0x34c byte=0 -3 lat 291.05 ns (?d)
+K1DDRT: timing try off=0x34c byte=0 -4 0x00072046
+K1DDRT: timing OK off=0x34c byte=0 -4 lat 291.13 ns (?d)
+K1DDRT: timing try off=0x34c byte=0 -5 0x00072045
+K1DDRT: timing OK off=0x34c byte=0 -5 lat 290.95 ns (?d)
+K1DDRT: timing try off=0x34c byte=0 -6 0x00072044
+K1DDRT: timing OK off=0x34c byte=0 -6 lat 290.95 ns (?d)
+K1DDRT: timing try off=0x34c byte=0 -7 0x00072043
+K1DDRT: timing OK off=0x34c byte=0 -7 lat 291.09 ns (?d)
+K1DDRT: timing try off=0x34c byte=0 -8 0x00072042
+K1DDRT: timing OK off=0x34c byte=0 -8 lat 290.95 ns (?d)
+K1DDRT: timing try off=0x34c byte=1 -1 0x00071f4a
+K1DDRT: timing OK off=0x34c byte=1 -1 lat 291.10 ns (?d)
+K1DDRT: timing try off=0x34c byte=1 -2 0x00071e4a
+K1DDRT: timing OK off=0x34c byte=1 -2 lat 290.95 ns (?d)
+K1DDRT: timing try off=0x34c byte=1 -3 0x00071d4a
+K1DDRT: timing OK off=0x34c byte=1 -3 lat 290.98 ns (?d)
+K1DDRT: timing try off=0x34c byte=1 -4 0x00071c4a
+K1DDRT: timing OK off=0x34c byte=1 -4 lat 291.02 ns (?d)
+K1DDRT: timing try off=0x34c byte=1 -5 0x00071b4a
+K1DDRT: timing OK off=0x34c byte=1 -5 lat 291.05 ns (?d)
+K1DDRT: timing try off=0x34c byte=1 -6 0x00071a4a
+K1DDRT: timing OK off=0x34c byte=1 -6 lat 290.95 ns (?d)
+K1DDRT: timing try off=0x34c byte=1 -7 0x0007194a
+K1DDRT: timing OK off=0x34c byte=1 -7 lat 291.07 ns (?d)
+K1DDRT: timing try off=0x34c byte=1 -8 0x0007184a
+K1DDRT: timing OK off=0x34c byte=1 -8 lat 291.00 ns (?d)
+K1DDRT: timing try off=0x34c byte=2 -1 0x0006204a
+K1DDRT: timing OK off=0x34c byte=2 -1 lat 291.03 ns (?d)
+K1DDRT: timing try off=0x34c byte=2 -2 0x0005204a
+K1DDRT: timing OK off=0x34c byte=2 -2 lat 290.98 ns (?d)
+K1DDRT: timing try off=0x34c byte=2 -3 0x0004204a
+K1DDRT: timing OK off=0x34c byte=2 -3 lat 290.95 ns (?d)
+K1DDRT: timing try off=0x34c byte=2 -4 0x0003204a
+K1DDRT: timing OK off=0x34c byte=2 -4 lat 290.98 ns (?d)
+K1DDRT: timing try off=0x34c byte=2 -5 0x0002204a
+K1DDRT: timing OK off=0x34c byte=2 -5 lat 291.01 ns (?d)
+K1DDRT: timing try off=0x34c byte=2 -6 0x0001204a
+K1DDRT: timing OK off=0x34c byte=2 -6 lat 291.14 ns (?d)
+K1DDRT: timing try off=0x34c byte=2 -7 0x0000204a
+K1DDRT: timing OK off=0x34c byte=2 -7 lat 291.09 ns (?d)
+K1DDRT: timing off=0x3a4 orig 0x00000003
+K1DDRT: timing try off=0x3a4 byte=0 -1 0x00000002
+K1DDRT: timing OK off=0x3a4 byte=0 -1 lat 290.93 ns (?d)
+K1DDRT: timing try off=0x3a4 byte=0 -2 0x00000001
+K1DDRT: timing OK off=0x3a4 byte=0 -2 lat 290.95 ns (?d)
+K1DDRT: timing try off=0x3a4 byte=0 -3 0x00000000
+K1DDRT: timing OK off=0x3a4 byte=0 -3 lat 290.87 ns (?d)
+K1DDRT: timing off=0x3b4 orig 0x08001000
+K1DDRT: timing try off=0x3b4 byte=1 -1 0x08000f00
+K1DDRT: timing OK off=0x3b4 byte=1 -1 lat 291.02 ns (?d)
+K1DDRT: timing try off=0x3b4 byte=1 -2 0x08000e00
+K1DDRT: timing OK off=0x3b4 byte=1 -2 lat 291.03 ns (?d)
+K1DDRT: timing try off=0x3b4 byte=1 -3 0x08000d00
+K1DDRT: timing OK off=0x3b4 byte=1 -3 lat 291.02 ns (?d)
+K1DDRT: timing try off=0x3b4 byte=1 -4 0x08000c00
+K1DDRT: timing OK off=0x3b4 byte=1 -4 lat 290.99 ns (?d)
+K1DDRT: timing try off=0x3b4 byte=1 -5 0x08000b00
+K1DDRT: timing OK off=0x3b4 byte=1 -5 lat 290.92 ns (?d)
+K1DDRT: timing try off=0x3b4 byte=1 -6 0x08000a00
+K1DDRT: timing OK off=0x3b4 byte=1 -6 lat 291.07 ns (?d)
+K1DDRT: timing try off=0x3b4 byte=1 -7 0x08000900
+K1DDRT: timing OK off=0x3b4 byte=1 -7 lat 291.10 ns (?d)
+K1DDRT: timing try off=0x3b4 byte=1 -8 0x08000800
+K1DDRT: timing OK off=0x3b4 byte=1 -8 lat 291.24 ns (?d)
+K1DDRT: timing try off=0x3b4 byte=3 -1 0x07001000
+K1DDRT: timing OK off=0x3b4 byte=3 -1 lat 291.03 ns (?d)
+K1DDRT: timing try off=0x3b4 byte=3 -2 0x06001000
+K1DDRT: timing OK off=0x3b4 byte=3 -2 lat 291.08 ns (?d)
+K1DDRT: timing try off=0x3b4 byte=3 -3 0x05001000
+K1DDRT: timing OK off=0x3b4 byte=3 -3 lat 291.06 ns (?d)
+K1DDRT: timing try off=0x3b4 byte=3 -4 0x04001000

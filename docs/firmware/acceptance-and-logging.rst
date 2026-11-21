@@ -7,9 +7,9 @@ Acceptance and logging
 Range checks (``lib/k1_ddr_accept.c``)
 ======================================
 
-Three functions compare the result of a pass with the reference ranges of the
-reference board [spec: :dc:`reference-measurements`]. Each prints one
-``  out of range: …`` line per item and returns the number of items.
+Three functions compare the result of a pass with the 8 GiB Samsung reference
+ranges (``src/lib/k1_ddr_accept.c``, ``logsRefs/000``, ``021``). Each prints
+one ``  out of range: …`` line per item and returns the number of items.
 
 With ``K1_INDEP_EYE`` (the production data-eye path) the blob **does not**
 run these PI-harvest checks on cold boot: the Samsung 8 GiB doc-21 windows

@@ -5,7 +5,10 @@ Integration into the build
 ===========================
 
 Using the free firmware with a mainline U-Boot tree is a build-time wiring step;
-no source change to the SPL is needed [spec: :dc:`boot-interface`].
+no source change to the SPL is needed (mainline ``board/spacemit/k1/spl.c`` and
+``arch/riscv/dts/k1-u-boot.dtsi``, verified on silicon in
+``logsRefs/020-eeprom-cs-num-16gib/readme.md`` and
+``logsRefs/021-eeprom-cs-num-8gib/readme.md``).
 
 Build time
 ==========

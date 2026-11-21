@@ -7,9 +7,13 @@ Controller bring-up
 ``lib/k1_ddr_init.c`` holds the building blocks that ``k1_ddr_boot()``
 sequences: clocks, Device_Init, the MC reset, the address map and
 mode-register writes. The DFC part of the same file is described in :doc:`dfc`.
-The register values come from the clean-room specification
-[spec: :dc:`clocks-and-pmu`, :dc:`device-init`, :dc:`memory-controller`,
-:dc:`phy`, :dc:`address-map`].
+The register offsets and constants live in ``src/lib/k1_ddrt_regs.h`` and
+``src/lib/k1_ddr_tables.c``; hardware verification across both reference
+boards is in ``logsRefs/020-eeprom-cs-num-16gib/readme.md``,
+``logsRefs/021-eeprom-cs-num-8gib/readme.md``,
+``logsRefs/026-indep-1333-vco-8gib/readme.md``,
+``logsRefs/027-indep-1333-vco-16gib/readme.md`` and
+``logsRefs/029-fallback-2666-to-2400-16gib/readme.md``.
 
 Hardware context
 ================
@@ -64,15 +68,20 @@ Timing constants
 
 #. Logs the PMU words found at entry (``cc_ap``, ``hw_slp``, ``clksel``, both
    PLL1 words, ``mck``), for the record.
+#. CLKSEL: clears the PLL1/PLL2 enable bits (8, 9). A previous attempt may
+   have left the PLLs locked; the VCO words cannot be rewritten until then.
 #. PLL1:
 
    * ``data_rate == 2666`` or ``1333``: writes ``PLL1_CTL1 = 0x203c5555``,
      ``PLL1_CTL2 = 0x50dd6538`` (1333 parks at fp0, so this VCO is ≈1333 MT/s);
-   * anything else: read-modify-write of ``PLL1_CTL1[15:8] = 0x3B``,
-     ``PLL1_CTL2`` left as found.
+   * anything else: read-modify-write of ``PLL1_CTL1[15:8] = 0x3B``. If
+     ``PLL1_CTL2`` is not the BootROM analog ``0x50dd6432`` (a previous 2666
+     attempt left ``0x50dd6538``), both BootROM PLL1 words are restored
+     first (``CTL1 = 0x2a200000``, ``CTL2 = 0x50dd6432``) and then the RMW
+     runs. RMW of the 2666 leftover would leave ``CTL1 = 0x203c3b55``.
 
 #. PLL2: writes ``0x20238000`` / ``0x50dd632c``.
-#. CLKSEL: clears the PLL1/PLL2 enable bits (8, 9), then sets 8, 9 and 11.
+#. CLKSEL: sets enable bits 8, 9 and 11.
 #. Waits for both lock bits (``CLKSEL & 0x30000``), 1 ms → ``-ETIMEDOUT``, step
    ``pll-lock``.
 #. Writes CLKSEL = ``k1_clksel[0]`` (``0x3b50``), ``HW_SLP = 0x40600400``, sets
@@ -81,12 +90,12 @@ Timing constants
 #. Sets ``MCK_CTRL[1:0] = 3`` (MC clock on).
 #. Logs the resulting CLKSEL / HW_SLP / MCK and PLL1 words.
 
-No MC register is read or written before step 7 (the test model flags any
-access to an unclocked MC; a test asserts zero MC writes when the PLL never
-locks).
+No MC register is read or written before the MC clock enable (the test model
+flags any access to an unclocked MC; a test asserts zero MC writes when the
+PLL never locks).
 
-Error injection: with ``-DK1_EXP_PLL_NO_LOCK`` step 4 leaves the PLLs disabled,
-so step 5 times out.
+Error injection: with ``-DK1_EXP_PLL_NO_LOCK`` the enable bits are left clear,
+so the lock wait times out.
 
 ``k1_ddr_device_init()`` — Device_Init
 ======================================
@@ -108,7 +117,7 @@ Three parts, then a verification.
 #. Read-modify-write of ``ddr+0x2c8`` bit 17 with ``io->rx_pu_cal``.
 #. Fills the four timing banks, from fp3 down to fp0. For each bank it writes
    ``CTL_FREQ = k1_freq_bank(n)`` (both fp fields set to ``n``), then every row
-   of ``k1_mc_timing``:
+   of ``k1_mc_timing`` (byte roles: :doc:`timing-sweep`):
 
    * normal rows: the value of column ``n``;
    * IO rows (``+0x30c``, ``+0x310``, ``+0x314``): computed by ``k1_write_io()``

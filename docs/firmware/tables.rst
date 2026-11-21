@@ -9,9 +9,9 @@ All multi-word register data of the bring-up lives in one file
 values (offsets, masks, command words, PLL words, CFG parameters) are named
 constants in ``lib/k1_ddrt_regs.h``. Keeping data apart lets a host tool print
 every value and compare it with the specification (:doc:`testing`,
-``check-tables``). The values themselves are the clean-room programming tables
-[spec: :dc:`memory-controller`, :dc:`device-init`, :dc:`dfc-engine`,
-:dc:`configurations`].
+``check-tables``). The values are what this image **writes**. They are not
+an experimental optimum. fp2 timing bytes have measured **accepted ranges**
+and isolated **optima** in :doc:`timing-sweep` (``logsRefs/031``).
 
 Types (``lib/k1_ddr_tables.h``)
 ===============================
@@ -60,7 +60,9 @@ Tables
      - ``k1_mc_program``
    * - ``k1_mc_timing``
      - 24
-     - banked words per fp; three IO rows (``0x30c``, ``0x310``, ``0x314``)
+     - programmed banked words per fp (boot, both SKUs); three IO rows
+       (``0x30c``, ``0x310``, ``0x314``). fp2 ranges/optima:
+       :doc:`timing-sweep`
      - ``k1_mc_program``
    * - ``k1_mc_x8_overlay``
      - 2

@@ -101,6 +101,12 @@ MUTANTS: list[tuple[str, str, str, str]] = [
     ("pll: 2400 writes 0x203b5555", I, RMW2400,
      "\t\tk1_w32(k1_pmu(hw, K1_PMU_PLL1_CTL1), 0x203b5555);\n"
      "\t\tk1_w32(k1_pmu(hw, K1_PMU_PLL1_CTL2), K1_PLL1_ANALOG);"),
+    ("pll: 2400 after 2666 leaves analog", I,
+     "\t\tif (analog != K1_PLL1_BOOTROM_ANALOG) {\n"
+     "\t\t\tk1_w32(k1_pmu(hw, K1_PMU_PLL1_CTL2),\n"
+     "\t\t\t       K1_PLL1_BOOTROM_ANALOG);\n"
+     "\t\t\tk1_w32(k1_pmu(hw, K1_PMU_PLL1_CTL1), K1_PLL1_BOOTROM);\n"
+     "\t\t}\n", ""),
     ("pll: no lock wait", I,
      "if (k1_wait(env, k1_pmu(hw, K1_PMU_CLKSEL), K1_CLKSEL_LOCK,",
      "if (0 && k1_wait(env, k1_pmu(hw, K1_PMU_CLKSEL), K1_CLKSEL_LOCK,"),
@@ -308,7 +314,9 @@ MUTANTS: list[tuple[str, str, str, str]] = [
     ("boot: final DFC skipped", B, "\trc = k1_boot_dfc(&b, rep->final_pp);", "\trc = 0;"),
     ("boot: fp3 in LPDDR4X plan", B,
      "\tif (type == K1_DDR_LPDDR4)\n\t\tfps[n++] = 3;", "\tfps[n++] = 3;"),
-    ("boot: 2666 not fp2", B, "\tcase 2666:\n", ""),
+    ("boot: 2666 not fp2", B,
+     "\tcase 2400:\n\tcase 2666:\n\t\treturn 2;",
+     "\tcase 2400:\n\t\treturn 2;"),
     ("boot: 1333 is fp2", B,
      "\tcase 1333:\t/* same fp0 bank as 1200; PLL1 uses the 2666 VCO */\n"
      "\t\treturn 0;",
@@ -327,11 +335,26 @@ MUTANTS: list[tuple[str, str, str, str]] = [
      "\tk1_ddr_map_apply(&b.hw, &g);\n\tif (g.x8) {\n\t\trep->byte_mode = true;\n"
      "\t\tk1_ddr_mc_reset(&b.hw);\n\t\trc = k1_ddr_device_init(&b.hw, true, &step);\n"
      "\t\tif (rc)\n\t\t\treturn k1_boot_end(&b, rc, step);\n\t}\n"),
-    ("boot: LPDDR4 accepted", B,
-     "\tif (cfg->type == K1_DDR_LPDDR4) {\n\t\t/*", "\tif (0) {\n\t\t/*"),
+    ("boot: on_pass rc ignored", B,
+     "\t\tif (!rc)\n\t\t\trc = orc;\n", "\t\t(void)orc;\n"),
+    ("fallback: 2666 has no next", B,
+     "\tcase 2666:\n\t\treturn 2400;", "\tcase 2666:\n\t\treturn 0;"),
+    ("fallback: EINVAL retried", B,
+     "\tif (rc == K1_DDRT_EINVAL || rc == K1_DDRT_ENOSYS)\n"
+     "\t\treturn false;\n",
+     "\tif (0)\n\t\treturn false;\n"),
+    ("fallback: after() rc ignored", B,
+     "\t\t\tif (arc) {\n"
+     "\t\t\t\trc = arc;\n"
+     "\t\t\t\trep->rc = arc;\n"
+     "\t\t\t\trep->fail_step = K1_STEP_TRAIN;\n"
+     "\t\t\t}\n",
+     "\t\t\t(void)arc;\n"),
     ("final fp: >2666 runs fp2", B,
-     "\tdefault:\n\t\treturn 0;",
-     "\tdefault:\n\t\treturn data_rate > 2666 ? 2 : 0;"),
+     "\tcase 1333:\t/* same fp0 bank as 1200; PLL1 uses the 2666 VCO */\n"
+     "\t\treturn 0;\n\tdefault:\n\t\treturn 0;",
+     "\tcase 1333:\t/* same fp0 bank as 1200; PLL1 uses the 2666 VCO */\n"
+     "\t\treturn 0;\n\tdefault:\n\t\treturn data_rate > 2666 ? 2 : 0;"),
     ("dummy: removed", B, DUMMY, ""),
     ("check: inverted", B,
      "\tif (k1_ddrt_check_mr14(&mc, b->env))\n",

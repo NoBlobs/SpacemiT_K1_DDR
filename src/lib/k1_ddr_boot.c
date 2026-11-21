@@ -65,6 +65,35 @@ uint32_t k1_ddr_dfc_plan(enum k1_ddr_type type, uint8_t fps[3])
 	return n;
 }
 
+uint32_t k1_ddr_fallback_rate(uint32_t data_rate)
+{
+	switch (data_rate) {
+	case 2666:
+		return 2400;
+	case 2133:
+	case 1333:
+		return 1200;
+	case 2400:
+	case 1200:
+		return 1066;
+	default:
+		return 0;
+	}
+}
+
+bool k1_ddr_can_fallback(int rc, enum k1_ddr_step step)
+{
+	if (!rc)
+		return false;
+	if (rc == K1_DDRT_EINVAL || rc == K1_DDRT_ENOSYS)
+		return false;
+	if (rc == K1_DDRT_ETIMEDOUT &&
+	    (step == K1_STEP_PLL || step == K1_STEP_SWFC ||
+	     step == K1_STEP_ARGS))
+		return false;
+	return true;
+}
+
 static int k1_boot_end(struct k1_boot *b, int rc, enum k1_ddr_step step)
 {
 	struct k1_ddr_boot_report *rep = b->rep;
@@ -93,7 +122,7 @@ static int k1_boot_pass(struct k1_boot *b, uint32_t pp)
 	};
 	struct k1_ddr_boot_report *rep = b->rep;
 	struct k1_ddrt_result res;
-	const int rc = k1_ddrt_train_pass(&tc, b->env, &res);
+	int rc = k1_ddrt_train_pass(&tc, b->env, &res);
 
 	if (rep->n_pass < sizeof(rep->pass) / sizeof(rep->pass[0]))
 		rep->pass[rep->n_pass++] = (struct k1_ddr_pass_summary){
@@ -105,8 +134,12 @@ static int k1_boot_pass(struct k1_boot *b, uint32_t pp)
 			.phy_status = res.phy_status,
 			.gate_cs0_b0 = res.gate[0][0],
 		};
-	if (b->cfg->on_pass)
-		b->cfg->on_pass(b->cfg->pass_ctx, &res, pp);
+	if (b->cfg->on_pass) {
+		const int orc = b->cfg->on_pass(b->cfg->pass_ctx, &res, pp);
+
+		if (!rc)
+			rc = orc;
+	}
 	return rc;
 }
 
@@ -148,15 +181,11 @@ int k1_ddr_boot(const struct k1_ddr_boot_cfg *cfg,
 	    cfg->cs_num > K1_MAX_CS || !env || !env->now_us)
 		return k1_boot_end(&b, K1_DDRT_EINVAL, K1_STEP_ARGS);
 	b.t0 = k1_now(env);
-	if (cfg->type == K1_DDR_LPDDR4) {
-		/* P-22: LPDDR4 is another ddr_fw.bin; MR14 range still open */
-		k1_log(env, "k1-ddr: LPDDR4 MR14 range not established\n");
-		return k1_boot_end(&b, K1_DDRT_ENOSYS, K1_STEP_ARGS);
-	}
 
 	b.hw = k1_ddr_hw_init(cfg, env);
 	rep->final_pp = (uint8_t)k1_ddr_final_fp(cfg->type, cfg->data_rate);
-	k1_log(env, "k1-ddr: LPDDR4X, cs_num %u, %u MT/s, final fp%u\n",
+	k1_log(env, "k1-ddr: %s, cs_num %u, %u MT/s, final fp%u\n",
+	       cfg->type == K1_DDR_LPDDR4 ? "LPDDR4" : "LPDDR4X",
 	       cfg->cs_num, cfg->data_rate, rep->final_pp);
 
 	rc = k1_ddr_pll_init(&b.hw, cfg->data_rate, &step);
@@ -222,4 +251,52 @@ int k1_ddr_boot(const struct k1_ddr_boot_cfg *cfg,
 	if (rc)
 		return k1_boot_end(&b, rc, K1_STEP_DFC);
 	return k1_boot_end(&b, K1_DDRT_OK, K1_STEP_NONE);
+}
+
+int k1_ddr_boot_fallback(struct k1_ddr_boot_cfg *cfg,
+			 const struct k1_ddrt_env *env,
+			 struct k1_ddr_boot_report *rep,
+			 void (*prepare)(void *ctx, uint32_t data_rate),
+			 int (*after)(void *ctx, const struct k1_ddr_boot_cfg *cfg,
+				      const struct k1_ddrt_env *env,
+				      struct k1_ddr_boot_report *rep),
+			 void *ctx)
+{
+	const uint32_t asked = cfg ? cfg->data_rate : 0;
+	uint32_t rate = asked;
+	int rc;
+
+	if (!cfg || !rep)
+		return K1_DDRT_EINVAL;
+	for (;;) {
+		cfg->data_rate = rate;
+		if (prepare)
+			prepare(ctx, rate);
+		rc = k1_ddr_boot(cfg, env, rep);
+		if (!rc && after) {
+			const int arc = after(ctx, cfg, env, rep);
+
+			if (arc) {
+				rc = arc;
+				rep->rc = arc;
+				rep->fail_step = K1_STEP_TRAIN;
+			}
+		}
+		const uint32_t next = k1_ddr_fallback_rate(rate);
+
+		if (!rc || !next || !k1_ddr_can_fallback(rc, rep->fail_step))
+			break;
+		k1_log(env, "k1-ddr: fallback %u -> %u MT/s (%s rc %d)\n",
+		       rate, next, k1_ddr_step_name(rep->fail_step), rc);
+		{
+			const struct k1_ddr_hw hw = k1_ddr_hw_init(cfg, env);
+
+			k1_ddr_mc_reset(&hw);
+		}
+		rate = next;
+	}
+	if (!rc && rate != asked)
+		k1_log(env, "k1-ddr: running at %u MT/s (asked %u)\n",
+		       rate, asked);
+	return rc;
 }

@@ -8,7 +8,7 @@ The *vehicle* (``tools/vehicle/``) runs the firmware on a real board in a loop,
 without a boot medium and without anyone pressing buttons: it builds signed
 first-stage images, pushes them through the BootROM's USB download mode (FDL),
 captures the UART, and resets the board back into FDL by software for the next
-run [spec: :dc:`test-platform`].
+run (:doc:`../hardware/test-platform`, ``logsRefs/README.md``).
 
 .. code-block:: text
 
@@ -81,7 +81,8 @@ executed on a copy of its configuration), ``OPENSBI`` (``MODE=uboot`` only),
 Options: ``EXP=K1_EXP_…`` (an error-injection image,
 :doc:`../firmware/testing`), ``RATE=<MT/s>`` (override ``data_rate``),
 ``CS=1`` or ``CS=2`` (override ``cs_num``),
-``LAT=1`` (DRAM latency meter), ``RESET=`` (no software reset at the end).
+``LAT=1`` (DRAM latency meter), ``TIMING=1`` (fp2 timing-byte sweep,
+:doc:`../firmware/timing-sweep`), ``RESET=`` (no software reset at the end).
 
 The U-Boot validation patch
 ===========================
@@ -110,8 +111,9 @@ Loops over one or more FSBLs: waits for the fastboot device, ``fastboot stage``
 + ``fastboot continue``, waits for a marker on the UART (``K1DDRT-DONE``),
 optionally sends U-Boot proper by ymodem and runs commands at the prompt,
 otherwise answers the ``K1VEH: reset?`` prompt (``p`` / ``w`` / ``h``). ``p``
-and ``w`` follow the RST path (:dc:`test-platform`): with a valid eMMC image
-that is GNU, not FDL. After
+(PMIC P1 ``SW_RST``) and ``w`` (SoC watchdog, clearing ``0xd4282d10``) return to
+BootROM FDL when no valid FSBL is on eMMC (``tools/vehicle/u-boot/``): with a
+valid eMMC image that is GNU, not FDL. After
 each run it prints a one-line summary (``ddr_init`` rc, the first fp2 result,
 DRAM errors, whether a U-Boot prompt was reached, ``mtest`` errors).
 
@@ -132,10 +134,13 @@ The vehicle adds: ``K1DDRT:`` / ``K1DDRT-DONE`` (the validation hook),
 ``extract_log.py`` parses exactly these lines, so changing a firmware format
 string means updating that script and ``fdl_run.py``'s summary too.
 
-Result on the reference board
-=============================
+Result on the reference boards
+==============================
 
-On the BPI-F3 8 GiB (2 ranks, x8, LPDDR4X) the full open-firmware bring-up runs
-from power-on at 2400 and 2666 MT/s: ``DDR is ready``, U-Boot proper shows
-``DRAM: 8 GiB``, and the DRAM pattern checks and ``mtest`` are clean
-[measured; see :dc:`reference-measurements`].
+``[measured]`` on both BPI-F3 8 GiB Samsung and BPI-F3 16 GiB Micron (2 ranks,
+x8, LPDDR4X): full open-firmware bring-up runs from power-on across 1066, 1200,
+≈1333, 2400 and 2666 MT/s with independent data-eye verification and clean DRAM
+probes/PI retrain (``logsRefs/014``–``027``); 16 GiB stock 2666 MT/s also boots
+Linux 6.6.36 cleanly through U-Boot proper with ``mtest`` 0 errors and clean
+1–2 process memory soaks (``logsRefs/040-linux-stock-2666-16gib/readme.md``,
+``logsRefs/041-linux-stock-2666-16gib-soak/readme.md``).

@@ -8,10 +8,10 @@ The training pass
 engine in the controller finds the edges; this code arms it, sweeps the Vref,
 applies the max-min rule and re-runs the PI at the winning Vref. The file also
 provides the wait/log/time primitives shared with ``k1_ddr_init.c``,
-mode-register reads and the MR14 check. The stage protocol and the max-min
-selection follow the clean-room specification
-[spec: :dc:`pi-training-engine`, :dc:`eye-training`, :dc:`read-gate`,
-:dc:`write-leveling`, :dc:`training-pass`].
+mode-register reads and the MR14 check. In the production ``K1_INDEP_EYE``
+build, ``lib/k1_ddr_eye.c`` then independently trains WL, RX/TX Vref and
+per-lane DQ delays using DRAM memory-pattern sweeps
+(``logsRefs/000``–``013``, ``020``–``021``).
 
 .. code-block:: c
 
@@ -256,3 +256,32 @@ first-of-plateau selection, the Tx all-zero fallback to MR14 25, the minimum
 taken over every rank and DQ, the MR14 CA command following ``cs_sel`` (one
 rank ``0x1102000e``, two ranks ``0x1302000e``), SR exit after every kind of
 failure, and that bad arguments cause no register access.
+
+Independent data-eye training (``lib/k1_ddr_eye.c``)
+====================================================
+
+With ``-DK1_INDEP_EYE`` (the default in ``src/Makefile``), ``k1_ddr_eye_measure()``
+replaces PI-harvest acceptance checks with direct DRAM pattern training on every
+mapped frequency point (after PI bring-up establishes the DQS read-gate and seed
+taps; ``[measured]`` across both reference boards in
+``logsRefs/000``–``013``, ``020``, ``021``):
+
+#. **Rank buffers:** CS0 uses ``0x08000000`` (128 MiB offset); CS1 uses
+   ``k1_eye_cs1_cpu()`` (mapped CS1 base + 2–4 GiB hole + 128 MiB:
+   ``0x188000000`` on 8 GiB, ``0x288000000`` on 16 GiB; ``logsRefs/005``,
+   ``021``).
+#. **Order:** per-rank 5-bit WL (``+0x24``) edge search
+   (``logsRefs/003-indep-wl-vref-16gib/readme.md``); coarse RX Vref sweep on
+   sub-PHY A (``VREF0``, bytes 0/1) and sub-PHY B (``VREF1``, bytes 2/3) by
+   worst-lane delay window width (``logsRefs/002-indep-vref-edge-16gib/readme.md``);
+   coarse TX Vref (``MR14`` 21..36) sweep; then per-rank, per-lane RX (32 codes)
+   and TX (48 codes) delay centering followed by a 3-seed, 8 KiB verification
+   and ``k1_ddrt_check_mr14()``.
+#. **Two-stage search with D-cache off:** ``k1_eye_edges()`` binary-searches the
+   left and right passing edges from the PI seed using short patterns (64–256 B)
+   and confirms/expands those edges with 4 KiB patterns, falling back to a linear
+   sweep if the seed fails. D-cache stays off because ``dcache.cipa`` triggers an
+   illegal instruction trap (``TVAL 0x02b5000b``,
+   ``logsRefs/012-f6-cipa-illegal/readme.md``); the two-stage search brings full
+   two-rank, three-fp bring-up down from ~64 s to **~3.1–3.4 s**
+   (``logsRefs/013-indep-f6-two-stage-16gib/readme.md``).

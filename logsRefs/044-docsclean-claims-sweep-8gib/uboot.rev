@@ -1,0 +1,3 @@
+u-boot: 934995f642a Merge tag 'u-boot-imx-main-20261107' of https://git.u-boot-project.org/u-boot/custodians/u-boot-imx
+tree:   /home/thalles/0-git/NoBlobs/u-boot
+config: spacemit_k1_defconfig EXP=K1_EXP_VERIFY_CLAIMS RATE=2666 MODE=full RESET=

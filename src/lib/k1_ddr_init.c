@@ -94,20 +94,29 @@ int k1_ddr_pll_init(const struct k1_ddr_hw *hw, uint32_t data_rate,
 	       k1_r32(k1_pmu(hw, K1_PMU_PLL1_CTL2)),
 	       k1_r32(k1_pmu(hw, K1_PMU_MCK_CTRL)));
 
-	/* 2666 and 1333: complete pair (fp0 = PLL1/2 ≈1333). 2400: RMW leftover
-	 * [15:8]=0x3B, leave +0x3a0. */
+	/* Drop enables first so a re-entry (rate fallback) can rewrite the
+	 * VCO words. 2666 and 1333: complete pair (fp0 = PLL1/2 ≈1333).
+	 * 2400/1200/1066: RMW leftover [15:8]=0x3B; if a previous attempt
+	 * left the 2666 pair, restore the BootROM words first (RMW of CTL1
+	 * alone would leave 0x203c3b55 and still clock 2666). */
+	k1_rmw32(k1_pmu(hw, K1_PMU_CLKSEL),
+		 ~(K1_CLKSEL_PLL2_EN | K1_CLKSEL_PLL1_EN), 0);
 	if (data_rate == 2666 || data_rate == 1333) {
 		k1_w32(k1_pmu(hw, K1_PMU_PLL1_CTL1), K1_PLL1_2666);
 		k1_w32(k1_pmu(hw, K1_PMU_PLL1_CTL2), K1_PLL1_ANALOG);
 	} else {
+		const uint32_t analog = k1_r32(k1_pmu(hw, K1_PMU_PLL1_CTL2));
+
+		if (analog != K1_PLL1_BOOTROM_ANALOG) {
+			k1_w32(k1_pmu(hw, K1_PMU_PLL1_CTL2),
+			       K1_PLL1_BOOTROM_ANALOG);
+			k1_w32(k1_pmu(hw, K1_PMU_PLL1_CTL1), K1_PLL1_BOOTROM);
+		}
 		k1_rmw32(k1_pmu(hw, K1_PMU_PLL1_CTL1), K1_PLL1_2400_KEEP,
 			 K1_PLL1_2400_BYTE << 8);
 	}
 	k1_w32(k1_pmu(hw, K1_PMU_PLL2_CTL1), K1_PLL2_VCO);
 	k1_w32(k1_pmu(hw, K1_PMU_PLL2_CTL2), K1_PLL2_ANALOG);
-
-	k1_rmw32(k1_pmu(hw, K1_PMU_CLKSEL),
-		 ~(K1_CLKSEL_PLL2_EN | K1_CLKSEL_PLL1_EN), 0);
 #ifndef K1_EXP_PLL_NO_LOCK
 	k1_rmw32(k1_pmu(hw, K1_PMU_CLKSEL), ~0u,
 		 K1_CLKSEL_PLL2_EN | K1_CLKSEL_PLL1_EN | K1_CLKSEL_EXTRA_EN);
