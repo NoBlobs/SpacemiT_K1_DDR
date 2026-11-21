@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Copyright (C) 2026 Thalles Campagnani
+/* Copyright (C) 2026 Thalles Campagnani */
 /*
  * Open DDR firmware for mainline U-Boot SPL on SpacemiT K1.
  *
@@ -19,13 +19,13 @@
 
 typedef void (*k1_puts_fn)(const char *s);
 
-int k1_blob_ddr_init(uint64_t ddr_base, uint32_t cs_num, uint32_t data_rate,
+int k1_blob_ddr_init(u64 ddr_base, u32 cs_num, u32 data_rate,
 		     k1_puts_fn puts);
-int k1_blob_retrain(uint64_t ddr_base, uint32_t cs_num, k1_puts_fn puts,
-		    uint32_t flags);
+int k1_blob_retrain(u64 ddr_base, u32 cs_num, k1_puts_fn puts,
+		    u32 flags);
 
 /* k1_blob_retrain() flags */
-#define K1_RETRAIN_VERBOSE ((uint32_t)(1u << 0))
+#define K1_RETRAIN_VERBOSE ((u32)(1u << 0))
 
 #ifdef K1_DDR_TYPE_LPDDR4
 #define K1_BLOB_DDR_TYPE ((enum k1_ddr_type)(K1_DDR_LPDDR4))
@@ -36,16 +36,16 @@ int k1_blob_retrain(uint64_t ddr_base, uint32_t cs_num, k1_puts_fn puts,
 #define K1_PMU_BASE ((uintptr_t)(0xd4282800))
 #define K1_DFC_WIN ((uintptr_t)(0xf0000000))
 #define K1_CLINT_MTIME ((uintptr_t)(0xe4000000 + 0xbff8))
-#define K1_MTIME_TICKS_PER_US ((uint64_t)(24))
+#define K1_MTIME_TICKS_PER_US ((u64)(24))
 
 struct blob_ctx {
 	k1_puts_fn puts;
 };
 
-static uint64_t blob_now_us(void *ctx)
+static u64 blob_now_us(void *ctx)
 {
 	(void)ctx;
-	return *(volatile const uint64_t *)K1_CLINT_MTIME / K1_MTIME_TICKS_PER_US;
+	return *(volatile const u64 *)K1_CLINT_MTIME / K1_MTIME_TICKS_PER_US;
 }
 
 static void blob_vlog(void *ctx, const char *fmt, va_list ap)
@@ -59,7 +59,7 @@ static void blob_vlog(void *ctx, const char *fmt, va_list ap)
 	c->puts(buf);
 }
 
-__attribute__((format(printf, 2, 3)))
+__printf(2, 3)
 static void out(const struct k1_ddrt_env *env, const char *fmt, ...)
 {
 	va_list ap;
@@ -72,16 +72,16 @@ static void out(const struct k1_ddrt_env *env, const char *fmt, ...)
 struct boot_obs {
 	const struct k1_ddrt_env *env;
 	uintptr_t ddr;
-	uint32_t cs_num;
-	uint32_t data_rate;
-	uint32_t n;
-	uint32_t bad;
-	uint32_t attempts;	/* not cleared by prepare: counts fallback tries */
+	u32 cs_num;
+	u32 data_rate;
+	u32 n;
+	u32 bad;
+	u32 attempts;	/* not cleared by prepare: counts fallback tries */
 	int eye_rc;
 };
 
 /* gate after the x8 re-init and the doc 21 ranges at the final pp */
-static int boot_on_pass(void *ctx, const struct k1_ddrt_result *r, uint32_t pp)
+static int boot_on_pass(void *ctx, const struct k1_ddrt_result *r, u32 pp)
 {
 	struct boot_obs *o = ctx;
 	const struct k1_ddrt_env *env = o->env;
@@ -93,10 +93,12 @@ static int boot_on_pass(void *ctx, const struct k1_ddrt_result *r, uint32_t pp)
 	k1_ddr_print_pass_stats(env, r, o->cs_num);
 	k1_ddr_print_result(env, "state", r, o->cs_num);
 #ifdef K1_INDEP_EYE
-	/* Doc-21 PI harvest ranges are Samsung-centric; Micron WL/Tx/gate
+	/*
+	 * Doc-21 PI harvest ranges are Samsung-centric; Micron WL/Tx/gate
 	 * taps sit outside them with a passing pattern. Production quality
 	 * is the independent memory-pattern verify (and PHY_STATUS on the PI
-	 * pass, which already fails r->rc). */
+	 * pass, which already fails r->rc).
+	 */
 	if (!r->rc && !o->eye_rc && o->n >= 1 &&
 	    pp != k1_ddr_final_fp(K1_BLOB_DDR_TYPE, o->data_rate)) {
 		o->eye_rc = k1_ddr_eye_measure(o->ddr, o->cs_num, pp, env);
@@ -120,7 +122,7 @@ static int boot_on_pass(void *ctx, const struct k1_ddrt_result *r, uint32_t pp)
 #endif
 }
 
-static void boot_prepare(void *ctx, uint32_t data_rate)
+static void boot_prepare(void *ctx, u32 data_rate)
 {
 	struct boot_obs *o = ctx;
 
@@ -164,7 +166,7 @@ static int boot_after(void *ctx, const struct k1_ddr_boot_cfg *cfg,
 #endif
 }
 
-int k1_blob_ddr_init(uint64_t ddr_base, uint32_t cs_num, uint32_t data_rate,
+int k1_blob_ddr_init(u64 ddr_base, u32 cs_num, u32 data_rate,
 		     k1_puts_fn puts)
 {
 	struct blob_ctx c = { .puts = puts };
@@ -204,8 +206,8 @@ int k1_blob_ddr_init(uint64_t ddr_base, uint32_t cs_num, uint32_t data_rate,
 	return rc;
 }
 
-int k1_blob_retrain(uint64_t ddr_base, uint32_t cs_num, k1_puts_fn puts,
-		    uint32_t flags)
+int k1_blob_retrain(u64 ddr_base, u32 cs_num, k1_puts_fn puts,
+		    u32 flags)
 {
 	struct blob_ctx c = { .puts = puts };
 	const struct k1_ddrt_env env = {
@@ -215,13 +217,13 @@ int k1_blob_retrain(uint64_t ddr_base, uint32_t cs_num, k1_puts_fn puts,
 		.verbose = flags & K1_RETRAIN_VERBOSE,
 	};
 	const uintptr_t ddr = (uintptr_t)ddr_base;
-	const uint32_t freq = k1_r32(ddr + K1_MC_FREQ);
-	const uint32_t pi_cfg = k1_r32(ddr + K1_MC_PI_CFG);
-	const uint32_t pp = freq >> K1_FREQ_PP_SHIFT;
-	const uint32_t sel = (freq >> K1_FREQ_SEL_SHIFT) & 3;
+	const u32 freq = k1_r32(ddr + K1_MC_FREQ);
+	const u32 pi_cfg = k1_r32(ddr + K1_MC_PI_CFG);
+	const u32 pp = freq >> K1_FREQ_PP_SHIFT;
+	const u32 sel = (freq >> K1_FREQ_SEL_SHIFT) & 3;
 	const struct k1_ddrt_cfg cfg = { .ddr = ddr, .cs_num = cs_num, .boot_pp = pp };
 	struct k1_ddrt_result before, res;
-	uint64_t t0, dt;
+	u64 t0, dt;
 	int rc, mr14_rc;
 
 	out(&env, "k1-ddrt retrain: ddr 0x%lx cs_num %u flags 0x%x\n",
@@ -239,19 +241,18 @@ int k1_blob_retrain(uint64_t ddr_base, uint32_t cs_num, k1_puts_fn puts,
 		out(&env, "  warning: cs_num 2 but CS1 map not enabled\n");
 
 	/* doc 07 starts from 0x33: with these bits already up the exit wait cannot end */
-	const uint32_t sr_stat = k1_r32(ddr + K1_MC_STATUS);
-	const uint32_t sr_mask = cs_num == 2 ? K1_SR_STAT_2CS : K1_SR_STAT_1CS;
+	const u32 sr_stat = k1_r32(ddr + K1_MC_STATUS);
+	const u32 sr_mask = cs_num == 2 ? K1_SR_STAT_2CS : K1_SR_STAT_1CS;
 
 	if (sr_stat & sr_mask)
 		out(&env, "  precondition: SR_STAT 0x%02x already has 0x%02x set; the self-refresh handshake is not observable\n",
 		    sr_stat, sr_mask);
 
-	uint8_t discard = 0;
+	u8 discard = 0;
 
 	/* the first MRR after a HW-DFC may read 0, whatever the MR */
-	if (k1_ddrt_mr_read(&cfg, &env, 0, 0, 14, &discard)) {
-		/* intentionally discarded */
-	}
+	if (k1_ddrt_mr_read(&cfg, &env, 0, 0, 14, &discard))
+		discard = 0;
 	k1_ddr_print_mrs(&env, &cfg);
 	if (k1_ddrt_snapshot(&cfg, &before) == K1_DDRT_OK)
 		k1_ddr_print_result(&env, "before", &before, cs_num);
@@ -261,13 +262,13 @@ int k1_blob_retrain(uint64_t ddr_base, uint32_t cs_num, k1_puts_fn puts,
 	dt = blob_now_us(NULL) - t0;
 
 	out(&env, "  pass rc %d stage %s cs %u in %u us (wl %u gate %u rx %u tx %u)\n",
-	    rc, k1_ddrt_stage_name(res.fail_stage), res.fail_cs, (uint32_t)dt,
+	    rc, k1_ddrt_stage_name(res.fail_stage), res.fail_cs, (u32)dt,
 	    res.stage_us[0], res.stage_us[1], res.stage_us[2], res.stage_us[3]);
 	out(&env, "  rx min:");
-	for (uint32_t s = 0; s < 16; s++)
+	for (u32 s = 0; s < 16; s++)
 		out(&env, " %u", res.rx_min[s]);
 	out(&env, "  -> idx %u\n  tx min:", res.rx_vref_idx);
-	for (uint32_t s = 0; s < 16; s++)
+	for (u32 s = 0; s < 16; s++)
 		out(&env, " %u", res.tx_min[s]);
 	out(&env, "  -> mr14 %u (0x%02x)\n", res.tx_vref_dq, res.tx_vref_dq);
 	k1_ddr_print_pass_stats(&env, &res, cs_num);
@@ -279,7 +280,7 @@ int k1_blob_retrain(uint64_t ddr_base, uint32_t cs_num, k1_puts_fn puts,
 
 #ifndef K1_INDEP_EYE
 	if (pp == 2) {
-		const uint32_t bad = k1_ddr_accept_final(&env, &res, cs_num, mr14_rc);
+		const u32 bad = k1_ddr_accept_final(&env, &res, cs_num, mr14_rc);
 
 		out(&env, "  acceptance (doc 21, final pp): %u item(s) out of range\n",
 		    bad);

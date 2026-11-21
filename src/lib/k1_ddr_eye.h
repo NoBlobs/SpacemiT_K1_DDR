@@ -23,10 +23,10 @@
 #include "k1_ddrt.h"
 
 /* Returns K1_DDRT_OK if every rank verifies and MR14 matches the bank. */
-int k1_ddr_eye_measure(uintptr_t ddr, uint32_t cs_num, uint32_t fp,
+int k1_ddr_eye_measure(uintptr_t ddr, u32 cs_num, u32 fp,
 		       const struct k1_ddrt_env *env);
 
 /* CS1 CPU buffer: map start in 8 MiB units, plus the 2–4 GiB hole, plus 128 MiB. */
-uint64_t k1_eye_cs1_cpu(uint32_t cs1_hi, uint32_t map);
+u64 k1_eye_cs1_cpu(u32 cs1_hi, u32 map);
 
 #endif /* K1_DDR_EYE_H */

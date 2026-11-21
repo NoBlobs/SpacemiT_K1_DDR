@@ -38,51 +38,53 @@ struct k1_ddr_boot_cfg {
 	uintptr_t ddr;		/* 0xc0000000 */
 	uintptr_t pmu;		/* 0xd4282800 */
 	uintptr_t dfc_win;	/* 0xf0000000, where the DFC table is filled */
-	uint32_t cs_num;	/* 1 or 2 */
-	uint32_t data_rate;	/* MT/s as passed by the SPL */
+	u32 cs_num;	/* 1 or 2 */
+	u32 data_rate;	/* MT/s as passed by the SPL */
 	enum k1_ddr_type type;
-	/* optional observer, called after every training pass; a non-zero
-	 * return fails that pass (and the boot) once PI itself succeeded */
+	/*
+	 * optional observer, called after every training pass; a non-zero
+	 * return fails that pass (and the boot) once PI itself succeeded
+	 */
 	int (*on_pass)(void *ctx, const struct k1_ddrt_result *res,
-		       uint32_t pp);
+		       u32 pp);
 	void *pass_ctx;
 };
 
 struct k1_ddr_pass_summary {
-	int32_t rc;
-	uint8_t boot_pp;
-	uint8_t rx_vref_idx;
-	uint8_t tx_vref_dq;
-	uint8_t fail_stage;
-	uint32_t phy_status;
-	uint32_t gate_cs0_b0;
+	s32 rc;
+	u8 boot_pp;
+	u8 rx_vref_idx;
+	u8 tx_vref_dq;
+	u8 fail_stage;
+	u32 phy_status;
+	u32 gate_cs0_b0;
 };
 
 struct k1_ddr_boot_report {
-	int32_t rc;
+	s32 rc;
 	enum k1_ddr_step fail_step;
-	uint8_t final_pp;
-	uint8_t mr5, mr8;
+	u8 final_pp;
+	u8 mr5, mr8;
 	bool byte_mode;
-	uint32_t size_mb;	/* all ranks */
-	uint32_t n_pass;
+	u32 size_mb;	/* all ranks */
+	u32 n_pass;
 	struct k1_ddr_pass_summary pass[5];
-	uint32_t status;	/* MC STATUS on return */
-	uint32_t ctl_freq;
-	uint32_t clksel;	/* PMU+0x3b4 on return */
-	uint32_t total_us;
+	u32 status;	/* MC STATUS on return */
+	u32 ctl_freq;
+	u32 clksel;	/* PMU+0x3b4 on return */
+	u32 total_us;
 };
 
 /*
  * Full bring-up. env->now_us is required: resets, ZQCAL and MR writes are
  * timed. Returns K1_DDRT_OK with DRAM usable at the final frequency point.
  */
-__attribute__((warn_unused_result)) int k1_ddr_boot(const struct k1_ddr_boot_cfg *cfg,
-			      const struct k1_ddrt_env *env,
-			      struct k1_ddr_boot_report *rep);
+__must_check int k1_ddr_boot(const struct k1_ddr_boot_cfg *cfg,
+			     const struct k1_ddrt_env *env,
+			     struct k1_ddr_boot_report *rep);
 
 /* next safer data_rate, or 0 when this request has no fallback */
-uint32_t k1_ddr_fallback_rate(uint32_t data_rate);
+u32 k1_ddr_fallback_rate(u32 data_rate);
 
 /* EINVAL / ENOSYS / PLL and SW-FC timeouts are not retried */
 bool k1_ddr_can_fallback(int rc, enum k1_ddr_step step);
@@ -95,20 +97,19 @@ bool k1_ddr_can_fallback(int rc, enum k1_ddr_step step);
  * failure the ladder continues. cfg->data_rate becomes the rate of the
  * last attempt. MC is reset between attempts.
  */
-__attribute__((warn_unused_result)) int k1_ddr_boot_fallback(
-	struct k1_ddr_boot_cfg *cfg, const struct k1_ddrt_env *env,
-	struct k1_ddr_boot_report *rep,
-	void (*prepare)(void *ctx, uint32_t data_rate),
+__must_check int k1_ddr_boot_fallback(struct k1_ddr_boot_cfg *cfg, const struct k1_ddrt_env *env,
+				      struct k1_ddr_boot_report *rep,
+	void (*prepare)(void *ctx, u32 data_rate),
 	int (*after)(void *ctx, const struct k1_ddr_boot_cfg *cfg,
 		     const struct k1_ddrt_env *env,
 		     struct k1_ddr_boot_report *rep),
 	void *ctx);
 
 /* data_rate -> fp left running at the end (doc 30) */
-uint32_t k1_ddr_final_fp(enum k1_ddr_type type, uint32_t data_rate);
+u32 k1_ddr_final_fp(enum k1_ddr_type type, u32 data_rate);
 
 /* fps trained after the second pp0, in order; returns how many */
-uint32_t k1_ddr_dfc_plan(enum k1_ddr_type type, uint8_t fps[3]);
+u32 k1_ddr_dfc_plan(enum k1_ddr_type type, u8 fps[3]);
 
 const char *k1_ddr_step_name(enum k1_ddr_step step);
 

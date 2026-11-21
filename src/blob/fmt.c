@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Copyright (C) 2026 Thalles Campagnani
+/* Copyright (C) 2026 Thalles Campagnani */
 /*
  * Freestanding runtime for the DDR blob: a small vsnprintf and the
  * mem* functions GCC may emit for struct copies and zeroing.
@@ -8,6 +8,7 @@
 #include <stdint.h>
 
 #include "fmt.h"
+#include "k1_compat.h"
 
 void *memset(void *dst, int c, size_t n);
 void *memcpy(void *restrict dst, const void *restrict src, size_t n);
@@ -63,7 +64,7 @@ static void k1_putc(struct k1_out *o, char c)
 }
 
 static void k1_put_field(struct k1_out *o, const char *s, size_t n,
-			 unsigned width, bool left, char pad)
+			 unsigned int width, bool left, char pad)
 {
 	size_t fill = width > n ? width - n : 0;
 
@@ -83,12 +84,12 @@ int k1_vsnprintf(char *buf, size_t size, const char *fmt, va_list ap)
 
 	for (; *fmt; fmt++) {
 		char tmp[24];
-		unsigned width = 0;
+		unsigned int width = 0;
 		bool left = false, zero = false, neg = false;
 		int lng = 0;
-		unsigned base = 10;
+		unsigned int base = 10;
 		bool upper = false;
-		uint64_t v;
+		u64 v;
 		size_t n = 0;
 
 		if (*fmt != '%') {
@@ -105,7 +106,7 @@ int k1_vsnprintf(char *buf, size_t size, const char *fmt, va_list ap)
 				break;
 		}
 		while (*fmt >= '0' && *fmt <= '9')
-			width = width * 10 + (unsigned)(*fmt++ - '0');
+			width = width * 10 + (unsigned int)(*fmt++ - '0');
 		for (;; fmt++) {
 			if (*fmt == 'l' || *fmt == 'z')
 				lng++;
@@ -136,10 +137,10 @@ int k1_vsnprintf(char *buf, size_t size, const char *fmt, va_list ap)
 		}
 		case 'd':
 		case 'i': {
-			const int64_t sv = lng ? va_arg(ap, int64_t) : va_arg(ap, int);
+			const s64 sv = lng ? va_arg(ap, s64) : va_arg(ap, int);
 
 			neg = sv < 0;
-			v = neg ? (uint64_t)0 - (uint64_t)sv : (uint64_t)sv;
+			v = neg ? (u64)0 - (u64)sv : (u64)sv;
 			break;
 		}
 		case 'p':
@@ -148,12 +149,12 @@ int k1_vsnprintf(char *buf, size_t size, const char *fmt, va_list ap)
 			break;
 		case 'X':
 			upper = true;
-			__attribute__((fallthrough));
+			fallthrough;
 		case 'x':
 			base = 16;
-			__attribute__((fallthrough));
+			fallthrough;
 		case 'u':
-			v = lng ? va_arg(ap, uint64_t) : va_arg(ap, unsigned int);
+			v = lng ? va_arg(ap, u64) : va_arg(ap, unsigned int);
 			break;
 		default:
 			k1_putc(&o, '%');
@@ -162,7 +163,7 @@ int k1_vsnprintf(char *buf, size_t size, const char *fmt, va_list ap)
 		}
 
 		do {
-			const unsigned d = (unsigned)(v % base);
+			const unsigned int d = (unsigned int)(v % base);
 
 			tmp[sizeof(tmp) - 1 - n++] =
 				(char)(d < 10 ? '0' + d : (upper ? 'A' : 'a') + d - 10);

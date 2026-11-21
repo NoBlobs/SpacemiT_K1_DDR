@@ -12,8 +12,8 @@ struct k1_ddr_hw {
 	uintptr_t phy;
 	uintptr_t pmu;
 	uintptr_t win;		/* DFC table window, MC offsets apply */
-	uint32_t cs_num;
-	uint32_t cs_sel;	/* bit 0 CS0, bit 1 CS1 */
+	u32 cs_num;
+	u32 cs_sel;	/* bit 0 CS0, bit 1 CS1 */
 	enum k1_ddr_type type;
 	const struct k1_io_cfg *io;
 	const struct k1_ddrt_env *env;
@@ -21,9 +21,9 @@ struct k1_ddr_hw {
 
 /* one CS, from MR8 (doc 29) */
 struct k1_ddr_geom {
-	uint32_t area_mb;
-	uint32_t code;		/* CS map [20:16] */
-	uint32_t row;		/* ROW_n */
+	u32 area_mb;
+	u32 code;		/* CS map [20:16] */
+	u32 row;		/* ROW_n */
 	bool x8;
 };
 
@@ -32,18 +32,18 @@ struct k1_ddr_hw k1_ddr_hw_init(const struct k1_ddr_boot_cfg *cfg,
 
 /* PLL1/PLL2, lock, SW-FC to fp0, MC clock (doc 25) */
 __attribute__((warn_unused_result)) int k1_ddr_pll_init(const struct k1_ddr_hw *hw,
-				  uint32_t data_rate, enum k1_ddr_step *step);
+							u32 data_rate, enum k1_ddr_step *step);
 
 /* MC banks, PHY analog, DFI init, JEDEC init, MR, ZQCAL at fp0 (doc 26..28) */
 __attribute__((warn_unused_result)) int k1_ddr_device_init(const struct k1_ddr_hw *hw, bool x8,
-				     enum k1_ddr_step *step);
+							   enum k1_ddr_step *step);
 
 /* PMU+0xb0 bit 21 pulse; PLLs stay locked (doc 25, 31) */
 void k1_ddr_mc_reset(const struct k1_ddr_hw *hw);
 
 /* CS map size code of one CS, 0 if the size has none */
-uint32_t k1_ddr_size_code(uint32_t mb);
-__attribute__((warn_unused_result)) int k1_ddr_geometry(uint8_t mr8, struct k1_ddr_geom *g);
+u32 k1_ddr_size_code(u32 mb);
+__attribute__((warn_unused_result)) int k1_ddr_geometry(u8 mr8, struct k1_ddr_geom *g);
 void k1_ddr_map_apply(const struct k1_ddr_hw *hw, const struct k1_ddr_geom *g);
 
 /* command flow, timing snapshot and analog markers through the window (doc 30) */
@@ -54,9 +54,9 @@ void k1_ddr_dfc_table_load(const struct k1_ddr_hw *hw, bool mr21);
  * a timeout the ranks are taken out of self-refresh; kick bit 22 may stay
  * set, and then no DFC may be kicked before an MC reset.
  */
-__attribute__((warn_unused_result)) int k1_ddr_dfc(const struct k1_ddr_hw *hw, uint32_t fp);
+__attribute__((warn_unused_result)) int k1_ddr_dfc(const struct k1_ddr_hw *hw, u32 fp);
 
 /* MR write from the active bank; mr is the low byte of the command */
-void k1_ddr_mr_write(const struct k1_ddr_hw *hw, uint32_t mr);
+void k1_ddr_mr_write(const struct k1_ddr_hw *hw, u32 mr);
 
 #endif /* K1_DDR_INIT_H */

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Copyright (C) 2026 Thalles Campagnani
+/* Copyright (C) 2026 Thalles Campagnani */
 /*
  * Silicon tables of the K1 DDR bring-up. Per-fp rows list fp3, fp2, fp1,
  * fp0 in the order of the documentation tables.
@@ -91,7 +91,7 @@ const struct k1_bank_row k1_mc_x8_overlay[K1_N_X8_OVERLAY] = {
 };
 
 /* doc 26, LPDDR4 only: ddr+0x400 in every bank */
-const uint32_t k1_mc_wdqs[4] = {
+const u32 k1_mc_wdqs[4] = {
 	[3] = 0x80001e06,
 	[2] = 0x80001b04,
 	[1] = 0x80001500,
@@ -106,7 +106,7 @@ const struct k1_reg_val k1_mc_refresh[3] = {
 };
 
 /* doc 25, PMU+0x3b4 per fp */
-const uint32_t k1_clksel[4] = {
+const u32 k1_clksel[4] = {
 	[0] = 0x3b50,
 	[1] = 0x3b04,
 	[2] = 0x3b40,
@@ -130,8 +130,8 @@ const struct k1_io_cfg k1_io_lpddr4 = {
 };
 
 /* doc 28: around ZQCAL */
-const uint8_t k1_mr_init1[K1_N_MR_INIT1] = { 1, 2, 13, 3, 22 };
-const uint8_t k1_mr_init2[K1_N_MR_INIT2] = { 12, 14, 11, 23 };
+const u8 k1_mr_init1[K1_N_MR_INIT1] = { 1, 2, 13, 3, 22 };
+const u8 k1_mr_init2[K1_N_MR_INIT2] = { 12, 14, 11, 23 };
 
 /* doc 30, command flow for the 2 CS case */
 const struct k1_tbl_entry k1_dfc_flow[K1_N_DFC_FLOW] = {
@@ -185,14 +185,14 @@ const struct k1_tbl_entry k1_dfc_exit[K1_N_DFC_EXIT] = {
 };
 
 /* doc 30, snapshot: CTL0 first, these globals once, then the bank block per fp */
-const uint16_t k1_dfc_snap_globals[K1_N_SNAP_GLOBALS] = {
+const u16 k1_dfc_snap_globals[K1_N_SNAP_GLOBALS] = {
 	0x048, 0x054, 0x058, 0x060, 0x064, 0x148, 0x14c,
 	0x200, 0x204, 0x208, 0x20c, 0x220, 0x224,
 	0x2c4, 0x2c0, 0x380, 0x384, 0x388,
 	0x080, 0xa00, 0xac0, 0xacc,
 };
 
-const uint16_t k1_dfc_snap_bank[K1_N_SNAP_BANK] = {
+const u16 k1_dfc_snap_bank[K1_N_SNAP_BANK] = {
 	0x304,
 	0x300, 0x30c, 0x310, 0x314,
 	0x38c, 0x390, 0x394, 0x398, 0x39c, 0x3a0, 0x3a4,
@@ -220,7 +220,7 @@ const struct k1_tbl_entry k1_dfc_snap_tail[K1_N_SNAP_TAIL] = {
 	{ 0x13020003, 0x00000024, 0x289 },
 };
 
-const uint32_t k1_dfc_marks[K1_N_DFC_MARKS][3] = {
+const u32 k1_dfc_marks[K1_N_DFC_MARKS][3] = {
 	{ 0x00001100, 0x00010000, 0x20 },
 	{ 0x000000ff, 0x0001001c, 0x21 },
 	{ 0x00000000, 0x0005001c, 0x22 },

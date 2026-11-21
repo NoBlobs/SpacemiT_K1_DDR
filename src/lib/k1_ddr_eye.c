@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Copyright (C) 2026 Thalles Campagnani
+/* Copyright (C) 2026 Thalles Campagnani */
 /*
  * Independent data-eye training by memory-pattern sweep. See k1_ddr_eye.h.
  *
@@ -21,56 +21,56 @@
 #include "k1_ddrt_regs.h"
 
 #ifdef K1_DDRT_MOCK
-bool k1_mock_eye_fail(uint32_t fp);
+bool k1_mock_eye_fail(u32 fp);
 #endif
 
 #define K1_EYE_RANK_OFF ((uintptr_t)(0x08000000))	/* 128 MiB into the rank */
-#define K1_CPU_HOLE ((uint64_t)(0x80000000))	/* 2–4 GiB MMIO */
-#define K1_EYE_COARSE_W ((uint32_t)(16))		/* 64 B, Vref metric */
-#define K1_EYE_RX_W ((uint32_t)(64))		/* 256 B, delay search */
-#define K1_EYE_TX_W ((uint32_t)(32))		/* 128 B */
-#define K1_EYE_FINE_W ((uint32_t)(1024))		/* 4 KiB, edge confirm */
-#define K1_EYE_VFY_W ((uint32_t)(2048))		/* 8 KiB */
-#define K1_EYE_MRW_US ((uint32_t)(1))
+#define K1_CPU_HOLE ((u64)(0x80000000))	/* 2–4 GiB MMIO */
+#define K1_EYE_COARSE_W ((u32)(16))		/* 64 B, Vref metric */
+#define K1_EYE_RX_W ((u32)(64))		/* 256 B, delay search */
+#define K1_EYE_TX_W ((u32)(32))		/* 128 B */
+#define K1_EYE_FINE_W ((u32)(1024))		/* 4 KiB, edge confirm */
+#define K1_EYE_VFY_W ((u32)(2048))		/* 8 KiB */
+#define K1_EYE_MRW_US ((u32)(1))
 
 #ifdef K1_DDRT_MOCK
-static uint32_t k1_mock_rank[2][K1_EYE_VFY_W];
-static uint32_t k1_mock_fp;
+static u32 k1_mock_rank[2][K1_EYE_VFY_W];
+static u32 k1_mock_fp;
 #endif
 
-static inline uint32_t k1_eye_pat(uint32_t i, uint32_t salt)
+static inline u32 k1_eye_pat(u32 i, u32 salt)
 {
-	uint32_t x = i ^ (salt * 0x9e3779b9u);
+	u32 x = i ^ (salt * 0x9e3779b9u);
 
 	x *= 2654435761u;
 	x ^= x >> 15;
 	return x;
 }
 
-static void k1_eye_fill(volatile uint32_t *p, uint32_t nwords, uint32_t salt)
+static void k1_eye_fill(u32 *p, u32 nwords, u32 salt)
 {
-	for (uint32_t i = 0; i < nwords; i++)
-		p[i] = k1_eye_pat(i, salt);
+	for (u32 i = 0; i < nwords; i++)
+		k1_dram_w32(p, i, k1_eye_pat(i, salt));
 	k1_io_fence();
 }
 
-static uint32_t k1_eye_bad(volatile uint32_t *p, uint32_t nwords, uint32_t salt)
+static u32 k1_eye_bad(u32 *p, u32 nwords, u32 salt)
 {
 #ifdef K1_DDRT_MOCK
 	if (k1_mock_eye_fail(k1_mock_fp))
 		return 1;
 #endif
-	for (uint32_t i = 0; i < nwords; i++)
-		if (p[i] != k1_eye_pat(i, salt))
+	for (u32 i = 0; i < nwords; i++)
+		if (k1_dram_r32(p, i) != k1_eye_pat(i, salt))
 			return 1;
 	return 0;
 }
 
-uint64_t k1_eye_cs1_cpu(uint32_t cs1_hi, uint32_t map)
+u64 k1_eye_cs1_cpu(u32 cs1_hi, u32 map)
 {
-	const uint32_t start_8mb = (cs1_hi << 9) |
+	const u32 start_8mb = (cs1_hi << 9) |
 		((map >> K1_MAP_START_SHIFT) & K1_MAP_START_LO);
-	uint64_t dram = (uint64_t)start_8mb << 23;
+	u64 dram = (u64)start_8mb << 23;
 
 	if (dram >= K1_CPU_HOLE)
 		dram += K1_CPU_HOLE;
@@ -78,7 +78,7 @@ uint64_t k1_eye_cs1_cpu(uint32_t cs1_hi, uint32_t map)
 }
 
 /* CS1 CPU base: map start (8 MB units) plus the 2–4 GiB hole (address-map.md). */
-static uintptr_t k1_eye_rank_buf(uintptr_t ddr, uint32_t cs)
+static uintptr_t k1_eye_rank_buf(uintptr_t ddr, u32 cs)
 {
 #ifdef K1_DDRT_MOCK
 	(void)ddr;
@@ -93,20 +93,20 @@ static uintptr_t k1_eye_rank_buf(uintptr_t ddr, uint32_t cs)
 #endif
 }
 
-static uintptr_t k1_eye_slice(uintptr_t ddr, uint32_t fp)
+static uintptr_t k1_eye_slice(uintptr_t ddr, u32 fp)
 {
 	return ddr + K1_PHY_OFF + ((uintptr_t)fp << K1_PHY_SLICE_SHIFT);
 }
 
-static uintptr_t k1_eye_lane(uintptr_t ddr, uint32_t fp, uint32_t cs,
-			     uint32_t b, uint32_t reg, uint32_t l)
+static uintptr_t k1_eye_lane(uintptr_t ddr, u32 fp, u32 cs,
+			     u32 b, u32 reg, u32 l)
 {
 	return k1_eye_slice(ddr, fp) + K1_BYTE_OFF[b] +
 	       ((uintptr_t)cs << K1_PHY_CS_SHIFT) + reg + 4u * l;
 }
 
-static uint32_t k1_eye_probe(volatile uint32_t *mem, uintptr_t a, uint32_t mask,
-			     uint32_t code, uint32_t words, bool rewrite)
+static u32 k1_eye_probe(u32 *mem, uintptr_t a, u32 mask,
+			u32 code, u32 words, bool rewrite)
 {
 	k1_rmw32(a, ~mask, code & mask);
 	if (rewrite)
@@ -115,11 +115,11 @@ static uint32_t k1_eye_probe(volatile uint32_t *mem, uintptr_t a, uint32_t mask,
 }
 
 /* Widest 0-error run in pass[0..ncode). Width 0 if none. */
-static uint32_t k1_eye_window(const uint8_t *pass, uint32_t ncode, int *lo)
+static u32 k1_eye_window(const u8 *pass, u32 ncode, int *lo)
 {
 	int best_lo = -1, best_w = 0, cur = -1;
 
-	for (uint32_t c = 0; c < ncode; c++) {
+	for (u32 c = 0; c < ncode; c++) {
 		if (pass[c]) {
 			if (cur < 0)
 				cur = (int)c;
@@ -132,17 +132,17 @@ static uint32_t k1_eye_window(const uint8_t *pass, uint32_t ncode, int *lo)
 		}
 	}
 	*lo = best_lo;
-	return (uint32_t)best_w;
+	return (u32)best_w;
 }
 
 /* Linear fallback when the PI seed is already outside the window. */
-static uint32_t k1_eye_linear(volatile uint32_t *mem, uintptr_t a, uint32_t mask,
-			      uint32_t ncode, uint32_t words, bool rewrite,
+static u32 k1_eye_linear(u32 *mem, uintptr_t a, u32 mask,
+			 u32 ncode, u32 words, bool rewrite,
 			      int *lo)
 {
-	uint8_t pass[64];
+	u8 pass[64];
 
-	for (uint32_t c = 0; c < ncode; c++)
+	for (u32 c = 0; c < ncode; c++)
 		pass[c] = k1_eye_probe(mem, a, mask, c, words, rewrite) ? 0 : 1;
 	return k1_eye_window(pass, ncode, lo);
 }
@@ -152,11 +152,11 @@ static uint32_t k1_eye_linear(volatile uint32_t *mem, uintptr_t a, uint32_t mask
  * with `words`, then confirm/expand those two edges with `fine` (F6.3).
  * Restores nothing; the caller writes the centre or the saved tap.
  */
-static uint32_t k1_eye_edges(volatile uint32_t *mem, uintptr_t a, uint32_t mask,
-			     uint32_t ncode, uint32_t seed, uint32_t words,
-			     uint32_t fine, bool rewrite, int *lo)
+static u32 k1_eye_edges(u32 *mem, uintptr_t a, u32 mask,
+			u32 ncode, u32 seed, u32 words,
+			     u32 fine, bool rewrite, int *lo)
 {
-	uint32_t left, right, l, h;
+	u32 left, right, l, h;
 
 	if (seed >= ncode)
 		seed = ncode / 2;
@@ -166,7 +166,7 @@ static uint32_t k1_eye_edges(volatile uint32_t *mem, uintptr_t a, uint32_t mask,
 	l = 0;
 	h = seed;
 	while (l < h) {
-		const uint32_t mid = l + (h - l) / 2;
+		const u32 mid = l + (h - l) / 2;
 
 		if (k1_eye_probe(mem, a, mask, mid, words, rewrite) == 0)
 			h = mid;
@@ -178,7 +178,7 @@ static uint32_t k1_eye_edges(volatile uint32_t *mem, uintptr_t a, uint32_t mask,
 	l = seed;
 	h = ncode - 1;
 	while (l < h) {
-		const uint32_t mid = l + (h - l + 1) / 2;
+		const u32 mid = l + (h - l + 1) / 2;
 
 		if (k1_eye_probe(mem, a, mask, mid, words, rewrite) == 0)
 			l = mid;
@@ -209,22 +209,22 @@ static uint32_t k1_eye_edges(volatile uint32_t *mem, uintptr_t a, uint32_t mask,
 	return right - left + 1;
 }
 
-static uint32_t k1_eye_min_width(volatile uint32_t *mem, uintptr_t ddr,
-				 uint32_t fp, uint32_t cs, uint32_t b0,
-				 uint32_t nb, uint32_t reg, uint32_t mask,
-				 uint32_t ncode, uint32_t words, bool rewrite)
+static u32 k1_eye_min_width(u32 *mem, uintptr_t ddr,
+			    u32 fp, u32 cs, u32 b0,
+				 u32 nb, u32 reg, u32 mask,
+				 u32 ncode, u32 words, bool rewrite)
 {
-	uint32_t worst = ~0u;
+	u32 worst = ~0u;
 
 	if (!rewrite)
 		k1_eye_fill(mem, words, 0);
-	for (uint32_t b = b0; b < b0 + nb; b++) {
-		for (uint32_t l = 0; l < K1_N_LANES; l++) {
+	for (u32 b = b0; b < b0 + nb; b++) {
+		for (u32 l = 0; l < K1_N_LANES; l++) {
 			const uintptr_t a = k1_eye_lane(ddr, fp, cs, b, reg, l);
-			const uint32_t save = k1_r32(a);
-			const uint32_t seed = save & mask;
+			const u32 save = k1_r32(a);
+			const u32 seed = save & mask;
 			int lo;
-			const uint32_t w = k1_eye_edges(mem, a, mask, ncode, seed,
+			const u32 w = k1_eye_edges(mem, a, mask, ncode, seed,
 							words, words, rewrite, &lo);
 
 			k1_w32(a, save);
@@ -235,30 +235,30 @@ static uint32_t k1_eye_min_width(volatile uint32_t *mem, uintptr_t ddr,
 	return worst == ~0u ? 0 : worst;
 }
 
-static void k1_eye_train_byte(volatile uint32_t *mem,
+static void k1_eye_train_byte(u32 *mem,
 			      const struct k1_ddrt_env *env, uintptr_t ddr,
-			      uint32_t fp, uint32_t cs, uint32_t b,
-			      const char *tag, uint32_t reg, uint32_t mask,
-			      uint32_t ncode, uint32_t words, bool rewrite)
+			      u32 fp, u32 cs, u32 b,
+			      const char *tag, u32 reg, u32 mask,
+			      u32 ncode, u32 words, bool rewrite)
 {
-	uint8_t centre[K1_N_LANES];
-	uint8_t width[K1_N_LANES];
+	u8 centre[K1_N_LANES];
+	u8 width[K1_N_LANES];
 
 	if (!rewrite)
 		k1_eye_fill(mem, words, 0);
-	for (uint32_t l = 0; l < K1_N_LANES; l++) {
+	for (u32 l = 0; l < K1_N_LANES; l++) {
 		const uintptr_t a = k1_eye_lane(ddr, fp, cs, b, reg, l);
-		const uint32_t save = k1_r32(a);
+		const u32 save = k1_r32(a);
 		int lo;
-		const uint32_t w = k1_eye_edges(mem, a, mask, ncode, save & mask,
+		const u32 w = k1_eye_edges(mem, a, mask, ncode, save & mask,
 						words, K1_EYE_FINE_W, rewrite, &lo);
 
 		if (w) {
-			const uint32_t c = (uint32_t)lo + w / 2;
+			const u32 c = (u32)lo + w / 2;
 
 			k1_rmw32(a, ~mask, c & mask);
-			centre[l] = (uint8_t)c;
-			width[l] = (uint8_t)w;
+			centre[l] = (u8)c;
+			width[l] = (u8)w;
 		} else {
 			k1_w32(a, save);
 			centre[l] = 0xff;
@@ -273,16 +273,16 @@ static void k1_eye_train_byte(volatile uint32_t *mem,
 	       width[4], width[5], width[6], width[7]);
 }
 
-static void k1_eye_set_rx_vref(uintptr_t slice, uint32_t sub, uint32_t step)
+static void k1_eye_set_rx_vref(uintptr_t slice, u32 sub, u32 step)
 {
 	const uintptr_t a = slice + (sub ? K1_SLICE_VREF1 : K1_SLICE_VREF0);
-	const uint32_t packed = (k1_r32(a) & K1_VREF_LO_MASK) |
+	const u32 packed = (k1_r32(a) & K1_VREF_LO_MASK) |
 				k1_pack_vref(step);
 
 	k1_w32(a, packed);
 }
 
-static void k1_eye_set_mr14(uintptr_t ddr, uint32_t cs_num, uint32_t vref_dq,
+static void k1_eye_set_mr14(uintptr_t ddr, u32 cs_num, u32 vref_dq,
 			    const struct k1_ddrt_env *env)
 {
 	k1_rmw32(ddr + K1_MC_TXVREF, K1_TXVREF_MASK,
@@ -292,21 +292,21 @@ static void k1_eye_set_mr14(uintptr_t ddr, uint32_t cs_num, uint32_t vref_dq,
 }
 
 /* Sub-PHY A = bytes 0/1 (VREF0), B = bytes 2/3 (VREF1). */
-static uint32_t k1_eye_train_rx_vref(volatile uint32_t *mem,
-				     const struct k1_ddrt_env *env,
-				     uintptr_t ddr, uint32_t fp)
+static u32 k1_eye_train_rx_vref(u32 *mem,
+				const struct k1_ddrt_env *env,
+				     uintptr_t ddr, u32 fp)
 {
 	const uintptr_t slice = k1_eye_slice(ddr, fp);
 	const uintptr_t v0 = slice + K1_SLICE_VREF0;
-	uint32_t best[2] = { 0, 0 };
+	u32 best[2] = { 0, 0 };
 
 	k1_rmw32(v0, ~K1_VREF_BIT4, 0);
-	for (uint32_t sub = 0; sub < 2; sub++) {
-		uint32_t width[K1_N_VREF];
-		uint32_t win_best = 0, step_best = 0;
-		const uint32_t b0 = sub * 2;
+	for (u32 sub = 0; sub < 2; sub++) {
+		u32 width[K1_N_VREF];
+		u32 win_best = 0, step_best = 0;
+		const u32 b0 = sub * 2;
 
-		for (uint32_t step = 0; step < K1_N_VREF; step++) {
+		for (u32 step = 0; step < K1_N_VREF; step++) {
 			k1_eye_set_rx_vref(slice, sub, step);
 			width[step] = k1_eye_min_width(mem, ddr, fp, 0, b0, 2,
 						       K1_BYTE_RX_DQ,
@@ -331,16 +331,16 @@ static uint32_t k1_eye_train_rx_vref(volatile uint32_t *mem,
 	return (best[0] << 8) | best[1];
 }
 
-static uint32_t k1_eye_train_tx_vref(volatile uint32_t *mem,
-				     const struct k1_ddrt_env *env,
-				     uintptr_t ddr, uint32_t cs_num, uint32_t fp)
+static u32 k1_eye_train_tx_vref(u32 *mem,
+				const struct k1_ddrt_env *env,
+				     uintptr_t ddr, u32 cs_num, u32 fp)
 {
-	uint32_t width[K1_N_VREF];
-	uint32_t win_best = 0, step_best = 0;
-	uint32_t mr14;
+	u32 width[K1_N_VREF];
+	u32 win_best = 0, step_best = 0;
+	u32 mr14;
 
-	for (uint32_t i = 0; i < K1_N_VREF; i++) {
-		const uint32_t v = K1_TX_VREF_SEED0 + i;
+	for (u32 i = 0; i < K1_N_VREF; i++) {
+		const u32 v = K1_TX_VREF_SEED0 + i;
 
 		k1_eye_set_mr14(ddr, cs_num, v, env);
 		width[i] = k1_eye_min_width(mem, ddr, fp, 0, 0, K1_N_BYTES,
@@ -364,26 +364,26 @@ static uint32_t k1_eye_train_tx_vref(volatile uint32_t *mem,
 }
 
 /* One WL code per byte (5-bit field at +0x24; bit 5 is ignored, phy.md). */
-static void k1_eye_train_wl(volatile uint32_t *mem, const struct k1_ddrt_env *env,
-			    uintptr_t ddr, uint32_t fp, uint32_t cs)
+static void k1_eye_train_wl(u32 *mem, const struct k1_ddrt_env *env,
+			    uintptr_t ddr, u32 fp, u32 cs)
 {
-	uint8_t centre[K1_N_BYTES];
-	uint8_t width[K1_N_BYTES];
+	u8 centre[K1_N_BYTES];
+	u8 width[K1_N_BYTES];
 
-	for (uint32_t b = 0; b < K1_N_BYTES; b++) {
+	for (u32 b = 0; b < K1_N_BYTES; b++) {
 		const uintptr_t a = k1_eye_lane(ddr, fp, cs, b, K1_BYTE_WL, 0);
-		const uint32_t save = k1_r32(a);
+		const u32 save = k1_r32(a);
 		int lo;
-		const uint32_t w = k1_eye_edges(mem, a, 31, 32, save & 31,
+		const u32 w = k1_eye_edges(mem, a, 31, 32, save & 31,
 						K1_EYE_TX_W, K1_EYE_FINE_W,
 						true, &lo);
 
 		if (w) {
-			const uint32_t c = (uint32_t)lo + w / 2;
+			const u32 c = (u32)lo + w / 2;
 
 			k1_rmw32(a, ~31u, c);
-			centre[b] = (uint8_t)c;
-			width[b] = (uint8_t)w;
+			centre[b] = (u8)c;
+			width[b] = (u8)w;
 		} else {
 			k1_w32(a, save);
 			centre[b] = 0xff;
@@ -395,21 +395,21 @@ static void k1_eye_train_wl(volatile uint32_t *mem, const struct k1_ddrt_env *en
 	       width[0], width[1], width[2], width[3]);
 }
 
-static uint32_t k1_eye_train_rank(volatile uint32_t *mem,
-				  const struct k1_ddrt_env *env, uintptr_t ddr,
-				  uint32_t fp, uint32_t cs)
+static u32 k1_eye_train_rank(u32 *mem,
+			     const struct k1_ddrt_env *env, uintptr_t ddr,
+				  u32 fp, u32 cs)
 {
-	uint32_t bad = 0;
+	u32 bad = 0;
 
 	k1_log(env, "indep: fp%u cs%u buf 0x%lx\n", fp, cs,
 	       (unsigned long)(uintptr_t)mem);
-	for (uint32_t b = 0; b < K1_N_BYTES; b++)
+	for (u32 b = 0; b < K1_N_BYTES; b++)
 		k1_eye_train_byte(mem, env, ddr, fp, cs, b, "rx", K1_BYTE_RX_DQ,
 				  K1_RX_DLY_MASK, 32, K1_EYE_RX_W, false);
-	for (uint32_t b = 0; b < K1_N_BYTES; b++)
+	for (u32 b = 0; b < K1_N_BYTES; b++)
 		k1_eye_train_byte(mem, env, ddr, fp, cs, b, "tx", K1_BYTE_TX_DQ,
 				  K1_TX_DLY_MASK, 48, K1_EYE_TX_W, true);
-	for (uint32_t s = 1; s <= 3; s++) {
+	for (u32 s = 1; s <= 3; s++) {
 		k1_eye_fill(mem, K1_EYE_VFY_W, s);
 		bad += k1_eye_bad(mem, K1_EYE_VFY_W, s);
 	}
@@ -418,35 +418,35 @@ static uint32_t k1_eye_train_rank(volatile uint32_t *mem,
 	return bad;
 }
 
-int k1_ddr_eye_measure(uintptr_t ddr, uint32_t cs_num, uint32_t fp,
+int k1_ddr_eye_measure(uintptr_t ddr, u32 cs_num, u32 fp,
 		       const struct k1_ddrt_env *env)
 {
-	const uint64_t t0 = k1_now(env);
+	const u64 t0 = k1_now(env);
 	const struct k1_ddrt_cfg mc = { .ddr = ddr, .cs_num = cs_num };
-	volatile uint32_t *mem0;
-	uint32_t bad = 0;
+	u32 *mem0;
+	u32 bad = 0;
 	int mr14_rc;
 
 	if (cs_num < 1)
 		cs_num = 1;
-	mem0 = (volatile uint32_t *)k1_eye_rank_buf(ddr, 0);
+	mem0 = (u32 *)k1_eye_rank_buf(ddr, 0);
 #ifdef K1_DDRT_MOCK
 	k1_mock_fp = fp;
 #endif
 	k1_log(env, "indep: eye training at fp%u, %u rank(s)\n", fp, cs_num);
 
-	for (uint32_t cs = 0; cs < cs_num; cs++) {
-		volatile uint32_t *mem =
-			(volatile uint32_t *)k1_eye_rank_buf(ddr, cs);
+	for (u32 cs = 0; cs < cs_num; cs++) {
+		u32 *mem =
+			(u32 *)k1_eye_rank_buf(ddr, cs);
 
 		k1_eye_train_wl(mem, env, ddr, fp, cs);
 	}
 	k1_eye_train_rx_vref(mem0, env, ddr, fp);
 	k1_eye_train_tx_vref(mem0, env, ddr, cs_num, fp);
 
-	for (uint32_t cs = 0; cs < cs_num; cs++) {
-		volatile uint32_t *mem =
-			(volatile uint32_t *)k1_eye_rank_buf(ddr, cs);
+	for (u32 cs = 0; cs < cs_num; cs++) {
+		u32 *mem =
+			(u32 *)k1_eye_rank_buf(ddr, cs);
 
 		bad += k1_eye_train_rank(mem, env, ddr, fp, cs);
 	}
@@ -454,7 +454,7 @@ int k1_ddr_eye_measure(uintptr_t ddr, uint32_t cs_num, uint32_t fp,
 	mr14_rc = k1_ddrt_check_mr14(&mc, env);
 	k1_log(env,
 	       "indep: eye training done in %u us, verify %s (%u rank-fails), MR14 check rc %d\n",
-	       (uint32_t)(k1_now(env) - t0), bad ? "FAIL" : "OK", bad, mr14_rc);
+	       (u32)(k1_now(env) - t0), bad ? "FAIL" : "OK", bad, mr14_rc);
 	if (bad)
 		return K1_DDRT_EIO;
 	return mr14_rc;
