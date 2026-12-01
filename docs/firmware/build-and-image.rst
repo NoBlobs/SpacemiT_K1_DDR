@@ -46,7 +46,7 @@ Run from ``src/`` (or with ``make -C src``):
      - Output
    * - ``blob``
      - builds the firmware image
-     - ``$(BUILD)/blob/k1_ddr_fw.elf``, ``.bin``, ``.map``
+     - ``$(BUILD)/blob/free_spacemit_k1_ddr_fw.elf``, ``.bin``, ``.map``
    * - ``test``
      - builds the test suite for rv64gc and runs it under QEMU
      - ``$(BUILD)/test/k1_ddrt_test.rv64``
@@ -234,7 +234,7 @@ Using the image with mainline U-Boot
 .. code-block:: sh
 
    make -C src blob
-   export DDR_FW_FILE=$PWD/build/blob/k1_ddr_fw.bin
+   export DDR_FW_FILE=$PWD/build/blob/free_spacemit_k1_ddr_fw.bin
    # in the U-Boot tree:
    make spacemit_k1_defconfig && make      # -> u-boot-spl-ddr.bin
 

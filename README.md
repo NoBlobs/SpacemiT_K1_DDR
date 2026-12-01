@@ -120,7 +120,7 @@ for the tests also `riscv64-linux-gnu-gcc`, `qemu-riscv64`, a native `gcc` and
 Python 3.
 
 ```sh
-make -C src blob      # -> build/blob/k1_ddr_fw.bin
+make -C src blob      # -> build/blob/free_spacemit_k1_ddr_fw.bin
 make -C src host-test # tests natively, with ASan/UBSan
 make -C src test      # tests on rv64gc under qemu-riscv64
 make -C src host-test-exp   # injected error paths, against the model
@@ -130,7 +130,7 @@ make -C src mutate    # mutation testing of the firmware sources
 To use the firmware with mainline U-Boot, point the K1 build at it:
 
 ```sh
-export DDR_FW_FILE=$PWD/build/blob/k1_ddr_fw.bin
+export DDR_FW_FILE=$PWD/build/blob/free_spacemit_k1_ddr_fw.bin
 make spacemit_k1_defconfig && make   # in the U-Boot tree -> u-boot-spl-ddr.bin
 ```
 

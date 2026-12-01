@@ -36,7 +36,7 @@ BootROM looks for the first stage (or pushed over FDL).
 
    # build the free firmware
    make -C src blob
-   export DDR_FW_FILE=$PWD/build/blob/k1_ddr_fw.bin
+   export DDR_FW_FILE=$PWD/build/blob/free_spacemit_k1_ddr_fw.bin
    # in the U-Boot tree
    make spacemit_k1_defconfig && make      # -> u-boot-spl-ddr.bin
 

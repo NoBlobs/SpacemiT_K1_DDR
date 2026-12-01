@@ -20,6 +20,8 @@ QEMU      ?= qemu-riscv64
 HOSTCC    ?= gcc
 # Independent eye is the production data-eye path (PI: bring-up + DQS gate).
 BLOB_DEFS ?= -DK1_INDEP_EYE
+# image name; the version is K1_FW_VERSION in include/k1_fw_version.h
+FW_NAME   := free_spacemit_k1_ddr_fw
 
 STD  := -std=c23
 ARCH := -march=rv64gc -mabi=lp64d -mcmodel=medany
@@ -41,12 +43,12 @@ BLOB_CFLAGS := $(STD) $(ARCH) $(WARN) $(INC) -Os -ffreestanding \
 	-ffunction-sections -fdata-sections -fno-common $(BLOB_DEFS)
 BLOB_LDFLAGS := -nostdlib -static -no-pie -Wl,-T,blob/blob.ld \
 	-Wl,--gc-sections -Wl,--no-relax -Wl,--build-id=none \
-	-Wl,-Map,$(BUILD)/blob/k1_ddr_fw.map
+	-Wl,-Map,$(BUILD)/blob/$(FW_NAME).map
 
 TEST_CFLAGS := $(STD) $(WARN) $(INC) -O2 -g -DK1_DDRT_MOCK
 
-BLOB_ELF := $(BUILD)/blob/k1_ddr_fw.elf
-BLOB_BIN := $(BUILD)/blob/k1_ddr_fw.bin
+BLOB_ELF := $(BUILD)/blob/$(FW_NAME).elf
+BLOB_BIN := $(BUILD)/blob/$(FW_NAME).bin
 TEST_RV  := $(BUILD)/test/k1_ddrt_test.rv64
 TEST_HOST := $(BUILD)/test/k1_ddrt_test.host
 DUMP_HOST := $(BUILD)/test/dump_tables

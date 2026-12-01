@@ -77,7 +77,7 @@ TIMING=${TIMING:-}
 if [ -n "$TIMING" ]; then
 	SUFFIX=$SUFFIX-timing
 fi
-GPL_FW=$IMPL/src/$BLOB_BUILD/blob/k1_ddr_fw.bin
+GPL_FW=$IMPL/src/$BLOB_BUILD/blob/free_spacemit_k1_ddr_fw.bin
 EMMC=
 UART=
 case "$MODE" in

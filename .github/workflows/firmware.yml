@@ -1,6 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Build the DDR firmware (ddr_fw.bin drop-in for mainline U-Boot SPL) and
-# publish it as a workflow artifact.
+# publish it:
+#   - every run: as a workflow artifact;
+#   - push to main: as the rolling pre-release "nightly" (replaced each time);
+#   - push of a v* tag: as a versioned release.
 #
 # The job runs in a Debian 13 (trixie) container with the distribution's
 # riscv64 bare-metal GCC (gcc-riscv64-unknown-elf), so the toolchain is a
@@ -45,16 +48,27 @@ jobs:
 
       - uses: actions/checkout@v4
 
+      - name: Check tag matches firmware version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          ver=$(sed -n 's/^#define K1_FW_VERSION "\(.*\)"/\1/p' src/include/k1_fw_version.h)
+          if [ "v${ver}" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match K1_FW_VERSION \"$ver\""
+            exit 1
+          fi
+
       - name: Build firmware
         run: make -C src blob CROSS_ELF="$CROSS_ELF"
 
       - name: Collect artifacts
         run: |
           mkdir -p out
-          cp build/blob/k1_ddr_fw.bin out/ddr_fw.bin
-          cp build/blob/k1_ddr_fw.elf build/blob/k1_ddr_fw.map out/
+          cp build/blob/free_spacemit_k1_ddr_fw.bin \
+             build/blob/free_spacemit_k1_ddr_fw.elf \
+             build/blob/free_spacemit_k1_ddr_fw.map out/
           ${CROSS_ELF}gcc --version | head -n1 > out/toolchain.txt
-          (cd out && sha256sum ddr_fw.bin k1_ddr_fw.elf > SHA256SUMS)
+          (cd out && sha256sum free_spacemit_k1_ddr_fw.bin \
+                               free_spacemit_k1_ddr_fw.elf > SHA256SUMS)
           cat out/toolchain.txt out/SHA256SUMS
 
       - uses: actions/upload-artifact@v4
@@ -62,3 +76,43 @@ jobs:
           name: ddr_fw-${{ github.sha }}
           path: out/
           if-no-files-found: error
+
+  release:
+    needs: build
+    if: >-
+      github.event_name != 'pull_request' &&
+      (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ddr_fw-${{ github.sha }}
+          path: dist
+
+      - name: Publish versioned release (v* tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          ver="${GITHUB_REF_NAME#v}"
+          notes="Free SpacemiT K1 LPDDR4X DDR init firmware ${ver}: drop-in ddr_fw.bin for mainline U-Boot (use free_spacemit_k1_ddr_fw.bin as DDR_FW_FILE). Built from ${GITHUB_SHA} with $(cat dist/toolchain.txt)."
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* \
+              --title "$ver" --notes "$notes" --generate-notes --latest
+          fi
+
+      - name: Publish rolling pre-release (main)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          short=$(echo "$GITHUB_SHA" | cut -c1-7)
+          gh release delete nightly --yes --cleanup-tag 2>/dev/null || true
+          gh api -X DELETE "repos/${GH_REPO}/git/refs/tags/nightly" 2>/dev/null || true
+          gh release create nightly dist/* \
+            --prerelease --target "$GITHUB_SHA" \
+            --title "nightly (main @ ${short})" \
+            --notes "Latest firmware built from main at ${GITHUB_SHA} with $(cat dist/toolchain.txt). Replaced on every push to main; use a v* release for a fixed version."

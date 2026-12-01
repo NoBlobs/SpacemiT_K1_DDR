@@ -12,6 +12,7 @@
 #include "k1_ddr_accept.h"
 #include "k1_ddr_boot.h"
 #include "k1_ddrt.h"
+#include "k1_fw_version.h"
 #include "../lib/k1_ddr_eye.h"
 #include "../lib/k1_ddrt_io.h"
 #include "../lib/k1_ddrt_regs.h"
@@ -192,7 +193,7 @@ int k1_blob_ddr_init(uint64_t ddr_base, uint32_t cs_num, uint32_t data_rate,
 	struct k1_ddr_boot_report rep;
 	int rc;
 
-	out(&env, "k1-ddr: open firmware, ddr 0x%lx cs_num %u, %u MT/s\n",
+	out(&env, "k1-ddr: open firmware v" K1_FW_VERSION ", ddr 0x%lx cs_num %u, %u MT/s\n",
 	    (unsigned long)ddr_base, cs_num, data_rate);
 	rc = k1_ddr_boot_fallback(&cfg, &env, &rep, boot_prepare, boot_after,
 				  &obs);
