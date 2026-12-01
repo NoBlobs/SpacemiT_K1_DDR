@@ -1,0 +1,64 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Build the DDR firmware (ddr_fw.bin drop-in for mainline U-Boot SPL) and
+# publish it as a workflow artifact.
+#
+# The job runs in a Debian 13 (trixie) container with the distribution's
+# riscv64 bare-metal GCC (gcc-riscv64-unknown-elf), so the toolchain is a
+# stable, pinned release rather than whatever the runner image ships.
+name: firmware
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths:
+      - "src/**"
+      - ".github/workflows/firmware.yml"
+  pull_request:
+    paths:
+      - "src/**"
+      - ".github/workflows/firmware.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firmware-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CROSS_ELF: riscv64-unknown-elf-
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: debian:13
+    steps:
+      - name: Install toolchain
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf \
+            make git ca-certificates
+          ${CROSS_ELF}gcc --version | head -n1
+
+      - uses: actions/checkout@v4
+
+      - name: Build firmware
+        run: make -C src blob CROSS_ELF="$CROSS_ELF"
+
+      - name: Collect artifacts
+        run: |
+          mkdir -p out
+          cp build/blob/k1_ddr_fw.bin out/ddr_fw.bin
+          cp build/blob/k1_ddr_fw.elf build/blob/k1_ddr_fw.map out/
+          ${CROSS_ELF}gcc --version | head -n1 > out/toolchain.txt
+          (cd out && sha256sum ddr_fw.bin k1_ddr_fw.elf > SHA256SUMS)
+          cat out/toolchain.txt out/SHA256SUMS
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ddr_fw-${{ github.sha }}
+          path: out/
+          if-no-files-found: error
