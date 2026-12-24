@@ -1,0 +1,82 @@
+K1SOAK: start
+MemTotal:        8037372 kB
+K1SOAK: test 0: -j 8 -m 128
+soak pid 176 progress loops 1 errors 0
+soak pid 178 progress loops 1 errors 0
+soak pid 175 progress loops 1 errors 0
+soak pid 171 progress loops 1 errors 0
+soak pid 177 progress loops 1 errors 0
+soak pid 174 progress loops 1 errors 0
+soak pid 172 progress loops 1 errors 0
+soak pid 173 progress loops 1 errors 0
+soak pid 176 progress loops 20 errors 0
+soak pid 173 progress loops 20 errors 0
+soak pid 178 progress loops 20 errors 0
+soak pid 177 progress loops 20 errors 0
+soak pid 171 progress loops 20 errors 0
+soak pid 174 progress loops 20 errors 0
+soak pid 175 progress loops 20 errors 0
+soak pid 172 progress loops 20 errors 0
+soak pid 176 progress loops 40 errors 0
+soak pid 178 progress loops 40 errors 0
+soak pid 177 progress loops 40 errors 0
+soak pid 173 progress loops 40 errors 0
+soak pid 171 progress loops 40 errors 0
+soak pid 174 progress loops 40 errors 0
+soak pid 175 progress loops 40 errors 0
+soak pid 172 progress loops 40 errors 0
+soak pid 175 loops 48 errors 0
+soak pid 172 loops 48 errors 0
+soak pid 171 loops 49 errors 0
+soak pid 176 loops 51 errors 0
+soak pid 177 loops 50 errors 0
+soak pid 174 loops 49 errors 0
+soak pid 173 loops 50 errors 0
+soak pid 178 loops 51 errors 0
+K1SOAK: test 0 status 0x0
+K1SOAK: test 1: -j 2 -m 1024
+soak pid 180 progress loops 1 errors 0
+soak pid 181 progress loops 1 errors 0
+soak pid 180 progress loops 20 errors 0
+soak pid 181 progress loops 20 errors 0
+soak pid 180 loops 30 errors 0
+soak pid 181 loops 30 errors 0
+K1SOAK: test 1 status 0x0
+K1SOAK: test 2: -j 4 -m 1536
+soak pid 185 progress loops 1 errors 0
+soak pid 186 progress loops 1 errors 0
+soak pid 184 progress loops 1 errors 0
+soak pid 183 progress loops 1 errors 0
+soak pid 185 progress loops 20 errors 0
+soak pid 185 loops 38 errors 0
+soak pid 184 loops 16 errors 0
+soak pid 183 loops 16 errors 0
+soak pid 186 loops 17 errors 0
+K1SOAK: test 2 status 0x0
+K1SOAK: test 3: -j 8 -m 768
+soak pid 188 progress loops 1 errors 0
+soak pid 195 progress loops 1 errors 0
+soak pid 193 progress loops 1 errors 0
+soak pid 190 progress loops 1 errors 0
+soak pid 194 progress loops 1 errors 0
+soak pid 191 progress loops 1 errors 0
+soak pid 192 progress loops 1 errors 0
+soak pid 189 progress loops 1 errors 0
+soak pid 188 progress loops 20 errors 0
+soak pid 195 progress loops 20 errors 0
+soak pid 193 progress loops 20 errors 0
+soak pid 194 progress loops 20 errors 0
+soak pid 192 progress loops 20 errors 0
+soak pid 189 progress loops 20 errors 0
+soak pid 190 progress loops 20 errors 0
+soak pid 191 progress loops 20 errors 0
+soak pid 188 loops 35 errors 0
+soak pid 189 loops 33 errors 0
+soak pid 190 loops 33 errors 0
+soak pid 191 loops 31 errors 0
+soak pid 195 loops 35 errors 0
+soak pid 192 loops 34 errors 0
+soak pid 193 loops 35 errors 0
+soak pid 194 loops 35 errors 0
+K1SOAK: test 3 status 0x0
+K1SOAK: DONE

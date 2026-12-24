@@ -1,0 +1,40 @@
+K1SOAK: start[    2.557374] pci 0001:00:00.0: [201f:0001] type 01 class 0x060400 PCIe Root Port
+MemTotal:        8049868 kB[    2.563991]   with environment:
+K1SOAK: test 0: -j 1 -m 256
+soak pid 121 progress loops 1 errors 0
+soak pid 121 progress loops 20 errors 0
+soak pid 121 loops 37 errors 0
+K1SOAK: test 0 status 0x0
+K1SOAK: test 1: -j 4 -m 256
+soak pid 126 progress loops 1 errors 0
+soak pid 124 progress loops 1 errors 0
+soak pid 125 progress loops 1 errors 0
+soak pid 127 progress loops 1 errors 0
+soak pid 126 progress loops 20 errors 0
+soak pid 124 progress loops 20 errors 0
+soak pid 125 progress loops 20 errors 0
+soak pid 127 progress loops 20 errors 0
+soak pid 126 loops 32 errors 0
+soak pid 124 loops 32 errors 0
+soak pid 125 loops 32 errors 0
+soak pid 127 loops 32 errors 0
+K1SOAK: test 1 status 0x0
+K1SOAK: test 2: -j 1 -m 2048
+soak pid 129 progress loops 1 errors 0
+soak pid 129 loops 10 errors 0
+K1SOAK: test 2 status 0x0
+K1SOAK: test 3: -j 4 -m 512
+soak pid 133 progress loops 1 errors 0
+soak pid 131 progress loops 1 errors 0
+soak pid 134 progress loops 1 errors 0
+soak pid 132 progress loops 1 errors 0
+soak pid 133 progress loops 20 errors 0
+soak pid 131 progress loops 20 errors 0
+soak pid 132 progress loops 20 errors 0
+soak pid 134 progress loops 20 errors 0
+soak pid 132 loops 24 errors 0
+soak pid 134 loops 24 errors 0
+soak pid 133 loops 25 errors 0
+soak pid 131 loops 25 errors 0
+K1SOAK: test 3 status 0x0
+K1SOAK: DONE

@@ -1,0 +1,2657 @@
+version
+U-Boot 2027.01-rc3 (Dec 23 2026 - 18:14:58 -0300)
+
+riscv64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0
+GNU ld (GNU Binutils for Debian) 2.44
+=> loady 0x428b6000
+## Ready for binary (ymodem) download to 0x428B6000 at 115200 bps...
+CCCC## Total Size      = 0x00093fe9 = 606185 Bytes
+## Start Addr      = 0x428B6000
+=> setenv bootargs console=ttyS0,115200 earlycon loglevel=8 initcall_debug clk_ignore_unused swiotlb=65536 workqueue.default_affinity_scope=system rdinit=/k1soak
+=> ext4load mmc 0:6 0x40000000 /boot/initrd.img-6.6.63
+42684641 bytes read in 3017 ms (13.5 MiB/s)
+=> mw.b 0x428b50e1 0 0xf1f
+=> ext4load mmc 0:6 0x50000000 /boot/vmlinuz-6.6.63
+36728832 bytes read in 2029 ms (17.3 MiB/s)
+=> ext4load mmc 0:6 0x31000000 /boot/spacemit/6.6.63/k1-x_deb1.dtb
+88384 bytes read in 23 ms (3.7 MiB/s)
+=> fdt addr 0x31000000
+Working FDT set to 31000000
+=> fdt resize 8192
+=> fdt set /cpus svt-dro <0x0000007f>
+=> fdt set /soc/ethernet@cac80000 mac-address [fe fe fe c0 3d c6]
+=> fdt set /soc/ethernet@cac81000 mac-address [fe fe fe c0 3d c7]
+=> booti 0x50000000 0x40000000:0x2949fe9 0x31000000
+Moving Image from 0x50000000 to 0x600000, end=0x299b000
+## Flattened Device Tree blob at 31000000
+   Booting using the fdt blob at 0x31000000
+Working FDT set to 31000000
+   Loading Ramdisk to 7c4d2000, end 7ee1bfe9 ... OK
+   Loading Device Tree to 000000007c4b1000, end 000000007c4d1fff ... OK
+Working FDT set to 7c4b1000
+
+Starting kernel ...
+
+[    0.000000] Linux version 6.6.63 (root@bianbu-25.04-build-bsp-71lbr-ml51q) (gcc (Ubuntu 14.2.0-19ubuntu2bb1) 14.2.0, GNU ld (GNU Binutils for Ubuntu) 2.44) #2.2.7.3+20250826094035 SMP PREEMPT Tue Aug 26 03:55:57 UTC 2025
+[    0.000000] Machine model: spacemit k1-x deb1 board
+[    0.000000] SBI specification v3.0 detected
+[    0.000000] SBI implementation ID=0x1 Version=0x10009
+[    0.000000] SBI TIME extension detected
+[    0.000000] SBI IPI extension detected
+[    0.000000] SBI RFENCE extension detected
+[    0.000000] SBI SRST extension detected
+[    0.000000] earlycon: pxa_serial0 at MMIO32 0x00000000d4017000 (options '115200n8')
+[    0.000000] printk: bootconsole [pxa_serial0] enabled
+[    0.000000] efi: UEFI not found.
+[    0.000000] Reserved memory: created CMA memory pool at 0x0000000058000000, size 384 MiB
+[    0.000000] OF: reserved mem: initialized node linux,cma, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x0000000058000000..0x000000006fffffff (393216 KiB) map reusable linux,cma
+[    0.000000] OF: reserved mem: 0x0000000000000000..0x000000000003ffff (256 KiB) nomap non-reusable mmode_resv0@0
+[    0.000000] OF: reserved mem: 0x0000000000040000..0x000000000007ffff (256 KiB) nomap non-reusable mmode_resv1@40000
+[    0.000000] OF: reserved mem: 0x0000000000100000..0x00000000002fffff (2048 KiB) nomap non-reusable rcpu_mem_heap@100000
+[    0.000000] OF: reserved mem: 0x0000000000300000..0x0000000000302fff (12 KiB) nomap non-reusable vdev0vring0@300000
+[    0.000000] OF: reserved mem: 0x0000000000303000..0x0000000000305fff (12 KiB) nomap non-reusable vdev0vring1@303000
+[    0.000000] Reserved memory: created DMA memory pool at 0x0000000000306000, size 0 MiB
+[    0.000000] OF: reserved mem: initialized node vdev0buffer@306000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x0000000000306000..0x00000000003fbfff (984 KiB) nomap non-reusable vdev0buffer@306000
+[    0.000000] OF: reserved mem: 0x00000000003fc000..0x00000000003fffff (16 KiB) nomap non-reusable rsc_table@3fc000
+[    0.000000] OF: reserved mem: 0x0000000000400000..0x00000000005fffff (2048 KiB) nomap non-reusable rcpu_mem_0@400000
+[    0.000000] Reserved memory: created DMA memory pool at 0x000000002ff40000, size 0 MiB
+[    0.000000] OF: reserved mem: initialized node dpu_reserved@2ff40000, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x000000002ff40000..0x000000002fffffff (768 KiB) nomap non-reusable dpu_reserved@2ff40000
+[    0.000000] Zone ranges:
+[    0.000000]   DMA32    [mem 0x0000000000000000-0x000000007fffffff]
+[    0.000000]   Normal   [mem 0x0000000080000000-0x000000027fffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000000000-0x000000000007ffff]
+[    0.000000]   node   0: [mem 0x0000000000080000-0x00000000000fffff]
+[    0.000000]   node   0: [mem 0x0000000000100000-0x00000000005fffff]
+[    0.000000]   node   0: [mem 0x0000000000600000-0x000000002ff3ffff]
+[    0.000000]   node   0: [mem 0x000000002ff40000-0x000000002fffffff]
+[    0.000000]   node   0: [mem 0x0000000030000000-0x000000007fffffff]
+[    0.000000]   node   0: [mem 0x0000000100000000-0x000000027fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000000000-0x000000027fffffff]
+[    0.000000] On node 0, zone Normal: 524288 pages in unavailable ranges
+[    0.000000] SBI HSM extension detected
+[    0.000000] riscv: base ISA extensions acdfimv
+[    0.000000] riscv: ELF capabilities acdfimv
+[    0.000000] percpu: Embedded 29 pages/cpu s80808 r8192 d29784 u118784
+[    0.000000] pcpu-alloc: s80808 r8192 d29784 u118784 alloc=29*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+[    0.000000] Kernel command line: console=ttyS0,115200 earlycon loglevel=8 initcall_debug clk_ignore_unused swiotlb=65536 workqueue.default_affinity_scope=system rdinit=/k1soak
+[    0.000000] Dentry cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 2056192
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] software IO TLB: area num 8.
+[    0.000000] software IO TLB: mapped [mem 0x00000000744b1000-0x000000007c4b1000] (128MB)
+[    0.000000] Memory: 7599580K/8388608K available (16391K kernel code, 6936K rwdata, 8192K rodata, 2307K init, 591K bss, 395812K reserved, 393216K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+[    0.000000] 
+[    0.000000] **********************************************************
+[    0.000000] **   NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE   **
+[    0.000000] **                                                      **
+[    0.000000] ** trace_printk() being used. Allocating extra memory.  **
+[    0.000000] **                                                      **
+[    0.000000] ** This means that this is a DEBUG kernel and it is     **
+[    0.000000] ** unsafe for production use.                           **
+[    0.000000] **                                                      **
+[    0.000000] ** If you see this message and you are not debugging    **
+[    0.000000] ** the kernel, report this immediately to your vendor!  **
+[    0.000000] **                                                      **
+[    0.000000] **   NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE   **
+[    0.000000] **********************************************************
+[    0.000000] trace event string verifier disabled
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] riscv-intc: 64 local interrupts mapped
+[    0.000000] plic: interrupt-controller@e0000000: mapped 159 interrupts with 8 handlers for 16 contexts.
+[    0.000000] riscv: providing IPIs using SBI IPI extension
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] Unknown rate for clock dpll2
+[    0.000000] riscv-timer: Timer interrupt in S-mode is available via sstc extension
+[    0.000000] clocksource: riscv_clocksource: mask: 0xffffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[    0.000001] sched_clock: 64 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[    0.009020] calling  con_init+0x0/0x20e @ 0
+[    0.013456] Console: colour dummy device 80x25
+[    0.017933] initcall con_init+0x0/0x20e returned 0 after 4000 usecs
+[    0.024267] calling  hvc_console_init+0x0/0x22 @ 0
+[    0.029116] initcall hvc_console_init+0x0/0x22 returned 0 after 0 usecs
+[    0.035928] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=96000)
+[    0.046323] pid_max: default: 32768 minimum: 301
+[    0.051255] LSM: initializing lsm=capability,landlock,apparmor,integrity
+[    0.058228] landlock: Up and running.
+[    0.062039] AppArmor: AppArmor initialized
+[    0.066474] Mount-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.074195] Mountpoint-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.089434] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.098563] RCU Tasks Trace: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.108241] calling  compat_mode_detect+0x0/0x74 @ 1
+[    0.113320] riscv: ELF compat mode unsupported
+[    0.113340] initcall compat_mode_detect+0x0/0x74 returned 0 after 0 usecs
+[    0.124695] calling  asids_init+0x0/0x13e @ 1
+[    0.129174] ASID allocator using 16 bits (65536 entries)
+[    0.134523] initcall asids_init+0x0/0x13e returned 0 after 4000 usecs
+[    0.141041] calling  spawn_ksoftirqd+0x0/0x44 @ 1
+[    0.146130] initcall spawn_ksoftirqd+0x0/0x44 returned 0 after 0 usecs
+[    0.152778] calling  init_signal_sysctls+0x0/0x34 @ 1
+[    0.157903] initcall init_signal_sysctls+0x0/0x34 returned 0 after 0 usecs
+[    0.164854] calling  init_umh_sysctls+0x0/0x34 @ 1
+[    0.169725] initcall init_umh_sysctls+0x0/0x34 returned 0 after 0 usecs
+[    0.176412] calling  migration_init+0x0/0x46 @ 1
+[    0.181082] initcall migration_init+0x0/0x46 returned 0 after 0 usecs
+[    0.187606] calling  srcu_bootup_announce+0x0/0x8a @ 1
+[    0.192808] rcu: Hierarchical SRCU implementation.
+[    0.197655] rcu: 	Max phase no-delay instances is 1000.
+[    0.202942] initcall srcu_bootup_announce+0x0/0x8a returned 0 after 8000 usecs
+[    0.210262] calling  rcu_sysrq_init+0x0/0x32 @ 1
+[    0.214935] initcall rcu_sysrq_init+0x0/0x32 returned 0 after 0 usecs
+[    0.221459] calling  check_cpu_stall_init+0x0/0x2a @ 1
+[    0.226662] initcall check_cpu_stall_init+0x0/0x2a returned 0 after 0 usecs
+[    0.233714] calling  rcu_spawn_gp_kthread+0x0/0x1b0 @ 1
+[    0.239290] initcall rcu_spawn_gp_kthread+0x0/0x1b0 returned 0 after 0 usecs
+[    0.246473] calling  trace_init_flags_sys_exit+0x0/0x26 @ 1
+[    0.252154] initcall trace_init_flags_sys_exit+0x0/0x26 returned 0 after 0 usecs
+[    0.259659] calling  trace_init_flags_sys_enter+0x0/0x22 @ 1
+[    0.265365] initcall trace_init_flags_sys_enter+0x0/0x22 returned 0 after 0 usecs
+[    0.272945] calling  cpu_stop_init+0x0/0xac @ 1
+[    0.277894] initcall cpu_stop_init+0x0/0xac returned 0 after 0 usecs
+[    0.284328] calling  init_trace_printk+0x0/0x20 @ 1
+[    0.289259] initcall init_trace_printk+0x0/0x20 returned 0 after 0 usecs
+[    0.296043] calling  event_trace_enable_again+0x0/0x32 @ 1
+[    0.301598] initcall event_trace_enable_again+0x0/0x32 returned 0 after 0 usecs
+[    0.309000] calling  irq_work_init_threads+0x0/0x12 @ 1
+[    0.314291] initcall irq_work_init_threads+0x0/0x12 returned 0 after 0 usecs
+[    0.321431] calling  jump_label_init_module+0x0/0x20 @ 1
+[    0.326810] initcall jump_label_init_module+0x0/0x20 returned 0 after 0 usecs
+[    0.334039] calling  init_zero_pfn+0x0/0x5a @ 1
+[    0.338623] initcall init_zero_pfn+0x0/0x5a returned 0 after 0 usecs
+[    0.345059] calling  init_fs_inode_sysctls+0x0/0x34 @ 1
+[    0.350366] initcall init_fs_inode_sysctls+0x0/0x34 returned 0 after 0 usecs
+[    0.357492] calling  init_fs_locks_sysctls+0x0/0x34 @ 1
+[    0.362791] initcall init_fs_locks_sysctls+0x0/0x34 returned 0 after 0 usecs
+[    0.369930] calling  init_fs_sysctls+0x0/0x34 @ 1
+[    0.374693] initcall init_fs_sysctls+0x0/0x34 returned 0 after 0 usecs
+[    0.381296] calling  init_security_keys_sysctls+0x0/0x34 @ 1
+[    0.387052] initcall init_security_keys_sysctls+0x0/0x34 returned 0 after 0 usecs
+[    0.394609] calling  dynamic_debug_init+0x0/0x23c @ 1
+[    0.400964] initcall dynamic_debug_init+0x0/0x23c returned 0 after 0 usecs
+[    0.407964] calling  efi_memreserve_root_init+0x0/0x30 @ 1
+[    0.413506] initcall efi_memreserve_root_init+0x0/0x30 returned 0 after 0 usecs
+[    0.420908] calling  riscv_enable_runtime_services+0x0/0x20a @ 1
+[    0.426989] EFI services will not be available.
+[    0.431574] initcall riscv_enable_runtime_services+0x0/0x20a returned 0 after 4000 usecs
+[    0.439773] calling  efi_earlycon_remap_fb+0x0/0x8e @ 1
+[    0.445062] initcall efi_earlycon_remap_fb+0x0/0x8e returned 0 after 0 usecs
+[    0.452202] calling  dummy_timer_register+0x0/0x32 @ 1
+[    0.457419] initcall dummy_timer_register+0x0/0x32 returned 0 after 0 usecs
+[    0.466142] smp: Bringing up secondary CPUs ...
+[    0.500253] smp: Brought up 1 node, 8 CPUs
+[    0.511624] devtmpfs: initialized
+[    0.560729] calling  bpf_jit_charge_init+0x0/0x44 @ 1
+[    0.565895] initcall bpf_jit_charge_init+0x0/0x44 returned 0 after 0 usecs
+[    0.572854] calling  ipc_ns_init+0x0/0x42 @ 1
+[    0.577311] initcall ipc_ns_init+0x0/0x42 returned 0 after 0 usecs
+[    0.583558] calling  init_mmap_min_addr+0x0/0x22 @ 1
+[    0.588576] initcall init_mmap_min_addr+0x0/0x22 returned 0 after 0 usecs
+[    0.595449] calling  pci_realloc_setup_params+0x0/0x54 @ 1
+[    0.601007] initcall pci_realloc_setup_params+0x0/0x54 returned 0 after 0 usecs
+[    0.608412] calling  inet_frag_wq_init+0x0/0x4c @ 1
+[    0.614042] initcall inet_frag_wq_init+0x0/0x4c returned 0 after 0 usecs
+[    0.621138] calling  riscv_v_init+0x0/0x40 @ 1
+[    0.625655] initcall riscv_v_init+0x0/0x40 returned 0 after 0 usecs
+[    0.631978] calling  cpu_hotplug_pm_sync_init+0x0/0x22 @ 1
+[    0.637536] initcall cpu_hotplug_pm_sync_init+0x0/0x22 returned 0 after 0 usecs
+[    0.644936] calling  alloc_frozen_cpus+0x0/0x12 @ 1
+[    0.649870] initcall alloc_frozen_cpus+0x0/0x12 returned 0 after 0 usecs
+[    0.656661] calling  wq_sysfs_init+0x0/0x60 @ 1
+[    0.661450] initcall wq_sysfs_init+0x0/0x60 returned 0 after 0 usecs
+[    0.667915] calling  ksysfs_init+0x0/0xa6 @ 1
+[    0.672407] initcall ksysfs_init+0x0/0xa6 returned 0 after 0 usecs
+[    0.678665] calling  schedutil_gov_init+0x0/0x20 @ 1
+[    0.683687] initcall schedutil_gov_init+0x0/0x20 returned 0 after 0 usecs
+[    0.690559] calling  pm_init+0x0/0x66 @ 1
+[    0.694828] initcall pm_init+0x0/0x66 returned 0 after 0 usecs
+[    0.700733] calling  rcu_set_runtime_mode+0x0/0x24 @ 1
+[    0.705925] initcall rcu_set_runtime_mode+0x0/0x24 returned 0 after 0 usecs
+[    0.712971] calling  init_jiffies_clocksource+0x0/0x24 @ 1
+[    0.718523] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.728401] initcall init_jiffies_clocksource+0x0/0x24 returned 0 after 4000 usecs
+[    0.736068] calling  futex_init+0x0/0x102 @ 1
+[    0.740491] futex hash table entries: 2048 (order: 5, 131072 bytes, linear)
+[    0.747646] initcall futex_init+0x0/0x102 returned 0 after 4000 usecs
+[    0.754163] calling  cgroup_wq_init+0x0/0x32 @ 1
+[    0.758875] initcall cgroup_wq_init+0x0/0x32 returned 0 after 0 usecs
+[    0.765389] calling  cgroup1_wq_init+0x0/0x32 @ 1
+[    0.770199] initcall cgroup1_wq_init+0x0/0x32 returned 0 after 0 usecs
+[    0.776799] calling  trace_events_eprobe_init_early+0x0/0x3a @ 1
+[    0.782876] initcall trace_events_eprobe_init_early+0x0/0x3a returned 0 after 0 usecs
+[    0.790809] calling  cpu_pm_init+0x0/0x22 @ 1
+[    0.795218] initcall cpu_pm_init+0x0/0x22 returned 0 after 0 usecs
+[    0.801475] calling  bpf_offload_init+0x0/0x28 @ 1
+[    0.806365] initcall bpf_offload_init+0x0/0x28 returned 0 after 0 usecs
+[    0.813059] calling  cgroup_bpf_wq_init+0x0/0x40 @ 1
+[    0.818118] initcall cgroup_bpf_wq_init+0x0/0x40 returned 0 after 0 usecs
+[    0.824985] calling  cma_init_reserved_areas+0x0/0x1b0 @ 1
+[    0.843767] initcall cma_init_reserved_areas+0x0/0x1b0 returned 0 after 12000 usecs
+[    0.851589] calling  fsnotify_init+0x0/0x58 @ 1
+[    0.856241] initcall fsnotify_init+0x0/0x58 returned 0 after 0 usecs
+[    0.862688] calling  filelock_init+0x0/0xda @ 1
+[    0.867334] initcall filelock_init+0x0/0xda returned 0 after 0 usecs
+[    0.873771] calling  init_script_binfmt+0x0/0x24 @ 1
+[    0.878786] initcall init_script_binfmt+0x0/0x24 returned 0 after 0 usecs
+[    0.885664] calling  init_elf_binfmt+0x0/0x24 @ 1
+[    0.890421] initcall init_elf_binfmt+0x0/0x24 returned 0 after 0 usecs
+[    0.897034] calling  init_compat_elf_binfmt+0x0/0x24 @ 1
+[    0.902410] initcall init_compat_elf_binfmt+0x0/0x24 returned 0 after 0 usecs
+[    0.909642] calling  configfs_init+0x0/0xb4 @ 1
+[    0.914297] initcall configfs_init+0x0/0xb4 returned 0 after 0 usecs
+[    0.920752] calling  debugfs_init+0x0/0x7c @ 1
+[    0.925237] initcall debugfs_init+0x0/0x7c returned 0 after 0 usecs
+[    0.931570] calling  tracefs_init+0x0/0x7a @ 1
+[    0.936102] initcall tracefs_init+0x0/0x7a returned 0 after 0 usecs
+[    0.942425] calling  securityfs_init+0x0/0x86 @ 1
+[    0.947382] initcall securityfs_init+0x0/0x86 returned 0 after 0 usecs
+[    0.953989] calling  register_xor_blocks+0x0/0x5e @ 1
+[    0.959093] initcall register_xor_blocks+0x0/0x5e returned 0 after 0 usecs
+[    0.966056] calling  pinctrl_init+0x0/0xc4 @ 1
+[    0.970549] pinctrl core: initialized pinctrl subsystem
+[    0.976048] initcall pinctrl_init+0x0/0xc4 returned 0 after 4000 usecs
+[    0.982660] calling  gpiolib_dev_init+0x0/0x122 @ 1
+[    0.987771] initcall gpiolib_dev_init+0x0/0x122 returned 0 after 0 usecs
+[    0.994558] calling  spacemit_dma_range_drv_register+0x0/0x22 @ 1
+[    1.000793] initcall spacemit_dma_range_drv_register+0x0/0x22 returned 0 after 0 usecs
+[    1.008802] calling  spacemit_pm_domain_drv_register+0x0/0x22 @ 1
+[    1.015031] initcall spacemit_pm_domain_drv_register+0x0/0x22 returned 0 after 0 usecs
+[    1.023049] calling  virtio_init+0x0/0x32 @ 1
+[    1.027543] initcall virtio_init+0x0/0x32 returned 0 after 0 usecs
+[    1.033790] calling  regulator_init+0x0/0xcc @ 1
+[    1.039039] initcall regulator_init+0x0/0xcc returned 0 after 0 usecs
+[    1.045594] calling  component_debug_init+0x0/0x2c @ 1
+[    1.051339] probe of reg-dummy returned 0 after 0 usecs
+[    1.051716] initcall component_debug_init+0x0/0x2c returned 0 after 0 usecs
+[    1.063652] calling  genpd_bus_init+0x0/0x20 @ 1
+[    1.068487] initcall genpd_bus_init+0x0/0x20 returned 0 after 0 usecs
+[    1.075006] calling  soc_bus_register+0x0/0x42 @ 1
+[    1.079924] initcall soc_bus_register+0x0/0x42 returned 0 after 0 usecs
+[    1.086612] calling  register_cpufreq_notifier+0x0/0x40 @ 1
+[    1.092249] initcall register_cpufreq_notifier+0x0/0x40 returned -22 after 0 usecs
+[    1.099917] calling  opp_debug_init+0x0/0x2c @ 1
+[    1.104619] initcall opp_debug_init+0x0/0x2c returned 0 after 0 usecs
+[    1.111127] calling  cpufreq_core_init+0x0/0xa0 @ 1
+[    1.116085] initcall cpufreq_core_init+0x0/0xa0 returned 0 after 0 usecs
+[    1.122861] calling  cpufreq_gov_performance_init+0x0/0x20 @ 1
+[    1.128765] initcall cpufreq_gov_performance_init+0x0/0x20 returned 0 after 0 usecs
+[    1.136532] calling  cpufreq_gov_powersave_init+0x0/0x20 @ 1
+[    1.142255] initcall cpufreq_gov_powersave_init+0x0/0x20 returned 0 after 0 usecs
+[    1.149834] calling  cpufreq_gov_userspace_init+0x0/0x20 @ 1
+[    1.155565] initcall cpufreq_gov_userspace_init+0x0/0x20 returned 0 after 0 usecs
+[    1.163145] calling  CPU_FREQ_GOV_ONDEMAND_init+0x0/0x20 @ 1
+[    1.168877] initcall CPU_FREQ_GOV_ONDEMAND_init+0x0/0x20 returned 0 after 0 usecs
+[    1.176605] calling  CPU_FREQ_GOV_CONSERVATIVE_init+0x0/0x20 @ 1
+[    1.182738] initcall CPU_FREQ_GOV_CONSERVATIVE_init+0x0/0x20 returned 0 after 0 usecs
+[    1.190894] calling  cpufreq_dt_platdev_init+0x0/0xe6 @ 1
+[    1.196667] initcall cpufreq_dt_platdev_init+0x0/0xe6 returned 0 after 0 usecs
+[    1.203991] calling  cpuidle_init+0x0/0x26 @ 1
+[    1.208529] initcall cpuidle_init+0x0/0x26 returned 0 after 0 usecs
+[    1.214869] calling  sock_init+0x0/0xb4 @ 1
+[    1.224045] initcall sock_init+0x0/0xb4 returned 0 after 4000 usecs
+[    1.230413] calling  net_inuse_init+0x0/0x32 @ 1
+[    1.235083] initcall net_inuse_init+0x0/0x32 returned 0 after 0 usecs
+[    1.241590] calling  net_defaults_init+0x0/0x32 @ 1
+[    1.246528] initcall net_defaults_init+0x0/0x32 returned 0 after 0 usecs
+[    1.253313] calling  init_default_flow_dissectors+0x0/0x60 @ 1
+[    1.259223] initcall init_default_flow_dissectors+0x0/0x60 returned 0 after 0 usecs
+[    1.266977] calling  netpoll_init+0x0/0x22 @ 1
+[    1.271471] initcall netpoll_init+0x0/0x22 returned 0 after 0 usecs
+[    1.277819] calling  netlink_proto_init+0x0/0x190 @ 1
+[    1.283707] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    1.289785] initcall netlink_proto_init+0x0/0x190 returned 0 after 8000 usecs
+[    1.297024] calling  genl_init+0x0/0x4c @ 1
+[    1.301292] initcall genl_init+0x0/0x4c returned 0 after 0 usecs
+[    1.307705] calling  irq_sysfs_init+0x0/0xf0 @ 1
+[    1.313049] initcall irq_sysfs_init+0x0/0xf0 returned 0 after 0 usecs
+[    1.319557] calling  dma_atomic_pool_init+0x0/0x122 @ 1
+[    1.326021] DMA: preallocated 1024 KiB GFP_KERNEL pool for atomic allocations
+[    1.333942] DMA: preallocated 1024 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    1.342132] initcall dma_atomic_pool_init+0x0/0x122 returned 0 after 20000 usecs
+[    1.349619] calling  audit_init+0x0/0x16a @ 1
+[    1.354046] audit: initializing netlink subsys (disabled)
+[    1.360095] initcall audit_init+0x0/0x16a returned 0 after 4000 usecs
+[    1.360132] audit: type=2000 audit(1.020:1): state=initialized audit_enabled=0 res=1
+[    1.366627] calling  release_early_probes+0x0/0x44 @ 1
+[    1.379656] initcall release_early_probes+0x0/0x44 returned 0 after 0 usecs
+[    1.386711] calling  bdi_class_init+0x0/0x44 @ 1
+[    1.391466] initcall bdi_class_init+0x0/0x44 returned 0 after 0 usecs
+[    1.397983] calling  mm_sysfs_init+0x0/0x36 @ 1
+[    1.402582] initcall mm_sysfs_init+0x0/0x36 returned 0 after 0 usecs
+[    1.408998] calling  init_per_zone_wmark_min+0x0/0x3a @ 1
+[    1.414496] initcall init_per_zone_wmark_min+0x0/0x3a returned 0 after 0 usecs
+[    1.421790] calling  mpi_init+0x0/0x60 @ 1
+[    1.425946] initcall mpi_init+0x0/0x60 returned 0 after 0 usecs
+[    1.431926] calling  pcs_driver_init+0x0/0x22 @ 1
+[    1.436819] initcall pcs_driver_init+0x0/0x22 returned 0 after 0 usecs
+[    1.443421] calling  gpiolib_sysfs_init+0x0/0xac @ 1
+[    1.448495] initcall gpiolib_sysfs_init+0x0/0xac returned 0 after 0 usecs
+[    1.455370] calling  pcibus_class_init+0x0/0x20 @ 1
+[    1.460325] initcall pcibus_class_init+0x0/0x20 returned 0 after 0 usecs
+[    1.467098] calling  pci_driver_init+0x0/0x32 @ 1
+[    1.472035] initcall pci_driver_init+0x0/0x32 returned 0 after 0 usecs
+[    1.478643] calling  backlight_class_init+0x0/0xb8 @ 1
+[    1.483876] initcall backlight_class_init+0x0/0xb8 returned 0 after 0 usecs
+[    1.490920] calling  tty_class_init+0x0/0x20 @ 1
+[    1.495621] initcall tty_class_init+0x0/0x20 returned 0 after 0 usecs
+[    1.502115] calling  vtconsole_class_init+0x0/0xce @ 1
+[    1.507526] initcall vtconsole_class_init+0x0/0xce returned 0 after 0 usecs
+[    1.514559] calling  serdev_init+0x0/0x2c @ 1
+[    1.519041] initcall serdev_init+0x0/0x2c returned 0 after 0 usecs
+[    1.525278] calling  mipi_dsi_bus_init+0x0/0x20 @ 1
+[    1.530300] initcall mipi_dsi_bus_init+0x0/0x20 returned 0 after 0 usecs
+[    1.537073] calling  display_class_init+0x0/0x5a @ 1
+[    1.542095] display class register
+[    1.545551] initcall display_class_init+0x0/0x5a returned 0 after 0 usecs
+[    1.552419] calling  devlink_class_init+0x0/0x4e @ 1
+[    1.557474] initcall devlink_class_init+0x0/0x4e returned 0 after 0 usecs
+[    1.564332] calling  software_node_init+0x0/0x38 @ 1
+[    1.569371] initcall software_node_init+0x0/0x38 returned 0 after 0 usecs
+[    1.576233] calling  wakeup_sources_debugfs_init+0x0/0x32 @ 1
+[    1.582077] initcall wakeup_sources_debugfs_init+0x0/0x32 returned 0 after 0 usecs
+[    1.589733] calling  wakeup_sources_sysfs_init+0x0/0x34 @ 1
+[    1.595408] initcall wakeup_sources_sysfs_init+0x0/0x34 returned 0 after 0 usecs
+[    1.602886] calling  regmap_initcall+0x0/0x1a @ 1
+[    1.607667] initcall regmap_initcall+0x0/0x1a returned 0 after 0 usecs
+[    1.614257] calling  sram_init+0x0/0x22 @ 1
+[    1.618560] initcall sram_init+0x0/0x22 returned 0 after 0 usecs
+[    1.624627] calling  syscon_init+0x0/0x24 @ 1
+[    1.629099] initcall syscon_init+0x0/0x24 returned 0 after 0 usecs
+[    1.635347] calling  spi_init+0x0/0x98 @ 1
+[    1.639599] initcall spi_init+0x0/0x98 returned 0 after 0 usecs
+[    1.645581] calling  i2c_init+0x0/0xfa @ 1
+[    1.649914] initcall i2c_init+0x0/0xfa returned 0 after 0 usecs
+[    1.655894] calling  thermal_init+0x0/0x138 @ 1
+[    1.660474] thermal_sys: Registered thermal governor 'step_wise'
+[    1.660533] initcall thermal_init+0x0/0x138 returned 0 after 0 usecs
+[    1.673031] calling  init_menu+0x0/0x20 @ 1
+[    1.677369] cpuidle: using governor menu
+[    1.681296] initcall init_menu+0x0/0x20 returned 0 after 4000 usecs
+[    1.687672] calling  rpmsg_init+0x0/0x94 @ 1
+[    1.692091] initcall rpmsg_init+0x0/0x94 returned 0 after 0 usecs
+[    1.698244] calling  rpmsg_ns_init+0x0/0x44 @ 1
+[    1.702888] initcall rpmsg_ns_init+0x0/0x44 returned 0 after 0 usecs
+[    1.709295] calling  kobject_uevent_init+0x0/0x20 @ 1
+[    1.714455] initcall kobject_uevent_init+0x0/0x20 returned 0 after 0 usecs
+[    1.721717] calling  riscv_cpuinfo_init+0x0/0x50 @ 1
+[    1.727677] initcall riscv_cpuinfo_init+0x0/0x50 returned 0 after 0 usecs
+[    1.734548] calling  vdso_init+0x0/0x32 @ 1
+[    1.738777] initcall vdso_init+0x0/0x32 returned 0 after 0 usecs
+[    1.744859] calling  check_unaligned_access_all_cpus+0x0/0x248 @ 1
+[    1.774796] cpu1: Ratio of byte access time to unaligned word access is 9.22, unaligned accesses are fast
+[    1.774796] cpu3: Ratio of byte access time to unaligned word access is 9.29, unaligned accesses are fast
+[    1.774796] cpu2: Ratio of byte access time to unaligned word access is 8.71, unaligned accesses are fast
+[    1.774797] cpu7: Ratio of byte access time to unaligned word access is 6.44, unaligned accesses are fast
+[    1.774797] cpu4: Ratio of byte access time to unaligned word access is 6.58, unaligned accesses are fast
+[    1.774797] cpu6: Ratio of byte access time to unaligned word access is 7.06, unaligned accesses are fast
+[    1.774798] cpu5: Ratio of byte access time to unaligned word access is 7.75, unaligned accesses are fast
+[    1.863060] cpu0: Ratio of byte access time to unaligned word access is 10.36, unaligned accesses are fast
+[    1.872892] The real ratio of byte access time to unaligned word access should refer to the value of CPU0
+[    1.882558] Cpu0 unaligned access is more efficient than nonboot cores, because of system bandwidth preemption.
+[    1.892774] Nonboot cpus' unaligned access ratio measured simultaneously, but cpu0's measure is separately
+[    1.902581] initcall check_unaligned_access_all_cpus+0x0/0x248 returned 0 after 144000 usecs
+[    1.911126] calling  sbi_system_suspend_init+0x0/0x5a @ 1
+[    1.916596] initcall sbi_system_suspend_init+0x0/0x5a returned 0 after 0 usecs
+[    1.923906] calling  gigantic_pages_init+0x0/0x1c @ 1
+[    1.929024] initcall gigantic_pages_init+0x0/0x1c returned 0 after 0 usecs
+[    1.935982] calling  napot_hugetlbpages_init+0x0/0x24 @ 1
+[    1.941452] initcall napot_hugetlbpages_init+0x0/0x24 returned 0 after 0 usecs
+[    1.948765] calling  kcmp_cookies_init+0x0/0x4a @ 1
+[    1.953740] initcall kcmp_cookies_init+0x0/0x4a returned 0 after 0 usecs
+[    1.960506] calling  cryptomgr_init+0x0/0x20 @ 1
+[    1.965178] initcall cryptomgr_init+0x0/0x20 returned 0 after 0 usecs
+[    1.971696] calling  dma_bus_init+0x0/0xd2 @ 1
+[    1.976395] initcall dma_bus_init+0x0/0xd2 returned 0 after 0 usecs
+[    1.982731] calling  dma_channel_table_init+0x0/0xd2 @ 1
+[    1.988186] initcall dma_channel_table_init+0x0/0xd2 returned 0 after 0 usecs
+[    1.995389] calling  serial_base_init+0x0/0x70 @ 1
+[    2.000423] initcall serial_base_init+0x0/0x70 returned 0 after 0 usecs
+[    2.007111] calling  spacemit_processor_driver_init+0x0/0x6c @ 1
+[    2.013197] initcall spacemit_processor_driver_init+0x0/0x6c returned 0 after 0 usecs
+[    2.021121] calling  init_hwprobe_vdso_data+0x0/0x9c @ 1
+[    2.026556] initcall init_hwprobe_vdso_data+0x0/0x9c returned 0 after 0 usecs
+[    2.033764] calling  lock_and_set_unaligned_access_static_branch+0x0/0x1e @ 1
+[    2.040998] initcall lock_and_set_unaligned_access_static_branch+0x0/0x1e returned 0 after 0 usecs
+[    2.050074] calling  of_platform_default_populate_init+0x0/0xc6 @ 1
+[    2.077544] platform soc: Fixed dependency cycle(s) with /soc/hdmi@C0400500
+[    2.086882] probe of soc:dram_range@0 returned 0 after 0 usecs
+[    2.093297] probe of soc:dram_range@1 returned 0 after 0 usecs
+[    2.099596] probe of soc:dram_range@2 returned 0 after 0 usecs
+[    2.105909] probe of soc:dram_range@3 returned 0 after 0 usecs
+[    2.112227] probe of soc:dram_range@4 returned 0 after 0 usecs
+[    2.118557] probe of soc:dram_range@5 returned 0 after 0 usecs
+[    2.124847] probe of soc:dram_range@6 returned 0 after 0 usecs
+[    2.131141] probe of soc:dram_range@7 returned 0 after 0 usecs
+[    2.137424] probe of soc:dram_range@8 returned 0 after 0 usecs
+[    2.144731] platform d401e000.pinctrl: Fixed dependency cycle(s) with /soc/interrupt-controller@e0000000
+[    2.154391] platform d401e000.pinctrl: Fixed dependency cycle(s) with /soc/reset-controller@d4050000
+[    2.163675] platform d401e000.pinctrl: Fixed dependency cycle(s) with /soc/clock-controller@d4050000
+[    2.178755] pinctrl-single d401e000.pinctrl: 159 pins, size 636
+[    2.185951] probe of d401e000.pinctrl returned 0 after 16000 usecs
+[    2.195572] probe of soc:power-management@0:power-controller returned 0 after 4000 usecs
+[    2.241880] platform soc: Fixed dependency cycle(s) with /soc/hdmi@C0400500
+[    2.249306] platform c0400500.hdmi: Fixed dependency cycle(s) with /soc
+[    2.256332] platform c0400500.hdmi: Fixed dependency cycle(s) with /soc/reset-controller@d4050000
+[    2.265333] platform c0400500.hdmi: Fixed dependency cycle(s) with /soc/clock-controller@d4050000
+[    2.274330] platform c0400500.hdmi: Fixed dependency cycle(s) with /soc/interrupt-controller@e0000000
+[    2.299235] initcall of_platform_default_populate_init+0x0/0xc6 returned 0 after 244000 usecs
+[    2.308285] calling  topology_init+0x0/0xca @ 1
+[    2.314588] initcall topology_init+0x0/0xca returned 0 after 4000 usecs
+[    2.321297] calling  uid_cache_init+0x0/0xcc @ 1
+[    2.326017] initcall uid_cache_init+0x0/0xcc returned 0 after 0 usecs
+[    2.332539] calling  param_sysfs_init+0x0/0x56 @ 1
+[    2.337397] initcall param_sysfs_init+0x0/0x56 returned 0 after 0 usecs
+[    2.344080] calling  user_namespace_sysctl_init+0x0/0xd4 @ 1
+[    2.349901] initcall user_namespace_sysctl_init+0x0/0xd4 returned 0 after 0 usecs
+[    2.357473] calling  pm_sysrq_init+0x0/0x26 @ 1
+[    2.362200] initcall pm_sysrq_init+0x0/0x26 returned 0 after 0 usecs
+[    2.368619] calling  create_proc_profile+0x0/0xd2 @ 1
+[    2.373768] initcall create_proc_profile+0x0/0xd2 returned 0 after 0 usecs
+[    2.380712] calling  crash_notes_memory_init+0x0/0x40 @ 1
+[    2.386195] initcall crash_notes_memory_init+0x0/0x40 returned 0 after 0 usecs
+[    2.393492] calling  crash_save_vmcoreinfo_init+0x0/0x778 @ 1
+[    2.399747] initcall crash_save_vmcoreinfo_init+0x0/0x778 returned 0 after 0 usecs
+[    2.407411] calling  cgroup_sysfs_init+0x0/0x28 @ 1
+[    2.412363] initcall cgroup_sysfs_init+0x0/0x28 returned 0 after 0 usecs
+[    2.419132] calling  user_namespaces_init+0x0/0x36 @ 1
+[    2.424374] initcall user_namespaces_init+0x0/0x36 returned 0 after 0 usecs
+[    2.431417] calling  hung_task_init+0x0/0x94 @ 1
+[    2.436732] initcall hung_task_init+0x0/0x94 returned 0 after 0 usecs
+[    2.443260] calling  trace_eval_init+0x0/0x96 @ 1
+[    2.448124] initcall trace_eval_init+0x0/0x96 returned 0 after 0 usecs
+[    2.454728] calling  send_signal_irq_work_init+0x0/0x8c @ 1
+[    2.460369] initcall send_signal_irq_work_init+0x0/0x8c returned 0 after 0 usecs
+[    2.467856] calling  dev_map_init+0x0/0x8c @ 1
+[    2.472362] initcall dev_map_init+0x0/0x8c returned 0 after 0 usecs
+[    2.478698] calling  cpu_map_init+0x0/0x7c @ 1
+[    2.483195] initcall cpu_map_init+0x0/0x7c returned 0 after 0 usecs
+[    2.489541] calling  netns_bpf_init+0x0/0x20 @ 1
+[    2.494219] initcall netns_bpf_init+0x0/0x20 returned 0 after 0 usecs
+[    2.500738] calling  oom_init+0x0/0x5e @ 1
+[    2.505416] initcall oom_init+0x0/0x5e returned 0 after 0 usecs
+[    2.511419] calling  cgwb_init+0x0/0x34 @ 1
+[    2.515685] initcall cgwb_init+0x0/0x34 returned 0 after 0 usecs
+[    2.521753] calling  default_bdi_init+0x0/0x34 @ 1
+[    2.527416] initcall default_bdi_init+0x0/0x34 returned 0 after 4000 usecs
+[    2.534393] calling  percpu_enable_async+0x0/0x1c @ 1
+[    2.539487] initcall percpu_enable_async+0x0/0x1c returned 0 after 0 usecs
+[    2.546452] calling  kcompactd_init+0x0/0x7e @ 1
+[    2.551626] initcall kcompactd_init+0x0/0x7e returned 0 after 4000 usecs
+[    2.558404] calling  init_reserve_notifier+0x0/0x14 @ 1
+[    2.563681] initcall init_reserve_notifier+0x0/0x14 returned 0 after 0 usecs
+[    2.570817] calling  init_admin_reserve+0x0/0x30 @ 1
+[    2.575843] initcall init_admin_reserve+0x0/0x30 returned 0 after 0 usecs
+[    2.582719] calling  init_user_reserve+0x0/0x32 @ 1
+[    2.587656] initcall init_user_reserve+0x0/0x32 returned 0 after 0 usecs
+[    2.594445] calling  swap_init_sysfs+0x0/0x78 @ 1
+[    2.599238] initcall swap_init_sysfs+0x0/0x78 returned 0 after 0 usecs
+[    2.605824] calling  swapfile_init+0x0/0x72 @ 1
+[    2.610406] initcall swapfile_init+0x0/0x72 returned 0 after 0 usecs
+[    2.616839] calling  hugetlb_init+0x0/0x5a8 @ 1
+[    2.621446] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    2.628330] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    2.634656] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    2.641523] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    2.647875] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    2.654744] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    2.661497] initcall hugetlb_init+0x0/0x5a8 returned 0 after 40000 usecs
+[    2.668288] calling  hugepage_init+0x0/0x160 @ 1
+[    2.673660] initcall hugepage_init+0x0/0x160 returned 0 after 0 usecs
+[    2.680189] calling  mem_cgroup_swap_init+0x0/0x52 @ 1
+[    2.685402] initcall mem_cgroup_swap_init+0x0/0x52 returned 0 after 0 usecs
+[    2.692433] calling  mem_cgroup_init+0x0/0xec @ 1
+[    2.697199] initcall mem_cgroup_init+0x0/0xec returned 0 after 0 usecs
+[    2.703802] calling  cma_sysfs_init+0x0/0xf8 @ 1
+[    2.708527] initcall cma_sysfs_init+0x0/0xf8 returned 0 after 0 usecs
+[    2.715028] calling  page_idle_init+0x0/0x42 @ 1
+[    2.719718] initcall page_idle_init+0x0/0x42 returned 0 after 0 usecs
+[    2.726224] calling  dh_init+0x0/0x50 @ 1
+[    2.730286] initcall dh_init+0x0/0x50 returned 0 after 0 usecs
+[    2.736185] calling  rsa_init+0x0/0x4e @ 1
+[    2.740334] initcall rsa_init+0x0/0x4e returned 0 after 0 usecs
+[    2.746323] calling  crypto_cmac_module_init+0x0/0x20 @ 1
+[    2.751788] initcall crypto_cmac_module_init+0x0/0x20 returned 0 after 0 usecs
+[    2.759120] calling  hmac_module_init+0x0/0x20 @ 1
+[    2.763956] initcall hmac_module_init+0x0/0x20 returned 0 after 0 usecs
+[    2.770655] calling  crypto_null_mod_init+0x0/0x80 @ 1
+[    2.775878] initcall crypto_null_mod_init+0x0/0x80 returned 0 after 0 usecs
+[    2.782912] calling  md5_mod_init+0x0/0x20 @ 1
+[    2.787412] initcall md5_mod_init+0x0/0x20 returned 0 after 0 usecs
+[    2.793754] calling  sha1_generic_mod_init+0x0/0x20 @ 1
+[    2.799049] initcall sha1_generic_mod_init+0x0/0x20 returned 0 after 0 usecs
+[    2.806185] calling  sha256_generic_mod_init+0x0/0x22 @ 1
+[    2.811664] initcall sha256_generic_mod_init+0x0/0x22 returned 0 after 0 usecs
+[    2.818969] calling  sha512_generic_mod_init+0x0/0x22 @ 1
+[    2.824449] initcall sha512_generic_mod_init+0x0/0x22 returned 0 after 0 usecs
+[    2.831752] calling  sha3_generic_mod_init+0x0/0x22 @ 1
+[    2.837073] initcall sha3_generic_mod_init+0x0/0x22 returned 0 after 0 usecs
+[    2.844191] calling  crypto_ecb_module_init+0x0/0x20 @ 1
+[    2.849569] initcall crypto_ecb_module_init+0x0/0x20 returned 0 after 0 usecs
+[    2.856803] calling  crypto_cbc_module_init+0x0/0x20 @ 1
+[    2.862179] initcall crypto_cbc_module_init+0x0/0x20 returned 0 after 0 usecs
+[    2.869406] calling  crypto_cts_module_init+0x0/0x20 @ 1
+[    2.874783] initcall crypto_cts_module_init+0x0/0x20 returned 0 after 0 usecs
+[    2.882045] calling  xts_module_init+0x0/0x20 @ 1
+[    2.886779] initcall xts_module_init+0x0/0x20 returned 0 after 0 usecs
+[    2.893385] calling  crypto_ctr_module_init+0x0/0x22 @ 1
+[    2.898765] initcall crypto_ctr_module_init+0x0/0x22 returned 0 after 0 usecs
+[    2.905992] calling  crypto_gcm_module_init+0x0/0x74 @ 1
+[    2.911379] initcall crypto_gcm_module_init+0x0/0x74 returned 0 after 0 usecs
+[    2.918600] calling  crypto_ccm_module_init+0x0/0x22 @ 1
+[    2.923979] initcall crypto_ccm_module_init+0x0/0x22 returned 0 after 0 usecs
+[    2.931207] calling  aes_init+0x0/0x20 @ 1
+[    2.935360] initcall aes_init+0x0/0x20 returned 0 after 0 usecs
+[    2.941348] calling  deflate_mod_init+0x0/0x50 @ 1
+[    2.946224] initcall deflate_mod_init+0x0/0x50 returned 0 after 0 usecs
+[    2.952901] calling  crc32c_mod_init+0x0/0x20 @ 1
+[    2.957670] initcall crc32c_mod_init+0x0/0x20 returned 0 after 0 usecs
+[    2.964269] calling  crct10dif_mod_init+0x0/0x20 @ 1
+[    2.969306] initcall crct10dif_mod_init+0x0/0x20 returned 0 after 0 usecs
+[    2.976171] calling  crypto_authenc_module_init+0x0/0x20 @ 1
+[    2.981901] initcall crypto_authenc_module_init+0x0/0x20 returned 0 after 0 usecs
+[    2.989482] calling  crypto_authenc_esn_module_init+0x0/0x20 @ 1
+[    2.995565] initcall crypto_authenc_esn_module_init+0x0/0x20 returned 0 after 0 usecs
+[    3.003498] calling  lzo_mod_init+0x0/0x4e @ 1
+[    3.008018] initcall lzo_mod_init+0x0/0x4e returned 0 after 0 usecs
+[    3.014344] calling  lzorle_mod_init+0x0/0x4e @ 1
+[    3.019128] initcall lzorle_mod_init+0x0/0x4e returned 0 after 0 usecs
+[    3.025718] calling  drbg_init+0x0/0x90 @ 1
+[    3.030055] initcall drbg_init+0x0/0x90 returned 0 after 0 usecs
+[    3.036110] calling  ghash_mod_init+0x0/0x20 @ 1
+[    3.040801] initcall ghash_mod_init+0x0/0x20 returned 0 after 0 usecs
+[    3.047315] calling  zstd_mod_init+0x0/0x4e @ 1
+[    3.051923] initcall zstd_mod_init+0x0/0x4e returned 0 after 0 usecs
+[    3.058330] calling  essiv_module_init+0x0/0x20 @ 1
+[    3.063267] initcall essiv_module_init+0x0/0x20 returned 0 after 0 usecs
+[    3.070052] calling  ecdh_init+0x0/0x84 @ 1
+[    3.074332] initcall ecdh_init+0x0/0x84 returned 0 after 0 usecs
+[    3.080388] calling  init_bio+0x0/0xbc @ 1
+[    3.085274] initcall init_bio+0x0/0xbc returned 0 after 0 usecs
+[    3.091280] calling  blk_ioc_init+0x0/0x36 @ 1
+[    3.095771] initcall blk_ioc_init+0x0/0x36 returned 0 after 0 usecs
+[    3.102107] calling  blk_mq_init+0x0/0x12c @ 1
+[    3.106607] initcall blk_mq_init+0x0/0x12c returned 0 after 0 usecs
+[    3.112943] calling  genhd_device_init+0x0/0x62 @ 1
+[    3.118584] initcall genhd_device_init+0x0/0x62 returned 0 after 0 usecs
+[    3.125380] calling  blkcg_punt_bio_init+0x0/0x34 @ 1
+[    3.131253] initcall blkcg_punt_bio_init+0x0/0x34 returned 0 after 0 usecs
+[    3.138250] calling  io_wq_init+0x0/0x46 @ 1
+[    3.142559] initcall io_wq_init+0x0/0x46 returned 0 after 0 usecs
+[    3.148721] calling  raid6_select_algo_async_init+0x0/0x26 @ 1
+[    3.154667] initcall raid6_select_algo_async_init+0x0/0x26 returned 0 after 0 usecs
+[    3.162409] calling  sg_pool_init+0x0/0xc4 @ 1
+[    3.167211] initcall sg_pool_init+0x0/0xc4 returned 0 after 0 usecs
+[    3.173560] calling  irq_poll_setup+0x0/0xae @ 1
+[    3.178226] initcall irq_poll_setup+0x0/0xae returned 0 after 0 usecs
+[    3.184743] calling  gpiolib_debugfs_init+0x0/0x32 @ 1
+[    3.189979] initcall gpiolib_debugfs_init+0x0/0x32 returned 0 after 0 usecs
+[    3.197018] calling  pca953x_init+0x0/0x22 @ 1
+[    3.201618] initcall pca953x_init+0x0/0x22 returned 0 after 0 usecs
+[    3.207954] calling  k1x_gpio_init+0x0/0x22 @ 1
+[    3.213425] gpio gpiochip0: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    3.222314] raid6: int64x8  gen()   272 MB/s
+[    3.227924] probe of d4019000.gpio returned 0 after 16000 usecs
+[    3.234281] initcall k1x_gpio_init+0x0/0x22 returned 0 after 24000 usecs
+[    3.241331] calling  pwm_debugfs_init+0x0/0x32 @ 1
+[    3.246218] initcall pwm_debugfs_init+0x0/0x32 returned 0 after 0 usecs
+[    3.252966] calling  pwm_sysfs_init+0x0/0x20 @ 1
+[    3.257674] initcall pwm_sysfs_init+0x0/0x20 returned 0 after 0 usecs
+[    3.264215] calling  pci_slot_init+0x0/0x58 @ 1
+[    3.268850] initcall pci_slot_init+0x0/0x58 returned 0 after 0 usecs
+[    3.275328] calling  fbmem_init+0x0/0x94 @ 1
+[    3.279910] initcall fbmem_init+0x0/0x94 returned 0 after 0 usecs
+[    3.286143] calling  mmp_pdma_init+0x0/0x22 @ 1
+[    3.290694] raid6: int64x4  gen()   333 MB/s
+[    3.299215] mmp-pdma d4000000.pdma: PM domain power-domain@SPT_PD_BUS will not be powered off
+[    3.307983] probe of d4000000.pdma returned 0 after 12000 usecs
+[    3.314413] initcall mmp_pdma_init+0x0/0x22 returned 0 after 16000 usecs
+[    3.321211] calling  regulator_fixed_voltage_init+0x0/0x22 @ 1
+[    3.328322] probe of dc-12v returned 0 after 0 usecs
+[    3.334185] probe of vcc4v0-baseboard returned 0 after 0 usecs
+[    3.340141] initcall regulator_fixed_voltage_init+0x0/0x22 returned 0 after 12000 usecs
+[    3.348251] calling  spacemit_regulator_init+0x0/0x22 @ 1
+[    3.354190] initcall spacemit_regulator_init+0x0/0x22 returned 0 after 0 usecs
+[    3.358870] raid6: int64x2  gen()   308 MB/s
+[    3.361512] calling  misc_init+0x0/0xae @ 1
+[    3.370126] initcall misc_init+0x0/0xae returned 0 after 0 usecs
+[    3.376211] calling  tpm_init+0x0/0xe8 @ 1
+[    3.381018] initcall tpm_init+0x0/0xe8 returned 0 after 0 usecs
+[    3.387021] calling  dp_aux_bus_init+0x0/0x20 @ 1
+[    3.391908] initcall dp_aux_bus_init+0x0/0x20 returned 0 after 0 usecs
+[    3.398511] calling  dpu_core_register+0x0/0x28 @ 1
+[    3.403444] initcall dpu_core_register+0x0/0x28 returned 0 after 0 usecs
+[    3.410226] calling  dsi_core_register+0x0/0x28 @ 1
+[    3.415165] initcall dsi_core_register+0x0/0x28 returned 0 after 0 usecs
+[    3.421951] calling  dphy_core_register+0x0/0x28 @ 1
+[    3.426978] initcall dphy_core_register+0x0/0x28 returned 0 after 0 usecs
+[    3.431156] raid6: int64x1  gen()   258 MB/s
+[    3.433851] calling  register_cpu_capacity_sysctl+0x0/0xa4 @ 1
+[    3.438226] raid6: using algorithm int64x4 gen() 333 MB/s
+[    3.444190] initcall register_cpu_capacity_sysctl+0x0/0xa4 returned 0 after 0 usecs
+[    3.457307] calling  spacemit_mfd_init+0x0/0x22 @ 1
+[    3.462337] initcall spacemit_mfd_init+0x0/0x22 returned 0 after 0 usecs
+[    3.469108] calling  dma_buf_init+0x0/0xe0 @ 1
+[    3.473835] initcall dma_buf_init+0x0/0xe0 returned 0 after 0 usecs
+[    3.480200] calling  dma_heap_init+0x0/0x8c @ 1
+[    3.484835] initcall dma_heap_init+0x0/0x8c returned 0 after 0 usecs
+[    3.491255] calling  init_scsi+0x0/0xa2 @ 1
+[    3.496022] SCSI subsystem initialized
+[    3.499785] initcall init_scsi+0x0/0xa2 returned 0 after 4000 usecs
+[    3.506124] calling  ata_init+0x0/0x2da @ 1
+[    3.511037] libata version 3.00 loaded.
+[    3.514900] initcall ata_init+0x0/0x2da returned 0 after 4000 usecs
+[    3.515526] raid6: .... xor() 177 MB/s, rmw enabled
+[    3.521237] calling  phy_init+0x0/0x2f6 @ 1
+[    3.526165] raid6: using intx1 recovery algorithm
+[    3.530648] initcall phy_init+0x0/0x2f6 returned 0 after 0 usecs
+[    3.541261] calling  usb_common_init+0x0/0x2c @ 1
+[    3.546038] initcall usb_common_init+0x0/0x2c returned 0 after 0 usecs
+[    3.552641] calling  usb_init+0x0/0x184 @ 1
+[    3.557112] usbcore: registered new interface driver usbfs
+[    3.562721] usbcore: registered new interface driver hub
+[    3.568177] usbcore: registered new device driver usb
+[    3.573258] initcall usb_init+0x0/0x184 returned 0 after 16000 usecs
+[    3.579688] calling  usb_udc_init+0x0/0x4e @ 1
+[    3.584306] initcall usb_udc_init+0x0/0x4e returned 0 after 0 usecs
+[    3.590651] calling  usb_roles_init+0x0/0x20 @ 1
+[    3.595354] initcall usb_roles_init+0x0/0x20 returned 0 after 0 usecs
+[    3.601868] calling  serio_init+0x0/0x3c @ 1
+[    3.606269] initcall serio_init+0x0/0x3c returned 0 after 0 usecs
+[    3.612433] calling  input_init+0x0/0x108 @ 1
+[    3.616897] initcall input_init+0x0/0x108 returned 0 after 0 usecs
+[    3.623155] calling  rtc_init+0x0/0x5c @ 1
+[    3.627336] initcall rtc_init+0x0/0x5c returned 0 after 0 usecs
+[    3.633309] calling  spacemit_i2c_init+0x0/0x54 @ 1
+[    3.640500] probe of d4010800.i2c returned 0 after 4000 usecs
+[    3.649093] probe of d4012000.i2c returned 0 after 4000 usecs
+[    3.657167] i2c 8-0041: Fixed dependency cycle(s) with /soc/i2c@d401d800/spm8821@41/regulators/DCDC_REG5
+[    3.689417] spacemit-regulator spacemit-regulator@spm8821: DMA mask not set
+[    3.760496] spacemit-pmic 8-0041: Fixed dependency cycle(s) with /soc/i2c@d401d800/spm8821@41/regulators
+[    3.770989] probe of spacemit-regulator@spm8821 returned 0 after 80000 usecs
+[    3.779872] probe of 8-0041 returned 0 after 112000 usecs
+[    3.785938] probe of d401d800.i2c returned 0 after 132000 usecs
+[    3.792399] initcall spacemit_i2c_init+0x0/0x54 returned 0 after 152000 usecs
+[    3.799656] calling  media_devnode_init+0x0/0x98 @ 1
+[    3.804659] mc: Linux media interface: v0.10
+[    3.809086] initcall media_devnode_init+0x0/0x98 returned 0 after 8000 usecs
+[    3.816212] calling  v4l2_async_init+0x0/0x4e @ 1
+[    3.821018] initcall v4l2_async_init+0x0/0x4e returned 0 after 4000 usecs
+[    3.827872] calling  videodev_init+0x0/0x92 @ 1
+[    3.832453] videodev: Linux video capture interface: v2.00
+[    3.838053] initcall videodev_init+0x0/0x92 returned 0 after 8000 usecs
+[    3.844728] calling  init_dvbdev+0x0/0xe8 @ 1
+[    3.849184] initcall init_dvbdev+0x0/0xe8 returned 0 after 0 usecs
+[    3.855421] calling  rc_core_init+0x0/0x64 @ 1
+[    3.859961] initcall rc_core_init+0x0/0x64 returned 0 after 0 usecs
+[    3.866293] calling  pps_init+0x0/0xc8 @ 1
+[    3.870484] pps_core: LinuxPPS API ver. 1 registered
+[    3.875469] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    3.884721] initcall pps_init+0x0/0xc8 returned 0 after 12000 usecs
+[    3.891072] calling  ptp_init+0x0/0xb4 @ 1
+[    3.895253] PTP clock support registered
+[    3.899166] initcall ptp_init+0x0/0xb4 returned 0 after 4000 usecs
+[    3.905463] calling  power_supply_class_init+0x0/0x4e @ 1
+[    3.911053] initcall power_supply_class_init+0x0/0x4e returned 0 after 0 usecs
+[    3.918424] calling  hwmon_init+0x0/0x3a @ 1
+[    3.922763] initcall hwmon_init+0x0/0x3a returned 0 after 0 usecs
+[    3.928914] calling  md_init+0x0/0x18c @ 1
+[    3.934265] initcall md_init+0x0/0x18c returned 0 after 4000 usecs
+[    3.940544] calling  mmc_init+0x0/0x4a @ 1
+[    3.944881] initcall mmc_init+0x0/0x4a returned 0 after 0 usecs
+[    3.950862] calling  leds_init+0x0/0x20 @ 1
+[    3.955126] initcall leds_init+0x0/0x20 returned 0 after 0 usecs
+[    3.961179] calling  efisubsys_init+0x0/0x39c @ 1
+[    3.965939] initcall efisubsys_init+0x0/0x39c returned 0 after 0 usecs
+[    3.972549] calling  remoteproc_init+0x0/0x7e @ 1
+[    3.977458] initcall remoteproc_init+0x0/0x7e returned 0 after 0 usecs
+[    3.984057] calling  rpmsg_init+0x0/0x44 @ 1
+[    3.988446] initcall rpmsg_init+0x0/0x44 returned 0 after 0 usecs
+[    3.994595] calling  iio_init+0x0/0xa0 @ 1
+[    3.998853] initcall iio_init+0x0/0xa0 returned 0 after 0 usecs
+[    4.004833] calling  ras_init+0x0/0x20 @ 1
+[    4.009010] initcall ras_init+0x0/0x20 returned 0 after 0 usecs
+[    4.015030] calling  nvmem_init+0x0/0x20 @ 1
+[    4.019419] initcall nvmem_init+0x0/0x20 returned 0 after 0 usecs
+[    4.025576] calling  init_soundcore+0x0/0x20 @ 1
+[    4.030280] initcall init_soundcore+0x0/0x20 returned 0 after 0 usecs
+[    4.036779] calling  alsa_sound_init+0x0/0xb4 @ 1
+[    4.041590] Advanced Linux Sound Architecture Driver Initialized.
+[    4.047719] initcall alsa_sound_init+0x0/0xb4 returned 0 after 8000 usecs
+[    4.054594] calling  proto_init+0x0/0x20 @ 1
+[    4.058928] initcall proto_init+0x0/0x20 returned 0 after 0 usecs
+[    4.065086] calling  net_dev_init+0x0/0x228 @ 1
+[    4.070756] initcall net_dev_init+0x0/0x228 returned 0 after 4000 usecs
+[    4.077461] calling  neigh_init+0x0/0x94 @ 1
+[    4.081780] initcall neigh_init+0x0/0x94 returned 0 after 0 usecs
+[    4.087948] calling  fib_notifier_init+0x0/0x20 @ 1
+[    4.092884] initcall fib_notifier_init+0x0/0x20 returned 0 after 0 usecs
+[    4.099662] calling  netdev_genl_init+0x0/0x4e @ 1
+[    4.104586] initcall netdev_genl_init+0x0/0x4e returned 0 after 0 usecs
+[    4.111269] calling  fib_rules_init+0x0/0xd0 @ 1
+[    4.115952] initcall fib_rules_init+0x0/0xd0 returned 0 after 0 usecs
+[    4.122462] calling  init_cgroup_netprio+0x0/0x22 @ 1
+[    4.127576] initcall init_cgroup_netprio+0x0/0x22 returned 0 after 0 usecs
+[    4.134538] calling  bpf_lwt_init+0x0/0x22 @ 1
+[    4.139033] initcall bpf_lwt_init+0x0/0x22 returned 0 after 0 usecs
+[    4.145381] calling  pktsched_init+0x0/0x144 @ 1
+[    4.150101] initcall pktsched_init+0x0/0x144 returned 0 after 0 usecs
+[    4.156610] calling  tc_filter_init+0x0/0x11e @ 1
+[    4.161433] initcall tc_filter_init+0x0/0x11e returned 0 after 0 usecs
+[    4.168126] calling  tc_action_init+0x0/0x66 @ 1
+[    4.172796] initcall tc_action_init+0x0/0x66 returned 0 after 0 usecs
+[    4.179317] calling  ethnl_init+0x0/0x72 @ 1
+[    4.184024] initcall ethnl_init+0x0/0x72 returned 0 after 0 usecs
+[    4.190183] calling  inet_init+0x0/0x30e @ 1
+[    4.194654] NET: Registered PF_INET protocol family
+[    4.200415] IP idents hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    4.231150] tcp_listen_portaddr_hash hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    4.240172] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    4.248189] TCP established hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    4.257749] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[    4.273067] TCP: Hash tables configured (established 65536 bind 65536)
+[    4.280496] MPTCP token hash table entries: 8192 (order: 5, 196608 bytes, linear)
+[    4.288663] UDP hash table entries: 4096 (order: 5, 131072 bytes, linear)
+[    4.295849] UDP-Lite hash table entries: 4096 (order: 5, 131072 bytes, linear)
+[    4.303946] initcall inet_init+0x0/0x30e returned 0 after 112000 usecs
+[    4.310600] calling  nexthop_init+0x0/0x10e @ 1
+[    4.315229] initcall nexthop_init+0x0/0x10e returned 0 after 0 usecs
+[    4.321660] calling  bt_init+0x0/0xfa @ 1
+[    4.325709] Bluetooth: Core ver 2.22
+[    4.329442] NET: Registered PF_BLUETOOTH protocol family
+[    4.334777] Bluetooth: HCI device and connection manager initialized
+[    4.341242] Bluetooth: HCI socket layer initialized
+[    4.346155] Bluetooth: L2CAP socket layer initialized
+[    4.351294] Bluetooth: SCO socket layer initialized
+[    4.356220] initcall bt_init+0x0/0xfa returned 0 after 32000 usecs
+[    4.362467] calling  ieee80211_init+0x0/0x5c @ 1
+[    4.367374] initcall ieee80211_init+0x0/0x5c returned 0 after 0 usecs
+[    4.373881] calling  rfkill_init+0x0/0x110 @ 1
+[    4.378935] initcall rfkill_init+0x0/0x110 returned 0 after 0 usecs
+[    4.385343] calling  mctp_init+0x0/0xa0 @ 1
+[    4.389551] mctp: management component transport protocol core
+[    4.395452] NET: Registered PF_MCTP protocol family
+[    4.400433] initcall mctp_init+0x0/0xa0 returned 0 after 12000 usecs
+[    4.406849] calling  vsprintf_init_hashval+0x0/0x75cc @ 1
+[    4.412314] initcall vsprintf_init_hashval+0x0/0x75cc returned 0 after 0 usecs
+[    4.419626] calling  vga_arb_device_init+0x0/0x8c @ 1
+[    4.425074] vgaarb: loaded
+[    4.427742] initcall vga_arb_device_init+0x0/0x8c returned 0 after 4000 usecs
+[    4.435002] calling  watchdog_init+0x0/0xa0 @ 1
+[    4.440224] initcall watchdog_init+0x0/0xa0 returned 0 after 4000 usecs
+[    4.447294] calling  iomem_init_inode+0x0/0xa8 @ 1
+[    4.452296] initcall iomem_init_inode+0x0/0xa8 returned 0 after 0 usecs
+[    4.458990] calling  clocksource_done_booting+0x0/0x58 @ 1
+[    4.464773] clocksource: Switched to clocksource riscv_clocksource
+[    4.471014] initcall clocksource_done_booting+0x0/0x58 returned 0 after 6281 usecs
+[    4.478678] calling  tracer_init_tracefs+0x0/0x106 @ 1
+[    4.483958] initcall tracer_init_tracefs+0x0/0x106 returned 0 after 83 usecs
+[    4.491094] calling  init_trace_printk_function_export+0x0/0x3c @ 1
+[    4.497517] initcall init_trace_printk_function_export+0x0/0x3c returned 0 after 82 usecs
+[    4.505799] calling  bpf_event_init+0x0/0x22 @ 1
+[    4.510469] initcall bpf_event_init+0x0/0x22 returned 0 after 5 usecs
+[    4.517020] calling  init_dynamic_event+0x0/0x3c @ 1
+[    4.522067] initcall init_dynamic_event+0x0/0x3c returned 0 after 33 usecs
+[    4.529016] calling  init_uprobe_trace+0x0/0x74 @ 1
+[    4.533997] initcall init_uprobe_trace+0x0/0x74 returned 0 after 48 usecs
+[    4.540866] calling  bpf_init+0x0/0x62 @ 1
+[    4.545053] initcall bpf_init+0x0/0x62 returned 0 after 34 usecs
+[    4.551129] calling  secretmem_init+0x0/0x4a @ 1
+[    4.555917] initcall secretmem_init+0x0/0x4a returned 0 after 119 usecs
+[    4.562626] calling  init_fs_stat_sysctls+0x0/0x44 @ 1
+[    4.567849] initcall init_fs_stat_sysctls+0x0/0x44 returned 0 after 42 usecs
+[    4.574975] calling  init_fs_exec_sysctls+0x0/0x34 @ 1
+[    4.580184] initcall init_fs_exec_sysctls+0x0/0x34 returned 0 after 12 usecs
+[    4.587315] calling  init_pipe_fs+0x0/0x80 @ 1
+[    4.591932] initcall init_pipe_fs+0x0/0x80 returned 0 after 122 usecs
+[    4.598450] calling  init_fs_namei_sysctls+0x0/0x34 @ 1
+[    4.603751] initcall init_fs_namei_sysctls+0x0/0x34 returned 0 after 20 usecs
+[    4.610961] calling  init_fs_dcache_sysctls+0x0/0x34 @ 1
+[    4.616348] initcall init_fs_dcache_sysctls+0x0/0x34 returned 0 after 11 usecs
+[    4.623655] calling  init_fs_namespace_sysctls+0x0/0x34 @ 1
+[    4.629306] initcall init_fs_namespace_sysctls+0x0/0x34 returned 0 after 11 usecs
+[    4.636879] calling  cgroup_writeback_init+0x0/0x32 @ 1
+[    4.642224] initcall cgroup_writeback_init+0x0/0x32 returned 0 after 57 usecs
+[    4.649450] calling  inotify_user_setup+0x0/0xce @ 1
+[    4.654513] initcall inotify_user_setup+0x0/0xce returned 0 after 53 usecs
+[    4.661483] calling  eventpoll_init+0x0/0xe8 @ 1
+[    4.666225] initcall eventpoll_init+0x0/0xe8 returned 0 after 83 usecs
+[    4.672833] calling  anon_inode_init+0x0/0x6e @ 1
+[    4.677695] initcall anon_inode_init+0x0/0x6e returned 0 after 112 usecs
+[    4.684476] calling  proc_locks_init+0x0/0x32 @ 1
+[    4.689248] initcall proc_locks_init+0x0/0x32 returned 0 after 18 usecs
+[    4.695931] calling  init_fs_coredump_sysctls+0x0/0x34 @ 1
+[    4.701511] initcall init_fs_coredump_sysctls+0x0/0x34 returned 0 after 28 usecs
+[    4.708988] calling  iomap_init+0x0/0x2a @ 1
+[    4.713452] initcall iomap_init+0x0/0x2a returned 0 after 146 usecs
+[    4.719794] calling  dquot_init+0x0/0x15a @ 1
+[    4.724194] VFS: Disk quotas dquot_6.6.0
+[    4.728975] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    4.736011] initcall dquot_init+0x0/0x15a returned 0 after 11817 usecs
+[    4.742631] calling  quota_init+0x0/0x34 @ 1
+[    4.747084] initcall quota_init+0x0/0x34 returned 0 after 142 usecs
+[    4.753431] calling  proc_cmdline_init+0x0/0x50 @ 1
+[    4.758382] initcall proc_cmdline_init+0x0/0x50 returned 0 after 23 usecs
+[    4.765258] calling  proc_consoles_init+0x0/0x32 @ 1
+[    4.770280] initcall proc_consoles_init+0x0/0x32 returned 0 after 10 usecs
+[    4.777234] calling  proc_cpuinfo_init+0x0/0x2e @ 1
+[    4.782179] initcall proc_cpuinfo_init+0x0/0x2e returned 0 after 9 usecs
+[    4.788959] calling  proc_devices_init+0x0/0x40 @ 1
+[    4.793902] initcall proc_devices_init+0x0/0x40 returned 0 after 9 usecs
+[    4.800683] calling  proc_interrupts_init+0x0/0x32 @ 1
+[    4.805893] initcall proc_interrupts_init+0x0/0x32 returned 0 after 10 usecs
+[    4.813027] calling  proc_loadavg_init+0x0/0x3e @ 1
+[    4.817970] initcall proc_loadavg_init+0x0/0x3e returned 0 after 9 usecs
+[    4.824753] calling  proc_meminfo_init+0x0/0x3e @ 1
+[    4.829695] initcall proc_meminfo_init+0x0/0x3e returned 0 after 8 usecs
+[    4.836476] calling  proc_stat_init+0x0/0x2e @ 1
+[    4.841158] initcall proc_stat_init+0x0/0x2e returned 0 after 10 usecs
+[    4.847762] calling  proc_uptime_init+0x0/0x3e @ 1
+[    4.852619] initcall proc_uptime_init+0x0/0x3e returned 0 after 10 usecs
+[    4.859440] calling  proc_version_init+0x0/0x3e @ 1
+[    4.864367] initcall proc_version_init+0x0/0x3e returned 0 after 10 usecs
+[    4.871233] calling  proc_softirqs_init+0x0/0x3e @ 1
+[    4.876263] initcall proc_softirqs_init+0x0/0x3e returned 0 after 9 usecs
+[    4.883133] calling  proc_kcore_init+0x0/0x10a @ 1
+[    4.888028] initcall proc_kcore_init+0x0/0x10a returned 0 after 48 usecs
+[    4.894800] calling  proc_kmsg_init+0x0/0x30 @ 1
+[    4.899477] initcall proc_kmsg_init+0x0/0x30 returned 0 after 10 usecs
+[    4.906082] calling  proc_page_init+0x0/0x6c @ 1
+[    4.910773] initcall proc_page_init+0x0/0x6c returned 0 after 22 usecs
+[    4.917367] calling  proc_boot_config_init+0x0/0x94 @ 1
+[    4.922681] initcall proc_boot_config_init+0x0/0x94 returned 0 after 27 usecs
+[    4.929898] calling  init_ramfs_fs+0x0/0x20 @ 1
+[    4.934493] initcall init_ramfs_fs+0x0/0x20 returned 0 after 16 usecs
+[    4.941003] calling  init_hugetlbfs_fs+0x0/0x116 @ 1
+[    4.946463] initcall init_hugetlbfs_fs+0x0/0x116 returned 0 after 436 usecs
+[    4.953539] calling  aa_create_aafs+0x0/0x36c @ 1
+[    4.959534] AppArmor: AppArmor Filesystem Enabled
+[    4.964277] initcall aa_create_aafs+0x0/0x36c returned 0 after 6001 usecs
+[    4.971141] calling  dynamic_debug_init_control+0x0/0x90 @ 1
+[    4.976939] initcall dynamic_debug_init_control+0x0/0x90 returned 0 after 71 usecs
+[    4.984604] calling  chr_dev_init+0x0/0xa0 @ 1
+[    5.018603] initcall chr_dev_init+0x0/0xa0 returned 0 after 29506 usecs
+[    5.025431] calling  hwrng_modinit+0x0/0xa6 @ 1
+[    5.030458] initcall hwrng_modinit+0x0/0xa6 returned 0 after 449 usecs
+[    5.037083] calling  firmware_class_init+0x0/0xec @ 1
+[    5.042195] initcall firmware_class_init+0x0/0xec returned 0 after 12 usecs
+[    5.049234] calling  sysctl_core_init+0x0/0x44 @ 1
+[    5.054220] initcall sysctl_core_init+0x0/0x44 returned 0 after 139 usecs
+[    5.061097] calling  eth_offload_init+0x0/0x22 @ 1
+[    5.065940] initcall eth_offload_init+0x0/0x22 returned 0 after 3 usecs
+[    5.072637] calling  ipv4_offload_init+0x0/0x98 @ 1
+[    5.077575] initcall ipv4_offload_init+0x0/0x98 returned 0 after 4 usecs
+[    5.084362] calling  af_unix_init+0x0/0x108 @ 1
+[    5.089052] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    5.094837] initcall af_unix_init+0x0/0x108 returned 0 after 5892 usecs
+[    5.101528] calling  ipv6_offload_init+0x0/0xa4 @ 1
+[    5.106463] initcall ipv6_offload_init+0x0/0xa4 returned 0 after 7 usecs
+[    5.113245] calling  init_sunrpc+0x0/0xae @ 1
+[    5.119401] RPC: Registered named UNIX socket transport module.
+[    5.125625] RPC: Registered udp transport module.
+[    5.130362] RPC: Registered tcp transport module.
+[    5.135108] RPC: Registered tcp-with-tls transport module.
+[    5.140660] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    5.147183] initcall init_sunrpc+0x0/0xae returned 0 after 29533 usecs
+[    5.153882] calling  vlan_offload_init+0x0/0x32 @ 1
+[    5.158807] initcall vlan_offload_init+0x0/0x32 returned 0 after 5 usecs
+[    5.165588] calling  cfg80211_init+0x0/0xec @ 1
+[    5.173966] initcall cfg80211_init+0x0/0xec returned 0 after 3796 usecs
+[    5.180802] calling  xsk_init+0x0/0x104 @ 1
+[    5.185121] NET: Registered PF_XDP protocol family
+[    5.189947] initcall xsk_init+0x0/0x104 returned 0 after 4883 usecs
+[    5.196282] calling  pci_apply_final_quirks+0x0/0x12c @ 1
+[    5.201758] PCI: CLS 0 bytes, default 64
+[    5.205707] initcall pci_apply_final_quirks+0x0/0x12c returned 0 after 3964 usecs
+[    5.213291] calling  populate_rootfs+0x0/0x54 @ 1
+[    5.218089] initcall populate_rootfs+0x0/0x54 returned 0 after 38 usecs
+[    5.226069] Unpacking initramfs...
+[    5.229708] calling  register_kernel_offset_dumper+0x0/0x12 @ 1
+[    5.235828] initcall register_kernel_offset_dumper+0x0/0x12 returned 0 after 4 usecs
+[    5.243844] calling  ptdump_init+0x0/0x1ee @ 1
+[    5.248509] initcall ptdump_init+0x0/0x1ee returned 0 after 154 usecs
+[    5.255063] calling  proc_execdomains_init+0x0/0x30 @ 1
+[    5.260391] initcall proc_execdomains_init+0x0/0x30 returned 0 after 36 usecs
+[    5.267624] calling  register_warn_debugfs+0x0/0x32 @ 1
+[    5.272945] initcall register_warn_debugfs+0x0/0x32 returned 0 after 42 usecs
+[    5.280181] calling  cpuhp_sysfs_init+0x0/0xce @ 1
+[    5.285325] initcall cpuhp_sysfs_init+0x0/0xce returned 0 after 294 usecs
+[    5.292217] calling  ioresources_init+0x0/0x5e @ 1
+[    5.297095] initcall ioresources_init+0x0/0x5e returned 0 after 29 usecs
+[    5.303887] calling  psi_proc_init+0x0/0x88 @ 1
+[    5.308504] initcall psi_proc_init+0x0/0x88 returned 0 after 35 usecs
+[    5.315036] calling  irq_pm_init_ops+0x0/0x22 @ 1
+[    5.319796] initcall irq_pm_init_ops+0x0/0x22 returned 0 after 4 usecs
+[    5.326409] calling  proc_modules_init+0x0/0x2e @ 1
+[    5.331353] initcall proc_modules_init+0x0/0x2e returned 0 after 19 usecs
+[    5.338243] calling  timer_sysctl_init+0x0/0x2c @ 1
+[    5.343257] initcall timer_sysctl_init+0x0/0x2c returned 0 after 82 usecs
+[    5.350196] calling  timekeeping_init_ops+0x0/0x22 @ 1
+[    5.355403] initcall timekeeping_init_ops+0x0/0x22 returned 0 after 2 usecs
+[    5.362458] calling  init_clocksource_sysfs+0x0/0x34 @ 1
+[    5.368425] initcall init_clocksource_sysfs+0x0/0x34 returned 0 after 591 usecs
+[    5.375863] calling  init_timer_list_procfs+0x0/0x38 @ 1
+[    5.381258] initcall init_timer_list_procfs+0x0/0x38 returned 0 after 22 usecs
+[    5.388634] calling  alarmtimer_init+0x0/0xde @ 1
+[    5.393763] initcall alarmtimer_init+0x0/0xde returned 0 after 359 usecs
+[    5.400582] calling  init_posix_timers+0x0/0x36 @ 1
+[    5.405536] initcall init_posix_timers+0x0/0x36 returned 0 after 28 usecs
+[    5.412430] calling  clockevents_init_sysfs+0x0/0x116 @ 1
+[    5.419456] initcall clockevents_init_sysfs+0x0/0x116 returned 0 after 1549 usecs
+[    5.427080] calling  sched_clock_syscore_init+0x0/0x22 @ 1
+[    5.432650] initcall sched_clock_syscore_init+0x0/0x22 returned 0 after 4 usecs
+[    5.440064] calling  kallsyms_init+0x0/0x30 @ 1
+[    5.444657] initcall kallsyms_init+0x0/0x30 returned 0 after 26 usecs
+[    5.451198] calling  pid_namespaces_init+0x0/0x74 @ 1
+[    5.456394] initcall pid_namespaces_init+0x0/0x74 returned 0 after 72 usecs
+[    5.463483] calling  ikconfig_init+0x0/0x52 @ 1
+[    5.468096] initcall ikconfig_init+0x0/0x52 returned 0 after 22 usecs
+[    5.474645] calling  audit_watch_init+0x0/0x4a @ 1
+[    5.479517] initcall audit_watch_init+0x0/0x4a returned 0 after 9 usecs
+[    5.486257] calling  audit_fsnotify_init+0x0/0x4a @ 1
+[    5.491402] initcall audit_fsnotify_init+0x0/0x4a returned 0 after 10 usecs
+[    5.498499] calling  audit_tree_init+0x0/0x82 @ 1
+[    5.503320] initcall audit_tree_init+0x0/0x82 returned 0 after 34 usecs
+[    5.510062] calling  seccomp_sysctl_init+0x0/0x34 @ 1
+[    5.515222] initcall seccomp_sysctl_init+0x0/0x34 returned 0 after 36 usecs
+[    5.522292] calling  utsname_sysctl_init+0x0/0x2c @ 1
+[    5.527543] initcall utsname_sysctl_init+0x0/0x2c returned 0 after 76 usecs
+[    5.534620] calling  init_tracepoints+0x0/0x3a @ 1
+[    5.539456] initcall init_tracepoints+0x0/0x3a returned 0 after 6 usecs
+[    5.546155] calling  perf_event_sysfs_init+0x0/0x98 @ 1
+[    5.552120] initcall perf_event_sysfs_init+0x0/0x98 returned 0 after 672 usecs
+[    5.559477] calling  system_trusted_keyring_init+0x0/0x62 @ 1
+[    5.565309] Initialise system trusted keyrings
+[    5.569879] initcall system_trusted_keyring_init+0x0/0x62 returned 0 after 4571 usecs
+[    5.577843] calling  kswapd_init+0x0/0x24 @ 1
+[    5.582962] initcall kswapd_init+0x0/0x24 returned 0 after 709 usecs
+[    5.589454] calling  extfrag_debug_init+0x0/0x6a @ 1
+[    5.594573] initcall extfrag_debug_init+0x0/0x6a returned 0 after 93 usecs
+[    5.601598] calling  mm_compute_batch_init+0x0/0x24 @ 1
+[    5.606899] initcall mm_compute_batch_init+0x0/0x24 returned 0 after 3 usecs
+[    5.614042] calling  slab_proc_init+0x0/0x30 @ 1
+[    5.618731] initcall slab_proc_init+0x0/0x30 returned 0 after 26 usecs
+[    5.625323] calling  workingset_init+0x0/0xf8 @ 1
+[    5.630080] workingset: timestamp_bits=46 max_order=21 bucket_order=0
+[    5.636623] initcall workingset_init+0x0/0xf8 returned 0 after 6544 usecs
+[    5.643485] calling  proc_vmalloc_init+0x0/0x34 @ 1
+[    5.648432] initcall proc_vmalloc_init+0x0/0x34 returned 0 after 15 usecs
+[    5.655305] calling  procswaps_init+0x0/0x2e @ 1
+[    5.659984] initcall procswaps_init+0x0/0x2e returned 0 after 15 usecs
+[    5.666587] calling  slab_debugfs_init+0x0/0x6c @ 1
+[    5.671586] initcall slab_debugfs_init+0x0/0x6c returned 0 after 66 usecs
+[    5.678490] calling  fcntl_init+0x0/0x36 @ 1
+[    5.682827] initcall fcntl_init+0x0/0x36 returned 0 after 30 usecs
+[    5.689087] calling  proc_filesystems_init+0x0/0x30 @ 1
+[    5.694399] initcall proc_filesystems_init+0x0/0x30 returned 0 after 31 usecs
+[    5.701693] calling  start_dirtytime_writeback+0x0/0x3e @ 1
+[    5.707371] initcall start_dirtytime_writeback+0x0/0x3e returned 0 after 11 usecs
+[    5.714986] calling  dio_init+0x0/0x38 @ 1
+[    5.719160] initcall dio_init+0x0/0x38 returned 0 after 22 usecs
+[    5.725269] calling  dnotify_init+0x0/0xb0 @ 1
+[    5.729945] initcall dnotify_init+0x0/0xb0 returned 0 after 164 usecs
+[    5.736533] calling  fanotify_user_setup+0x0/0x118 @ 1
+[    5.741871] initcall fanotify_user_setup+0x0/0x118 returned 0 after 98 usecs
+[    5.749077] calling  userfaultfd_init+0x0/0x78 @ 1
+[    5.754642] initcall userfaultfd_init+0x0/0x78 returned 0 after 690 usecs
+[    5.761622] calling  aio_setup+0x0/0xb0 @ 1
+[    5.766194] initcall aio_setup+0x0/0xb0 returned 0 after 320 usecs
+[    5.772492] calling  mbcache_init+0x0/0x3a @ 1
+[    5.777040] initcall mbcache_init+0x0/0x3a returned 0 after 58 usecs
+[    5.783481] calling  init_grace+0x0/0x20 @ 1
+[    5.787806] initcall init_grace+0x0/0x20 returned 0 after 18 usecs
+[    5.794063] calling  init_devpts_fs+0x0/0x44 @ 1
+[    5.798785] initcall init_devpts_fs+0x0/0x44 returned 0 after 56 usecs
+[    5.805401] calling  ext4_init_fs+0x0/0x1fe @ 1
+[    5.811295] initcall ext4_init_fs+0x0/0x1fe returned 0 after 1318 usecs
+[    5.818026] calling  journal_init+0x0/0x11e @ 1
+[    5.822747] initcall journal_init+0x0/0x11e returned 0 after 145 usecs
+[    5.829385] calling  init_fat_fs+0x0/0x58 @ 1
+[    5.833839] initcall init_fat_fs+0x0/0x58 returned 0 after 47 usecs
+[    5.840197] calling  init_vfat_fs+0x0/0x20 @ 1
+[    5.844706] initcall init_vfat_fs+0x0/0x20 returned 0 after 16 usecs
+[    5.851173] calling  init_msdos_fs+0x0/0x20 @ 1
+[    5.855822] initcall init_msdos_fs+0x0/0x20 returned 0 after 10 usecs
+[    5.862361] calling  init_exfat_fs+0x0/0x82 @ 1
+[    5.867039] initcall init_exfat_fs+0x0/0x82 returned 0 after 97 usecs
+[    5.873648] calling  ecryptfs_init+0x0/0x1e6 @ 1
+[    5.879917] initcall ecryptfs_init+0x0/0x1e6 returned 0 after 1583 usecs
+[    5.886811] calling  init_nfs_fs+0x0/0x156 @ 1
+[    5.892864] initcall init_nfs_fs+0x0/0x156 returned 0 after 1540 usecs
+[    5.899507] calling  init_nfs_v2+0x0/0x22 @ 1
+[    5.903918] initcall init_nfs_v2+0x0/0x22 returned 0 after 3 usecs
+[    5.910174] calling  init_nfs_v3+0x0/0x22 @ 1
+[    5.914584] initcall init_nfs_v3+0x0/0x22 returned 0 after 2 usecs
+[    5.920840] calling  init_nfs_v4+0x0/0x5c @ 1
+[    5.925246] NFS: Registering the id_resolver key type
+[    5.930488] Key type id_resolver registered
+[    5.934699] Key type id_legacy registered
+[    5.938839] initcall init_nfs_v4+0x0/0x5c returned 0 after 13593 usecs
+[    5.945487] calling  nfs4filelayout_init+0x0/0x38 @ 1
+[    5.950599] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    5.957395] initcall nfs4filelayout_init+0x0/0x38 returned 0 after 6797 usecs
+[    5.964686] calling  nfs4blocklayout_init+0x0/0x8a @ 1
+[    5.969955] initcall nfs4blocklayout_init+0x0/0x8a returned 0 after 30 usecs
+[    5.977139] calling  nfs4flexfilelayout_init+0x0/0x38 @ 1
+[    5.982616] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    5.990115] initcall nfs4flexfilelayout_init+0x0/0x38 returned 0 after 7500 usecs
+[    5.997729] calling  init_nfsd+0x0/0x138 @ 1
+[    6.003402] initcall init_nfsd+0x0/0x138 returned 0 after 1346 usecs
+[    6.009913] calling  init_nlm+0x0/0x80 @ 1
+[    6.014805] initcall init_nlm+0x0/0x80 returned 0 after 747 usecs
+[    6.021266] calling  init_nls_cp437+0x0/0x22 @ 1
+[    6.025965] initcall init_nls_cp437+0x0/0x22 returned 0 after 3 usecs
+[    6.032479] calling  init_cifs+0x0/0x6d2 @ 1
+[    7.225545] Freeing initrd memory: 42276K
+[    7.326120] Key type cifs.spnego registered
+[    7.330579] Key type cifs.idmap registered
+[    7.335761] initcall init_cifs+0x0/0x6d2 returned 0 after 1298972 usecs
+[    7.342485] calling  init_ntfs_fs+0x0/0x20a @ 1
+[    7.347053] ntfs: driver 2.1.32 [Flags: R/W].
+[    7.351634] initcall init_ntfs_fs+0x0/0x20a returned 0 after 4580 usecs
+[    7.358331] calling  init_ntfs_fs+0x0/0xbc @ 1
+[    7.362816] ntfs3: Enabled Linux POSIX ACLs support
+[    7.367744] ntfs3: Read-only LZX/Xpress compression included
+[    7.373574] initcall init_ntfs_fs+0x0/0xbc returned 0 after 10758 usecs
+[    7.380272] calling  fuse_init+0x0/0x152 @ 1
+[    7.384577] fuse: init (API version 7.39)
+[    7.389427] initcall fuse_init+0x0/0x152 returned 0 after 4849 usecs
+[    7.395914] calling  efivarfs_init+0x0/0x20 @ 1
+[    7.400492] initcall efivarfs_init+0x0/0x20 returned 0 after 12 usecs
+[    7.407002] calling  ipc_init+0x0/0x3c @ 1
+[    7.411276] initcall ipc_init+0x0/0x3c returned 0 after 135 usecs
+[    7.417441] calling  ipc_sysctl_init+0x0/0x38 @ 1
+[    7.422295] initcall ipc_sysctl_init+0x0/0x38 returned 0 after 105 usecs
+[    7.429072] calling  init_mqueue_fs+0x0/0xcc @ 1
+[    7.434003] initcall init_mqueue_fs+0x0/0xcc returned 0 after 264 usecs
+[    7.440709] calling  key_proc_init+0x0/0x76 @ 1
+[    7.445314] initcall key_proc_init+0x0/0x76 returned 0 after 21 usecs
+[    7.451820] calling  apparmor_nf_ip_init+0x0/0x44 @ 1
+[    7.457502] initcall apparmor_nf_ip_init+0x0/0x44 returned 0 after 570 usecs
+[    7.464641] calling  crc64_rocksoft_init+0x0/0x20 @ 1
+[    7.469788] initcall crc64_rocksoft_init+0x0/0x20 returned 0 after 44 usecs
+[    7.476831] calling  jent_mod_init+0x0/0xce @ 1
+[    7.606113] jitterentropy: Initialization failed with host not compliant with requirements: 9
+[    7.614726] initcall jent_mod_init+0x0/0xce returned -14 after 133320 usecs
+[    7.621799] calling  calibrate_xor_blocks+0x0/0xe4 @ 1
+[    7.626992] xor: measuring software checksum speed
+[    7.635448]    8regs           :   907 MB/sec
+[    7.643426]    32regs          :   910 MB/sec
+[    7.650825]    rvv             :  1082 MB/sec
+[    7.655191] xor: using function: rvv (1082 MB/sec)
+[    7.660048] initcall calibrate_xor_blocks+0x0/0xe4 returned 0 after 33064 usecs
+[    7.667453] calling  async_tx_init+0x0/0x22 @ 1
+[    7.672030] async_tx: api initialized (async)
+[    7.676437] initcall async_tx_init+0x0/0x22 returned 0 after 4407 usecs
+[    7.683170] calling  async_pq_init+0x0/0x4c @ 1
+[    7.687748] initcall async_pq_init+0x0/0x4c returned 0 after 5 usecs
+[    7.694173] calling  asymmetric_key_init+0x0/0x20 @ 1
+[    7.699288] Key type asymmetric registered
+[    7.703424] initcall asymmetric_key_init+0x0/0x20 returned 0 after 4141 usecs
+[    7.710655] calling  x509_key_init+0x0/0x20 @ 1
+[    7.715240] Asymmetric key parser 'x509' registered
+[    7.720192] initcall x509_key_init+0x0/0x20 returned 0 after 4954 usecs
+[    7.726882] calling  blkdev_init+0x0/0x28 @ 1
+[    7.731346] initcall blkdev_init+0x0/0x28 returned 0 after 60 usecs
+[    7.737686] calling  proc_genhd_init+0x0/0x52 @ 1
+[    7.742505] initcall proc_genhd_init+0x0/0x52 returned 0 after 34 usecs
+[    7.749201] calling  throtl_init+0x0/0x4e @ 1
+[    7.754300] initcall throtl_init+0x0/0x4e returned 0 after 698 usecs
+[    7.760803] calling  deadline_init+0x0/0x20 @ 1
+[    7.765384] io scheduler mq-deadline registered
+[    7.769952] initcall deadline_init+0x0/0x20 returned 0 after 4570 usecs
+[    7.776655] calling  kyber_init+0x0/0x20 @ 1
+[    7.780975] io scheduler kyber registered
+[    7.785026] initcall kyber_init+0x0/0x20 returned 0 after 4054 usecs
+[    7.791482] calling  bfq_init+0x0/0x9e @ 1
+[    7.795736] io scheduler bfq registered
+[    7.799588] initcall bfq_init+0x0/0x9e returned 0 after 3976 usecs
+[    7.805838] calling  io_uring_init+0x0/0x88 @ 1
+[    7.810550] initcall io_uring_init+0x0/0x88 returned 0 after 131 usecs
+[    7.817167] calling  blake2s_mod_init+0x0/0x12 @ 1
+[    7.822006] initcall blake2s_mod_init+0x0/0x12 returned 0 after 1 usecs
+[    7.828728] calling  crc_t10dif_mod_init+0x0/0x58 @ 1
+[    7.833983] initcall crc_t10dif_mod_init+0x0/0x58 returned 0 after 132 usecs
+[    7.841130] calling  libcrc32c_mod_init+0x0/0x38 @ 1
+[    7.846159] initcall libcrc32c_mod_init+0x0/0x38 returned 0 after 16 usecs
+[    7.853120] calling  crc64_rocksoft_mod_init+0x0/0x58 @ 1
+[    7.858687] initcall crc64_rocksoft_mod_init+0x0/0x58 returned 0 after 111 usecs
+[    7.866202] calling  percpu_counter_startup+0x0/0x60 @ 1
+[    7.872608] initcall percpu_counter_startup+0x0/0x60 returned 0 after 1044 usecs
+[    7.880144] calling  audit_classes_init+0x0/0x6c @ 1
+[    7.885190] initcall audit_classes_init+0x0/0x6c returned 0 after 28 usecs
+[    7.892151] calling  digsig_init+0x0/0x4e @ 1
+[    7.896575] initcall digsig_init+0x0/0x4e returned 0 after 21 usecs
+[    7.902936] calling  simple_pm_bus_driver_init+0x0/0x22 @ 1
+[    7.911195] probe of soc returned 0 after 2528 usecs
+[    7.916613] probe of soc:power-management@0 returned 0 after 217 usecs
+[    7.923426] probe of d4050000.mpmu returned 0 after 176 usecs
+[    7.929414] probe of d4282800.apmu returned 0 after 172 usecs
+[    7.935721] probe of soc:fuse@f0702800 returned 0 after 176 usecs
+[    7.942295] probe of soc:plat-cam returned 19 after 304 usecs
+[    7.948350] initcall simple_pm_bus_driver_init+0x0/0x22 returned 0 after 39782 usecs
+[    7.956231] calling  phy_core_init+0x0/0x70 @ 1
+[    7.960914] initcall phy_core_init+0x0/0x70 returned 0 after 105 usecs
+[    7.967535] calling  spacemit_combphy_driver_init+0x0/0x22 @ 1
+[    7.974421] probe of c0b10000.phy returned 0 after 775 usecs
+[    7.980429] initcall spacemit_combphy_driver_init+0x0/0x22 returned 0 after 6982 usecs
+[    7.988473] calling  spacemit_pmic_pinctrl_driver_init+0x0/0x22 @ 1
+[    7.995244] spacemit-pmic-pinctrl spacemit-pinctrl@spm8821: DMA mask not set
+[    8.007274] probe of spacemit-pinctrl@spm8821 returned 0 after 12082 usecs
+[    8.014383] initcall spacemit_pmic_pinctrl_driver_init+0x0/0x22 returned 0 after 19523 usecs
+[    8.022967] calling  pcie_portdrv_init+0x0/0x48 @ 1
+[    8.028133] initcall pcie_portdrv_init+0x0/0x48 returned 0 after 226 usecs
+[    8.035106] calling  pci_proc_init+0x0/0x78 @ 1
+[    8.039710] initcall pci_proc_init+0x0/0x78 returned 0 after 31 usecs
+[    8.046230] calling  k1x_pcie_driver_init+0x0/0x22 @ 1
+[    8.052992] k1x-dwc-pcie ca400000.pcie: has no power on gpio.
+[    8.061413] k1x-dwc-pcie ca400000.pcie: host bridge /soc/pcie@ca400000 ranges:
+[    8.068913] k1x-dwc-pcie ca400000.pcie:       IO 0x009f002000..0x009f101fff -> 0x009f002000
+[    8.077413] k1x-dwc-pcie ca400000.pcie:      MEM 0x0090000000..0x009effffff -> 0x0090000000
+[    8.186127] k1x-dwc-pcie ca400000.pcie: iATU: unroll T, 8 ob, 8 ib, align 4K, limit 4G
+[    9.194694] k1x-dwc-pcie ca400000.pcie: Phy link never came up
+[    9.201778] k1x-dwc-pcie ca400000.pcie: PCI host bridge to bus 0001:00
+[    9.208405] pci_bus 0001:00: root bus resource [bus 00-ff]
+[    9.213948] pci_bus 0001:00: root bus resource [io  0x0000-0xfffff] (bus address [0x9f002000-0x9f101fff])
+[    9.223643] pci_bus 0001:00: root bus resource [mem 0x90000000-0x9effffff]
+[    9.230662] pci 0001:00:00.0: [201f:0001] type 01 class 0x060400
+[    9.236801] pci 0001:00:00.0: reg 0x10: [mem 0x00000000-0x000fffff]
+[    9.243147] pci 0001:00:00.0: reg 0x14: [mem 0x00000000-0x000fffff]
+[    9.249600] pci 0001:00:00.0: supports D1
+[    9.253630] pci 0001:00:00.0: PME# supported from D0 D1 D3hot D3cold
+[    9.275964] pci_bus 0001:01: busn_res: [bus 01-ff] end is updated to 01
+[    9.282732] pci 0001:00:00.0: BAR 0: assigned [mem 0x90000000-0x900fffff]
+[    9.289612] pci 0001:00:00.0: BAR 1: assigned [mem 0x90100000-0x901fffff]
+[    9.296473] pci 0001:00:00.0: PCI bridge to [bus 01]
+[    9.309183] pcieport 0001:00:00.0: PME: Signaling with IRQ 65
+[    9.315054] probe of 0001:00:00.0:pcie001 returned 0 after 6028 usecs
+[    9.322582] pcieport 0001:00:00.0: AER: enabled with IRQ 65
+[    9.328333] probe of 0001:00:00.0:pcie002 returned 0 after 6580 usecs
+[    9.335141] probe of 0001:00:00.0 returned 0 after 33559 usecs
+[    9.341346] probe of ca400000.pcie returned 0 after 1289638 usecs
+[    9.349019] k1x-dwc-pcie ca800000.pcie: has no power on gpio.
+[    9.358050] k1x-dwc-pcie ca800000.pcie: host bridge /soc/pcie@ca800000 ranges:
+[    9.365506] k1x-dwc-pcie ca800000.pcie:       IO 0x00b7002000..0x00b7101fff -> 0x00b7002000
+[    9.374007] k1x-dwc-pcie ca800000.pcie:      MEM 0x00a0000000..0x00b6ffffff -> 0x00a0000000
+[    9.482703] k1x-dwc-pcie ca800000.pcie: iATU: unroll T, 8 ob, 8 ib, align 4K, limit 4G
+[    9.590813] k1x-dwc-pcie ca800000.pcie: PCIe Gen.1 x1 link up
+[    9.597070] k1x-dwc-pcie ca800000.pcie: PCI host bridge to bus 0002:00
+[    9.603674] pci_bus 0002:00: root bus resource [bus 00-ff]
+[    9.609219] pci_bus 0002:00: root bus resource [io  0x100000-0x1fffff] (bus address [0xb7002000-0xb7101fff])
+[    9.619173] pci_bus 0002:00: root bus resource [mem 0xa0000000-0xb6ffffff]
+[    9.626200] pci 0002:00:00.0: [201f:0001] type 01 class 0x060400
+[    9.632289] pci 0002:00:00.0: reg 0x10: [mem 0x00000000-0x000fffff]
+[    9.638621] pci 0002:00:00.0: reg 0x14: [mem 0x00000000-0x000fffff]
+[    9.645083] pci 0002:00:00.0: supports D1
+[    9.649117] pci 0002:00:00.0: PME# supported from D0 D1 D3hot D3cold
+[    9.670957] pci 0002:01:00.0: [168c:0030] type 00 class 0x028000
+[    9.677151] pci 0002:01:00.0: reg 0x10: [mem 0x00000000-0x0001ffff 64bit]
+[    9.684144] pci 0002:01:00.0: reg 0x30: [mem 0x00000000-0x0000ffff pref]
+[    9.690978] pci 0002:01:00.0: calling  quirk_no_bus_reset+0x0/0x1c @ 1
+[    9.697617] pci 0002:01:00.0: quirk_no_bus_reset+0x0/0x1c took 0 usecs
+[    9.704532] pci 0002:01:00.0: supports D1 D2
+[    9.708831] pci 0002:01:00.0: PME# supported from D0 D1 D2 D3hot D3cold
+[    9.724922] pci_bus 0002:01: busn_res: [bus 01-ff] end is updated to 01
+[    9.731703] pci 0002:00:00.0: BAR 0: assigned [mem 0xa0000000-0xa00fffff]
+[    9.738584] pci 0002:00:00.0: BAR 1: assigned [mem 0xa0100000-0xa01fffff]
+[    9.745451] pci 0002:00:00.0: BAR 8: assigned [mem 0xa0200000-0xa02fffff]
+[    9.752331] pci 0002:01:00.0: BAR 0: assigned [mem 0xa0200000-0xa021ffff 64bit]
+[    9.759764] pci 0002:01:00.0: BAR 6: assigned [mem 0xa0220000-0xa022ffff pref]
+[    9.767080] pci 0002:00:00.0: PCI bridge to [bus 01]
+[    9.772087] pci 0002:00:00.0:   bridge window [mem 0xa0200000-0xa02fffff]
+[    9.786895] pcieport 0002:00:00.0: PME: Signaling with IRQ 69
+[    9.792846] probe of 0002:00:00.0:pcie001 returned 0 after 6111 usecs
+[    9.800399] pcieport 0002:00:00.0: AER: enabled with IRQ 69
+[    9.806143] probe of 0002:00:00.0:pcie002 returned 0 after 6555 usecs
+[    9.813733] probe of 0002:00:00.0 returned 0 after 34697 usecs
+[    9.820068] probe of ca800000.pcie returned 0 after 472484 usecs
+[    9.826471] initcall k1x_pcie_driver_init+0x0/0x22 returned 0 after 1775032 usecs
+[    9.834090] calling  pwm_backlight_driver_init+0x0/0x22 @ 1
+[    9.840056] probe of soc:lcd_backlight returned -517 after 20 usecs
+[    9.846588] initcall pwm_backlight_driver_init+0x0/0x22 returned 0 after 6853 usecs
+[    9.854373] calling  of_fixed_factor_clk_driver_init+0x0/0x22 @ 1
+[    9.860981] initcall of_fixed_factor_clk_driver_init+0x0/0x22 returned 0 after 452 usecs
+[    9.869204] calling  of_fixed_clk_driver_init+0x0/0x22 @ 1
+[    9.875111] initcall of_fixed_clk_driver_init+0x0/0x22 returned 0 after 357 usecs
+[    9.882711] calling  gpio_clk_driver_init+0x0/0x22 @ 1
+[    9.888304] initcall gpio_clk_driver_init+0x0/0x22 returned 0 after 416 usecs
+[    9.895533] calling  rpmsg_adma_client_init+0x0/0x22 @ 1
+[    9.900981] initcall rpmsg_adma_client_init+0x0/0x22 returned 0 after 81 usecs
+[    9.908293] calling  dma_init+0x0/0x158 @ 1
+[    9.913244] initcall dma_init+0x0/0x158 returned 0 after 723 usecs
+[    9.919557] calling  spacemit_lid_device_driver_init+0x0/0x22 @ 1
+[    9.926154] initcall spacemit_lid_device_driver_init+0x0/0x22 returned 0 after 431 usecs
+[    9.934355] calling  spacemit_reboot_driver_init+0x0/0x22 @ 1
+[    9.940687] probe of d4282f90.handler returned 0 after 335 usecs
+[    9.947096] initcall spacemit_reboot_driver_init+0x0/0x22 returned 0 after 6910 usecs
+[    9.955043] calling  spacemit_socinfo_driver_init+0x0/0x22 @ 1
+[    9.961226] probe of soc:socinfo@0 returned -517 after 53 usecs
+[    9.967394] initcall spacemit_socinfo_driver_init+0x0/0x22 returned 0 after 6464 usecs
+[    9.975428] calling  jpu_init+0x0/0x2a @ 1
+[    9.984016] probe of c02f8000.jpu returned 0 after 3774 usecs
+[    9.990382] initcall jpu_init+0x0/0x2a returned 0 after 10788 usecs
+[    9.996798] calling  spacemit_pwrseq_driver_init+0x0/0x22 @ 1
+[   10.006537] probe of rf-pwrseq returned 0 after 3486 usecs
+[   10.012257] initcall spacemit_pwrseq_driver_init+0x0/0x22 returned 0 after 9639 usecs
+[   10.020214] calling  spacemit_wlan_driver_init+0x0/0x22 @ 1
+[   10.026941] probe of rf-pwrseq:wlan-pwrseq returned 0 after 638 usecs
+[   10.033533] initcall spacemit_wlan_driver_init+0x0/0x22 returned 0 after 7689 usecs
+[   10.041298] calling  spacemit_bt_driver_init+0x0/0x22 @ 1
+[   10.047823] probe of rf-pwrseq:bt-pwrseq returned 0 after 665 usecs
+[   10.054285] initcall spacemit_bt_driver_init+0x0/0x22 returned 0 after 7519 usecs
+[   10.061910] calling  spacemit_rfkill_driver_init+0x0/0x22 @ 1
+[   10.068628] initcall spacemit_rfkill_driver_init+0x0/0x22 returned 0 after 903 usecs
+[   10.076494] calling  v2d_init+0x0/0x22 @ 1
+[   10.084291] probe of c0100000.v2d returned 0 after 3411 usecs
+[   10.090491] initcall v2d_init+0x0/0x22 returned 0 after 9872 usecs
+[   10.096808] calling  spacemit_ddraxi_mon_init+0x0/0x24 @ 1
+[   10.102921] [ddrbw] MAJOR is 243
+[   10.106163] [ddrbw] MINOR is 0
+[   10.109905] probe of c0058500.ddraxi_mon returned 0 after 7341 usecs
+[   10.116790] initcall spacemit_ddraxi_mon_init+0x0/0x24 returned 0 after 14432 usecs
+[   10.124570] calling  n_null_init+0x0/0x24 @ 1
+[   10.128959] initcall n_null_init+0x0/0x24 returned 0 after 3 usecs
+[   10.135224] calling  pty_init+0x0/0x22c @ 1
+[   10.139895] initcall pty_init+0x0/0x22c returned 0 after 450 usecs
+[   10.146174] calling  sysrq_init+0x0/0x186 @ 1
+[   10.150630] initcall sysrq_init+0x0/0x186 returned 0 after 54 usecs
+[   10.156971] calling  rpmsg_ruart_client_init+0x0/0x22 @ 1
+[   10.162521] initcall rpmsg_ruart_client_init+0x0/0x22 returned 0 after 89 usecs
+[   10.169925] calling  serial_pxa_init+0x0/0x50 @ 1
+[   10.176147] probe of d4017000.serial:0 returned 0 after 88 usecs
+[   10.182663] probe of d4017000.serial:0.0 returned 0 after 80 usecs
+[   10.189018] d4017000.serial: ttyS0 at MMIO 0xd4017000 (irq = 73, base_baud = 906875) is a UART1
+[   10.198151] printk: console [ttyS0] enabled
+[   10.198151] printk: console [ttyS0] enabled
+[   10.206824] printk: bootconsole [pxa_serial0] disabled
+[   10.206824] printk: bootconsole [pxa_serial0] disabled
+[   10.222508] probe of d4017000.serial returned 0 after 47665 usecs
+[   10.230538] probe of d4017100.uart:0 returned 0 after 96 usecs
+[   10.237226] probe of d4017100.uart:0.0 returned 0 after 95 usecs
+[   10.243697] d4017100.uart: ttyS2 at MMIO 0xd4017100 (irq = 74, base_baud = 3600000) is a UART3
+[   10.254042] probe of d4017100.uart returned 0 after 24927 usecs
+[   10.260955] initcall serial_pxa_init+0x0/0x50 returned 0 after 86277 usecs
+[   10.268274] calling  random_sysctls_init+0x0/0x34 @ 1
+[   10.273685] initcall random_sysctls_init+0x0/0x34 returned 0 after 45 usecs
+[   10.281045] calling  virtio_console_init+0x0/0xf2 @ 1
+[   10.286621] initcall virtio_console_init+0x0/0xf2 returned 0 after 235 usecs
+[   10.294085] calling  intel_rng_mod_init+0x0/0x1ee @ 1
+[   10.299554] initcall intel_rng_mod_init+0x0/0x1ee returned -19 after 119 usecs
+[   10.307186] calling  amd_rng_mod_init+0x0/0x202 @ 1
+[   10.312377] initcall amd_rng_mod_init+0x0/0x202 returned -19 after 22 usecs
+[   10.319738] calling  atmel_trng_driver_init+0x0/0x22 @ 1
+[   10.325908] initcall atmel_trng_driver_init+0x0/0x22 returned 0 after 537 usecs
+[   10.333670] calling  geode_rng_init+0x0/0x118 @ 1
+[   10.338681] initcall geode_rng_init+0x0/0x118 returned -19 after 23 usecs
+[   10.345880] calling  ixp4xx_rng_driver_init+0x0/0x22 @ 1
+[   10.351950] initcall ixp4xx_rng_driver_init+0x0/0x22 returned 0 after 440 usecs
+[   10.359713] calling  omap_rng_driver_init+0x0/0x22 @ 1
+[   10.365721] initcall omap_rng_driver_init+0x0/0x22 returned 0 after 551 usecs
+[   10.373354] calling  omap3_rom_rng_driver_init+0x0/0x22 @ 1
+[   10.379739] initcall omap3_rom_rng_driver_init+0x0/0x22 returned 0 after 438 usecs
+[   10.387774] calling  mxc_rnga_driver_init+0x0/0x2a @ 1
+[   10.393872] initcall mxc_rnga_driver_init+0x0/0x2a returned -19 after 647 usecs
+[   10.401668] calling  imx_rngc_driver_init+0x0/0x2a @ 1
+[   10.407700] initcall imx_rngc_driver_init+0x0/0x2a returned -19 after 577 usecs
+[   10.415463] calling  ingenic_rng_driver_init+0x0/0x22 @ 1
+[   10.421690] initcall ingenic_rng_driver_init+0x0/0x22 returned 0 after 493 usecs
+[   10.429523] calling  ingenic_trng_driver_init+0x0/0x22 @ 1
+[   10.435766] initcall ingenic_trng_driver_init+0x0/0x22 returned 0 after 433 usecs
+[   10.443718] calling  nmk_rng_driver_init+0x0/0x12 @ 1
+[   10.449079] initcall nmk_rng_driver_init+0x0/0x12 returned -22 after 1 usecs
+[   10.456520] calling  hisi_rng_driver_init+0x0/0x22 @ 1
+[   10.462477] initcall hisi_rng_driver_init+0x0/0x22 returned 0 after 505 usecs
+[   10.470066] calling  bcm2835_rng_driver_init+0x0/0x22 @ 1
+[   10.476397] initcall bcm2835_rng_driver_init+0x0/0x22 returned 0 after 606 usecs
+[   10.484252] calling  iproc_rng200_driver_init+0x0/0x22 @ 1
+[   10.490660] initcall iproc_rng200_driver_init+0x0/0x22 returned 0 after 608 usecs
+[   10.498580] calling  xgene_rng_driver_init+0x0/0x22 @ 1
+[   10.504559] initcall xgene_rng_driver_init+0x0/0x22 returned 0 after 440 usecs
+[   10.512216] calling  stm32_rng_driver_init+0x0/0x22 @ 1
+[   10.518245] initcall stm32_rng_driver_init+0x0/0x22 returned 0 after 448 usecs
+[   10.525929] calling  ks_sa_rng_driver_init+0x0/0x22 @ 1
+[   10.531904] initcall ks_sa_rng_driver_init+0x0/0x22 returned 0 after 434 usecs
+[   10.539567] calling  cn10k_rng_driver_init+0x0/0x2a @ 1
+[   10.545244] initcall cn10k_rng_driver_init+0x0/0x2a returned 0 after 112 usecs
+[   10.552896] calling  spacemit_crng_driver_init+0x0/0x22 @ 1
+[   10.560605] spacemit_hwcrng f0703800.crng: registered RNG driver
+[   10.561828] random: crng init done
+[   10.567103] probe of f0703800.crng returned 0 after 8030 usecs
+[   10.577050] initcall spacemit_crng_driver_init+0x0/0x22 returned 0 after 18259 usecs
+[   10.585263] calling  drm_core_init+0x0/0xb6 @ 1
+[   10.590240] initcall drm_core_init+0x0/0xb6 returned 0 after 162 usecs
+[   10.597200] calling  spacemit_drm_drivers_init+0x0/0x24 @ 1
+[   10.604475] probe of c0440000.display-subsystem-hdmi returned 0 after 976 usecs
+[   10.613033] probe of c0340000.display-subsystem-dsi returned 0 after 778 usecs
+[   10.641092] probe of soc:port@c0440000 returned 0 after 19567 usecs
+[   10.649889] probe of d421a800.dphy2 returned 0 after 591 usecs
+[   10.656316] initcall spacemit_drm_drivers_init+0x0/0x24 returned 0 after 53214 usecs
+[   10.664544] calling  spacemit_panel_driver_init+0x0/0x22 @ 1
+[   10.670622] initcall spacemit_panel_driver_init+0x0/0x22 returned 0 after 86 usecs
+[   10.678628] calling  init_lt8911exb+0x0/0x50 @ 1
+[   10.683718] initcall init_lt8911exb+0x0/0x50 returned 0 after 181 usecs
+[   10.690733] calling  init_lt9711+0x0/0x50 @ 1
+[   10.695541] initcall init_lt9711+0x0/0x50 returned 0 after 172 usecs
+[   10.702279] calling  rpi_touchscreen_init+0x0/0x34 @ 1
+[   10.707892] initcall rpi_touchscreen_init+0x0/0x34 returned 0 after 158 usecs
+[   10.715459] calling  pvr_init+0x0/0x5c @ 1
+[   10.726423] PVR_K:  1: Read BVNC 36.29.52.182 from HW device registers
+[   10.733568] PVR_K:  1: RGX Device registered BVNC 36.29.52.182 with 1 core in the system
+[   10.744601] [drm] Initialized pvr 24.2.6603887 20170530 for cac00000.imggpu on minor 0
+[   10.753266] probe of cac00000.imggpu returned 0 after 28826 usecs
+[   10.760036] initcall pvr_init+0x0/0x5c returned 0 after 40219 usecs
+[   10.766709] calling  topology_sysfs_init+0x0/0x38 @ 1
+[   10.772916] initcall topology_sysfs_init+0x0/0x38 returned 0 after 851 usecs
+[   10.780405] calling  cacheinfo_sysfs_init+0x0/0x38 @ 1
+[   10.790107] initcall cacheinfo_sysfs_init+0x0/0x38 returned 0 after 4255 usecs
+[   10.797809] calling  devcoredump_init+0x0/0x20 @ 1
+[   10.802991] initcall devcoredump_init+0x0/0x20 returned 0 after 71 usecs
+[   10.810133] calling  loop_init+0x0/0x11e @ 1
+[   10.834578] loop: module loaded
+[   10.837955] initcall loop_init+0x0/0x11e returned 0 after 23268 usecs
+[   10.844815] calling  virtio_blk_init+0x0/0x98 @ 1
+[   10.850005] initcall virtio_blk_init+0x0/0x98 returned 0 after 182 usecs
+[   10.857147] calling  at24_init+0x0/0x8e @ 1
+[   10.861786] initcall at24_init+0x0/0x8e returned 0 after 176 usecs
+[   10.868349] calling  tcm_init+0x0/0x22 @ 1
+[   10.874008] probe of d8000000.tcm returned 0 after 851 usecs
+[   10.880427] initcall tcm_init+0x0/0x22 returned 0 after 7698 usecs
+[   10.886984] calling  ocp2138_i2c_driver_init+0x0/0x22 @ 1
+[   10.892886] initcall ocp2138_i2c_driver_init+0x0/0x22 returned 0 after 178 usecs
+[   10.900768] calling  system_heap_create+0x0/0x60 @ 1
+[   10.906538] initcall system_heap_create+0x0/0x60 returned 0 after 455 usecs
+[   10.913964] calling  add_default_cma_heap+0x0/0xb8 @ 1
+[   10.919753] initcall add_default_cma_heap+0x0/0xb8 returned 0 after 321 usecs
+[   10.927362] calling  udmabuf_dev_init+0x0/0x94 @ 1
+[   10.932813] initcall udmabuf_dev_init+0x0/0x94 returned 0 after 339 usecs
+[   10.940018] calling  init_sd+0x0/0x138 @ 1
+[   10.944567] initcall init_sd+0x0/0x138 returned 0 after 163 usecs
+[   10.951057] calling  nvme_core_init+0x0/0x1ce @ 1
+[   10.958610] initcall nvme_core_init+0x0/0x1ce returned 0 after 2546 usecs
+[   10.965879] calling  nvme_init+0x0/0x2a @ 1
+[   10.970462] initcall nvme_init+0x0/0x2a returned 0 after 125 usecs
+[   10.977043] calling  ahci_pci_driver_init+0x0/0x2a @ 1
+[   10.982632] initcall ahci_pci_driver_init+0x0/0x2a returned 0 after 120 usecs
+[   10.990189] calling  target_core_init_configfs+0x0/0x394 @ 1
+[   10.997907] Rounding down aligned max_sectors from 4294967295 to 4294967288
+[   11.005928] db_root: cannot open: /etc/target
+[   11.010626] initcall target_core_init_configfs+0x0/0x394 returned 0 after 14433 usecs
+[   11.018913] calling  iblock_module_init+0x0/0x20 @ 1
+[   11.024207] initcall iblock_module_init+0x0/0x20 returned 0 after 19 usecs
+[   11.031492] calling  fileio_module_init+0x0/0x20 @ 1
+[   11.036771] initcall fileio_module_init+0x0/0x20 returned 0 after 6 usecs
+[   11.043972] calling  init_mtd+0x0/0x154 @ 1
+[   11.048935] initcall init_mtd+0x0/0x154 returned 0 after 512 usecs
+[   11.055522] calling  cmdline_parser_init+0x0/0x36 @ 1
+[   11.060897] initcall cmdline_parser_init+0x0/0x36 returned 0 after 3 usecs
+[   11.068161] calling  mtdblock_tr_init+0x0/0x20 @ 1
+[   11.073263] initcall mtdblock_tr_init+0x0/0x20 returned 0 after 14 usecs
+[   11.080364] calling  spinand_drv_init+0x0/0x22 @ 1
+[   11.085553] initcall spinand_drv_init+0x0/0x22 returned 0 after 94 usecs
+[   11.092667] calling  spi_nor_module_init+0x0/0x22 @ 1
+[   11.098109] initcall spi_nor_module_init+0x0/0x22 returned 0 after 76 usecs
+[   11.105483] calling  k1x_spi_init+0x0/0x22 @ 1
+[   11.110858] initcall k1x_spi_init+0x0/0x22 returned 0 after 624 usecs
+[   11.117698] calling  k1x_qspi_driver_init+0x0/0x22 @ 1
+[   11.125031] k1x-qspi d420c000.spi: config mfp for cs:[0]
+[   11.131141] k1x-qspi d420c000.spi: AHB buf size: 512
+[   11.137968] spi-nor spi4.0: unrecognized JEDEC id bytes: 00 00 00 00 00 00
+[   11.145329] probe of spi4.0 returned 19 after 7827 usecs
+[   11.151003] k1x-qspi d420c000.spi: Runtime PM usage count underflow!
+[   11.157954] probe of d420c000.spi returned 0 after 34567 usecs
+[   11.164480] initcall k1x_qspi_driver_init+0x0/0x22 returned 0 after 41328 usecs
+[   11.172248] calling  blackhole_netdev_init+0x0/0x84 @ 1
+[   11.177880] initcall blackhole_netdev_init+0x0/0x84 returned 0 after 63 usecs
+[   11.185431] calling  fixed_mdio_bus_init+0x0/0x110 @ 1
+[   11.192216] initcall fixed_mdio_bus_init+0x0/0x110 returned 0 after 1328 usecs
+[   11.199874] calling  phy_module_init+0x0/0x24 @ 1
+[   11.205147] initcall phy_module_init+0x0/0x24 returned 0 after 270 usecs
+[   11.212265] calling  phy_module_init+0x0/0x24 @ 1
+[   11.218511] initcall phy_module_init+0x0/0x24 returned 0 after 1244 usecs
+[   11.225726] calling  tun_init+0x0/0xca @ 1
+[   11.230105] tun: Universal TUN/TAP device driver, 1.6
+[   11.235947] initcall tun_init+0x0/0xca returned 0 after 5841 usecs
+[   11.242547] calling  virtio_net_driver_init+0x0/0xa2 @ 1
+[   11.248299] initcall virtio_net_driver_init+0x0/0xa2 returned 0 after 93 usecs
+[   11.255953] calling  can_dev_init+0x0/0x32 @ 1
+[   11.260680] CAN device driver interface
+[   11.264752] initcall can_dev_init+0x0/0x32 returned 0 after 4077 usecs
+[   11.271655] calling  flexcan_driver_init+0x0/0x22 @ 1
+[   11.278494] initcall flexcan_driver_init+0x0/0x22 returned 0 after 1471 usecs
+[   11.286090] calling  emac_driver_init+0x0/0x22 @ 1
+[   11.460301] probe of cac80000.ethernet:01 returned 0 after 3498 usecs
+[   11.468665] probe of cac80000.ethernet returned 0 after 177307 usecs
+[   11.642830] probe of cac81000.ethernet:01 returned 0 after 3560 usecs
+[   11.651164] probe of cac81000.ethernet returned 0 after 175727 usecs
+[   11.658365] initcall emac_driver_init+0x0/0x22 returned 0 after 367188 usecs
+[   11.665880] calling  ppp_init+0x0/0x12c @ 1
+[   11.670344] PPP generic driver version 2.4.2
+[   11.675405] initcall ppp_init+0x0/0x12c returned 0 after 5060 usecs
+[   11.682110] calling  cdc_driver_init+0x0/0x2a @ 1
+[   11.687248] usbcore: registered new interface driver cdc_ether
+[   11.693411] initcall cdc_driver_init+0x0/0x2a returned 0 after 6289 usecs
+[   11.700593] calling  cdc_subset_driver_init+0x0/0x2a @ 1
+[   11.706308] usbcore: registered new interface driver cdc_subset
+[   11.712579] initcall cdc_subset_driver_init+0x0/0x2a returned 0 after 6361 usecs
+[   11.720400] calling  zaurus_driver_init+0x0/0x2a @ 1
+[   11.725748] usbcore: registered new interface driver zaurus
+[   11.731644] initcall zaurus_driver_init+0x0/0x2a returned 0 after 5980 usecs
+[   11.739109] calling  usbnet_init+0x0/0x12 @ 1
+[   11.743730] initcall usbnet_init+0x0/0x12 returned 0 after 1 usecs
+[   11.750270] calling  net_failover_init+0x0/0x12 @ 1
+[   11.755434] initcall net_failover_init+0x0/0x12 returned 0 after 1 usecs
+[   11.762505] calling  usb_conn_driver_init+0x0/0x22 @ 1
+[   11.768470] initcall usb_conn_driver_init+0x0/0x22 returned 0 after 528 usecs
+[   11.776025] calling  mv_usb2_phy_driver_init+0x0/0x22 @ 1
+[   11.782048] mv-usb2-phy c0940000.usbphy: phy-k1x-ci-usb2: will select HS parallel data path
+[   11.791167] probe of c0940000.usbphy returned 0 after 9235 usecs
+[   11.797648] mv-usb2-phy c09c0000.usbphy1: phy-k1x-ci-usb2: will select HS parallel data path
+[   11.806786] probe of c09c0000.usbphy1 returned 0 after 9222 usecs
+[   11.813373] mv-usb2-phy c0a30000.usb2phy: phy-k1x-ci-usb2: will select HS parallel data path
+[   11.822472] probe of c0a30000.usb2phy returned 0 after 9182 usecs
+[   11.829210] initcall mv_usb2_phy_driver_init+0x0/0x22 returned 0 after 47471 usecs
+[   11.837260] calling  mv_otg_driver_init+0x0/0x22 @ 1
+[   11.842992] initcall mv_otg_driver_init+0x0/0x22 returned 0 after 454 usecs
+[   11.850366] calling  dwc3_driver_init+0x0/0x22 @ 1
+[   11.855901] initcall dwc3_driver_init+0x0/0x22 returned 0 after 449 usecs
+[   11.863121] calling  dwc3_haps_driver_init+0x0/0x2a @ 1
+[   11.868816] initcall dwc3_haps_driver_init+0x0/0x2a returned 0 after 137 usecs
+[   11.876469] calling  dwc3_xlnx_driver_init+0x0/0x22 @ 1
+[   11.882471] initcall dwc3_xlnx_driver_init+0x0/0x22 returned 0 after 446 usecs
+[   11.890131] calling  dwc3_octeon_driver_init+0x0/0x22 @ 1
+[   11.896223] initcall dwc3_octeon_driver_init+0x0/0x22 returned 0 after 386 usecs
+[   11.904044] calling  dwc3_spacemit_driver_init+0x0/0x24 @ 1
+[   11.911408] spacemit-k1x-combphy c0b10000.phy: USB3 PHY init.
+[   11.917565] spacemit-k1x-combphy c0b10000.phy: USB3 PHY init lfps thres 3
+[   11.927392] probe of c0a00000.dwc3 returned 0 after 1660 usecs
+[   11.934335] probe of d4282bc8.usb3 returned 0 after 24140 usecs
+[   11.941128] initcall dwc3_spacemit_driver_init+0x0/0x24 returned 0 after 31185 usecs
+[   11.949365] calling  ehci_hcd_init+0x0/0xf4 @ 1
+[   11.955489] mv-ehci mv-ehci1: Spacemit EHCI
+[   11.960011] mv-ehci mv-ehci1: new USB bus registered, assigned bus number 1
+[   11.967766] mv-ehci mv-ehci1: irq 81, io mem 0xc0980100
+[   11.988804] mv-ehci mv-ehci1: USB 2.0 started, EHCI 1.00
+[   11.996618] hub 1-0:1.0: USB hub found
+[   12.000807] hub 1-0:1.0: 1 port detected
+[   12.005585] probe of 1-0:1.0 returned 0 after 9014 usecs
+[   12.011516] probe of usb1 returned 0 after 15345 usecs
+[   12.017626] probe of mv-ehci1 returned 0 after 63137 usecs
+[   12.023882] initcall ehci_hcd_init+0x0/0xf4 returned 0 after 69704 usecs
+[   12.031611] calling  ehci_pci_init+0x0/0x6c @ 1
+[   12.036615] initcall ehci_pci_init+0x0/0x6c returned 0 after 121 usecs
+[   12.043587] calling  xhci_hcd_init+0x0/0x2c @ 1
+[   12.048457] initcall xhci_hcd_init+0x0/0x2c returned 0 after 48 usecs
+[   12.055284] calling  xhci_pci_init+0x0/0x86 @ 1
+[   12.060195] initcall xhci_pci_init+0x0/0x86 returned 0 after 101 usecs
+[   12.067215] calling  xhci_plat_init+0x0/0x3a @ 1
+[   12.073431] xhci-hcd xhci-hcd.0.auto: xHCI Host Controller
+[   12.079313] xhci-hcd xhci-hcd.0.auto: new USB bus registered, assigned bus number 2
+[   12.087951] xhci-hcd xhci-hcd.0.auto: hcc params 0x0220fe6d hci version 0x110 quirks 0x0000008000000090
+[   12.097985] xhci-hcd xhci-hcd.0.auto: irq 80, io mem 0xc0a00000
+[   12.104711] xhci-hcd xhci-hcd.0.auto: xHCI Host Controller
+[   12.110579] xhci-hcd xhci-hcd.0.auto: new USB bus registered, assigned bus number 3
+[   12.118675] xhci-hcd xhci-hcd.0.auto: Host supports USB 3.0 SuperSpeed
+[   12.127517] hub 2-0:1.0: USB hub found
+[   12.131646] hub 2-0:1.0: 1 port detected
+[   12.136403] probe of 2-0:1.0 returned 0 after 8930 usecs
+[   12.142358] probe of usb2 returned 0 after 15294 usecs
+[   12.148153] usb usb3: We don't know the algorithms for LPM for this host, disabling LPM.
+[   12.158698] hub 3-0:1.0: USB hub found
+[   12.162822] hub 3-0:1.0: 1 port detected
+[   12.167587] probe of 3-0:1.0 returned 0 after 8933 usecs
+[   12.173803] probe of usb3 returned 0 after 15571 usecs
+[   12.179497] probe of xhci-hcd.0.auto returned 0 after 106534 usecs
+[   12.186136] initcall xhci_plat_init+0x0/0x3a returned 0 after 114006 usecs
+[   12.193718] calling  uas_init+0x0/0x5c @ 1
+[   12.199000] usbcore: registered new interface driver uas
+[   12.204651] initcall uas_init+0x0/0x5c returned 0 after 6525 usecs
+[   12.211494] calling  usb_storage_driver_init+0x0/0x44 @ 1
+[   12.217455] usbcore: registered new interface driver usb-storage
+[   12.223803] initcall usb_storage_driver_init+0x0/0x44 returned 0 after 6561 usecs
+[   12.232063] calling  spacemit_hub_driver_init+0x0/0x22 @ 1
+[   12.238398] spacemit-usb3-hub soc:usb3hub@0: v1.0.2
+[   12.448802] spacemit-usb3-hub soc:usb3hub@0: onboard usb hub driver probed, hub configured
+[   12.458133] probe of soc:usb3hub@0 returned 0 after 219920 usecs
+[   12.465225] initcall spacemit_hub_driver_init+0x0/0x22 returned 0 after 227314 usecs
+[   12.473472] calling  gadget_cfs_init+0x0/0x30 @ 1
+[   12.478535] initcall gadget_cfs_init+0x0/0x30 returned 0 after 47 usecs
+[   12.485839] calling  udc_driver_init+0x0/0x22 @ 1
+[   12.491339] mv-udc c0900100.udc: mv_udc_probe enter ...Driver: v2
+[   12.498567] mv-udc mv-udc:  use 32bit DMA mask
+[   12.503669] mv-udc mv-udc: dqh size = 0x800  udc->ep_dqh_dma = 0x7e00a000
+[   12.512315] mv-udc mv-udc: successful probe UDC device without clock gating.
+[   12.520261] probe of mv-udc returned 0 after 29142 usecs
+[   12.526277] initcall udc_driver_init+0x0/0x22 returned 0 after 35394 usecs
+[   12.533841] calling  ncmmod_init+0x0/0x20 @ 1
+[   12.538551] initcall ncmmod_init+0x0/0x20 returned 0 after 3 usecs
+[   12.545429] calling  rndismod_init+0x0/0x20 @ 1
+[   12.550575] initcall rndismod_init+0x0/0x20 returned 0 after 239 usecs
+[   12.557550] calling  mass_storagemod_init+0x0/0x20 @ 1
+[   12.563070] initcall mass_storagemod_init+0x0/0x20 returned 0 after 40 usecs
+[   12.570798] calling  ffsmod_init+0x0/0x20 @ 1
+[   12.575441] initcall ffsmod_init+0x0/0x20 returned 0 after 3 usecs
+[   12.581996] calling  uac1mod_init+0x0/0x20 @ 1
+[   12.586978] initcall uac1mod_init+0x0/0x20 returned 0 after 223 usecs
+[   12.594099] calling  uac2mod_init+0x0/0x20 @ 1
+[   12.598836] initcall uac2mod_init+0x0/0x20 returned 0 after 4 usecs
+[   12.605741] calling  uvcmod_init+0x0/0x20 @ 1
+[   12.610448] initcall uvcmod_init+0x0/0x20 returned 0 after 40 usecs
+[   12.617099] calling  hidmod_init+0x0/0x20 @ 1
+[   12.621978] initcall hidmod_init+0x0/0x20 returned 0 after 226 usecs
+[   12.628716] calling  tcm_init+0x0/0x5e @ 1
+[   12.633105] f_tcm: UAS support multiple cmds
+[   12.638148] initcall tcm_init+0x0/0x5e returned 0 after 5043 usecs
+[   12.644720] calling  serport_init+0x0/0x3a @ 1
+[   12.649479] initcall serport_init+0x0/0x3a returned 0 after 3 usecs
+[   12.656147] calling  input_leds_init+0x0/0x20 @ 1
+[   12.661160] initcall input_leds_init+0x0/0x20 returned 0 after 5 usecs
+[   12.668073] calling  evdev_init+0x0/0x20 @ 1
+[   12.672608] initcall evdev_init+0x0/0x20 returned 0 after 3 usecs
+[   12.679077] calling  atkbd_init+0x0/0x2a @ 1
+[   12.683817] initcall atkbd_init+0x0/0x2a returned 0 after 203 usecs
+[   12.690498] calling  pxa27x_keypad_driver_init+0x0/0x22 @ 1
+[   12.696962] initcall pxa27x_keypad_driver_init+0x0/0x22 returned 0 after 554 usecs
+[   12.704983] calling  gtp_init+0x0/0x32 @ 1
+[   12.709360] Gt9xx driver installing..
+[   12.713383] initcall gtp_init+0x0/0x32 returned 0 after 4022 usecs
+[   12.719951] calling  goodix_ts_driver_init+0x0/0x22 @ 1
+[   12.725627] initcall goodix_ts_driver_init+0x0/0x22 returned 0 after 125 usecs
+[   12.733281] calling  raspits_ft5426_driver_init+0x0/0x22 @ 1
+[   12.739380] initcall raspits_ft5426_driver_init+0x0/0x22 returned 0 after 88 usecs
+[   12.747391] calling  cts_driver_init+0x0/0x82 @ 1
+[   12.752397] <I>CTS-SPIDrv Chipone touch driver init, version: v3.7.0-sz
+[   12.759389] <I>CTS-SPIDrv  - Register spi driver
+[   12.764432] <I>CTS-SPIDrv  - Register touch driver successfully
+[   12.770683] initcall cts_driver_init+0x0/0x82 returned 0 after 18287 usecs
+[   12.777978] calling  i2c_device_init+0x0/0x58 @ 1
+[   12.783084] initcall i2c_device_init+0x0/0x58 returned 0 after 100 usecs
+[   12.790193] calling  fts_ts_i2c_init+0x0/0x96 @ 1
+[   12.795293] initcall fts_ts_i2c_init+0x0/0x96 returned 0 after 95 usecs
+[   12.802323] calling  uinput_misc_init+0x0/0x20 @ 1
+[   12.807824] initcall uinput_misc_init+0x0/0x20 returned 0 after 406 usecs
+[   12.815034] calling  spacemit_pwrkey_driver_init+0x0/0x22 @ 1
+[   12.821574] spacemit-pmic-pwrkey spacemit-pwrkey@spm8821: DMA mask not set
+[   12.889969] input: spacemit pwrkey as /devices/platform/soc/d401d800.i2c/i2c-8/8-0041/spacemit-pwrkey@spm8821/input/input0
+[   12.902626] probe of spacemit-pwrkey@spm8821 returned 0 after 81119 usecs
+[   12.909971] initcall spacemit_pwrkey_driver_init+0x0/0x22 returned 0 after 88854 usecs
+[   12.918364] calling  hall_sensor_device_driver_init+0x0/0x22 @ 1
+[   12.925316] initcall hall_sensor_device_driver_init+0x0/0x22 returned 0 after 596 usecs
+[   12.933803] calling  hym8563_driver_init+0x0/0x22 @ 1
+[   12.939312] initcall hym8563_driver_init+0x0/0x22 returned 0 after 143 usecs
+[   12.946777] calling  sa1100_rtc_driver_init+0x0/0x22 @ 1
+[   12.952928] initcall sa1100_rtc_driver_init+0x0/0x22 returned 0 after 508 usecs
+[   12.960655] calling  spear_rtc_driver_init+0x0/0x22 @ 1
+[   12.966608] initcall spear_rtc_driver_init+0x0/0x22 returned 0 after 418 usecs
+[   12.974267] calling  spacemit_pmic_rtc_driver_init+0x0/0x22 @ 1
+[   12.980977] spacemit-pmic-rtc spacemit-rtc@spm8821: DMA mask not set
+[   13.019752] probe of alarmtimer.1.auto returned 0 after 106 usecs
+[   13.026609] spacemit-pmic-rtc spacemit-rtc@spm8821: registered as rtc0
+[   13.039560] spacemit-pmic-rtc spacemit-rtc@spm8821: setting system clock to 2000-01-01T00:19:35 UTC (946685975)
+[   13.051375] probe of spacemit-rtc@spm8821 returned 0 after 70466 usecs
+[   13.058443] initcall spacemit_pmic_rtc_driver_init+0x0/0x22 returned 0 after 77913 usecs
+[   13.067026] calling  i2c_dev_init+0x0/0xd4 @ 1
+[   13.071741] i2c_dev: i2c /dev entries driver
+[   13.077635] initcall i2c_dev_init+0x0/0xd4 returned 0 after 5894 usecs
+[   13.084584] calling  rpmsg_i2c_client_init+0x0/0x22 @ 1
+[   13.090229] initcall rpmsg_i2c_client_init+0x0/0x22 returned 0 after 88 usecs
+[   13.097776] calling  i2c_slave_eeprom_driver_init+0x0/0x22 @ 1
+[   13.104061] initcall i2c_slave_eeprom_driver_init+0x0/0x22 returned 0 after 107 usecs
+[   13.108860] usb 2-1: new high-speed USB device number 2 using xhci-hcd
+[   13.112324] calling  ir_kbd_driver_init+0x0/0x22 @ 1
+[   13.124533] initcall ir_kbd_driver_init+0x0/0x22 returned 0 after 94 usecs
+[   13.131822] calling  init_rc_map_adstech_dvb_t_pci+0x0/0x20 @ 1
+[   13.138094] initcall init_rc_map_adstech_dvb_t_pci+0x0/0x20 returned 0 after 3 usecs
+[   13.146273] calling  init_rc_map_alink_dtu_m+0x0/0x20 @ 1
+[   13.151978] initcall init_rc_map_alink_dtu_m+0x0/0x20 returned 0 after 2 usecs
+[   13.159614] calling  init_rc_map_anysee+0x0/0x20 @ 1
+[   13.164902] initcall init_rc_map_anysee+0x0/0x20 returned 0 after 2 usecs
+[   13.172066] calling  init_rc_map_apac_viewcomp+0x0/0x20 @ 1
+[   13.177976] initcall init_rc_map_apac_viewcomp+0x0/0x20 returned 0 after 1 usecs
+[   13.185889] calling  init_rc_map_t2hybrid+0x0/0x20 @ 1
+[   13.191334] initcall init_rc_map_t2hybrid+0x0/0x20 returned 0 after 2 usecs
+[   13.198695] calling  init_rc_map_asus_pc39+0x0/0x20 @ 1
+[   13.204229] initcall init_rc_map_asus_pc39+0x0/0x20 returned 0 after 2 usecs
+[   13.211666] calling  init_rc_map_asus_ps3_100+0x0/0x20 @ 1
+[   13.217455] initcall init_rc_map_asus_ps3_100+0x0/0x20 returned 0 after 1 usecs
+[   13.225171] calling  init_rc_map_ati_tv_wonder_hd_600+0x0/0x20 @ 1
+[   13.231696] initcall init_rc_map_ati_tv_wonder_hd_600+0x0/0x20 returned 0 after 1 usecs
+[   13.240166] calling  init_rc_map_ati_x10+0x0/0x20 @ 1
+[   13.245545] initcall init_rc_map_ati_x10+0x0/0x20 returned 0 after 1 usecs
+[   13.252817] calling  init_rc_map_avermedia_a16d+0x0/0x20 @ 1
+[   13.258810] initcall init_rc_map_avermedia_a16d+0x0/0x20 returned 0 after 1 usecs
+[   13.266716] calling  init_rc_map_avermedia_cardbus+0x0/0x20 @ 1
+[   13.272994] initcall init_rc_map_avermedia_cardbus+0x0/0x20 returned 0 after 2 usecs
+[   13.281184] calling  init_rc_map_avermedia_dvbt+0x0/0x20 @ 1
+[   13.287188] initcall init_rc_map_avermedia_dvbt+0x0/0x20 returned 0 after 2 usecs
+[   13.295115] calling  init_rc_map_avermedia_m135a+0x0/0x20 @ 1
+[   13.301207] initcall init_rc_map_avermedia_m135a+0x0/0x20 returned 0 after 2 usecs
+[   13.309212] calling  init_rc_map_avermedia_m733a_rm_k6+0x0/0x20 @ 1
+[   13.310339] hub 2-1:1.0: USB hub found
+[   13.315843] initcall init_rc_map_avermedia_m733a_rm_k6+0x0/0x20 returned 0 after 2 usecs
+[   13.320035] hub 2-1:1.0: 5 ports detected
+[   13.328308] calling  init_rc_map_avermedia+0x0/0x20 @ 1
+[   13.338091] initcall init_rc_map_avermedia+0x0/0x20 returned 0 after 2 usecs
+[   13.345534] calling  init_rc_map_avermedia_rm_ks+0x0/0x20 @ 1
+[   13.351600] initcall init_rc_map_avermedia_rm_ks+0x0/0x20 returned 0 after 2 usecs
+[   13.359592] calling  init_rc_map_avertv_303+0x0/0x20 @ 1
+[   13.365208] initcall init_rc_map_avertv_303+0x0/0x20 returned 0 after 1 usecs
+[   13.372754] calling  init_rc_map_azurewave_ad_tu700+0x0/0x20 @ 1
+[   13.379103] initcall init_rc_map_azurewave_ad_tu700+0x0/0x20 returned 0 after 1 usecs
+[   13.387373] calling  init_rc_map_beelink_gs1+0x0/0x20 @ 1
+[   13.393093] initcall init_rc_map_beelink_gs1+0x0/0x20 returned 0 after 2 usecs
+[   13.400728] calling  init_rc_map_beelink_mxiii+0x0/0x20 @ 1
+[   13.405737] usb 3-1: new SuperSpeed USB device number 2 using xhci-hcd
+[   13.406664] initcall init_rc_map_beelink_mxiii+0x0/0x20 returned 0 after 1 usecs
+[   13.421279] calling  init_rc_map_behold_columbus+0x0/0x20 @ 1
+[   13.427364] initcall init_rc_map_behold_columbus+0x0/0x20 returned 0 after 1 usecs
+[   13.435368] calling  init_rc_map_behold+0x0/0x20 @ 1
+[   13.440629] initcall init_rc_map_behold+0x0/0x20 returned 0 after 6 usecs
+[   13.447835] calling  init_rc_map_budget_ci_old+0x0/0x20 @ 1
+[   13.453766] initcall init_rc_map_budget_ci_old+0x0/0x20 returned 0 after 2 usecs
+[   13.461590] calling  init_rc_map_cinergy_1400+0x0/0x20 @ 1
+[   13.467390] initcall init_rc_map_cinergy_1400+0x0/0x20 returned 0 after 2 usecs
+[   13.475119] calling  init_rc_map_cinergy+0x0/0x20 @ 1
+[   13.480459] initcall init_rc_map_cinergy+0x0/0x20 returned 0 after 2 usecs
+[   13.487725] calling  init_rc_map_ct_90405+0x0/0x20 @ 1
+[   13.493153] initcall init_rc_map_ct_90405+0x0/0x20 returned 0 after 1 usecs
+[   13.500517] calling  init_rc_map_d680_dmb+0x0/0x20 @ 1
+[   13.505973] initcall init_rc_map_d680_dmb+0x0/0x20 returned 0 after 1 usecs
+[   13.509804] probe of 2-1:1.0 returned 0 after 199541 usecs
+[   13.513335] calling  init_rc_map_delock_61959+0x0/0x20 @ 1
+[   13.519230] probe of 2-1 returned 0 after 250807 usecs
+[   13.524887] initcall init_rc_map_delock_61959+0x0/0x20 returned 0 after 2 usecs
+[   13.524934] calling  init_rc_map+0x0/0x20 @ 1
+[   13.542645] initcall init_rc_map+0x0/0x20 returned 0 after 2 usecs
+[   13.549189] calling  init_rc_map+0x0/0x20 @ 1
+[   13.550248] hub 3-1:1.0: USB hub found
+[   13.553818] initcall init_rc_map+0x0/0x20 returned 0 after 1 usecs
+[   13.558037] hub 3-1:1.0: 4 ports detected
+[   13.564322] calling  init_rc_map_digitalnow_tinytwin+0x0/0x20 @ 1
+[   13.574993] initcall init_rc_map_digitalnow_tinytwin+0x0/0x20 returned 0 after 2 usecs
+[   13.583371] calling  init_rc_map_digittrade+0x0/0x20 @ 1
+[   13.588981] initcall init_rc_map_digittrade+0x0/0x20 returned 0 after 2 usecs
+[   13.596516] calling  init_rc_map_dm1105_nec+0x0/0x20 @ 1
+[   13.602163] initcall init_rc_map_dm1105_nec+0x0/0x20 returned 0 after 1 usecs
+[   13.609718] calling  init_rc_map_dntv_live_dvb_t+0x0/0x20 @ 1
+[   13.615801] initcall init_rc_map_dntv_live_dvb_t+0x0/0x20 returned 0 after 2 usecs
+[   13.623799] calling  init_rc_map_dntv_live_dvbt_pro+0x0/0x20 @ 1
+[   13.630163] initcall init_rc_map_dntv_live_dvbt_pro+0x0/0x20 returned 0 after 1 usecs
+[   13.638570] calling  init_rc_map_dreambox+0x0/0x20 @ 1
+[   13.644019] initcall init_rc_map_dreambox+0x0/0x20 returned 0 after 2 usecs
+[   13.651385] calling  init_rc_map_dtt200u+0x0/0x20 @ 1
+[   13.656731] initcall init_rc_map_dtt200u+0x0/0x20 returned 0 after 1 usecs
+[   13.664022] calling  init_rc_map_rc5_dvbsky+0x0/0x20 @ 1
+[   13.669643] initcall init_rc_map_rc5_dvbsky+0x0/0x20 returned 0 after 1 usecs
+[   13.671288] probe of 3-1:1.0 returned 0 after 121122 usecs
+[   13.677179] calling  init_rc_map_dvico_mce+0x0/0x20 @ 1
+[   13.683199] probe of 3-1 returned 0 after 150646 usecs
+[   13.688446] initcall init_rc_map_dvico_mce+0x0/0x20 returned 0 after 2 usecs
+[   13.701272] calling  init_rc_map_dvico_portable+0x0/0x20 @ 1
+[   13.707278] initcall init_rc_map_dvico_portable+0x0/0x20 returned 0 after 1 usecs
+[   13.715187] calling  init_rc_map_em_terratec+0x0/0x20 @ 1
+[   13.720897] initcall init_rc_map_em_terratec+0x0/0x20 returned 0 after 1 usecs
+[   13.728532] calling  init_rc_map_encore_enltv2+0x0/0x20 @ 1
+[   13.734429] initcall init_rc_map_encore_enltv2+0x0/0x20 returned 0 after 1 usecs
+[   13.742260] calling  init_rc_map_encore_enltv_fm53+0x0/0x20 @ 1
+[   13.748522] initcall init_rc_map_encore_enltv_fm53+0x0/0x20 returned 0 after 1 usecs
+[   13.756730] calling  init_rc_map_encore_enltv+0x0/0x20 @ 1
+[   13.762557] initcall init_rc_map_encore_enltv+0x0/0x20 returned 0 after 1 usecs
+[   13.770275] calling  init_rc_map_evga_indtube+0x0/0x20 @ 1
+[   13.776078] initcall init_rc_map_evga_indtube+0x0/0x20 returned 0 after 1 usecs
+[   13.783808] calling  init_rc_map_eztv+0x0/0x20 @ 1
+[   13.788879] initcall init_rc_map_eztv+0x0/0x20 returned 0 after 1 usecs
+[   13.795875] calling  init_rc_map_flydvb+0x0/0x20 @ 1
+[   13.801132] initcall init_rc_map_flydvb+0x0/0x20 returned 0 after 2 usecs
+[   13.808296] calling  init_rc_map_flyvideo+0x0/0x20 @ 1
+[   13.813743] initcall init_rc_map_flyvideo+0x0/0x20 returned 0 after 1 usecs
+[   13.821118] calling  init_rc_map_fusionhdtv_mce+0x0/0x20 @ 1
+[   13.827113] initcall init_rc_map_fusionhdtv_mce+0x0/0x20 returned 0 after 1 usecs
+[   13.835030] calling  init_rc_map_gadmei_rm008z+0x0/0x20 @ 1
+[   13.840917] initcall init_rc_map_gadmei_rm008z+0x0/0x20 returned 0 after 1 usecs
+[   13.848749] calling  init_rc_map_geekbox+0x0/0x20 @ 1
+[   13.854103] initcall init_rc_map_geekbox+0x0/0x20 returned 0 after 1 usecs
+[   13.861382] calling  init_rc_map_genius_tvgo_a11mce+0x0/0x20 @ 1
+[   13.867730] initcall init_rc_map_genius_tvgo_a11mce+0x0/0x20 returned 0 after 1 usecs
+[   13.876001] calling  init_rc_map_gotview7135+0x0/0x20 @ 1
+[   13.881718] initcall init_rc_map_gotview7135+0x0/0x20 returned 0 after 1 usecs
+[   13.889340] calling  init_rc_map_rc5_hauppauge_new+0x0/0x20 @ 1
+[   13.895613] initcall init_rc_map_rc5_hauppauge_new+0x0/0x20 returned 0 after 2 usecs
+[   13.903799] calling  init_rc_map_hisi_poplar+0x0/0x20 @ 1
+[   13.909518] initcall init_rc_map_hisi_poplar+0x0/0x20 returned 0 after 2 usecs
+[   13.917140] calling  init_rc_map_hisi_tv_demo+0x0/0x20 @ 1
+[   13.922950] initcall init_rc_map_hisi_tv_demo+0x0/0x20 returned 0 after 1 usecs
+[   13.930668] calling  init_rc_map_imon_mce+0x0/0x20 @ 1
+[   13.936109] initcall init_rc_map_imon_mce+0x0/0x20 returned 0 after 1 usecs
+[   13.943484] calling  init_rc_map_imon_pad+0x0/0x20 @ 1
+[   13.948926] initcall init_rc_map_imon_pad+0x0/0x20 returned 0 after 1 usecs
+[   13.956288] calling  init_rc_map_imon_rsc+0x0/0x20 @ 1
+[   13.961718] initcall init_rc_map_imon_rsc+0x0/0x20 returned 0 after 2 usecs
+[   13.969075] calling  init_rc_map_iodata_bctv7e+0x0/0x20 @ 1
+[   13.974949] initcall init_rc_map_iodata_bctv7e+0x0/0x20 returned 0 after 2 usecs
+[   13.982772] calling  init_rc_it913x_v1_map+0x0/0x20 @ 1
+[   13.988301] initcall init_rc_it913x_v1_map+0x0/0x20 returned 0 after 2 usecs
+[   13.995762] calling  init_rc_it913x_v2_map+0x0/0x20 @ 1
+[   14.001304] initcall init_rc_it913x_v2_map+0x0/0x20 returned 0 after 2 usecs
+[   14.008785] calling  init_rc_map_kaiomy+0x0/0x20 @ 1
+[   14.014056] initcall init_rc_map_kaiomy+0x0/0x20 returned 0 after 2 usecs
+[   14.021236] calling  init_rc_map_khadas+0x0/0x20 @ 1
+[   14.026505] initcall init_rc_map_khadas+0x0/0x20 returned 0 after 1 usecs
+[   14.033692] calling  init_rc_map_khamsin+0x0/0x20 @ 1
+[   14.039036] initcall init_rc_map_khamsin+0x0/0x20 returned 0 after 1 usecs
+[   14.046298] calling  init_rc_map_kworld_315u+0x0/0x20 @ 1
+[   14.052012] initcall init_rc_map_kworld_315u+0x0/0x20 returned 0 after 1 usecs
+[   14.059643] calling  init_rc_map_kworld_pc150u+0x0/0x20 @ 1
+[   14.065543] initcall init_rc_map_kworld_pc150u+0x0/0x20 returned 0 after 1 usecs
+[   14.072841] usb 2-1.5: new high-speed USB device number 3 using xhci-hcd
+[   14.073333] calling  init_rc_map_kworld_plus_tv_analog+0x0/0x20 @ 1
+[   14.087106] initcall init_rc_map_kworld_plus_tv_analog+0x0/0x20 returned 0 after 83 usecs
+[   14.095759] calling  init_rc_map_leadtek_y04g0051+0x0/0x20 @ 1
+[   14.101934] initcall init_rc_map_leadtek_y04g0051+0x0/0x20 returned 0 after 2 usecs
+[   14.110033] calling  init_rc_lme2510_map+0x0/0x20 @ 1
+[   14.115388] initcall init_rc_lme2510_map+0x0/0x20 returned 0 after 1 usecs
+[   14.122671] calling  init_rc_map_manli+0x0/0x20 @ 1
+[   14.127848] initcall init_rc_map_manli+0x0/0x20 returned 0 after 1 usecs
+[   14.134918] calling  init_rc_map_mecool_kiii_pro+0x0/0x20 @ 1
+[   14.141007] initcall init_rc_map_mecool_kiii_pro+0x0/0x20 returned 0 after 1 usecs
+[   14.148997] calling  init_rc_map_mecool_kii_pro+0x0/0x20 @ 1
+[   14.154979] initcall init_rc_map_mecool_kii_pro+0x0/0x20 returned 0 after 1 usecs
+[   14.162887] calling  init_rc_map_medion_x10_digitainer+0x0/0x20 @ 1
+[   14.169522] initcall init_rc_map_medion_x10_digitainer+0x0/0x20 returned 0 after 1 usecs
+[   14.178143] calling  init_rc_map_medion_x10+0x0/0x20 @ 1
+[   14.183778] initcall init_rc_map_medion_x10+0x0/0x20 returned 0 after 2 usecs
+[   14.184434] probe of 2-1.5 returned 0 after 1183 usecs
+[   14.191317] calling  init_rc_map_medion_x10_or2x+0x0/0x20 @ 1
+[   14.202826] initcall init_rc_map_medion_x10_or2x+0x0/0x20 returned 0 after 2 usecs
+[   14.210845] calling  init_rc_map_minix_neo+0x0/0x20 @ 1
+[   14.216371] initcall init_rc_map_minix_neo+0x0/0x20 returned 0 after 1 usecs
+[   14.223803] calling  init_rc_map_msi_digivox_iii+0x0/0x20 @ 1
+[   14.229872] initcall init_rc_map_msi_digivox_iii+0x0/0x20 returned 0 after 1 usecs
+[   14.237877] calling  init_rc_map_msi_digivox_ii+0x0/0x20 @ 1
+[   14.243888] initcall init_rc_map_msi_digivox_ii+0x0/0x20 returned 0 after 2 usecs
+[   14.251804] calling  init_rc_map_msi_tvanywhere+0x0/0x20 @ 1
+[   14.257791] initcall init_rc_map_msi_tvanywhere+0x0/0x20 returned 0 after 2 usecs
+[   14.265746] calling  init_rc_map_msi_tvanywhere_plus+0x0/0x20 @ 1
+[   14.272207] initcall init_rc_map_msi_tvanywhere_plus+0x0/0x20 returned 0 after 2 usecs
+[   14.280580] calling  init_rc_map_nebula+0x0/0x20 @ 1
+[   14.285843] initcall init_rc_map_nebula+0x0/0x20 returned 0 after 2 usecs
+[   14.293010] calling  init_rc_map_nec_terratec_cinergy_xs+0x0/0x20 @ 1
+[   14.299813] initcall init_rc_map_nec_terratec_cinergy_xs+0x0/0x20 returned 0 after 1 usecs
+[   14.308525] calling  init_rc_map_norwood+0x0/0x20 @ 1
+[   14.313886] initcall init_rc_map_norwood+0x0/0x20 returned 0 after 1 usecs
+[   14.321153] calling  init_rc_map_npgtech+0x0/0x20 @ 1
+[   14.326498] initcall init_rc_map_npgtech+0x0/0x20 returned 0 after 1 usecs
+[   14.333770] calling  init_rc_map_odroid+0x0/0x20 @ 1
+[   14.339033] initcall init_rc_map_odroid+0x0/0x20 returned 0 after 2 usecs
+[   14.346200] calling  init_rc_map_pctv_sedna+0x0/0x20 @ 1
+[   14.351847] initcall init_rc_map_pctv_sedna+0x0/0x20 returned 0 after 1 usecs
+[   14.359391] calling  init_rc_map_pine64+0x0/0x20 @ 1
+[   14.364651] initcall init_rc_map_pine64+0x0/0x20 returned 0 after 1 usecs
+[   14.371825] calling  init_rc_map_pinnacle_color+0x0/0x20 @ 1
+[   14.377822] initcall init_rc_map_pinnacle_color+0x0/0x20 returned 0 after 2 usecs
+[   14.385754] calling  init_rc_map_pinnacle_grey+0x0/0x20 @ 1
+[   14.391658] initcall init_rc_map_pinnacle_grey+0x0/0x20 returned 0 after 2 usecs
+[   14.399464] calling  init_rc_map_pinnacle_pctv_hd+0x0/0x20 @ 1
+[   14.405700] initcall init_rc_map_pinnacle_pctv_hd+0x0/0x20 returned 0 after 41 usecs
+[   14.413882] calling  init_rc_map_pixelview+0x0/0x20 @ 1
+[   14.419410] initcall init_rc_map_pixelview+0x0/0x20 returned 0 after 1 usecs
+[   14.426886] calling  init_rc_map_pixelview+0x0/0x20 @ 1
+[   14.432416] initcall init_rc_map_pixelview+0x0/0x20 returned 0 after 2 usecs
+[   14.439859] calling  init_rc_map_pixelview_new+0x0/0x20 @ 1
+[   14.445765] initcall init_rc_map_pixelview_new+0x0/0x20 returned 0 after 1 usecs
+[   14.453568] calling  init_rc_map_pixelview+0x0/0x20 @ 1
+[   14.459112] initcall init_rc_map_pixelview+0x0/0x20 returned 0 after 1 usecs
+[   14.466583] calling  init_rc_map_powercolor_real_angel+0x0/0x20 @ 1
+[   14.473213] initcall init_rc_map_powercolor_real_angel+0x0/0x20 returned 0 after 1 usecs
+[   14.481762] calling  init_rc_map_proteus_2309+0x0/0x20 @ 1
+[   14.487567] initcall init_rc_map_proteus_2309+0x0/0x20 returned 0 after 1 usecs
+[   14.495287] calling  init_rc_map_purpletv+0x0/0x20 @ 1
+[   14.500726] initcall init_rc_map_purpletv+0x0/0x20 returned 0 after 2 usecs
+[   14.508122] calling  init_rc_map_pv951+0x0/0x20 @ 1
+[   14.513286] initcall init_rc_map_pv951+0x0/0x20 returned 0 after 2 usecs
+[   14.520405] calling  init_rc_map_rc6_mce+0x0/0x20 @ 1
+[   14.525765] initcall init_rc_map_rc6_mce+0x0/0x20 returned 0 after 2 usecs
+[   14.533029] calling  init_rc_map_real_audio_220_32_keys+0x0/0x20 @ 1
+[   14.539750] initcall init_rc_map_real_audio_220_32_keys+0x0/0x20 returned 0 after 2 usecs
+[   14.548386] calling  init_rc_map_reddo+0x0/0x20 @ 1
+[   14.553546] initcall init_rc_map_reddo+0x0/0x20 returned 0 after 1 usecs
+[   14.560614] calling  init_rc_map_snapstream_firefly+0x0/0x20 @ 1
+[   14.566978] initcall init_rc_map_snapstream_firefly+0x0/0x20 returned 0 after 1 usecs
+[   14.575252] calling  init_rc_map_streamzap+0x0/0x20 @ 1
+[   14.580780] initcall init_rc_map_streamzap+0x0/0x20 returned 0 after 1 usecs
+[   14.588241] calling  init_rc_map_su3000+0x0/0x20 @ 1
+[   14.593500] initcall init_rc_map_su3000+0x0/0x20 returned 0 after 1 usecs
+[   14.600666] calling  init_rc_map_tanix_tx3mini+0x0/0x20 @ 1
+[   14.606565] initcall init_rc_map_tanix_tx3mini+0x0/0x20 returned 0 after 1 usecs
+[   14.614360] calling  init_rc_map_tanix_tx5max+0x0/0x20 @ 1
+[   14.620160] initcall init_rc_map_tanix_tx5max+0x0/0x20 returned 0 after 1 usecs
+[   14.627868] calling  init_rc_map_tbs_nec+0x0/0x20 @ 1
+[   14.633201] initcall init_rc_map_tbs_nec+0x0/0x20 returned 0 after 1 usecs
+[   14.640461] calling  init_rc_map+0x0/0x20 @ 1
+[   14.645077] initcall init_rc_map+0x0/0x20 returned 0 after 1 usecs
+[   14.651601] calling  init_rc_map+0x0/0x20 @ 1
+[   14.656216] initcall init_rc_map+0x0/0x20 returned 0 after 1 usecs
+[   14.662751] calling  init_rc_map_terratec_cinergy_c_pci+0x0/0x20 @ 1
+[   14.669468] initcall init_rc_map_terratec_cinergy_c_pci+0x0/0x20 returned 0 after 1 usecs
+[   14.678117] calling  init_rc_map_terratec_cinergy_s2_hd+0x0/0x20 @ 1
+[   14.684830] initcall init_rc_map_terratec_cinergy_s2_hd+0x0/0x20 returned 0 after 1 usecs
+[   14.693464] calling  init_rc_map_terratec_cinergy_xs+0x0/0x20 @ 1
+[   14.699909] initcall init_rc_map_terratec_cinergy_xs+0x0/0x20 returned 0 after 2 usecs
+[   14.708259] calling  init_rc_map_terratec_slim_2+0x0/0x20 @ 1
+[   14.714338] initcall init_rc_map_terratec_slim_2+0x0/0x20 returned 0 after 1 usecs
+[   14.722344] calling  init_rc_map_terratec_slim+0x0/0x20 @ 1
+[   14.728252] initcall init_rc_map_terratec_slim+0x0/0x20 returned 0 after 1 usecs
+[   14.736056] calling  init_rc_map_tevii_nec+0x0/0x20 @ 1
+[   14.741601] initcall init_rc_map_tevii_nec+0x0/0x20 returned 0 after 2 usecs
+[   14.749042] calling  init_rc_map_tivo+0x0/0x20 @ 1
+[   14.754129] initcall init_rc_map_tivo+0x0/0x20 returned 0 after 1 usecs
+[   14.761114] calling  init_rc_map_total_media_in_hand_02+0x0/0x20 @ 1
+[   14.767822] initcall init_rc_map_total_media_in_hand_02+0x0/0x20 returned 0 after 1 usecs
+[   14.776475] calling  init_rc_map_total_media_in_hand+0x0/0x20 @ 1
+[   14.782924] initcall init_rc_map_total_media_in_hand+0x0/0x20 returned 0 after 2 usecs
+[   14.791290] calling  init_rc_map_trekstor+0x0/0x20 @ 1
+[   14.796731] initcall init_rc_map_trekstor+0x0/0x20 returned 0 after 1 usecs
+[   14.804112] calling  init_rc_map_tt_1500+0x0/0x20 @ 1
+[   14.809469] initcall init_rc_map_tt_1500+0x0/0x20 returned 0 after 1 usecs
+[   14.816749] calling  init_rc_map_twinhan_vp1027+0x0/0x20 @ 1
+[   14.822742] initcall init_rc_map_twinhan_vp1027+0x0/0x20 returned 0 after 2 usecs
+[   14.830654] calling  init_rc_map_twinhan_dtv_cab_ci+0x0/0x20 @ 1
+[   14.837010] initcall init_rc_map_twinhan_dtv_cab_ci+0x0/0x20 returned 0 after 1 usecs
+[   14.845263] calling  init_rc_map_vega_s9x+0x0/0x20 @ 1
+[   14.850722] initcall init_rc_map_vega_s9x+0x0/0x20 returned 0 after 1 usecs
+[   14.858090] calling  init_rc_map_videomate_k100+0x0/0x20 @ 1
+[   14.864085] initcall init_rc_map_videomate_k100+0x0/0x20 returned 0 after 1 usecs
+[   14.871978] calling  init_rc_map_videomate_s350+0x0/0x20 @ 1
+[   14.877970] initcall init_rc_map_videomate_s350+0x0/0x20 returned 0 after 1 usecs
+[   14.885892] calling  init_rc_map_videomate_tv_pvr+0x0/0x20 @ 1
+[   14.892067] initcall init_rc_map_videomate_tv_pvr+0x0/0x20 returned 0 after 2 usecs
+[   14.900153] calling  init_rc_map_kii_pro+0x0/0x20 @ 1
+[   14.905509] initcall init_rc_map_kii_pro+0x0/0x20 returned 0 after 1 usecs
+[   14.912789] calling  init_rc_map_wetek_hub+0x0/0x20 @ 1
+[   14.918315] initcall init_rc_map_wetek_hub+0x0/0x20 returned 0 after 1 usecs
+[   14.925760] calling  init_rc_map_wetek_play2+0x0/0x20 @ 1
+[   14.931477] initcall init_rc_map_wetek_play2+0x0/0x20 returned 0 after 2 usecs
+[   14.939104] calling  init_rc_map_winfast+0x0/0x20 @ 1
+[   14.944446] initcall init_rc_map_winfast+0x0/0x20 returned 0 after 1 usecs
+[   14.951696] calling  init_rc_map_winfast_usbii_deluxe+0x0/0x20 @ 1
+[   14.958234] initcall init_rc_map_winfast_usbii_deluxe+0x0/0x20 returned 0 after 1 usecs
+[   14.966680] calling  init_rc_map_x96max+0x0/0x20 @ 1
+[   14.971938] initcall init_rc_map_x96max+0x0/0x20 returned 0 after 1 usecs
+[   14.979127] calling  init_rc_map+0x0/0x20 @ 1
+[   14.983756] initcall init_rc_map+0x0/0x20 returned 0 after 1 usecs
+[   14.990293] calling  init_rc_map+0x0/0x20 @ 1
+[   14.994904] initcall init_rc_map+0x0/0x20 returned 0 after 1 usecs
+[   15.001443] calling  init_rc_map_zx_irdec+0x0/0x20 @ 1
+[   15.006885] initcall init_rc_map_zx_irdec+0x0/0x20 returned 0 after 1 usecs
+[   15.014249] calling  rpmsg_rir_client_init+0x0/0x22 @ 1
+[   15.019897] initcall rpmsg_rir_client_init+0x0/0x22 returned 0 after 109 usecs
+[   15.027567] calling  spacemit_ir_driver_init+0x0/0x22 @ 1
+[   15.033961] initcall spacemit_ir_driver_init+0x0/0x22 returned 0 after 663 usecs
+[   15.041815] calling  mvx_init+0x0/0x60 @ 1
+[   15.052178] MVX dev: Linlon v5276 identified. cores=2, nlsid=4, id=0, fuse=00000000, hw_id=00005276, hw_rev=00000050
+[   15.063684] probe of c0500000.linlon-v5 returned 0 after 16561 usecs
+[   15.071012] initcall mvx_init+0x0/0x60 returned 0 after 24824 usecs
+[   15.077694] calling  plat_cam_driver_init+0x0/0x22 @ 1
+[   15.084460] probe of soc:plat-cam returned 0 after 910 usecs
+[   15.090695] initcall plat_cam_driver_init+0x0/0x22 returned 0 after 7541 usecs
+[   15.098389] calling  k1x_ccic_driver_init+0x0/0x44 @ 1
+[   15.104470] d420a000.csiphy begin to probe
+[   15.108987] d420a000.csiphy probed
+[   15.109111] probe of d420a000.csiphy returned 0 after 4919 usecs
+[   15.119300] d4206000.csiphy begin to probe
+[   15.123762] d4206000.csiphy probed
+[   15.123891] probe of d4206000.csiphy returned 0 after 4846 usecs
+[   15.136551] d420a000.ccic probed in k1x_ccic_probe
+[   15.136955] probe of d420a000.ccic returned 0 after 2542 usecs
+[   15.150257] d420a800.ccic probed in k1x_ccic_probe
+[   15.150584] probe of d420a800.ccic returned 0 after 2342 usecs
+[   15.163580] d4206000.ccic probed in k1x_ccic_probe
+[   15.163888] probe of d4206000.ccic returned 0 after 1998 usecs
+[   15.175364] initcall k1x_ccic_driver_init+0x0/0x44 returned 0 after 71513 usecs
+[   15.183128] calling  cpp_driver_init+0x0/0x22 @ 1
+[   15.194342] probe of c02f0000.cpp returned 0 after 5720 usecs
+[   15.200692] initcall cpp_driver_init+0x0/0x22 returned 0 after 12558 usecs
+[   15.208042] calling  k1xisp_dev_driver_init+0x0/0x22 @ 1
+[   15.216356] probe of c0230000.isp returned 0 after 2185 usecs
+[   15.222671] initcall k1xisp_dev_driver_init+0x0/0x22 returned 0 after 8984 usecs
+[   15.230513] calling  spmisp_init+0x0/0x68 @ 1
+[   15.240646] acquire ccic0 ctrl dev succeed
+[   15.245061] acquire ccic1 ctrl dev succeed
+[   15.249402] acquire ccic2 ctrl dev succeed
+[   15.274179] probe of c0230000.vi returned 0 after 38608 usecs
+[   15.280515] initcall spmisp_init+0x0/0x68 returned 0 after 45363 usecs
+[   15.287476] calling  svivi_init+0x0/0x50 @ 1
+[   15.293832] vcam_inf: svivi_probe 1115: svivi probe ok.
+[   15.299464] probe of spacemit vivi.0 returned 0 after 6785 usecs
+[   15.305890] initcall svivi_init+0x0/0x50 returned 0 after 13871 usecs
+[   15.312769] calling  uvc_init+0x0/0x48 @ 1
+[   15.317361] usbcore: registered new interface driver uvcvideo
+[   15.323446] initcall uvc_init+0x0/0x48 returned 0 after 6329 usecs
+[   15.330003] calling  ptp_dte_driver_init+0x0/0x22 @ 1
+[   15.335899] initcall ptp_dte_driver_init+0x0/0x22 returned 0 after 535 usecs
+[   15.343388] calling  ptp_qoriq_driver_init+0x0/0x22 @ 1
+[   15.349421] initcall ptp_qoriq_driver_init+0x0/0x22 returned 0 after 477 usecs
+[   15.357075] calling  idtcm_driver_init+0x0/0x22 @ 1
+[   15.362487] initcall idtcm_driver_init+0x0/0x22 returned 0 after 224 usecs
+[   15.369790] calling  cw2015_driver_init+0x0/0x22 @ 1
+[   15.375188] initcall cw2015_driver_init+0x0/0x22 returned 0 after 129 usecs
+[   15.382561] calling  sgm4154x_driver_init+0x0/0x22 @ 1
+[   15.388125] initcall sgm4154x_driver_init+0x0/0x22 returned 0 after 120 usecs
+[   15.395670] calling  sbs_battery_driver_init+0x0/0x22 @ 1
+[   15.401502] initcall sbs_battery_driver_init+0x0/0x22 returned 0 after 111 usecs
+[   15.409375] calling  sbs_charger_driver_init+0x0/0x22 @ 1
+[   15.415564] initcall sbs_charger_driver_init+0x0/0x22 returned 0 after 437 usecs
+[   15.423405] calling  pwm_fan_driver_init+0x0/0x22 @ 1
+[   15.429118] probe of pwm-fan returned -517 after 21 usecs
+[   15.434935] initcall pwm_fan_driver_init+0x0/0x22 returned 0 after 6167 usecs
+[   15.442508] calling  k1x_thermal_driver_init+0x0/0x22 @ 1
+[   15.456298] probe of d4018000.thermal returned 0 after 7783 usecs
+[   15.463140] initcall k1x_thermal_driver_init+0x0/0x22 returned 0 after 14860 usecs
+[   15.471185] calling  spa_wdt_driver_init+0x0/0x22 @ 1
+[   15.477151] initcall spa_wdt_driver_init+0x0/0x22 returned 0 after 595 usecs
+[   15.484644] calling  stm32_iwdg_driver_init+0x0/0x22 @ 1
+[   15.490741] initcall stm32_iwdg_driver_init+0x0/0x22 returned 0 after 471 usecs
+[   15.498515] calling  gti_wdt_driver_init+0x0/0x22 @ 1
+[   15.504343] initcall gti_wdt_driver_init+0x0/0x22 returned 0 after 464 usecs
+[   15.511824] calling  linear_init+0x0/0x20 @ 1
+[   15.516486] initcall linear_init+0x0/0x20 returned 0 after 3 usecs
+[   15.523038] calling  raid0_init+0x0/0x20 @ 1
+[   15.527575] initcall raid0_init+0x0/0x20 returned 0 after 2 usecs
+[   15.534016] calling  raid_init+0x0/0x20 @ 1
+[   15.538458] initcall raid_init+0x0/0x20 returned 0 after 1 usecs
+[   15.544834] calling  raid_init+0x0/0x20 @ 1
+[   15.549282] initcall raid_init+0x0/0x20 returned 0 after 1 usecs
+[   15.555632] calling  raid5_init+0x0/0xaa @ 1
+[   15.561101] initcall raid5_init+0x0/0xaa returned 0 after 936 usecs
+[   15.567788] calling  bcache_init+0x0/0x214 @ 1
+[   15.574422] initcall bcache_init+0x0/0x214 returned 0 after 1910 usecs
+[   15.581416] calling  dm_init+0x0/0x6e @ 1
+[   15.585690] device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+[   15.598553] device-mapper: uevent: version 1.0.3
+[   15.604146] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@redhat.com
+[   15.613073] initcall dm_init+0x0/0x6e returned 0 after 27382 usecs
+[   15.619645] calling  dm_unstripe_init+0x0/0x20 @ 1
+[   15.624783] initcall dm_unstripe_init+0x0/0x20 returned 0 after 52 usecs
+[   15.631870] calling  dm_bufio_init+0x0/0x1a4 @ 1
+[   15.637306] initcall dm_bufio_init+0x0/0x1a4 returned 0 after 526 usecs
+[   15.644363] calling  dm_bio_prison_init+0x0/0x64 @ 1
+[   15.649672] initcall dm_bio_prison_init+0x0/0x64 returned 0 after 22 usecs
+[   15.656971] calling  dm_crypt_init+0x0/0x20 @ 1
+[   15.661798] initcall dm_crypt_init+0x0/0x20 returned 0 after 4 usecs
+[   15.668515] calling  dm_delay_init+0x0/0x20 @ 1
+[   15.673359] initcall dm_delay_init+0x0/0x20 returned 0 after 4 usecs
+[   15.680090] calling  dm_dust_init+0x0/0x20 @ 1
+[   15.684820] initcall dm_dust_init+0x0/0x20 returned 0 after 4 usecs
+[   15.691469] calling  dm_flakey_init+0x0/0x20 @ 1
+[   15.696376] initcall dm_flakey_init+0x0/0x20 returned 0 after 4 usecs
+[   15.703211] calling  dm_multipath_init+0x0/0x106 @ 1
+[   15.709602] initcall dm_multipath_init+0x0/0x106 returned 0 after 1127 usecs
+[   15.717102] calling  dm_rr_init+0x0/0x4e @ 1
+[   15.721658] device-mapper: multipath round-robin: version 1.2.0 loaded
+[   15.728541] initcall dm_rr_init+0x0/0x4e returned 0 after 6888 usecs
+[   15.735268] calling  dm_ql_init+0x0/0x4e @ 1
+[   15.739811] device-mapper: multipath queue-length: version 0.2.0 loaded
+[   15.746792] initcall dm_ql_init+0x0/0x4e returned 0 after 6986 usecs
+[   15.753512] calling  dm_st_init+0x0/0x4e @ 1
+[   15.758046] device-mapper: multipath service-time: version 0.3.0 loaded
+[   15.765007] initcall dm_st_init+0x0/0x4e returned 0 after 6966 usecs
+[   15.771722] calling  dm_hst_init+0x0/0x4e @ 1
+[   15.776349] device-mapper: multipath historical-service-time: version 0.1.1 loaded
+[   15.784340] initcall dm_hst_init+0x0/0x4e returned 0 after 7996 usecs
+[   15.791164] calling  dm_ioa_init+0x0/0x3e @ 1
+[   15.795806] initcall dm_ioa_init+0x0/0x3e returned 0 after 6 usecs
+[   15.802352] calling  dm_switch_init+0x0/0x20 @ 1
+[   15.807269] initcall dm_switch_init+0x0/0x20 returned 0 after 5 usecs
+[   15.814101] calling  dm_snapshot_init+0x0/0x20a @ 1
+[   15.819354] initcall dm_snapshot_init+0x0/0x20a returned 0 after 67 usecs
+[   15.826611] calling  dm_mirror_init+0x0/0x76 @ 1
+[   15.831562] initcall dm_mirror_init+0x0/0x76 returned 0 after 51 usecs
+[   15.838471] calling  dm_dirty_log_init+0x0/0x6c @ 1
+[   15.843657] initcall dm_dirty_log_init+0x0/0x6c returned 0 after 3 usecs
+[   15.850735] calling  dm_zero_init+0x0/0x20 @ 1
+[   15.855492] initcall dm_zero_init+0x0/0x20 returned 0 after 6 usecs
+[   15.862128] calling  dm_raid_init+0x0/0x20 @ 1
+[   15.866854] initcall dm_raid_init+0x0/0x20 returned 0 after 5 usecs
+[   15.873493] calling  dm_thin_init+0x0/0xbe @ 1
+[   15.878244] initcall dm_thin_init+0x0/0xbe returned 0 after 29 usecs
+[   15.884990] calling  dm_verity_init+0x0/0x20 @ 1
+[   15.889898] initcall dm_verity_init+0x0/0x20 returned 0 after 7 usecs
+[   15.896731] calling  dm_cache_init+0x0/0x64 @ 1
+[   15.901582] initcall dm_cache_init+0x0/0x64 returned 0 after 26 usecs
+[   15.908395] calling  smq_init+0x0/0xd8 @ 1
+[   15.912770] initcall smq_init+0x0/0xd8 returned 0 after 6 usecs
+[   15.919036] calling  dm_log_writes_init+0x0/0x20 @ 1
+[   15.924315] initcall dm_log_writes_init+0x0/0x20 returned 0 after 6 usecs
+[   15.931524] calling  dm_integrity_init+0x0/0x7c @ 1
+[   15.936717] initcall dm_integrity_init+0x0/0x7c returned 0 after 20 usecs
+[   15.943923] calling  dm_writecache_init+0x0/0x20 @ 1
+[   15.949183] initcall dm_writecache_init+0x0/0x20 returned 0 after 7 usecs
+[   15.956357] calling  hci_uart_init+0x0/0x66 @ 1
+[   15.961162] Bluetooth: HCI UART driver ver 2.3
+[   15.965882] Bluetooth: HCI UART protocol H4 registered
+[   15.971399] Bluetooth: HCI UART protocol Three-wire (H5) registered
+[   15.978014] initcall hci_uart_init+0x0/0x66 returned 0 after 16852 usecs
+[   15.985112] calling  dt_cpufreq_platdrv_init+0x0/0x22 @ 1
+[   15.991018] Spacemit Platform with no 'product-id' in DTS
+[   15.996720] Spacemit Platform with no 'product-id' in DTS
+[   16.011944] probe of cpufreq-dt returned 0 after 20995 usecs
+[   16.017919] initcall dt_cpufreq_platdrv_init+0x0/0x22 returned 0 after 27082 usecs
+[   16.025712] calling  mmc_pwrseq_simple_driver_init+0x0/0x22 @ 1
+[   16.031983] initcall mmc_pwrseq_simple_driver_init+0x0/0x22 returned 0 after 186 usecs
+[   16.040134] calling  mmc_pwrseq_emmc_driver_init+0x0/0x22 @ 1
+[   16.046124] initcall mmc_pwrseq_emmc_driver_init+0x0/0x22 returned 0 after 92 usecs
+[   16.053990] calling  mmc_blk_init+0x0/0x118 @ 1
+[   16.058695] initcall mmc_blk_init+0x0/0x118 returned 0 after 67 usecs
+[   16.065299] calling  sdhci_drv_init+0x0/0x32 @ 1
+[   16.070041] sdhci: Secure Digital Host Controller Interface driver
+[   16.076368] sdhci: Copyright(c) Pierre Ossman
+[   16.080840] initcall sdhci_drv_init+0x0/0x32 returned 0 after 10798 usecs
+[   16.087817] calling  sdhci_pltfm_drv_init+0x0/0x22 @ 1
+[   16.093099] sdhci-pltfm: SDHCI platform and OF driver helper
+[   16.098915] initcall sdhci_pltfm_drv_init+0x0/0x22 returned 0 after 5816 usecs
+[   16.106326] calling  spacemit_sdhci_driver_init+0x0/0x22 @ 1
+[   16.112729] sdhci-spacemit d4280000.sdh: Got CD GPIO
+[   16.153992] mmc0: SDHCI controller on d4280000.sdh [d4280000.sdh] using ADMA
+[   16.161387] probe of d4280000.sdh returned 0 after 49190 usecs
+[   16.193276] mmc1: SDHCI controller on d4280800.sdh [d4280800.sdh] using ADMA
+[   16.200545] sdio: save sdio_host <- 000000006e74965a
+[   16.205708] probe of d4280800.sdh returned 0 after 38312 usecs
+[   16.299411] mmc2: new HS400 Enhanced strobe MMC card at address 0001
+[   16.306498] mmcblk2: mmc2:0001 BJTD4R 29.1 GiB
+[   16.314038]  mmcblk2: p1 p2 p3 p4 p5 p6 p7
+[   16.319488] mmcblk2boot0: mmc2:0001 BJTD4R 4.00 MiB
+[   16.325581] mmcblk2boot1: mmc2:0001 BJTD4R 4.00 MiB
+[   16.331502] mmcblk2rpmb: mmc2:0001 BJTD4R 4.00 MiB, chardev (239:0)
+[   16.337996] probe of mmc2:0001 returned 0 after 31933 usecs
+[   16.343727] mmc2: SDHCI controller on d4281000.sdh [d4281000.sdh] using ADMA
+[   16.351044] probe of d4281000.sdh returned 0 after 139335 usecs
+[   16.357260] initcall spacemit_sdhci_driver_init+0x0/0x22 returned 0 after 245122 usecs
+[   16.365405] calling  gpio_led_driver_init+0x0/0x22 @ 1
+[   16.371231] probe of leds returned 0 after 366 usecs
+[   16.376388] initcall gpio_led_driver_init+0x0/0x22 returned 0 after 5698 usecs
+[   16.383810] calling  timer_led_trigger_init+0x0/0x20 @ 1
+[   16.389266] initcall timer_led_trigger_init+0x0/0x20 returned 0 after 4 usecs
+[   16.396606] calling  oneshot_led_trigger_init+0x0/0x20 @ 1
+[   16.402245] initcall oneshot_led_trigger_init+0x0/0x20 returned 0 after 2 usecs
+[   16.409757] calling  heartbeat_trig_init+0x0/0x52 @ 1
+[   16.415001] initcall heartbeat_trig_init+0x0/0x52 returned 0 after 56 usecs
+[   16.422133] calling  bl_led_trigger_init+0x0/0x20 @ 1
+[   16.427335] initcall bl_led_trigger_init+0x0/0x20 returned 0 after 3 usecs
+[   16.434395] calling  netdev_led_trigger_init+0x0/0x20 @ 1
+[   16.439939] initcall netdev_led_trigger_init+0x0/0x20 returned 0 after 2 usecs
+[   16.447361] calling  esrt_sysfs_init+0x0/0x2d8 @ 1
+[   16.452272] initcall esrt_sysfs_init+0x0/0x2d8 returned -38 after 1 usecs
+[   16.459249] calling  crypto_engine_init+0x0/0x22 @ 1
+[   16.465549] probe of soc:spacemit_crypto_engine@d8600000 returned 0 after 1115 usecs
+[   16.473684] initcall crypto_engine_init+0x0/0x22 returned 0 after 9357 usecs
+[   16.480948] calling  aes_init+0x0/0x22 @ 1
+[   16.485185] initcall aes_init+0x0/0x22 returned 0 after 27 usecs
+[   16.491368] calling  hid_init+0x0/0x62 @ 1
+[   16.495630] hid: raw HID events driver (C) Jiri Kosina
+[   16.500914] initcall hid_init+0x0/0x62 returned 0 after 5342 usecs
+[   16.507258] calling  uhid_misc_init+0x0/0x20 @ 1
+[   16.512174] initcall uhid_misc_init+0x0/0x20 returned 0 after 171 usecs
+[   16.518982] calling  hid_generic_init+0x0/0x2a @ 1
+[   16.523910] initcall hid_generic_init+0x0/0x2a returned 0 after 29 usecs
+[   16.530795] calling  mt_driver_init+0x0/0x2a @ 1
+[   16.535543] initcall mt_driver_init+0x0/0x2a returned 0 after 20 usecs
+[   16.542252] calling  hid_init+0x0/0x68 @ 1
+[   16.546499] usbcore: registered new interface driver usbhid
+[   16.552206] usbhid: USB HID core driver
+[   16.556133] initcall hid_init+0x0/0x68 returned 0 after 9679 usecs
+[   16.562482] calling  i2c_hid_of_driver_init+0x0/0x22 @ 1
+[   16.567972] initcall i2c_hid_of_driver_init+0x0/0x22 returned 0 after 40 usecs
+[   16.575380] calling  spacemit_mailbox_driver_init+0x0/0x22 @ 1
+[   16.581788] probe of d4013400.mailbox returned 0 after 341 usecs
+[   16.588162] initcall spacemit_mailbox_driver_init+0x0/0x22 returned 0 after 6800 usecs
+[   16.596294] calling  rproc_virtio_driver_init+0x0/0x22 @ 1
+[   16.601991] initcall rproc_virtio_driver_init+0x0/0x22 returned 0 after 71 usecs
+[   16.609584] calling  spacemit_rproc_driver_init+0x0/0x22 @ 1
+[   16.616151] remoteproc remoteproc0: rcpu_rproc is available
+[   16.624831] remoteproc remoteproc0: powering up rcpu_rproc
+[   16.634520] remoteproc remoteproc0: Booting fw image esos.elf, size 290248
+[   16.641959] rproc-virtio rproc-virtio.2.auto: Failed to set DMA mask 3fffffff. Trying to continue... (-EIO)
+[   16.651988] probe of rproc-virtio.2.auto returned 0 after 10071 usecs
+[   16.664071] the firmare version id is:k1-x:22a8416f07c2
+[   16.669463] rproc-virtio rproc-virtio.2.auto: vdev 0 buffer already mapped
+[   16.677280] probe of virtio0.rpmsg_ns.53.53 returned 0 after 28 usecs
+[   16.775104] virtio_rpmsg_bus virtio0: rpmsg host is online
+[   16.775512] virtio_rpmsg_bus virtio0: creating channel rcpu-pwr-management-service addr 0x400
+[   16.780765] probe of virtio0 returned 0 after 104105 usecs
+[   16.789585] virtio_rpmsg_bus virtio0: creating channel i2c-service addr 0x401
+[   16.795092] rproc-virtio rproc-virtio.2.auto: registered virtio0 (type 7)
+[   16.802487] i2c_k1x virtio0.i2c-service.-1.1025: new channel: 0x400 -> 0x401!
+[   16.809364] remoteproc remoteproc0: remote processor rcpu_rproc is now up
+[   16.817886] probe of c0887000.ri2c returned 0 after 1081 usecs
+[   16.823740] probe of c088c000.rcpu_rproc returned 0 after 208303 usecs
+[   16.829925] probe of virtio0.i2c-service.-1.1025 returned 0 after 27464 usecs
+[   16.836482] initcall spacemit_rproc_driver_init+0x0/0x22 returned 0 after 221083 usecs
+[   16.843701] virtio_rpmsg_bus virtio0: creating channel rir-service addr 0x402
+[   16.851807] calling  rpmsg_rcpu_pm_client_init+0x0/0x22 @ 1
+[   16.859202] ir_spacemit virtio0.rir-service.-1.1026: new channel: 0x401 -> 0x402!
+[   16.864847] k1x_rproc virtio0.rcpu-pwr-management-service.-1.1024: new channel: 0x402 -> 0x400!
+[   16.872658] probe of virtio0.rir-service.-1.1026 returned 0 after 13484 usecs
+[   16.881456] probe of virtio0.rcpu-pwr-management-service.-1.1024 returned 0 after 16632 usecs
+[   16.888712] virtio_rpmsg_bus virtio0: creating channel ruart-service0 addr 0x403
+[   16.897450] initcall rpmsg_rcpu_pm_client_init+0x0/0x22 returned 0 after 32647 usecs
+[   16.905091] pxa_k1x virtio0.ruart-service0.-1.1027: new channel: 0x403 -> 0x403!
+[   16.912928] calling  extcon_class_init+0x0/0x48 @ 1
+[   16.920729] probe of virtio0.ruart-service0.-1.1027 returned 0 after 15663 usecs
+[   16.925550] initcall extcon_class_init+0x0/0x48 returned 0 after 18 usecs
+[   16.933129] virtio_rpmsg_bus virtio0: creating channel ruart-service1 addr 0x404
+[   16.940075] calling  usb_extcon_driver_init+0x0/0x22 @ 1
+[   16.947745] pxa_k1x virtio0.ruart-service1.-1.1028: new channel: 0x404 -> 0x404!
+[   16.953288] initcall usb_extcon_driver_init+0x0/0x22 returned 0 after 168 usecs
+[   16.960841] probe of virtio0.ruart-service1.-1.1028 returned 0 after 13112 usecs
+[   16.968188] calling  usb_extcon_driver_init+0x0/0x22 @ 1
+[   16.975775] virtio_rpmsg_bus virtio0: creating channel adma-service addr 0x405
+[   16.981456] initcall usb_extcon_driver_init+0x0/0x22 returned 0 after 249 usecs
+[   16.988687] adma_spacemit virtio0.adma-service.-1.1029: new channel: 0x405 -> 0x405!
+[   16.996115] calling  mxc4005_driver_init+0x0/0x22 @ 1
+[   17.004416] probe of c0883800.adma returned 0 after 295 usecs
+[   17.009290] initcall mxc4005_driver_init+0x0/0x22 returned 0 after 53 usecs
+[   17.015293] probe of virtio0.adma-service.-1.1029 returned 0 after 26623 usecs
+[   17.022278] calling  spacemit_adc_driver_init+0x0/0x22 @ 1
+[   17.029747] Connection create success
+[   17.035458] spacemit-pmic-adc spacemit-adc@spm8821: DMA mask not set
+[   17.061076] probe of spacemit-adc@spm8821 returned 0 after 25638 usecs
+[   17.067817] initcall spacemit_adc_driver_init+0x0/0x22 returned 0 after 32501 usecs
+[   17.075685] calling  stk3310_driver_init+0x0/0x22 @ 1
+[   17.080923] initcall stk3310_driver_init+0x0/0x22 returned 0 after 37 usecs
+[   17.088050] calling  pmu_sbi_devinit+0x0/0x106 @ 1
+[   17.093266] riscv-pmu-sbi: SBI PMU extension is available
+[   17.098849] riscv-pmu-sbi: 16 firmware and 18 hardware counters
+[   17.105412] probe of riscv-pmu-sbi returned 0 after 12166 usecs
+[   17.111506] initcall pmu_sbi_devinit+0x0/0x106 returned 0 after 18534 usecs
+[   17.118668] calling  spacemit_efuse_driver_init+0x0/0x22 @ 1
+[   17.124937] probe of f0702990.efuse_bank returned 0 after 318 usecs
+[   17.131486] initcall spacemit_efuse_driver_init+0x0/0x22 returned 0 after 7002 usecs
+[   17.139448] calling  alsa_hwdep_init+0x0/0x78 @ 1
+[   17.144289] initcall alsa_hwdep_init+0x0/0x78 returned 0 after 13 usecs
+[   17.151091] calling  alsa_timer_init+0x0/0x202 @ 1
+[   17.156204] initcall alsa_timer_init+0x0/0x202 returned 0 after 204 usecs
+[   17.163180] calling  alsa_pcm_init+0x0/0x7c @ 1
+[   17.167838] initcall alsa_pcm_init+0x0/0x7c returned 0 after 5 usecs
+[   17.174360] calling  alsa_rawmidi_init+0x0/0x32 @ 1
+[   17.179363] initcall alsa_rawmidi_init+0x0/0x32 returned 0 after 1 usecs
+[   17.186246] calling  usb_audio_driver_init+0x0/0x2a @ 1
+[   17.191697] usbcore: registered new interface driver snd-usb-audio
+[   17.198030] initcall usb_audio_driver_init+0x0/0x2a returned 0 after 6407 usecs
+[   17.205540] calling  snd_soc_init+0x0/0xb0 @ 1
+[   17.210444] probe of snd-soc-dummy returned 0 after 47 usecs
+[   17.216325] initcall snd_soc_init+0x0/0xb0 returned 0 after 6220 usecs
+[   17.223042] calling  es7210_modinit+0x0/0x3e @ 1
+[   17.227812] initcall es7210_modinit+0x0/0x3e returned 0 after 47 usecs
+[   17.234518] calling  es8156_i2c_driver_init+0x0/0x22 @ 1
+[   17.239983] initcall es8156_i2c_driver_init+0x0/0x22 returned 0 after 24 usecs
+[   17.247399] calling  es8316_i2c_driver_init+0x0/0x22 @ 1
+[   17.252883] initcall es8316_i2c_driver_init+0x0/0x22 returned 0 after 22 usecs
+[   17.260288] calling  es8323_i2c_driver_init+0x0/0x22 @ 1
+[   17.265771] initcall es8323_i2c_driver_init+0x0/0x22 returned 0 after 24 usecs
+[   17.273198] calling  es8326_i2c_driver_init+0x0/0x22 @ 1
+[   17.279163] es8326 2-0019: Can not read property hp-detect-gpio
+[   17.285265] es8326 2-0019: Can not read property mic-detect-gpio
+[   17.291428] es8326 2-0019: assuming static mclk
+[   17.296122] probe of 2-0019 returned 0 after 17454 usecs
+[   17.301574] initcall es8326_i2c_driver_init+0x0/0x22 returned 0 after 22922 usecs
+[   17.309252] calling  es8375_i2c_driver_init+0x0/0x22 @ 1
+[   17.314730] initcall es8375_i2c_driver_init+0x0/0x22 returned 0 after 27 usecs
+[   17.322158] calling  asoc_simple_card_init+0x0/0x22 @ 1
+[   17.327756] initcall asoc_simple_card_init+0x0/0x22 returned 0 after 220 usecs
+[   17.335175] calling  dummy_codec_driver_init+0x0/0x22 @ 1
+[   17.340853] probe of dummy_codec returned 0 after 58 usecs
+[   17.346523] initcall dummy_codec_driver_init+0x0/0x22 returned 0 after 5814 usecs
+[   17.354231] calling  asoc_i2s_sspa_driver_init+0x0/0x22 @ 1
+[   17.360469] probe of d4026000.i2s0 returned 0 after 414 usecs
+[   17.366447] initcall asoc_i2s_sspa_driver_init+0x0/0x22 returned 0 after 6496 usecs
+[   17.374329] calling  sock_diag_init+0x0/0x40 @ 1
+[   17.379160] initcall sock_diag_init+0x0/0x40 returned 0 after 84 usecs
+[   17.385853] calling  failover_init+0x0/0x22 @ 1
+[   17.390506] initcall failover_init+0x0/0x22 returned 0 after 13 usecs
+[   17.397119] calling  blackhole_init+0x0/0x20 @ 1
+[   17.401865] initcall blackhole_init+0x0/0x20 returned 0 after 3 usecs
+[   17.408478] calling  init_em_ipt+0x0/0x20 @ 1
+[   17.412942] initcall init_em_ipt+0x0/0x20 returned 0 after 1 usecs
+[   17.419275] calling  netlink_diag_init+0x0/0x20 @ 1
+[   17.424298] initcall netlink_diag_init+0x0/0x20 returned 0 after 1 usecs
+[   17.431169] calling  nfnetlink_init+0x0/0x82 @ 1
+[   17.435971] initcall nfnetlink_init+0x0/0x82 returned 0 after 69 usecs
+[   17.442759] calling  xt_init+0x0/0x126 @ 1
+[   17.446993] initcall xt_init+0x0/0x126 returned 0 after 8 usecs
+[   17.453071] calling  tcpudp_mt_init+0x0/0x22 @ 1
+[   17.457818] initcall tcpudp_mt_init+0x0/0x22 returned 0 after 3 usecs
+[   17.464430] calling  mark_mt_init+0x0/0x5a @ 1
+[   17.468988] initcall mark_mt_init+0x0/0x5a returned 0 after 2 usecs
+[   17.475423] calling  xt_set_init+0x0/0x54 @ 1
+[   17.479889] initcall xt_set_init+0x0/0x54 returned 0 after 4 usecs
+[   17.486245] calling  xt_rateest_tg_init+0x0/0x36 @ 1
+[   17.491346] initcall xt_rateest_tg_init+0x0/0x36 returned 0 after 4 usecs
+[   17.498315] calling  idletimer_tg_init+0x0/0x102 @ 1
+[   17.503513] initcall idletimer_tg_init+0x0/0x102 returned 0 after 102 usecs
+[   17.510667] calling  hl_mt_init+0x0/0x22 @ 1
+[   17.515049] initcall hl_mt_init+0x0/0x22 returned 0 after 0 usecs
+[   17.521298] calling  comp_mt_init+0x0/0x22 @ 1
+[   17.525867] initcall comp_mt_init+0x0/0x22 returned 0 after 0 usecs
+[   17.532294] calling  iprange_mt_init+0x0/0x22 @ 1
+[   17.537129] initcall iprange_mt_init+0x0/0x22 returned 0 after 0 usecs
+[   17.543828] calling  ip_set_init+0x0/0xb8 @ 1
+[   17.548309] initcall ip_set_init+0x0/0xb8 returned 0 after 13 usecs
+[   17.554749] calling  gre_offload_init+0x0/0x5a @ 1
+[   17.559650] initcall gre_offload_init+0x0/0x5a returned 0 after 1 usecs
+[   17.566430] calling  bpfilter_sockopt_init+0x0/0x4c @ 1
+[   17.571788] initcall bpfilter_sockopt_init+0x0/0x4c returned 0 after 0 usecs
+[   17.579035] calling  sysctl_ipv4_init+0x0/0x58 @ 1
+[   17.584048] initcall sysctl_ipv4_init+0x0/0x58 returned 0 after 93 usecs
+[   17.590953] calling  cubictcp_register+0x0/0x88 @ 1
+[   17.595959] initcall cubictcp_register+0x0/0x88 returned 0 after 4 usecs
+[   17.602818] calling  inet6_init+0x0/0x3e8 @ 1
+[   17.607368] NET: Registered PF_INET6 protocol family
+[   17.651993] Segment Routing with IPv6
+[   17.655825] In-situ OAM (IOAM) with IPv6
+[   17.659932] initcall inet6_init+0x0/0x3e8 returned 0 after 52652 usecs
+[   17.666635] calling  packet_init+0x0/0x98 @ 1
+[   17.671127] NET: Registered PF_PACKET protocol family
+[   17.676313] initcall packet_init+0x0/0x98 returned 0 after 5203 usecs
+[   17.682926] calling  can_init+0x0/0xcc @ 1
+[   17.687127] can: controller area network core
+[   17.691630] NET: Registered PF_CAN protocol family
+[   17.696550] initcall can_init+0x0/0xcc returned 0 after 9423 usecs
+[   17.702883] calling  raw_module_init+0x0/0x76 @ 1
+[   17.707707] can: raw protocol
+[   17.710744] initcall raw_module_init+0x0/0x76 returned 0 after 3037 usecs
+[   17.717710] calling  bcm_module_init+0x0/0x9a @ 1
+[   17.722544] can: broadcast manager protocol
+[   17.726840] initcall bcm_module_init+0x0/0x9a returned 0 after 4296 usecs
+[   17.733816] calling  cgw_module_init+0x0/0x13e @ 1
+[   17.738743] can: netlink gateway - max_hops=1
+[   17.743245] initcall cgw_module_init+0x0/0x13e returned 0 after 4502 usecs
+[   17.750306] calling  rfcomm_init+0x0/0x100 @ 1
+[   17.755064] Bluetooth: RFCOMM TTY layer initialized
+[   17.760083] Bluetooth: RFCOMM socket layer initialized
+[   17.765375] Bluetooth: RFCOMM ver 1.11
+[   17.769238] initcall rfcomm_init+0x0/0x100 returned 0 after 14353 usecs
+[   17.776032] calling  bnep_init+0x0/0xae @ 1
+[   17.780327] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+[   17.785771] Bluetooth: BNEP filters: protocol multicast
+[   17.791133] Bluetooth: BNEP socket layer initialized
+[   17.796214] initcall bnep_init+0x0/0xae returned 0 after 15887 usecs
+[   17.802742] calling  hidp_init+0x0/0x30 @ 1
+[   17.807026] Bluetooth: HIDP (Human Interface Emulation) ver 1.2
+[   17.813106] Bluetooth: HIDP socket layer initialized
+[   17.818196] initcall hidp_init+0x0/0x30 returned 0 after 11170 usecs
+[   17.824703] calling  init_rpcsec_gss+0x0/0x7e @ 1
+[   17.829553] initcall init_rpcsec_gss+0x0/0x7e returned 0 after 36 usecs
+[   17.836355] calling  init_kerberos_module+0x0/0xc6 @ 1
+[   17.841636] initcall init_kerberos_module+0x0/0xc6 returned 0 after 10 usecs
+[   17.848881] calling  strp_dev_init+0x0/0x3e @ 1
+[   17.853676] initcall strp_dev_init+0x0/0x3e returned 0 after 157 usecs
+[   17.860401] calling  init_dns_resolver+0x0/0xe2 @ 1
+[   17.865437] Key type dns_resolver registered
+[   17.869802] initcall init_dns_resolver+0x0/0xe2 returned 0 after 4391 usecs
+[   17.876965] calling  handshake_init+0x0/0xa4 @ 1
+[   17.881737] initcall handshake_init+0x0/0xa4 returned 0 after 51 usecs
+[   17.888553] calling  kernel_do_mounts_initrd_sysctls_init+0x0/0x34 @ 1
+[   17.895268] initcall kernel_do_mounts_initrd_sysctls_init+0x0/0x34 returned 0 after 13 usecs
+[   17.903926] calling  kernel_panic_sysfs_init+0x0/0x2c @ 1
+[   17.909493] initcall kernel_panic_sysfs_init+0x0/0x2c returned 0 after 13 usecs
+[   17.917009] calling  kernel_panic_sysctls_init+0x0/0x34 @ 1
+[   17.922727] initcall kernel_panic_sysctls_init+0x0/0x34 returned 0 after 10 usecs
+[   17.930409] calling  kernel_exit_sysfs_init+0x0/0x2c @ 1
+[   17.935851] initcall kernel_exit_sysfs_init+0x0/0x2c returned 0 after 5 usecs
+[   17.943170] calling  kernel_exit_sysctls_init+0x0/0x34 @ 1
+[   17.948798] initcall kernel_exit_sysctls_init+0x0/0x34 returned 0 after 3 usecs
+[   17.956303] calling  param_sysfs_builtin_init+0x0/0x166 @ 1
+[   17.971052] initcall param_sysfs_builtin_init+0x0/0x166 returned 0 after 9017 usecs
+[   17.978959] calling  reboot_ksysfs_init+0x0/0x7a @ 1
+[   17.984090] initcall reboot_ksysfs_init+0x0/0x7a returned 0 after 32 usecs
+[   17.991152] calling  sched_core_sysctl_init+0x0/0x34 @ 1
+[   17.996605] initcall sched_core_sysctl_init+0x0/0x34 returned 0 after 3 usecs
+[   18.003946] calling  sched_fair_sysctl_init+0x0/0x34 @ 1
+[   18.009401] initcall sched_fair_sysctl_init+0x0/0x34 returned 0 after 6 usecs
+[   18.016720] calling  sched_dl_sysctl_init+0x0/0x34 @ 1
+[   18.021995] initcall sched_dl_sysctl_init+0x0/0x34 returned 0 after 4 usecs
+[   18.029138] calling  sched_rt_sysctl_init+0x0/0x34 @ 1
+[   18.034413] initcall sched_rt_sysctl_init+0x0/0x34 returned 0 after 4 usecs
+[   18.041555] calling  sched_init_debug+0x0/0x162 @ 1
+[   18.046619] initcall sched_init_debug+0x0/0x162 returned 0 after 65 usecs
+[   18.053585] calling  cpu_latency_qos_init+0x0/0x54 @ 1
+[   18.059048] initcall cpu_latency_qos_init+0x0/0x54 returned 0 after 192 usecs
+[   18.066735] calling  pm_debugfs_init+0x0/0x34 @ 1
+[   18.072313] initcall pm_debugfs_init+0x0/0x34 returned 0 after 683 usecs
+[   18.079225] calling  printk_late_init+0x0/0x132 @ 1
+[   18.084269] initcall printk_late_init+0x0/0x132 returned 0 after 31 usecs
+[   18.091237] calling  init_srcu_module_notifier+0x0/0x3a @ 1
+[   18.096964] initcall init_srcu_module_notifier+0x0/0x3a returned 0 after 3 usecs
+[   18.104543] calling  swiotlb_create_default_debugfs+0x0/0xa4 @ 1
+[   18.110750] initcall swiotlb_create_default_debugfs+0x0/0xa4 returned 0 after 40 usecs
+[   18.118889] calling  tk_debug_sleep_time_init+0x0/0x32 @ 1
+[   18.124529] initcall tk_debug_sleep_time_init+0x0/0x32 returned 0 after 10 usecs
+[   18.132130] calling  bpf_ksym_iter_register+0x0/0x24 @ 1
+[   18.137601] initcall bpf_ksym_iter_register+0x0/0x24 returned 0 after 2 usecs
+[   18.144957] calling  kernel_acct_sysctls_init+0x0/0x34 @ 1
+[   18.150602] initcall kernel_acct_sysctls_init+0x0/0x34 returned 0 after 6 usecs
+[   18.158102] calling  bpf_rstat_kfunc_init+0x0/0x22 @ 1
+[   18.163386] initcall bpf_rstat_kfunc_init+0x0/0x22 returned 0 after 1 usecs
+[   18.170528] calling  kernel_delayacct_sysctls_init+0x0/0x34 @ 1
+[   18.176614] initcall kernel_delayacct_sysctls_init+0x0/0x34 returned 0 after 4 usecs
+[   18.184569] calling  taskstats_init+0x0/0x46 @ 1
+[   18.189356] registered taskstats version 1
+[   18.193557] initcall taskstats_init+0x0/0x46 returned 0 after 4238 usecs
+[   18.200431] calling  bpf_key_sig_kfuncs_init+0x0/0x22 @ 1
+[   18.205967] initcall bpf_key_sig_kfuncs_init+0x0/0x22 returned 0 after 1 usecs
+[   18.213370] calling  bpf_global_ma_init+0x0/0x30 @ 1
+[   18.218671] initcall bpf_global_ma_init+0x0/0x30 returned 0 after 206 usecs
+[   18.225831] calling  bpf_syscall_sysctl_init+0x0/0x34 @ 1
+[   18.231374] initcall bpf_syscall_sysctl_init+0x0/0x34 returned 0 after 7 usecs
+[   18.238777] calling  kfunc_init+0x0/0xa2 @ 1
+[   18.243158] initcall kfunc_init+0x0/0xa2 returned 0 after 1 usecs
+[   18.249409] calling  init_subsystem+0x0/0x1e @ 1
+[   18.254146] initcall init_subsystem+0x0/0x1e returned 0 after 0 usecs
+[   18.260753] calling  bpf_map_iter_init+0x0/0x3c @ 1
+[   18.265758] initcall bpf_map_iter_init+0x0/0x3c returned 0 after 2 usecs
+[   18.272620] calling  task_iter_init+0x0/0xfe @ 1
+[   18.277370] initcall task_iter_init+0x0/0xfe returned 0 after 5 usecs
+[   18.283985] calling  bpf_prog_iter_init+0x0/0x24 @ 1
+[   18.289073] initcall bpf_prog_iter_init+0x0/0x24 returned 0 after 1 usecs
+[   18.296039] calling  bpf_link_iter_init+0x0/0x24 @ 1
+[   18.301139] initcall bpf_link_iter_init+0x0/0x24 returned 0 after 1 usecs
+[   18.308117] calling  init_trampolines+0x0/0x26 @ 1
+[   18.313038] initcall init_trampolines+0x0/0x26 returned 0 after 2 usecs
+[   18.319810] calling  bpf_cgroup_iter_init+0x0/0x2c @ 1
+[   18.325094] initcall bpf_cgroup_iter_init+0x0/0x2c returned 0 after 1 usecs
+[   18.332237] calling  cpumask_kfunc_init+0x0/0x82 @ 1
+[   18.337345] initcall cpumask_kfunc_init+0x0/0x82 returned 0 after 17 usecs
+[   18.344397] calling  load_system_certificate_list+0x0/0x4c @ 1
+[   18.350388] Loading compiled-in X.509 certificates
+[   18.355292] initcall load_system_certificate_list+0x0/0x4c returned 0 after 4904 usecs
+[   18.363415] calling  init_lru_gen+0x0/0x7c @ 1
+[   18.367994] initcall init_lru_gen+0x0/0x7c returned 0 after 32 usecs
+[   18.374526] calling  fault_around_debugfs+0x0/0x32 @ 1
+[   18.379807] initcall fault_around_debugfs+0x0/0x32 returned 0 after 6 usecs
+[   18.386962] calling  max_swapfiles_check+0x0/0x12 @ 1
+[   18.392142] initcall max_swapfiles_check+0x0/0x12 returned 0 after 0 usecs
+[   18.399189] calling  slab_sysfs_init+0x0/0x10a @ 1
+[   18.411293] initcall slab_sysfs_init+0x0/0x10a returned 0 after 7183 usecs
+[   18.418387] calling  split_huge_pages_debugfs+0x0/0x32 @ 1
+[   18.424047] initcall split_huge_pages_debugfs+0x0/0x32 returned 0 after 28 usecs
+[   18.431639] calling  check_early_ioremap_leak+0x0/0x4a @ 1
+[   18.437267] initcall check_early_ioremap_leak+0x0/0x4a returned 0 after 0 usecs
+[   18.444773] calling  cma_debugfs_init+0x0/0x174 @ 1
+[   18.449818] initcall cma_debugfs_init+0x0/0x174 returned 0 after 44 usecs
+[   18.456785] calling  set_hardened_usercopy+0x0/0x30 @ 1
+[   18.462152] initcall set_hardened_usercopy+0x0/0x30 returned 1 after 0 usecs
+[   18.469398] calling  fscrypt_init+0x0/0x9c @ 1
+[   18.474114] Key type .fscrypt registered
+[   18.478142] Key type fscrypt-provisioning registered
+[   18.483233] initcall fscrypt_init+0x0/0x9c returned 0 after 9269 usecs
+[   18.489950] calling  fsverity_init+0x0/0x54 @ 1
+[   18.494682] initcall fsverity_init+0x0/0x54 returned 0 after 93 usecs
+[   18.501312] calling  ubifs_init+0x0/0xe6 @ 1
+[   18.506257] initcall ubifs_init+0x0/0xe6 returned 0 after 556 usecs
+[   18.512710] calling  init_root_keyring+0x0/0x1c @ 1
+[   18.517758] initcall init_root_keyring+0x0/0x1c returned 0 after 43 usecs
+[   18.524753] calling  init_profile_hash+0x0/0x96 @ 1
+[   18.529790] AppArmor: AppArmor sha1 policy hashing enabled
+[   18.535414] initcall init_profile_hash+0x0/0x96 returned 0 after 5635 usecs
+[   18.542556] calling  integrity_fs_init+0x0/0x5c @ 1
+[   18.547562] initcall integrity_fs_init+0x0/0x5c returned 0 after 13 usecs
+[   18.554529] calling  init_ima+0x0/0xe2 @ 1
+[   18.558737] ima: No TPM chip found, activating TPM-bypass!
+[   18.564366] Loading compiled-in module X.509 certificates
+[   18.572434] Loaded X.509 cert 'Build time autogenerated kernel key: 7a689edf4d45b0bfed3cec7bc36132b13a4be477'
+[   18.582629] ima: Allocated hash algorithm: sha1
+[   18.587307] ima: No architecture policies found
+[   18.591981] initcall init_ima+0x0/0xe2 returned 0 after 33251 usecs
+[   18.598411] calling  crypto_algapi_init+0x0/0x1a @ 1
+[   18.603508] initcall crypto_algapi_init+0x0/0x1a returned 0 after 10 usecs
+[   18.610556] calling  blk_timeout_init+0x0/0x1e @ 1
+[   18.615478] initcall blk_timeout_init+0x0/0x1e returned 0 after 0 usecs
+[   18.622269] calling  k1x_pwm_driver_init+0x0/0x22 @ 1
+[   18.627947] probe of d4021800.pwm returned 0 after 332 usecs
+[   18.633915] probe of c0888300.pwm returned 0 after 151 usecs
+[   18.639940] initcall k1x_pwm_driver_init+0x0/0x22 returned 0 after 12471 usecs
+[   18.647368] calling  pci_resource_alignment_sysfs_init+0x0/0x28 @ 1
+[   18.653820] initcall pci_resource_alignment_sysfs_init+0x0/0x28 returned 0 after 8 usecs
+[   18.662130] calling  pci_sysfs_init+0x0/0x6e @ 1
+[   18.666900] initcall pci_sysfs_init+0x0/0x6e returned 0 after 38 usecs
+[   18.673619] calling  clk_debug_init+0x0/0x124 @ 1
+[   18.688443] initcall clk_debug_init+0x0/0x124 returned 0 after 9993 usecs
+[   18.695460] calling  spacemit_system_suspend_init+0x0/0x5a @ 1
+[   18.701450] initcall spacemit_system_suspend_init+0x0/0x5a returned 0 after 8 usecs
+[   18.709322] calling  spacemit_wb_driver_init+0x0/0x1e @ 1
+[   18.715302] probe of soc:wb0 returned 0 after 185 usecs
+[   18.720780] initcall spacemit_wb_driver_init+0x0/0x1e returned 0 after 5919 usecs
+[   18.728482] calling  spacemit_hdmi_driver_init+0x0/0x1e @ 1
+[   18.734848] [drm] spacemit_dpu_bind()
+[   18.738974] spacemit-dpu-drv soc:port@c0440000: assigned reserved memory node dpu_reserved@2ff40000
+[   18.748617] [drm] dpu plane init ok
+[   18.752249] spacemit-drm-drv c0440000.display-subsystem-hdmi: bound soc:port@c0440000 (ops dpu_component_ops)
+[   18.762608] [drm] set hdmi mclk=491520000
+[   18.767004] spacemit-drm-drv c0440000.display-subsystem-hdmi: bound c0400500.hdmi (ops spacemit_hdmi_ops)
+[   18.777390] [drm] Initialized spacemit 1.0.0 20231115 for c0440000.display-subsystem-hdmi on minor 1
+[   18.786807] [drm] spacemit_hdmi_connector_detect() hdmi status disconnected
+[   18.794019] spacemit-drm-drv c0440000.display-subsystem-hdmi: [drm] Cannot find any crtc or sizes
+[   18.803200] [drm] spacemit_hdmi_connector_detect() hdmi status disconnected
+[   18.810535] probe of c0400500.hdmi returned 0 after 76239 usecs
+[   18.816648] spacemit-drm-drv c0440000.display-subsystem-hdmi: [drm] Cannot find any crtc or sizes
+[   18.816920] initcall spacemit_hdmi_driver_init+0x0/0x1e returned 0 after 82712 usecs
+[   18.833713] calling  sync_state_resume_initcall+0x0/0x16 @ 1
+[   18.839550] initcall sync_state_resume_initcall+0x0/0x16 returned 0 after 1 usecs
+[   18.847238] calling  deferred_probe_initcall+0x0/0xa8 @ 1
+[   18.853167] probe of soc:lcd_backlight returned 0 after 264 usecs
+[   18.859630] spacemit-socinfo soc:socinfo@0: Spacemit: CPU[K1-6370] REV[C] DRO[125] Detected
+[   18.868264] probe of soc:socinfo@0 returned 0 after 8766 usecs
+[   18.875323] probe of pwm-fan returned 0 after 908 usecs
+[   18.880802] initcall deferred_probe_initcall+0x0/0xa8 returned 0 after 28021 usecs
+[   18.888586] calling  genpd_debug_init+0x0/0x86 @ 1
+[   18.893765] initcall genpd_debug_init+0x0/0x86 returned 0 after 262 usecs
+[   18.900743] calling  sync_debugfs_init+0x0/0x72 @ 1
+[   18.905758] initcall sync_debugfs_init+0x0/0x72 returned 0 after 12 usecs
+[   18.912727] calling  ubi_init+0x0/0x22e @ 1
+[   18.917276] initcall ubi_init+0x0/0x22e returned 0 after 237 usecs
+[   18.923649] calling  gpio_keys_init+0x0/0x22 @ 1
+[   18.928674] initcall gpio_keys_init+0x0/0x22 returned 0 after 278 usecs
+[   18.935475] calling  cam_sensor_init+0x0/0x11e @ 1
+[   18.941377] cam_inf:snr (cam_sensor_probe 1555): camera sensor0 probed
+[   18.948160] probe of soc:cam_sensor@0 returned 0 after 7656 usecs
+[   18.954521] initcall cam_sensor_init+0x0/0x11e returned 0 after 14123 usecs
+[   18.961691] calling  dm_init_init+0x0/0x516 @ 1
+[   18.966336] initcall dm_init_init+0x0/0x516 returned 0 after 1 usecs
+[   18.972869] calling  efi_shutdown_init+0x0/0x50 @ 1
+[   18.977863] initcall efi_shutdown_init+0x0/0x50 returned -19 after 0 usecs
+[   18.984916] calling  efi_earlycon_unmap_fb+0x0/0x50 @ 1
+[   18.990296] initcall efi_earlycon_unmap_fb+0x0/0x50 returned 0 after 0 usecs
+[   18.997549] calling  of_fdt_raw_init+0x0/0x8a @ 1
+[   19.002581] initcall of_fdt_raw_init+0x0/0x8a returned 0 after 204 usecs
+[   19.009480] calling  riscv_pmu_legacy_devinit+0x0/0xa6 @ 1
+[   19.015134] initcall riscv_pmu_legacy_devinit+0x0/0xa6 returned 0 after 0 usecs
+[   19.022632] calling  spacemit_snd_sspa_init+0x0/0x22 @ 1
+[   19.028305] enter spacemit_snd_sspa_pdev_probe
+[   19.033065] probe of c0883900.spacemit_snd_sspa returned 0 after 4848 usecs
+[   19.040356] initcall spacemit_snd_sspa_init+0x0/0x22 returned 0 after 12289 usecs
+[   19.048082] calling  spacemit_snd_pcm_init+0x0/0x22 @ 1
+[   19.053710] probe of c08d0400.spacemit_snd_dma_hdmi returned 0 after 102 usecs
+[   19.061205] probe of spacemit-snd-dma0 returned 0 after 54 usecs
+[   19.067417] probe of spacemit-snd-dma1 returned 0 after 48 usecs
+[   19.073621] initcall spacemit_snd_pcm_init+0x0/0x22 returned 0 after 20157 usecs
+[   19.081218] calling  spacemit_snd_card_init+0x0/0x22 @ 1
+[   19.090106] probe of snd-card@0 returned 0 after 3315 usecs
+[   19.738198] input: snd-es8326 Headset Jack as /devices/platform/snd-card@1/sound/card1/input1
+[   19.747323] probe of snd-card@1 returned 0 after 651453 usecs
+[   19.753369] initcall spacemit_snd_card_init+0x0/0x22 returned 0 after 666685 usecs
+[   19.761208] calling  init_subsystem+0x0/0x22 @ 1
+[   19.765965] initcall init_subsystem+0x0/0x22 returned 0 after 2 usecs
+[   19.772581] calling  bpf_kfunc_init+0x0/0x100 @ 1
+[   19.777412] initcall bpf_kfunc_init+0x0/0x100 returned 0 after 1 usecs
+[   19.784098] calling  xdp_metadata_init+0x0/0x22 @ 1
+[   19.789122] initcall xdp_metadata_init+0x0/0x22 returned 0 after 0 usecs
+[   19.796015] calling  bpf_sockmap_iter_init+0x0/0x2c @ 1
+[   19.801384] initcall bpf_sockmap_iter_init+0x0/0x2c returned 0 after 2 usecs
+[   19.808620] calling  bpf_sk_storage_map_iter_init+0x0/0x2c @ 1
+[   19.814599] initcall bpf_sk_storage_map_iter_init+0x0/0x2c returned 0 after 1 usecs
+[   19.822447] calling  bpf_prog_test_run_init+0x0/0x96 @ 1
+[   19.827896] initcall bpf_prog_test_run_init+0x0/0x96 returned 0 after 1 usecs
+[   19.835204] calling  tcp_congestion_default+0x0/0x28 @ 1
+[   19.840655] initcall tcp_congestion_default+0x0/0x28 returned 0 after 2 usecs
+[   19.847983] calling  inet_blackhole_dev_init+0x0/0x32 @ 1
+[   19.853531] initcall inet_blackhole_dev_init+0x0/0x32 returned 0 after 14 usecs
+[   19.861029] calling  ip_auto_config+0x0/0x10a4 @ 1
+[   19.865966] initcall ip_auto_config+0x0/0x10a4 returned 0 after 20 usecs
+[   19.872839] calling  tcp_bpf_v4_build_proto+0x0/0xce @ 1
+[   19.878318] initcall tcp_bpf_v4_build_proto+0x0/0xce returned 0 after 4 usecs
+[   19.885647] calling  udp_bpf_v4_build_proto+0x0/0x54 @ 1
+[   19.891101] initcall udp_bpf_v4_build_proto+0x0/0x54 returned 0 after 1 usecs
+[   19.898410] calling  bpf_tcp_ca_kfunc_init+0x0/0x22 @ 1
+[   19.903785] initcall bpf_tcp_ca_kfunc_init+0x0/0x22 returned 0 after 0 usecs
+[   19.911019] calling  regulatory_init_db+0x0/0x128 @ 1
+[   19.916214] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[   19.925206] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[   19.931692] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[   19.939128] initcall regulatory_init_db+0x0/0x128 returned 0 after 22928 usecs
+[   19.946592] calling  bpf_mptcp_kfunc_init+0x0/0x20 @ 1
+[   19.948373] cfg80211: loaded regulatory.db is malformed or signature is missing/invalid
+[   19.951896] initcall bpf_mptcp_kfunc_init+0x0/0x20 returned 0 after 1 usecs
+[   19.951910] calling  late_trace_init+0x0/0x60 @ 1
+[   19.972064] initcall late_trace_init+0x0/0x60 returned 0 after 0 usecs
+[   19.978772] calling  trace_eval_sync+0x0/0x28 @ 1
+[   19.983624] initcall trace_eval_sync+0x0/0x28 returned 0 after 25 usecs
+[   19.990406] calling  clk_disable_unused+0x0/0xe4 @ 1
+[   19.995492] clk: Not disabling unused clocks
+[   19.999855] initcall clk_disable_unused+0x0/0xe4 returned 0 after 4363 usecs
+[   20.007090] calling  regulator_init_complete+0x0/0x46 @ 1
+[   20.012644] initcall regulator_init_complete+0x0/0x46 returned 0 after 2 usecs
+[   20.020045] calling  genpd_power_off_unused+0x0/0x96 @ 1
+[   20.025492] initcall genpd_power_off_unused+0x0/0x96 returned 0 after 16 usecs
+[   20.032927] codec got the chain event: HEADSET_EVENT_DISCONNECTED
+[   20.032961] calling  of_platform_sync_state_init+0x0/0x1a @ 1
+[   20.045063] initcall of_platform_sync_state_init+0x0/0x1a returned 0 after 2 usecs
+[   20.052842] calling  alsa_sound_last_init+0x0/0x84 @ 1
+[   20.058096] ALSA device list:
+[   20.061120]   #1: snd-es8326
+[   20.064068] initcall alsa_sound_last_init+0x0/0x84 returned 0 after 5972 usecs
+[   20.072418] Freeing unused kernel image (initmem) memory: 2304K
+[   20.081506] Checked W+X mappings: passed, no W+X pages found
+[   20.087346] Run /k1soak as init process
+[   20.091279]   with arguments:
+[   20.094326]     /k1soak
+[   20.096821]   with environment:
+[   20.100038]     HOME=/
+[   20.102448]     TERM=linux
+K1SOAK: start
+--- /proc/version
+Linux version 6.6.63 (root@bianbu-25.04-build-bsp-71lbr-ml51q) (gcc (Ubuntu 14.2.0-19ubuntu2bb1) 14.2.0, GNU ld (GNU Binutils for Ubuntu) 2.44) #2.2.7.3+20250826094035 SMP PREEMPT Tue Aug 26 03:55:57 UTC 2025
+--- /proc/meminfo
+MemTotal:        8037376 kB
+MemFree:         7898388 kB
+MemAvailable:    7809448 kB
+K1SOAK: test 0: -j 1 -m 256
+soak pid 173 progress loops 1 errors 0
+soak pid 173 progress loops 20 errors 0
+soak pid 173 loops 38 errors 0
+K1SOAK: test 0 status 0x0
+K1SOAK: test 1: -j 4 -m 256
+soak pid 178 progress loops 1 errors 0
+soak pid 176 progress loops 1 errors 0
+soak pid 177 progress loops 1 errors 0
+soak pid 175 progress loops 1 errors 0
+soak pid 178 progress loops 20 errors 0
+soak pid 178 progress loops 40 errors 0
+soak pid 176 progress loops 20 errors 0
+soak pid 177 progress loops 20 errors 0
+soak pid 175 progress loops 20 errors 0
+soak pid 178 loops 54 errors 0
+soak pid 176 loops 24 errors 0
+soak pid 177 loops 24 errors 0
+soak pid 175 loops 24 errors 0
+K1SOAK: test 1 status 0x0
+K1SOAK: test 2: -j 1 -m 2048
+map pid 181   64/2048 MiB
+map pid 181  128/2048 MiB
+map pid 181  192/2048 MiB
+map pid 181  256/2048 MiB
+map pid 181  320/2048 MiB
+map pid 181  384/2048 MiB
+map pid 181  448/2048 MiB
+map pid 181  512/2048 MiB
+map pid 181  576/2048 MiB
+map pid 181  640/2048 MiB
+map pid 181  704/2048 MiB
+map pid 181  768/2048 MiB
+map pid 181  832/2048 MiB
+map pid 181  896/2048 MiB
+map pid 181  960/2048 MiB
+map pid 181 1024/2048 MiB
+map pid 181 1088/2048 MiB
+map pid 181 1152/2048 MiB
+map pid 181 1216/2048 MiB
+map pid 181 1280/2048 MiB
+map pid 181 1344/2048 MiB
+map pid 181 1408/2048 MiB
+map pid 181 1472/2048 MiB
+map pid 181 1536/2048 MiB
+map pid 181 1600/2048 MiB
+map pid 181 1664/2048 MiB
+map pid 181 1728/2048 MiB
+map pid 181 1792/2048 MiB
+map pid 181 1856/2048 MiB
+map pid 181 1920/2048 MiB
+map pid 181 1984/2048 MiB
+map pid 181 2048/2048 MiB
+soak pid 181 progress loops 1 errors 0
+soak pid 181 loops 10 errors 0
+K1SOAK: test 2 status 0x0
+K1SOAK: test 3: -j 4 -m 512
+map pid 183   64/ 512 MiB
+map pid 184   64/ 512 MiB
+map pid 185   64/ 512 MiB
+map pid 186   64/ 512 MiB
+map pid 183  128/ 512 MiB
+map pid 183  192/ 512 MiB
+map pid 184  128/ 512 MiB
+map pid 185  128/ 512 MiB
+map pid 186  128/ 512 MiB
+map pid 183  256/ 512 MiB
+map pid 183  320/ 512 MiB
+map pid 183  384/ 512 MiB
+map pid 184  192/ 512 MiB
+map pid 185  192/ 512 MiB
+map pid 186  192/ 512 MiB
+map pid 183  448/ 512 MiB
+map pid 183  512/ 512 MiB
+map pid 184  256/ 512 MiB
+map pid 185  256/ 512 MiB
+map pid 186  256/ 512 MiB
+map pid 184  320/ 512 MiB
+map pid 185  320/ 512 MiB
+map pid 186  320/ 512 MiB
+map pid 185  384/ 512 MiB
+map pid 184  384/ 512 MiB
+map pid 186  384/ 512 MiB
+map pid 184  448/ 512 MiB
+map pid 185  448/ 512 MiB
+map pid 186  448/ 512 MiB
+map pid 184  512/ 512 MiB
+map pid 185  512/ 512 MiB
+map pid 186  512/ 512 MiB
+soak pid 183 progress loops 1 errors 0
+soak pid 184 progress loops 1 errors 0
+soak pid 185 progress loops 1 errors 0
+soak pid 186 progress loops 1 errors 0
+[   50.500140] ldo5: disabling
+soak pid 183 progress loops 20 errors 0
+soak pid 183 progress loops 40 errors 0
+soak pid 183 loops 41 errors 0
+soak pid 186 loops 18 errors 0
+soak pid 184 loops 19 errors 0
+soak pid 185 loops 19 errors 0
+K1SOAK: test 3 status 0x0
+K1SOAK: DONE

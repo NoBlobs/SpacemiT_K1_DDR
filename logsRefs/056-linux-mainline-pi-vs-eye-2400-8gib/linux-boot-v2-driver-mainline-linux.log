@@ -1,0 +1,403 @@
+version
+U-Boot 2027.01-rc5 (Dec 23 2026 - 18:40:57 -0300)
+
+riscv64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0
+GNU ld (GNU Binutils for Debian) 2.44
+=> loady 0x40000000
+## Ready for binary (ymodem) download to 0x40000000 at 115200 bps...
+CCCC## Total Size      = 0x0009ed04 = 650500 Bytes
+## Start Addr      = 0x40000000
+=> setenv bootargs console=ttyS0,115200 earlycon=sbi loglevel=8 clk_ignore_unused pd_ignore_unused swiotlb=65536 workqueue.default_affinity_scope=system rdinit=/init
+=> ext4load mmc 0:6 0x50000000 /boot/vmlinuz-7.4.0-rc7-next-20261218
+29656064 bytes read in 2102 ms (13.5 MiB/s)
+=> cp.b 0x40095000 0x31000000 0x9d04
+=> fdt addr 0x31000000
+Working FDT set to 31000000
+=> fdt resize 8192
+=> booti 0x50000000 0x40000000:0x9400a 0x31000000
+Moving Image from 0x50000000 to 0x200000, end=0x1ec6000
+## Flattened Device Tree blob at 31000000
+   Booting using the fdt blob at 0x31000000
+Working FDT set to 31000000
+   Loading Ramdisk to 7ed72000, end 7ee0600a ... OK
+   Loading Device Tree to 000000007ed5e000, end 000000007ed71fff ... OK
+Working FDT set to 7ed5e000
+
+Starting kernel ...
+
+[    0.000000] Booting Linux on hartid 0
+[    0.000000] Linux version 7.4.0-rc7-next-20261218 (thalles@qtj1) (riscv64-linux-gnu-gcc (GCC) 16.2.1 20260810, GNU ld (GNU Binutils) 2.47) #1 SMP PREEMPT_DYNAMIC Sat Dec 19 19:24:46 -03 2026
+[    0.000000] Machine model: Banana Pi BPI-F3
+[    0.000000] SBI specification v3.0 detected
+[    0.000000] SBI implementation ID=0x1 Version=0x10009
+[    0.000000] SBI TIME extension detected
+[    0.000000] SBI IPI extension detected
+[    0.000000] SBI RFENCE extension detected
+[    0.000000] SBI SRST extension detected
+[    0.000000] SBI DBCN extension detected
+[    0.000000] SBI FWFT extension detected
+[    0.000000] earlycon: sbi0 I/O:0x0 (options '')
+[    0.000000] printk: legacy bootconsole [sbi0] enabled
+[    0.000000] efi: UEFI not found.
+[    0.000000] OF: reserved mem: 0x0000000000000000..0x000000000003ffff (256 KiB) nomap non-reusable mmode_resv0@0
+[    0.000000] OF: reserved mem: 0x0000000000040000..0x000000000007ffff (256 KiB) nomap non-reusable mmode_resv1@40000
+[    0.000000] SBI HSM extension detected
+[    0.000000] riscv: base ISA extensions abcdfimv
+[    0.000000] riscv: ELF capabilities abcdfimv
+[    0.000000] Ticket spinlock: enabled
+[    0.000000] Zone ranges:
+[    0.000000]   DMA32    [mem 0x0000000000000000-0x00000000ffffffff]
+[    0.000000]   Normal   [mem 0x0000000100000000-0x000000027fffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000000000-0x000000000007ffff]
+[    0.000000]   node   0: [mem 0x0000000000080000-0x000000007fffffff]
+[    0.000000]   node   0: [mem 0x0000000100000000-0x000000027fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000000000-0x000000027fffffff]
+[    0.000000] percpu: Embedded 31 pages/cpu s89048 r8192 d29736 u126976
+[    0.000000] pcpu-alloc: s89048 r8192 d29736 u126976 alloc=31*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+[    0.000000] Kernel command line: console=ttyS0,115200 earlycon=sbi loglevel=8 clk_ignore_unused pd_ignore_unused swiotlb=65536 workqueue.default_affinity_scope=system rdinit=/init
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.000000] software IO TLB: area num 8.
+[    0.000000] software IO TLB: mapped [mem 0x0000000076d5e000-0x000000007ed5e000] (128MB)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 2097152
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+[    0.000000] Dynamic Preempt: lazy
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=8.
+[    0.000000] rcu: 	RCU priority boosting: priority 1 delay 500 ms.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=8
+[    0.000000] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] riscv-intc: 64 local interrupts mapped
+[    0.000000] riscv: providing IPIs using SBI IPI extension
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] clocksource: riscv_clocksource: mask: 0xffffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[    0.000002] sched_clock: 64 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[    0.008116] riscv-timer: Timer interrupt in S-mode is available via sstc extension
+[    0.017256] Console: colour dummy device 80x25
+[    0.020490] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=96000)
+[    0.030735] pid_max: default: 32768 minimum: 301
+[    0.036766] Mount-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.043131] Mountpoint-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.052214] VFS: Finished mounting rootfs on nullfs
+[    0.064349] riscv: ELF compat mode unsupported
+[    0.064427] ASID allocator using 16 bits (65536 entries)
+[    0.071821] rcu: Hierarchical SRCU implementation.
+[    0.076308] rcu: 	Max phase no-delay instances is 1000.
+[    0.082735] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.091051] EFI services will not be available.
+[    0.095914] smp: Bringing up secondary CPUs ...
+[    0.117994] smp: Brought up 1 node, 8 CPUs
+[    0.120603] Memory: 8040140K/8388608K available (13099K kernel code, 5950K rwdata, 6144K rodata, 2530K init, 497K bss, 341860K reserved, 0K cma-reserved)
+[    0.135551] devtmpfs: initialized
+[    0.156689] posixtimers hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.161834] futex hash table entries: 2048 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+[    0.173308] DMI: not present or invalid.
+[    0.175927] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.181775] DMA: preallocated 1024 KiB GFP_KERNEL pool for atomic allocations
+[    0.188068] DMA: preallocated 1024 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.195792] audit: initializing netlink subsys (disabled)
+[    0.201891] audit: type=2000 audit(0.128:1): state=initialized audit_enabled=0 res=1
+[    0.202997] thermal_sys: Registered thermal governor 'step_wise'
+[    0.209258] cpuidle: using governor menu
+[    0.265418] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.269432] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.279748] ACPI: Interpreter disabled.
+[    0.282119] iommu: Default domain type: Translated
+[    0.285693] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.295561] SCSI subsystem initialized
+[    0.297271] libata version 3.00 loaded.
+[    0.300912] usbcore: registered new interface driver usbfs
+[    0.305988] usbcore: registered new interface driver hub
+[    0.311442] usbcore: registered new device driver usb
+[    0.317123] mc: Linux media interface: v0.10
+[    0.320787] videodev: Linux video capture interface: v2.00
+[    0.327848] Advanced Linux Sound Architecture Driver Initialized.
+[    0.335701] vgaarb: loaded
+[    0.337101] clocksource: Switched to clocksource riscv_clocksource
+[    0.373289] pnp: PnP ACPI: disabled
+[    0.374750] NET: Registered PF_INET protocol family
+[    0.379803] IP idents hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.417762] tcp_listen_portaddr_hash hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.423759] TCP established hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.433511] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[    0.447065] TCP: Hash tables configured (established 65536 bind 65536)
+[    0.451160] UDP hash table entries: 4096 (order: 6, 262144 bytes, linear)
+[    0.458830] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.466153] RPC: Registered named UNIX socket transport module.
+[    0.469545] RPC: Registered udp transport module.
+[    0.474347] RPC: Registered tcp transport module.
+[    0.478969] RPC: Registered tcp-with-tls transport module.
+[    0.484505] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.507267] cpu3: scalar unaligned word access speed is 8.98x byte access speed (fast)
+[    0.507274] cpu0: scalar unaligned word access speed is 9.29x byte access speed (fast)
+[    0.507281] cpu5: scalar unaligned word access speed is 8.28x byte access speed (fast)
+[    0.507295] cpu1: scalar unaligned word access speed is 7.94x byte access speed (fast)
+[    0.507303] cpu4: scalar unaligned word access speed is 9.22x byte access speed (fast)
+[    0.507322] cpu2: scalar unaligned word access speed is 10.36x byte access speed (fast)
+[    0.507330] cpu6: scalar unaligned word access speed is 9.15x byte access speed (fast)
+[    0.507335] cpu7: scalar unaligned word access speed is 10.36x byte access speed (fast)
+[    0.603446] cpu0: vector unaligned word access speed is 0.01x byte access speed (slow)
+[    0.603468] cpu1: vector unaligned word access speed is 0.01x byte access speed (slow)
+[    0.603746] cpu7: vector unaligned word access speed is 0.01x byte access speed (slow)
+[    0.603782] cpu6: vector unaligned word access speed is 0.01x byte access speed (slow)
+[    0.603809] cpu3: vector unaligned word access speed is 0.01x byte access speed (slow)
+[    0.603877] cpu5: vector unaligned word access speed is 0.01x byte access speed (slow)
+[    0.604047] cpu2: vector unaligned word access speed is 0.01x byte access speed (slow)
+[    0.628849] cpu4: vector unaligned word access speed is 0.01x byte access speed (slow)
+[    0.664962] PCI: CLS 0 bytes, default 64
+[    0.669040] NET: Registered PF_INET6 protocol family
+[    0.677031] Segment Routing with IPv6
+[    0.678048] In-situ OAM (IOAM) with IPv6
+[    0.682807] Unpacking initramfs...
+[    0.686301] workingset: timestamp_bits=46 (anon: 41) max_order=21 bucket_order=0 (anon: 0)
+[    0.695549] Key type nfs_keyring registered
+[    0.699230] NFS: Registering the id_resolver key type
+[    0.703132] Key type id_resolver registered
+[    0.707264] Key type id_legacy registered
+[    0.711404] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.718125] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.726340] 9p: Installing v9fs 9p2000 file system support
+[    0.731982] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 243)
+[    0.739411] io scheduler mq-deadline registered
+[    0.743282] io scheduler kyber registered
+[    0.747425] io scheduler bfq registered
+[    0.757357] riscv-plic: interrupt-controller@e0000000: mapped 160 interrupts with 8 handlers for 16 contexts.
+[    0.766313] Freeing initrd memory: 592K
+[    0.996271] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    1.032892] loop: module loaded
+[    1.043243] e1000e: Intel(R) PRO/1000 Network Driver
+[    1.045386] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    1.054729] usbcore: registered new interface driver uas
+[    1.057392] usbcore: registered new interface driver usb-storage
+[    1.063909] mousedev: PS/2 mouse device common for all mice
+[    1.113229] mmc0: SDHCI controller on d4281000.mmc [d4281000.mmc] using ADMA
+[    1.118600] usbcore: registered new interface driver usbhid
+[    1.123334] usbhid: USB HID core driver
+[    1.128887] riscv-pmu-sbi: Both hpmcounters and firmware counters will use SBI PMU extension
+[    1.135734] riscv-pmu-sbi: 16 firmware and 18 hardware counters
+[    1.148154] NET: Registered PF_PACKET protocol family
+[    1.150564] 9pnet: Installing 9P2000 support
+[    1.154996] Key type dns_resolver registered
+[    1.180458] mmc0: new HS400 Enhanced strobe MMC card at address 0001
+[    1.186243] mmcblk0: mmc0:0001 BJTD4R 29.1 GiB
+[    1.207706]  mmcblk0: p1 p2 p3 p4 p5 p6 p7
+[    1.213851] mmcblk0boot0: mmc0:0001 BJTD4R 4.00 MiB
+[    1.221865] mmcblk0boot1: mmc0:0001 BJTD4R 4.00 MiB
+[    1.229366] mmcblk0rpmb: mmc0:0001 BJTD4R 4.00 MiB, chardev (241:0)
+[    1.274717] printk: console [ttyS0] disabled
+[    1.277473] d4017000.serial: ttyS0 MMIO32:0x00000000d4017000 (irq = 15, base_baud = 907421) is a XScale
+[    1.285818] printk: console [ttyS0] enabled
+[    1.285818] printk: console [ttyS0] enabled
+[    1.294211] printk: legacy bootconsole [sbi0] disabled
+[    1.294211] printk: legacy bootconsole [sbi0] disabled
+[    1.311584] /soc/i2c@d401d800/pmic@41: Fixed dependency cycle(s) with /soc/i2c@d401d800/pmic@41/regulators/buck5
+[    1.342839] spacemit-p1-rtc spacemit-p1-rtc.2.auto: registered as rtc0
+[    1.343898] spacemit-p1-rtc spacemit-p1-rtc.2.auto: setting system clock to 2000-01-01T00:41:39 UTC (946687299)
+[    1.354294] sdhci-spacemit d4280000.mmc: Got CD GPIO
+[    1.387254] mmc1: SDHCI controller on d4280000.mmc [d4280000.mmc] using ADMA
+[    1.389519] spacemit-k1-pcie ca400000.pcie: host bridge /soc/pcie-bus/pcie@ca400000 ranges:
+[    1.389576] spacemit-k1-pcie ca400000.pcie:       IO 0x009f002000..0x009f101fff -> 0x0000000000
+[    1.389597] spacemit-k1-pcie ca400000.pcie:      MEM 0x0090000000..0x009effffff -> 0x0090000000
+[    1.389717] spacemit-k1-pcie ca800000.pcie: host bridge /soc/pcie-bus/pcie@ca800000 ranges:
+[    1.389761] spacemit-k1-pcie ca800000.pcie:       IO 0x00b7002000..0x00b7101fff -> 0x0000000000
+[    1.389794] spacemit-k1-pcie ca800000.pcie:      MEM 0x00a0000000..0x00afffffff -> 0x00a0000000
+[    1.389817] spacemit-k1-pcie ca800000.pcie:      MEM 0x00b0000000..0x00b6ffffff -> 0x00b0000000
+[    1.492567] spacemit-k1-pcie ca400000.pcie: iATU: unroll T, 8 ob, 8 ib, align 4K, limit 4G
+[    1.493045] spacemit-k1-pcie ca800000.pcie: iATU: unroll T, 8 ob, 8 ib, align 4K, limit 4G
+[    1.621067] spacemit-k1-pcie ca800000.pcie: link speed change timed out
+[    1.621076] spacemit-k1-pcie ca800000.pcie: PCIe Gen.1 x1 link up
+[    1.621314] spacemit-k1-pcie ca800000.pcie: PCI host bridge to bus 0002:00
+[    1.621326] pci_bus 0002:00: root bus resource [bus 00-ff]
+[    1.621335] pci_bus 0002:00: root bus resource [io  0x100000-0x1fffff] (bus address [0x0000-0xfffff])
+[    1.621342] pci_bus 0002:00: root bus resource [mem 0xa0000000-0xafffffff pref]
+[    1.621346] pci_bus 0002:00: root bus resource [mem 0xb0000000-0xb6ffffff]
+[    1.621422] pci 0002:00:00.0: [201f:0001] type 01 class 0x060400 PCIe Root Port
+[    1.621446] pci 0002:00:00.0: BAR 0 [mem 0x00000000-0x000fffff]
+[    1.621453] pci 0002:00:00.0: BAR 1 [mem 0x00000000-0x000fffff]
+[    1.621459] pci 0002:00:00.0: PCI bridge to [bus 01-ff]
+[    1.621468] pci 0002:00:00.0:   bridge window [io  0x100000-0x100fff]
+[    1.621474] pci 0002:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+[    1.621483] pci 0002:00:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+[    1.621536] pci 0002:00:00.0: supports D1
+[    1.621541] pci 0002:00:00.0: PME# supported from D0 D1 D3hot D3cold
+[    1.623727] pci 0002:01:00.0: [168c:0030] type 00 class 0x028000 PCIe Endpoint
+[    1.623888] pci 0002:01:00.0: BAR 0 [mem 0x00000000-0x0001ffff 64bit]
+[    1.623916] pci 0002:01:00.0: ROM [mem 0x00000000-0x0000ffff pref]
+[    1.624195] pci 0002:01:00.0: supports D1 D2
+[    1.624199] pci 0002:01:00.0: PME# supported from D0 D1 D2 D3hot D3cold
+[    1.633086] pci 0002:01:00.0: ASPM: default states L0s
+[    1.633141] pci 0002:00:00.0: BAR 0 [mem 0xb0000000-0xb00fffff]: assigned
+[    1.633151] pci 0002:00:00.0: BAR 1 [mem 0xb0100000-0xb01fffff]: assigned
+[    1.633157] pci 0002:00:00.0: bridge window [mem 0xb0200000-0xb02fffff]: assigned
+[    1.633167] pci 0002:01:00.0: BAR 0 [mem 0xb0200000-0xb021ffff 64bit]: assigned
+[    1.633202] pci 0002:01:00.0: ROM [mem 0xb0220000-0xb022ffff pref]: assigned
+[    1.633208] pci 0002:00:00.0: PCI bridge to [bus 01-ff]
+[    1.633215] pci 0002:00:00.0:   bridge window [mem 0xb0200000-0xb02fffff]
+[    1.633225] pci_bus 0002:00: resource 4 [io  0x100000-0x1fffff]
+[    1.633230] pci_bus 0002:00: resource 5 [mem 0xa0000000-0xafffffff pref]
+[    1.633235] pci_bus 0002:00: resource 6 [mem 0xb0000000-0xb6ffffff]
+[    1.633240] pci_bus 0002:01: resource 1 [mem 0xb0200000-0xb02fffff]
+[    1.633511] pcieport 0002:00:00.0: PME: Signaling with IRQ 23
+[    1.850058] clk: Not disabling unused clocks
+[    1.850074] PM: genpd: Not disabling unused power domains
+[    1.850112] ALSA device list:
+[    1.850116]   No soundcards found.
+[    1.850120] KTAP version 1
+[    1.850122] 1..0
+[    2.557079] spacemit-k1-pcie ca400000.pcie: Device found, but not active
+[    2.557262] spacemit-k1-pcie ca400000.pcie: PCI host bridge to bus 0001:00
+[    2.557278] pci_bus 0001:00: root bus resource [bus 00-ff]
+[    2.557286] pci_bus 0001:00: root bus resource [io  0x0000-0xfffff]
+[    2.557292] pci_bus 0001:00: root bus resource [mem 0x90000000-0x9effffff]
+K1SOAK: start[    2.557374] pci 0001:00:00.0: [201f:0001] type 01 class 0x060400 PCIe Root Port
+[    2.557398] pci 0001:00:00.0: BAR 0 [mem 0x00000000-0x000fffff]
+[    2.557405] pci 0001:00:00.0: BAR 1 [mem 0x00000000-0x000fffff]
+
+[    2.557412] pci 0001:00:00.0: PCI bridge to [bus 01-ff]
+[    2.557421] pci 0001:00:00.0:   bridge window [io  0x0000-0x0fff]
+[    2.557427] pci 0001:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
+--- /proc/version[    2.557436] pci 0001:00:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+[    2.557491] pci 0001:00:00.0: supports D1
+
+[    2.557496] pci 0001:00:00.0: PME# supported from D0 D1 D3hot D3cold
+[    2.559745] pci 0001:00:00.0: BAR 0 [mem 0x90000000-0x900fffff]: assigned
+[    2.559760] pci 0001:00:00.0: BAR 1 [mem 0x90100000-0x901fffff]: assigned
+Linux version 7.4.0-rc7-next-202[    2.559770] pci 0001:00:00.0: PCI bridge to [bus 01-ff]
+61218 (thalles@qtj1) (riscv64-li[    2.559781] pci_bus 0001:00: resource 4 [io  0x0000-0xfffff]
+nux-gnu-gcc (GCC) 16.2.1 2026081[    2.559786] pci_bus 0001:00: resource 5 [mem 0x90000000-0x9effffff]
+0, GNU ld (GNU Binutils) 2.47) #[    2.560117] pcieport 0001:00:00.0: PME: Signaling with IRQ 24
+1 SMP PREEMPT_DYNAMIC Sat Dec 19[    2.561306] Freeing unused kernel image (initmem) memory: 2528K
+ 19:24:46 -03 2026
+--- /proc/me[    2.563962] Checked W+X mappings: passed, no W+X pages found
+minfo
+[    2.563983] Run /init as init process
+[    2.563986]   with arguments:
+[    2.563989]     /init
+MemTotal:        8049868 kB[    2.563991]   with environment:
+[    2.563993]     HOME=/
+
+[    2.563994]     TERM=linux
+MemFree:         8005304 kB
+MemAvailable:    7956236 kB
+K1SOAK: test 0: -j 1 -m 256
+soak pid 121 progress loops 1 errors 0
+soak pid 121 progress loops 20 errors 0
+soak pid 121 loops 37 errors 0
+K1SOAK: test 0 status 0x0
+K1SOAK: test 1: -j 4 -m 256
+soak pid 126 progress loops 1 errors 0
+soak pid 124 progress loops 1 errors 0
+soak pid 125 progress loops 1 errors 0
+soak pid 127 progress loops 1 errors 0
+[   12.093579] system-controller@d4015000: sync_state() pending due to d4018000.thermal
+[   12.093628] system-controller@d4282800: sync_state() pending due to d4000000.dma-controller
+[   12.093638] system-controller@d4282800: sync_state() pending due to d420c000.spi
+[   12.093643] system-controller@d4015000: sync_state() pending due to d401c000.spi
+[   12.093649] system-controller@d4282800: sync_state() pending due to cac80000.ethernet
+[   12.093657] system-controller@d4282800: sync_state() pending due to cac81000.ethernet
+[   12.093675] system-controller@d4282800: sync_state() pending due to c0a00000.usb
+soak pid 126 progress loops 20 errors 0
+soak pid 124 progress loops 20 errors 0
+soak pid 125 progress loops 20 errors 0
+soak pid 127 progress loops 20 errors 0
+[   16.209340] random: crng init done
+soak pid 126 loops 32 errors 0
+soak pid 124 loops 32 errors 0
+soak pid 125 loops 32 errors 0
+soak pid 127 loops 32 errors 0
+K1SOAK: test 1 status 0x0
+K1SOAK: test 2: -j 1 -m 2048
+map pid 129   64/2048 MiB
+map pid 129  128/2048 MiB
+map pid 129  192/2048 MiB
+map pid 129  256/2048 MiB
+map pid 129  320/2048 MiB
+map pid 129  384/2048 MiB
+map pid 129  448/2048 MiB
+map pid 129  512/2048 MiB
+map pid 129  576/2048 MiB
+map pid 129  640/2048 MiB
+map pid 129  704/2048 MiB
+map pid 129  768/2048 MiB
+map pid 129  832/2048 MiB
+map pid 129  896/2048 MiB
+map pid 129  960/2048 MiB
+map pid 129 1024/2048 MiB
+map pid 129 1088/2048 MiB
+map pid 129 1152/2048 MiB
+map pid 129 1216/2048 MiB
+map pid 129 1280/2048 MiB
+map pid 129 1344/2048 MiB
+map pid 129 1408/2048 MiB
+map pid 129 1472/2048 MiB
+map pid 129 1536/2048 MiB
+map pid 129 1600/2048 MiB
+map pid 129 1664/2048 MiB
+map pid 129 1728/2048 MiB
+map pid 129 1792/2048 MiB
+map pid 129 1856/2048 MiB
+map pid 129 1920/2048 MiB
+map pid 129 1984/2048 MiB
+map pid 129 2048/2048 MiB
+soak pid 129 progress loops 1 errors 0
+soak pid 129 loops 10 errors 0
+K1SOAK: test 2 status 0x0
+K1SOAK: test 3: -j 4 -m 512
+map pid 131   64/ 512 MiB
+map pid 132   64/ 512 MiB
+map pid 133   64/ 512 MiB
+map pid 134   64/ 512 MiB
+map pid 132  128/ 512 MiB
+map pid 131  128/ 512 MiB
+map pid 133  128/ 512 MiB
+map pid 134  128/ 512 MiB
+map pid 131  192/ 512 MiB
+map pid 132  192/ 512 MiB
+map pid 134  192/ 512 MiB
+map pid 133  192/ 512 MiB
+map pid 131  256/ 512 MiB
+map pid 133  256/ 512 MiB
+map pid 132  256/ 512 MiB
+map pid 134  256/ 512 MiB
+map pid 131  320/ 512 MiB
+map pid 133  320/ 512 MiB
+map pid 134  320/ 512 MiB
+map pid 132  320/ 512 MiB
+map pid 133  384/ 512 MiB
+map pid 131  384/ 512 MiB
+map pid 134  384/ 512 MiB
+map pid 132  384/ 512 MiB
+map pid 133  448/ 512 MiB
+map pid 131  448/ 512 MiB
+map pid 134  448/ 512 MiB
+map pid 132  448/ 512 MiB
+map pid 133  512/ 512 MiB
+map pid 131  512/ 512 MiB
+map pid 134  512/ 512 MiB
+map pid 132  512/ 512 MiB
+soak pid 133 progress loops 1 errors 0
+soak pid 131 progress loops 1 errors 0
+soak pid 134 progress loops 1 errors 0
+soak pid 132 progress loops 1 errors 0
+[   33.865250] dldo1: disabling
+soak pid 133 progress loops 20 errors 0
+soak pid 131 progress loops 20 errors 0
+soak pid 132 progress loops 20 errors 0
+soak pid 134 progress loops 20 errors 0
+soak pid 132 loops 24 errors 0
+soak pid 134 loops 24 errors 0
+soak pid 133 loops 25 errors 0
+soak pid 131 loops 25 errors 0
+K1SOAK: test 3 status 0x0
+K1SOAK: DONE

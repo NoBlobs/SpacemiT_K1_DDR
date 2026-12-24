@@ -1,0 +1,38 @@
+K1SOAK: start
+MemTotal:        8037376 kB
+K1SOAK: test 0: -j 1 -m 256
+soak pid 172 progress loops 1 errors 0
+soak pid 172 progress loops 20 errors 0
+soak pid 172 loops 38 errors 0
+K1SOAK: test 0 status 0x0
+K1SOAK: test 1: -j 4 -m 256
+soak pid 177 progress loops 1 errors 0
+soak pid 175 progress loops 1 errors 0
+soak pid 176 progress loops 1 errors 0
+soak pid 174 progress loops 1 errors 0
+soak pid 177 progress loops 20 errors 0
+soak pid 175 progress loops 20 errors 0
+soak pid 176 progress loops 20 errors 0
+soak pid 174 progress loops 20 errors 0
+soak pid 175 loops 29 errors 0
+soak pid 176 loops 29 errors 0
+soak pid 174 loops 29 errors 0
+soak pid 177 loops 30 errors 0
+K1SOAK: test 1 status 0x0
+K1SOAK: test 2: -j 1 -m 2048
+soak pid 180 progress loops 1 errors 0
+soak pid 180 loops 10 errors 0
+K1SOAK: test 2 status 0x0
+K1SOAK: test 3: -j 4 -m 512
+soak pid 184 progress loops 1 errors 0
+soak pid 185 progress loops 1 errors 0
+soak pid 183 progress loops 1 errors 0
+soak pid 182 progress loops 1 errors 0
+soak pid 184 progress loops 20 errors 0
+soak pid 184 progress loops 40 errors 0
+soak pid 184 loops 40 errors 0
+soak pid 185 loops 19 errors 0
+soak pid 183 loops 19 errors 0
+soak pid 182 loops 19 errors 0
+K1SOAK: test 3 status 0x0
+K1SOAK: DONE

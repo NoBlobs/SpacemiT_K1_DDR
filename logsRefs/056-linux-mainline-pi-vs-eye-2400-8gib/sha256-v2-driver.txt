@@ -1,0 +1,2 @@
+67b15ea86a00178a6ab9f34ec6eb6a8f0e0b1f4fb90176d901eee7185a39bff7  v2img/FSBL.bin
+733768009f4142decd0fd645a9f6a0b413ec51419dc7e0bb0e8ad9aab3dd3169  b-v2t/u-boot.itb
