@@ -7,6 +7,6 @@
 #ifndef K1_FW_VERSION_H
 #define K1_FW_VERSION_H
 
-#define K1_FW_VERSION "1.0"
+#define K1_FW_VERSION "1.0.1"
 
 #endif /* K1_FW_VERSION_H */
