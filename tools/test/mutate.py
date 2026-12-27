@@ -310,7 +310,12 @@ MUTANTS: list[tuple[str, str, str, str]] = [
      "k1_ddr_dfc_table_load(&b.hw, rep->size_mb == 16384);",
      "k1_ddr_dfc_table_load(&b.hw, false);"),
     ("boot: MR21 write missing", B,
-     "\tif (rep->size_mb == 16384)\n\t\tk1_ddr_mr_write(&b.hw, K1_MR21_16G);\n", ""),
+     "\tk1_ddr_mr21_16g(&b.hw, rep->size_mb);\n\trc = k1_boot_dfc", "\trc = k1_boot_dfc"),
+    ("boot: MR21 not restored after the final DFC", B,
+     "undoes it */\n\tk1_ddr_mr21_16g(&b.hw, rep->size_mb);\n", "undoes it */\n"),
+    ("fallback: MR21 not restored after after()", B,
+     "\t\t\t\tk1_ddr_mr21_16g(&hw, rep->size_mb);\n", "\t\t\t\t(void)hw;\n"),
+    ("mr21: sent for every size", I, "\tif (size_mb == 16384)\n\t\tk1_ddr_mr_write", "\tk1_ddr_mr_write"),
     ("boot: final DFC skipped", B, "\trc = k1_boot_dfc(&b, rep->final_pp);", "\trc = 0;"),
     ("boot: fp3 in LPDDR4X plan", B,
      "\tif (type == K1_DDR_LPDDR4)\n\t\tfps[n++] = 3;", "\tfps[n++] = 3;"),
@@ -344,12 +349,10 @@ MUTANTS: list[tuple[str, str, str, str]] = [
      "\t\treturn false;\n",
      "\tif (0)\n\t\treturn false;\n"),
     ("fallback: after() rc ignored", B,
-     "\t\t\tif (arc) {\n"
      "\t\t\t\trc = arc;\n"
      "\t\t\t\trep->rc = arc;\n"
-     "\t\t\t\trep->fail_step = K1_STEP_TRAIN;\n"
-     "\t\t\t}\n",
-     "\t\t\t(void)arc;\n"),
+     "\t\t\t\trep->fail_step = K1_STEP_TRAIN;\n",
+     ""),
     ("final fp: >2666 runs fp2", B,
      "\tcase 1333:\t/* same fp0 bank as 1200; PLL1 uses the 2666 VCO */\n"
      "\t\treturn 0;\n\tdefault:\n\t\treturn 0;",

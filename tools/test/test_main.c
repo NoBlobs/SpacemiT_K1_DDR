@@ -542,6 +542,7 @@ int main(int argc, char **argv)
 		{ "full boot 1333 uses the 2666 VCO at fp0", test_full_boot_1333 },
 		{ "full boot at every data rate", test_full_boot_rates },
 		{ "full boot 16 GiB adds MR21", test_full_boot_16g },
+		{ "16 GiB: MR21 is the last CA command", test_fallback_16g_mr21_last },
 		{ "full boot: first MRR after DFC(2)", test_full_boot_fsp },
 		{ "on_pass EIO stops remaining DFC", test_on_pass_aborts },
 		{ "rate fallback on training failure", test_boot_fallback },

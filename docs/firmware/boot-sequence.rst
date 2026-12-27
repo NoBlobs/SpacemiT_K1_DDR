@@ -82,12 +82,17 @@ Steps
      - ``dfc`` / ``training``
    * - 12
      - 16 GiB only: MR21 write
-     - ``k1_ddr_mr_write(0x95)``
+     - ``k1_ddr_mr21_16g()``
      - —
    * - 13
      - final DFC to the final fp
      - ``k1_boot_dfc(final)``
      - ``dfc``
+   * - 14
+     - 16 GiB only: MR21 write again, because the MR14 check of step 13 undoes
+       it (:ref:`mr21-last`)
+     - ``k1_ddr_mr21_16g()``
+     - —
 
 Each failure returns at once through ``k1_boot_end()``, which fills the report
 and logs ``k1-ddr: <step> failed, rc <rc>``.
@@ -188,6 +193,10 @@ An MC reset sits between attempts so the next ``k1_ddr_pll_init()`` starts
 from a cold controller; falling to a 2400 VCO also restores the BootROM
 PLL1 analog word (:doc:`controller-init`). ``cfg->data_rate`` is left at
 the rate of the last attempt. Success after a retry still returns 0.
+
+When ``after()`` succeeds on a 16 GiB part, ``k1_ddr_mr21_16g()`` runs once
+more: the callback may access mode registers (the blob prints them and centres
+MR14), and MR21 has to be the last access (:ref:`mr21-last`).
 
 ``k1_boot_dfc()``
 -----------------

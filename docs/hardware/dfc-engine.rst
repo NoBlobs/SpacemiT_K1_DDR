@@ -58,4 +58,5 @@ unchanged — verified in the test double (``K1_EXP_DFC_TIMEOUT`` in
 For 16 GiB parts an extra MR21 write (``0x13020095``) is inserted into both
 command flows and the following entries shift up by one index
 (``src/lib/k1_ddr_init.c``, ``[measured]`` in
-``logsRefs/020-eeprom-cs-num-16gib/readme.md``; :doc:`../firmware/dfc`).
+``logsRefs/020-eeprom-cs-num-16gib/readme.md``; :doc:`../firmware/dfc`). A mode
+register access after the DFC undoes it (:ref:`mr21-last`).

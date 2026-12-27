@@ -245,11 +245,12 @@ int k1_ddr_boot(const struct k1_ddr_boot_cfg *cfg,
 	if (rc)
 		return k1_boot_end(&b, rc, K1_STEP_TRAIN);
 
-	if (rep->size_mb == 16384)
-		k1_ddr_mr_write(&b.hw, K1_MR21_16G);
+	k1_ddr_mr21_16g(&b.hw, rep->size_mb);
 	rc = k1_boot_dfc(&b, rep->final_pp);
 	if (rc)
 		return k1_boot_end(&b, rc, K1_STEP_DFC);
+	/* again: the MR14 check after the DFC undoes it */
+	k1_ddr_mr21_16g(&b.hw, rep->size_mb);
 	return k1_boot_end(&b, K1_DDRT_OK, K1_STEP_NONE);
 }
 
@@ -280,6 +281,11 @@ int k1_ddr_boot_fallback(struct k1_ddr_boot_cfg *cfg,
 				rc = arc;
 				rep->rc = arc;
 				rep->fail_step = K1_STEP_TRAIN;
+			} else {
+				const struct k1_ddr_hw hw = k1_ddr_hw_init(cfg, env);
+
+				/* after() may access mode registers */
+				k1_ddr_mr21_16g(&hw, rep->size_mb);
 			}
 		}
 		const uint32_t next = k1_ddr_fallback_rate(rate);

@@ -1,0 +1,9 @@
+K1SOAK: MemTotal 16295084 kB[    2.504264] pci 0001:00:00.0: PCI bridge to [bus 01-ff]
+K1SOAK: eMMC A3V012[    2.506623] pci 0001:00:00.0: BAR 0 [mem 0x90000000-0x900fffff]: assigned
+K1SOAK: boot0 4194304 bytes
+K1SOAK: bootinfo b00714f0 000100[    2.506822] pci 0002:00:00.0: BAR 1 [mem 0x00000000-0x000fffff]
+K1SOAK: new FSBL 140384 bytes: U[    2.509149] pci 0002:00:00.0: BAR 1 [mem 0xb0100000-0xb01fffff]: assigned
+K1SOAK: written 221184 of 221184[    2.509930] pcieport 0002:00:00.0: PME: Signaling with IRQ 24
+K1SOAK: readback: slot ok, before unchanged, after unchanged; spl: U-Boot SPL 2027.01-rc3-00012-g348e2350eaa0 (Dec 27 2026 - 05
+K1SOAK: FLASH OK
+K1SOAK: DONE

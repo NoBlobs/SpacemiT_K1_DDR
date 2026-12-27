@@ -25,13 +25,13 @@ the model and the scripts live in ``tools/test/``.
        silicon in ``logsRefs/045-close-open-points-8gib/readme.md``;
        ``K1_EXP_DFC_TIMEOUT`` remains ``[open]`` on silicon, :dc:`dfc-engine`)
    * - ``make mutate``
-     - the suite actually detects deliberate bugs (130 mutants)
+     - the suite actually detects deliberate bugs (132 mutants)
    * - ``make check-tables SPEC_DOCS=…``
      - every register value in the code matches the specification tables
        (265 facts)
 
 A full run of the suite prints one ``ok``/``FAIL`` line per test and ends with
-``1665 checks, 0 failures``. Independent-eye cases include a 2-rank train, a
+``1681 checks, 0 failures``. Independent-eye cases include a 2-rank train, a
 linear fallback from a seed outside the window, and a forced pattern mismatch
 that must return ``K1_DDRT_EIO``.
 
@@ -182,7 +182,7 @@ for the board (``EXP=…``, :doc:`../uboot-spl/validation`).
 Mutation testing (``mutate.py``)
 ================================
 
-130 mutants, each a ``(name, file, old text, new text)`` substitution in one
+132 mutants, each a ``(name, file, old text, new text)`` substitution in one
 source file. For each mutant the runner copies ``src/`` and ``tools/`` to a
 temporary directory, applies the substitution under ``src/``, and runs
 ``make test`` there (with ``WARN=`` so a mutant that only triggers a warning

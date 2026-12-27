@@ -1,0 +1,132 @@
+version
+U-Boot 2027.01-rc5 (Dec 23 2026 - 18:40:57 -0300)
+
+riscv64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0
+GNU ld (GNU Binutils for Debian) 2.44
+=> 
+ymodem True bytes 40335
+setenv bootargs console=ttyS0,115200 earlycon=sbi loglevel=8 clk_ignore_unused pd_ignore_unused swiotlb=65536 workqueue.default_affinity_scope=system rdinit=/init
+=> 
+ext4load mmc 0:6 0x50000000 /boot/vmlinuz-7.4.0-rc4-preempt
+29646336 bytes read in 2100 ms (13.5 MiB/s)
+=> 
+cp.b 0x40001000 0x31000000 0x8d8f
+=> 
+fdt addr 0x31000000
+Working FDT set to 31000000
+=> 
+fdt resize 8192
+=> 
+RESULT: DONE
+K1SOAK: start (jupiter memstress[    2.480112] pci_bus 0002:00: root bus resource [bus 00-ff]
+MemTotal:        7[    2.480255] pci 0002:00:00.0: PCI bridge to [bus 01-ff]
+K1SOAK: test 0: 1 x 20971[    2.480280] pci 0002:00:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
+soak t=4s pass 0 errors 0
+soak t=6s pass 1 errors 0
+soak t=8s pass 2 errors 0
+soak t=10s pass 3 errors 0
+soak t=12s pass 4 errors 0
+soak t=14s pass 5 errors 0
+soak t=16s pass 6 errors 0
+soak t=19s pass 7 errors 0
+soak t=21s pass 8 errors 0
+soak t=23s pass 9 errors 0
+soak t=25s pass 10 errors 0
+soak t=27s pass 11 errors 0
+soak t=29s pass 12 errors 0
+soak t=31s pass 13 errors 0
+soak t=33s pass 14 errors 0
+soak t=35s pass 15 errors 0
+soak t=37s pass 16 errors 0
+soak t=39s pass 17 errors 0
+soak t=41s pass 18 errors 0
+soak t=43s pass 19 errors 0
+soak t=45s pass 20 errors 0
+soak t=47s pass 21 errors 0
+soak t=49s pass 22 errors 0
+soak t=51s pass 23 errors 0
+soak t=53s pass 24 errors 0
+soak t=55s pass 25 errors 0
+soak t=57s pass 26 errors 0
+soak t=59s pass 27 errors 0
+soak t=61s pass 28 errors 0
+K1SOAK: test 0 status 0x0 passes 29 errors 0
+K1SOAK: test 1: 2 x 1048576 KiB, 60 s
+soak t=2s pass 0 errors 0
+soak t=4s pass 2 errors 0
+soak t=6s pass 4 errors 0
+soak t=8s pass 6 errors 0
+soak t=10s pass 8 errors 0
+soak t=12s pass 10 errors 0
+soak t=15s pass 12 errors 0
+soak t=17s pass 14 errors 0
+soak t=19s pass 16 errors 0
+soak t=21s pass 18 errors 0
+soak t=23s pass 20 errors 0
+soak t=25s pass 22 errors 0
+soak t=27s pass 24 errors 0
+soak t=29s pass 26 errors 0
+soak t=31s pass 28 errors 0
+soak t=33s pass 30 errors 0
+soak t=36s pass 32 errors 0
+soak t=38s pass 34 errors 0
+soak t=40s pass 36 errors 0
+soak t=42s pass 38 errors 0
+soak t=44s pass 40 errors 0
+soak t=46s pass 42 errors 0
+soak t=48s pass 44 errors 0
+soak t=50s pass 46 errors 0
+soak t=52s pass 48 errors 0
+soak t=54s pass 50 errors 0
+soak t=57s pass 52 errors 0
+soak t=59s pass 54 errors 0
+soak t=61s pass 56 errors 0
+K1SOAK: test 1 status 0x0 passes 114 errors 0
+K1SOAK: test 2: 8 x 786432 KiB, 120 s
+soak t=5s pass 0 errors 0
+soak t=7s pass 1 errors 0
+soak t=10s pass 2 errors 0
+soak t=13s pass 3 errors 0
+soak t=16s pass 4 errors 0
+soak t=18s pass 5 errors 0
+soak t=21s pass 6 errors 0
+soak t=24s pass 7 errors 0
+soak t=27s pass 8 errors 0
+soak t=30s pass 9 errors 0
+soak t=32s pass 10 errors 0
+soak t=35s pass 11 errors 0
+soak t=37s pass 12 errors 0
+soak t=39s pass 13 errors 0
+soak t=42s pass 14 errors 0
+soak t=44s pass 15 errors 0
+soak t=47s pass 16 errors 0
+soak t=50s pass 17 errors 0
+soak t=52s pass 18 errors 0
+soak t=55s pass 19 errors 0
+soak t=58s pass 20 errors 0
+soak t=60s pass 21 errors 0
+soak t=63s pass 22 errors 0
+soak t=66s pass 23 errors 0
+soak t=69s pass 24 errors 0
+soak t=71s pass 25 errors 0
+soak t=74s pass 26 errors 0
+soak t=77s pass 27 errors 0
+soak t=79s pass 28 errors 0
+soak t=82s pass 29 errors 0
+soak t=85s pass 30 errors 0
+soak t=88s pass 31 errors 0
+soak t=90s pass 32 errors 0
+soak t=93s pass 33 errors 0
+soak t=96s pass 34 errors 0
+soak t=99s pass 35 errors 0
+soak t=102s pass 36 errors 0
+soak t=104s pass 37 errors 0
+soak t=107s pass 38 errors 0
+soak t=110s pass 39 errors 0
+soak t=112s pass 40 errors 0
+soak t=114s pass 41 errors 0
+soak t=117s pass 42 errors 0
+soak t=119s pass 43 errors 0
+soak t=121s pass 44 errors 0
+K1SOAK: test 2 status 0x0 passes 354 errors 0
+K1SOAK: DONE

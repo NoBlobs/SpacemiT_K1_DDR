@@ -173,8 +173,9 @@ up to 1 GiB total (``1×512``, ``2×512``, ``4×128``, ``4×256 MiB``) pass with
 same GPL ``k1_ddr_fw.bin`` inside vendor SPL into eMMC vendor OpenSBI + vendor
 U-Boot + GRUB + Linux 6.6.63 (``logsRefs/055``) passes ``1×2048 MiB`` (9 loops),
 ``4×512 MiB`` 30 s (48/56/48/41 loops) and ``4×2048 MiB`` (**8 GiB total**, 30 s,
-12/12/14/14 loops) with **0 errors**, proving the ``1408 MiB`` freeze is in the
-mainline U-Boot ``booti`` environment rather than in the DDR firmware.
+12/12/14/14 loops) with **0 errors**. The ``1408 MiB`` freeze was later traced
+to the DDR firmware itself, which left MR21 undone on 16 GiB parts; the vendor
+SPL hid it with one more frequency change (:ref:`mr21-last`, ``logsRefs/057``).
 
 Must-keep (accepted = programmed only)
 ======================================

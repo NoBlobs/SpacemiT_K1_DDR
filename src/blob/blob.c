@@ -14,6 +14,7 @@
 #include "k1_ddrt.h"
 #include "k1_fw_version.h"
 #include "../lib/k1_ddr_eye.h"
+#include "../lib/k1_ddr_init.h"
 #include "../lib/k1_ddrt_io.h"
 #include "../lib/k1_ddrt_regs.h"
 
@@ -274,6 +275,14 @@ int k1_blob_retrain(uint64_t ddr_base, uint32_t cs_num, k1_puts_fn puts,
 	mr14_rc = k1_ddrt_check_mr14(&cfg, &env);
 	out(&env, "  MR14 check rc %d\n", mr14_rc);
 	k1_ddr_print_mrs(&env, &cfg);
+
+	/* the size is not known here: two ranks with the 8 GiB code are 16 GiB */
+	if (cs_num == 2 && ((k1_r32(ddr + K1_MC_CS0_MAP) >> K1_MAP_CODE_SHIFT) &
+			    0x1f) == k1_ddr_size_code(8192)) {
+		const struct k1_ddr_hw hw = { .ddr = ddr, .cs_sel = 3, .env = &env };
+
+		k1_ddr_mr21_16g(&hw, 16384);
+	}
 
 #ifndef K1_INDEP_EYE
 	if (pp == 2) {

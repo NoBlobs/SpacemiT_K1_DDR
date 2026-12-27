@@ -207,11 +207,10 @@ windows: 16 GiB combo 16/16/3/4 (``logsRefs/032``); 8 GiB combo 16/3/4/17
 bytes; combo 16/3/4/16 → **262 ns**. That combo **Oopses** Linux
 (``logsRefs/039``). Programmed 2666 Linux chase is **199–200 ns** (``logsRefs/040``, ``047``;
 **213 ns** at 2400 MT/s in ``logsRefs/048``–``049``, matching vendor ``051``).
-The ``1408 MiB`` freeze observed under the mainline U-Boot ``booti`` vehicle
-(``logsRefs/050``, ``052``–``054``) does not occur when the same GPL
-``k1_ddr_fw.bin`` runs inside vendor SPL into vendor OpenSBI + vendor U-Boot +
-Linux 6.6.63 (``logsRefs/055``: ``1×2048 MiB``, ``4×512 MiB`` and ``4×2048 MiB``
-= **8 GiB total** all pass with **0 errors**). Candidate intersection is **not**
+The ``1408 MiB`` freeze observed with the mainline SPL (``logsRefs/050``,
+``052``–``054``) was a firmware bug: MR21 was not the last mode register access
+(:ref:`mr21-last`, ``logsRefs/057``). It did not occur inside the vendor SPL
+(``logsRefs/055``), which changes frequency once more afterwards. Candidate intersection is **not**
 in the table (:doc:`timing-sweep`).
 
 Open points

@@ -59,4 +59,11 @@ void k1_ddr_dfc_table_load(const struct k1_ddr_hw *hw, bool mr21);
 /* MR write from the active bank; mr is the low byte of the command */
 void k1_ddr_mr_write(const struct k1_ddr_hw *hw, uint32_t mr);
 
+/*
+ * 16 GiB only, no-op for other sizes: MR21 with bit 7, without which each
+ * rank aliases every 4 GiB. A later mode register access undoes it (seen
+ * after a single MRR), so this must be the last write to CA_CMD.
+ */
+void k1_ddr_mr21_16g(const struct k1_ddr_hw *hw, uint32_t size_mb);
+
 #endif /* K1_DDR_INIT_H */

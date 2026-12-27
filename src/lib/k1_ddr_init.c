@@ -160,6 +160,12 @@ void k1_ddr_mr_write(const struct k1_ddr_hw *hw, uint32_t mr)
 	k1_udelay(hw->env, K1_MRW_US);
 }
 
+void k1_ddr_mr21_16g(const struct k1_ddr_hw *hw, uint32_t size_mb)
+{
+	if (size_mb == 16384)
+		k1_ddr_mr_write(hw, K1_MR21_16G);
+}
+
 static void k1_write_io(const struct k1_ddr_hw *hw, uint32_t off)
 {
 	const struct k1_io_cfg *io = hw->io;

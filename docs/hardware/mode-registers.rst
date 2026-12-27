@@ -38,7 +38,56 @@ Registers the boot uses
   hold; the MR14 check compares them (``[measured]`` across all 4 ``(cs, ch)``
   pairs in ``logsRefs/002``, ``019``, ``020``, ``021``,
   :doc:`../firmware/training-pass`).
-* MR21 (``0x95``) is written on 16 GiB parts (``logsRefs/020-eeprom-cs-num-16gib/readme.md``).
+* MR21 (``0x95``) is written on 16 GiB parts (``logsRefs/020-eeprom-cs-num-16gib/readme.md``)
+  and must be the last mode register access of the boot (:ref:`mr21-last`).
+
+.. _mr21-last:
+
+16 GiB: MR21 must be the last ``CA_CMD`` write
+==============================================
+
+On the 16 GiB Micron board (``MR8 0x58``, ROW_18) ``CA_CMD = 0x13020095`` has to
+be the last write to ``ddr+0x24``. Without it, addresses 4 GiB apart inside a
+rank reach the same DRAM cell, although the address map and geometry words are
+correct. ``[measured]`` in one boot, by writing tags 4 GiB apart in each rank and
+reading them back after a 4 MiB cache eviction
+(``logsRefs/057-mr21-last-ca-cmd-16gib/readme.md``):
+
+.. list-table::
+   :header-rows: 1
+   :widths: 65 35
+
+   * - last ``CA_CMD`` write
+     - tags
+   * - ``ddr_init`` of firmware 1.0 (ends with MR reads and MR14 writes)
+     - aliased
+   * - ``0x13020095``
+     - distinct
+   * - ``0x11010005`` (a single MRR of MR5)
+     - aliased
+   * - ``0x13020095`` again
+     - distinct
+
+Consequences:
+
+* Linux hangs once it uses both addresses of such a pair, and so does U-Boot
+  when ``mtest`` reaches the alias of its own code. Small tests pass because they
+  never touch both.
+* A hardware DFC also restores the mapping (``logsRefs/057``): both command
+  flows of the 16 GiB table send ``0x13020095`` last (:doc:`dfc-engine`). The
+  vendor SPL ends with a frequency change, which explains why the freeze never
+  showed with it (``logsRefs/055``).
+* Code that accesses a mode register later, on a running 16 GiB system, must
+  write ``0x13020095`` again. Memory is aliased in between, so nothing may use
+  DRAM, including cache write-backs.
+
+The firmware writes it again after the last mode register access in
+``k1_ddr_boot()``, after the ``after()`` callback in ``k1_ddr_boot_fallback()``
+and at the end of ``k1_blob_retrain()``.
+
+``[open]``: the row bit involved (R17, deduced from the 4 GiB distance), the
+meaning of bit 7, and whether the state is held by the dies or by the MC. An
+MR14 write alone was not isolated; it is assumed to behave like the MRR.
 
 Read quirks
 ===========

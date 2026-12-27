@@ -131,6 +131,8 @@ Sequence:
    per-step minima with the winners, the PI statistics and the "after" state.
 #. Checks MR14 on every (rank, channel) against ``CTL_TXVREF[21:16]``
    (``k1_ddrt_check_mr14``) and prints the mode registers again.
+#. On 16 GiB (two ranks with the 8 GiB size code) writes MR21 again
+   (:ref:`mr21-last`).
 #. Without ``K1_INDEP_EYE``, at fp2 runs ``k1_ddr_accept_final``
    (informational). With ``K1_INDEP_EYE`` that harvest print is omitted.
 #. Returns the pass result, or the MR14 check result if the pass succeeded but

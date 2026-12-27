@@ -883,10 +883,57 @@ void test_full_boot_16g(void)
 	CHECK_EQ(mcr(K1_MC_CS0_GEOM), 0x0503'0832);
 	CHECK(tbl_is(0x19, 0x1302'0095, 0x24));
 	CHECK(tbl_is(0x18c, 0x1302'0095, 0x24));
-	CHECK_EQ(g_model.n_mr, 19);
+	/* once before the final DFC, once after its MR14 check */
+	CHECK_EQ(g_model.n_mr, 20);
 	CHECK_EQ(g_model.mr_cmd[18], 0x1302'0095);
-	CHECK(last(EV_MR_WRITE) > last(EV_SR_EXIT));
-	CHECK(last(EV_MR_WRITE) < last(EV_DFC));
+	CHECK_EQ(g_model.mr_cmd[19], 0x1302'0095);
+	CHECK(last(EV_MR_WRITE) > last(EV_DFC));
+	CHECK(last(EV_MR_WRITE) > last(EV_MR_READ));
+}
+
+/* like the blob and SPL callbacks: MRR, then an MR14 write */
+static int after_touch_mrs(void *ctx, const struct k1_ddr_boot_cfg *cfg,
+			   const struct k1_ddrt_env *env,
+			   struct k1_ddr_boot_report *rep)
+{
+	const struct k1_ddrt_cfg mc = { .ddr = cfg->ddr, .cs_num = cfg->cs_num };
+	const struct k1_ddr_hw hw = k1_ddr_hw_init(cfg, env);
+	uint8_t v;
+
+	(void)ctx;
+	(void)rep;
+	k1_ddr_mr_write(&hw, 14);
+	return k1_ddrt_mr_read(&mc, env, 0, 0, 5, &v);
+}
+
+/* 16 GiB: MR21 is the last CA_CMD write even when after() uses it */
+void test_fallback_16g_mr21_last(void)
+{
+	struct k1_ddr_boot_cfg cfg = cfg_for(2, 2400, K1_DDR_LPDDR4X);
+	struct k1_ddr_boot_report rep;
+
+	model_reset_por(DDR, 2);
+	g_model.mr[8] = 0x58;
+	CHECK_EQ(k1_ddr_boot_fallback(&cfg, &g_env, &rep, nullptr,
+				      after_touch_mrs, nullptr),
+		 K1_DDRT_OK);
+	CHECK_CLEAN();
+	CHECK_EQ(rep.size_mb, 16384);
+	CHECK_EQ(g_model.n_mr, 22);
+	CHECK_EQ(g_model.mr_cmd[20], 0x1302'000e);
+	CHECK_EQ(g_model.mr_cmd[21], 0x1302'0095);
+	CHECK(last(EV_MR_WRITE) > last(EV_MR_READ));
+
+	/* 8 GiB: never sent */
+	cfg = cfg_for(2, 2400, K1_DDR_LPDDR4X);
+	model_reset_por(DDR, 2);
+	CHECK_EQ(k1_ddr_boot_fallback(&cfg, &g_env, &rep, nullptr,
+				      after_touch_mrs, nullptr),
+		 K1_DDRT_OK);
+	CHECK_CLEAN();
+	CHECK_EQ(rep.size_mb, 8192);
+	CHECK_EQ(g_model.n_mr, 19);
+	CHECK_EQ(g_model.mr_cmd[18], 0x1302'000e);
 }
 
 /*

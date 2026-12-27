@@ -1,0 +1,5 @@
+a3a5f129958c11351b1aac66e4e9f7cb25fea9ec7d4c4125794dd4b5954f8486  FSBL.bin of the bisect (firmware 1.0 plus test code in the SPL)
+d558a99ca4ed5d259b451a27bfbea38f8c67b6f58ac4c91616b4535deba0ac1c  FSBL.bin with the corrected v2 driver
+6f7d17e9c70d3bbd3413683df853e797bcb61cdbfec81ae677e3fc6cc8ad2a4b  FSBL.bin with the corrected firmware
+2ce0d7fa7ecc6d093a38c6e58f71dff57da3149f0ddbe1c716d6d8b3ea777284  corrected free_spacemit_k1_ddr_fw.bin (riscv64-linux-gnu-gcc 14.2.0)
+13d80f3a351de9101f36b5858b3e1471ea1d6006bdb55510593d8e8d995f62c3  FSBL.bin written to eMMC boot0 (full U-Boot patch set with the fix)
