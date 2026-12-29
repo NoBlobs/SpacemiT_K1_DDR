@@ -1,0 +1,106 @@
+8gb v11 FLASH OK (try 1)
+--- cpu (0.0 s)
+CPU at 614 MHz, 307 measured
+--- cpu 1228 (0.0 s)
+1228 MHz needs vdd=950 or more, see volt
+--- cpu 1600 (0.0 s)
+1600 MHz needs vdd=1050 or more, see volt
+--- cpu 700 (0.0 s)
+cpu [614|819|1000|1228|1600]
+--- native 2666 (3.5 s)
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+PASS: 8192 MB at 2666 MT/s (fp2)
+--- volt vdd=950 (0.0 s)
+k1-ddr: vdd 950 mV, vdd2 1100 mV, vdd1 1800 mV
+--- cpu 1600 (0.0 s)
+1600 MHz needs vdd=1050 or more, see volt
+--- cpu 614 (0.0 s)
+CPU at 614 MHz, 307 measured
+--- stress 5 (5.1 s)
+stress: 88 passes of 16 MiB in each rank, 1173 MB/s, 0 wrong words
+--- cpu 819 (0.0 s)
+CPU at 819 MHz, 819 measured
+--- stress 5 (5.0 s)
+stress: 230 passes of 16 MiB in each rank, 3078 MB/s, 0 wrong words
+--- cpu 1000 (0.0 s)
+CPU at 1000 MHz, 1000 measured
+--- stress 5 (5.0 s)
+stress: 282 passes of 16 MiB in each rank, 3775 MB/s, 0 wrong words
+--- cpu 1228 (0.0 s)
+CPU at 1228 MHz, 1228 measured
+--- stress 5 (5.0 s)
+stress: 342 passes of 16 MiB in each rank, 4588 MB/s, 0 wrong words
+--- volt vdd=1050 (0.1 s)
+k1-ddr: vdd 1050 mV, vdd2 1100 mV, vdd1 1800 mV
+--- cpu 1600 (0.0 s)
+CPU at 1600 MHz, 1600 measured
+--- volt vdd=1000 (0.0 s)
+the CPU at 1600 MHz needs vdd=1050
+voltage not changed
+--- train rate=2666 vdd=900 (0.0 s)
+the CPU at 1600 MHz needs vdd=1050
+--- stress 5 (5.0 s)
+stress: 425 passes of 16 MiB in each rank, 5697 MB/s, 0 wrong words
+SoC temperature, C: soc 31 package 32 gpu 31 cluster0 32 cluster1 31
+DRAM, for each die:
+  refresh code (MR4), 3 at 85 C, less if cooler: 1 1 1 1 1 1 1 1
+  ZQ self-test (MR0), 3 if good: 3 3 3 3 3 3 3 3
+  DQS oscillator, highest count: 1304 1287 1304 1287 1287 1288 1287 1288
+--- stress 90 (90.0 s)
+stress: 7642 passes of 16 MiB in each rank, 5697 MB/s, 0 wrong words
+SoC temperature, C: soc 31 package 32 gpu 31 cluster0 32 cluster1 32
+DRAM, for each die:
+  refresh code (MR4), 3 at 85 C, less if cooler: 1 1 1 1 1 1 1 1
+  ZQ self-test (MR0), 3 if good: 3 3 3 3 3 3 3 3
+  DQS oscillator, highest count: 1303 1286 1303 1286 1286 1286 1286 1286
+--- native 2666 (1.9 s)
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+PASS: 8192 MB at 2666 MT/s (fp2)
+--- stress 5 (5.0 s)
+stress: 424 passes of 16 MiB in each rank, 5689 MB/s, 0 wrong words
+--- train rate=3200 cl=32 rxodt=5 rxdrv=5 socodt=6 mem=8 vdd=1050 vdd1=1900 (7.6 s)
+k1-ddr: vdd 1050 mV, vdd2 1100 mV, vdd1 1900 mV
+training at 3200 MT/s (fp2)
+k1-ddr: memory: 8 MiB in each rank, 0 wrong words
+narrowest window: read 7 of 32, write 8 of 48
+PASS: 8192 MB at 3200 MT/s (fp2)
+--- stress 20 (20.0 s)
+stress: 1716 passes of 16 MiB in each rank, 5757 MB/s, 0 wrong words
+--- cpu 614 (0.0 s)
+CPU at 614 MHz, 614 measured
+--- stress 2 (2.0 s)
+stress: 69 passes of 16 MiB in each rank, 2288 MB/s, 0 wrong words
+--- cpu 1600 (0.0 s)
+CPU at 1600 MHz, 1600 measured
+--- stress 2 (2.0 s)
+stress: 172 passes of 16 MiB in each rank, 5757 MB/s, 0 wrong words
+--- cpu 1228 (0.0 s)
+CPU at 1228 MHz, 1228 measured
+--- stress 2 (2.0 s)
+stress: 138 passes of 16 MiB in each rank, 4611 MB/s, 0 wrong words
+--- cpu 1600 (0.0 s)
+CPU at 1600 MHz, 1600 measured
+--- stress 2 (2.0 s)
+stress: 172 passes of 16 MiB in each rank, 5757 MB/s, 0 wrong words
+=== reset by the watchdog at 1600 MHz
+--- cpu (0.0 s)
+CPU at 614 MHz, 307 measured
+--- volt (0.0 s)
+k1-ddr: vdd 900 mV, vdd2 1100 mV, vdd1 1800 mV
+--- volt vdd=1050 (0.1 s)
+k1-ddr: vdd 1050 mV, vdd2 1100 mV, vdd1 1800 mV
+--- cpu 1600 (0.0 s)
+CPU at 1600 MHz, 1600 measured
+--- train rate=2666 mem=4 vdd1=1800 (4.3 s)
+k1-ddr: vdd 1050 mV, vdd2 1100 mV, vdd1 1800 mV
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 4 MiB in each rank, 0 wrong words
+narrowest window: read 9 of 32, write 10 of 48
+PASS: 8192 MB at 2666 MT/s (fp2)
+--- stress 10 (10.0 s)
+stress: 852 passes of 16 MiB in each rank, 5716 MB/s, 0 wrong words
+continue: ['k1-ddr: using the training of the shell']
+Linux
+['RESULT MiB 6000 passes 35 secs 61 bad 0 moved 7.20 GB/s'] kernel errors: ['0']

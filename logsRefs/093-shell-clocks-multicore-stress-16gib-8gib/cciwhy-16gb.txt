@@ -1,0 +1,16 @@
+=== volt vdd=950, cci 819, stress 3 core=8
+   HANG at: cci 819
+=== volt vdd=950, cci 614, stress 3 core=8, cci 491, stress 3 core=8
+   cci 614 -> CCI at 614 MHz
+   stress 3 core=8 -> 6004 MB/s, 0 wrong words
+   cci 491 -> CCI at 491 MHz
+   stress 3 core=8 -> 5873 MB/s, 0 wrong words
+   ok
+=== volt vdd=1050, cci 819, stress 3 core=8
+   cci 819 -> CCI at 819 MHz
+   stress 3 core=8 -> 7753 MB/s, 0 wrong words
+   ok
+=== volt vdd=950, cpu 614, cci 819, stress 3 core=8
+   HANG at: cci 819
+=== volt vdd=950, cpu 1228, cci 819, stress 3 core=8
+STOP no b'\\nDDR> $|press a key for the DDR shell' b'cci 819\r\nCCI\xc0nUUn'

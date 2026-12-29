@@ -1,0 +1,26 @@
+8gb v24 FLASH OK (try 1)
+training 1 wrong words 24
+WARNING: stress found wrong words with this training
+Are you sure you want to continue the boot? [y/N] ''
+  back in the shell: True
+WARNING: stress found wrong words with this training
+Are you sure you want to continue the boot? [y/N] 'n'
+  back in the shell: True
+WARNING: stress found wrong words with this training
+Are you sure you want to continue the boot? [y/N] 'Yes?'
+  back in the shell: True
+WARNING: stress found wrong words with this training
+Are you sure you want to continue the boot? [y/N] 'y'
+  using the training: True U-Boot: True
+again, wrong words 5
+--- train rate=2666 mem=4 vdd=1050 vdd1=1800 (3.6 s)
+k1-ddr: vdd 1050 mV, vdd2 1100 mV, vdd1 1800 mV
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 4 MiB in each rank, 0 wrong words
+narrowest window: read 9 of 32, write 10 of 48
+PASS: 8192 MB at 2666 MT/s (fp2)
+--- stress 5 core=8 (5.1 s)
+stress: 8 cores, 672 passes of 16 MiB in each rank, 8966 MB/s, 0 wrong words
+  passes of each core: 84 84 84 84 84 84 84 84
+new training, asked: False
+Linux, cores ['8']

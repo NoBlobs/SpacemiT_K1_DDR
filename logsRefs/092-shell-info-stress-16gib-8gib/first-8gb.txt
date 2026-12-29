@@ -1,0 +1,153 @@
+8gb v9 FLASH OK (try 1)
+--- info (0.0 s)
+no good training
+--- stress 5 (0.0 s)
+no good training
+--- native 2666 (3.5 s)
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+PASS: 8192 MB at 2666 MT/s (fp2)
+--- info (0.2 s)
+k1-ddr: vdd 900 mV, vdd2 1100 mV, vdd1 1800 mV
+SoC temperature, C: soc 34 package 35 gpu 35 cluster0 35 cluster1 35
+DRAM, for each die:
+  refresh code (MR4), 3 at 85 C, less if cooler: 1 1 1 1 1 1 1 1
+  ZQ self-test (MR0), 3 if good: 3 3 3 3 3 3 3 3
+  DQS oscillator, highest count: 1302 1286 1302 1286 1286 1286 1286 1286
+Vref: read step 6 (bytes 0, 1) and 6 (2, 3), write MR14 31
+read gate, bytes 0 to 3 of each rank: 37 35 37 33 35 35 37 35
+read window, delay steps, DQ0 to DQ7 and DMI:
+  rank 0 byte 0:  8  9  9  8  8  8  8  9  8
+  rank 0 byte 1:  9  9  8  9  9  9  9  8 10
+  rank 0 byte 2:  8  8  8  7  9  8  8  8  9
+  rank 0 byte 3:  9  9 10  9  8  8  9  8 10
+  rank 1 byte 0:  7  7  8  8  7  8  8  8  8
+  rank 1 byte 1:  9  8 10  9  9  9  8  9  9
+  rank 1 byte 2:  8  8  8  9  8  8  8  9 10
+  rank 1 byte 3:  9  8  9  9  8  9  8  8  9
+write window, delay steps, DQ0 to DQ7 and DMI:
+  rank 0 byte 0: 10 10 12 11 11 11 10 11 10
+  rank 0 byte 1: 10 10 11 10 10 11 11 11 11
+  rank 0 byte 2: 10  9 10 10 10 10 10 10  8
+  rank 0 byte 3:  9 10 10 10 10 10 10 10 11
+  rank 1 byte 0: 10 10 11 11 11 10 10 12 10
+  rank 1 byte 1: 10 10 11 10 10 11 11 11 10
+  rank 1 byte 2:  9  9 10 11 11 10 11 11  9
+  rank 1 byte 3:  9  9 10 10 10 10 10 10 11
+--- stress 5 (5.1 s)
+stress: 38 passes of 16 MiB in each rank, 507 MB/s, 0 wrong words
+--- stress 0 (0.0 s)
+stress [1..3600]
+--- stress 9999 (0.0 s)
+stress [1..3600]
+stopped by a key: stress 60
+--- stress 60 (60.1 s)
+stress: 454 passes of 16 MiB in each rank, 507 MB/s, 0 wrong words
+--- info (0.2 s)
+k1-ddr: vdd 900 mV, vdd2 1100 mV, vdd1 1800 mV
+SoC temperature, C: soc 34 package 35 gpu 34 cluster0 35 cluster1 35
+DRAM, for each die:
+  refresh code (MR4), 3 at 85 C, less if cooler: 1 1 1 1 1 1 1 1
+  ZQ self-test (MR0), 3 if good: 3 3 3 3 3 3 3 3
+  DQS oscillator, highest count: 1303 1286 1303 1286 1287 1286 1287 1286
+Vref: read step 6 (bytes 0, 1) and 6 (2, 3), write MR14 31
+read gate, bytes 0 to 3 of each rank: 36 34 36 34 36 34 38 34
+read window, delay steps, DQ0 to DQ7 and DMI:
+  rank 0 byte 0:  8  9  9  8  8  8  8  9  8
+  rank 0 byte 1:  9  9  8  9  9  9  9  8 10
+  rank 0 byte 2:  8  8  8  7  9  8  8  8  9
+  rank 0 byte 3:  9  9 10  9  8  8  9  8 10
+  rank 1 byte 0:  7  7  8  8  7  8  8  8  8
+  rank 1 byte 1:  9  8 10  9  9  9  8  9  9
+  rank 1 byte 2:  8  8  8  9  8  8  8  9 10
+  rank 1 byte 3:  9  8  9  9  8  9  8  8  9
+write window, delay steps, DQ0 to DQ7 and DMI:
+  rank 0 byte 0: 10 10 12 11 11 11 10 11 10
+  rank 0 byte 1: 10 10 11 10 10 11 11 11 11
+  rank 0 byte 2: 10  9 10 10 10 10 10 10  8
+  rank 0 byte 3:  9 10 10 10 10 10 10 10 11
+  rank 1 byte 0: 10 10 11 11 11 10 10 12 10
+  rank 1 byte 1: 10 10 11 10 10 11 11 11 10
+  rank 1 byte 2:  9  9 10 11 11 10 11 11  9
+  rank 1 byte 3:  9  9 10 10 10 10 10 10 11
+--- stress (10.1 s)
+stress: 76 passes of 16 MiB in each rank, 507 MB/s, 0 wrong words
+--- native 2666 ceneye=0 (1.6 s)
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+PASS: 8192 MB at 2666 MT/s (fp2)
+--- info (0.2 s)
+k1-ddr: vdd 900 mV, vdd2 1100 mV, vdd1 1800 mV
+SoC temperature, C: soc 34 package 35 gpu 34 cluster0 34 cluster1 35
+DRAM, for each die:
+  refresh code (MR4), 3 at 85 C, less if cooler: 1 1 1 1 1 1 1 1
+  ZQ self-test (MR0), 3 if good: 3 3 3 3 3 3 3 3
+  DQS oscillator, highest count: 1303 1286 1303 1286 1287 1287 1287 1287
+Vref: read step 6 (bytes 0, 1) and 6 (2, 3), write MR14 25
+read gate, bytes 0 to 3 of each rank: 37 35 37 33 35 35 37 35
+read window, delay steps, DQ0 to DQ7 and DMI:
+  rank 0 byte 0:  -  -  -  -  -  -  -  -  -
+  rank 0 byte 1:  -  -  -  -  -  -  -  -  -
+  rank 0 byte 2:  -  -  -  -  -  -  -  -  -
+  rank 0 byte 3:  -  -  -  -  -  -  -  -  -
+  rank 1 byte 0:  -  -  -  -  -  -  -  -  -
+  rank 1 byte 1:  -  -  -  -  -  -  -  -  -
+  rank 1 byte 2:  -  -  -  -  -  -  -  -  -
+  rank 1 byte 3:  -  -  -  -  -  -  -  -  -
+write window, delay steps, DQ0 to DQ7 and DMI:
+  rank 0 byte 0:  -  -  -  -  -  -  -  -  -
+  rank 0 byte 1:  -  -  -  -  -  -  -  -  -
+  rank 0 byte 2:  -  -  -  -  -  -  -  -  -
+  rank 0 byte 3:  -  -  -  -  -  -  -  -  -
+  rank 1 byte 0:  -  -  -  -  -  -  -  -  -
+  rank 1 byte 1:  -  -  -  -  -  -  -  -  -
+  rank 1 byte 2:  -  -  -  -  -  -  -  -  -
+  rank 1 byte 3:  -  -  -  -  -  -  -  -  -
+--- stress 3 (3.1 s)
+stress: 23 passes of 16 MiB in each rank, 507 MB/s, 0 wrong words
+--- train rate=3200 cl=32 rxodt=5 rxdrv=5 socodt=6 mem=2 vdd=1050 vdd1=1900 (5.2 s)
+k1-ddr: vdd 1050 mV, vdd2 1100 mV, vdd1 1900 mV
+training at 3200 MT/s (fp2)
+k1-ddr: memory: 2 MiB in each rank, 0 wrong words
+narrowest window: read 7 of 32, write 9 of 48
+PASS: 8192 MB at 3200 MT/s (fp2)
+--- info (0.2 s)
+k1-ddr: vdd 1050 mV, vdd2 1100 mV, vdd1 1900 mV
+SoC temperature, C: soc 34 package 35 gpu 35 cluster0 35 cluster1 34
+DRAM, for each die:
+  refresh code (MR4), 3 at 85 C, less if cooler: 1 1 1 1 1 1 1 1
+  ZQ self-test (MR0), 3 if good: 3 3 3 3 3 3 3 3
+  DQS oscillator, highest count: 1259 1243 1259 1243 1244 1244 1244 1244
+Vref: read step 5 (bytes 0, 1) and 4 (2, 3), write MR14 29
+read gate, bytes 0 to 3 of each rank: 43 41 43 39 41 41 43 39
+read window, delay steps, DQ0 to DQ7 and DMI:
+  rank 0 byte 0:  7  7  6  6  7  6  8  7  7
+  rank 0 byte 1:  7  7  8  8  7  7  7  8  8
+  rank 0 byte 2:  7  7  8  7  7  8  8  8  9
+  rank 0 byte 3:  8  8  8  8  8  7  8  8  8
+  rank 1 byte 0:  6  6  6  6  6  5  7  6  7
+  rank 1 byte 1:  6  6  8  7  7  8  6  8  8
+  rank 1 byte 2:  8  7  7  7  7  7  8  8  8
+  rank 1 byte 3:  8  9  8  8  8  7  9  8  8
+write window, delay steps, DQ0 to DQ7 and DMI:
+  rank 0 byte 0:  8  9 10  9  9 10  9 10  9
+  rank 0 byte 1:  9  9 10  9  9  9 10  9 10
+  rank 0 byte 2:  8  7  9  8  9  9  9  8  7
+  rank 0 byte 3:  8  9  9  8  9  8  9  9 10
+  rank 1 byte 0:  9  9  9 10 10  9  9 10  9
+  rank 1 byte 1:  9  9 10  9  9  9  9  9  9
+  rank 1 byte 2:  9  8  9  9 10  9 10 10  7
+  rank 1 byte 3:  8  8  8  9  8  9  8  9  9
+--- stress 20 (20.1 s)
+stress: 152 passes of 16 MiB in each rank, 507 MB/s, 0 wrong words
+--- train rate=2666 mem=4 vdd=900 vdd1=1800 (8.1 s)
+k1-ddr: vdd 900 mV, vdd2 1100 mV, vdd1 1800 mV
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 4 MiB in each rank, 0 wrong words
+narrowest window: read 9 of 32, write 10 of 48
+PASS: 8192 MB at 2666 MT/s (fp2)
+--- stress 5 (5.1 s)
+stress: 38 passes of 16 MiB in each rank, 507 MB/s, 0 wrong words
+continue: ['k1-ddr: using the training of the shell']
+Linux
+['RESULT MiB 6000 passes 35 secs 61 bad 0 moved 7.19 GB/s'] kernel errors: ['0']

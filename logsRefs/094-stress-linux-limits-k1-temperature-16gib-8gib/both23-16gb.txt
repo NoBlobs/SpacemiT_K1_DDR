@@ -1,0 +1,12 @@
+13:19:41 3600 ['narrowest window: read 7 of 32, write 8 of 48'] | stress ['3753 MB/s, 0 wrong words', '11653 MB/s, 0 wrong words'] | Linux OK ['passes 13 secs 41 bad 0'] buck1 1160000
+13:22:33 3633 ['narrowest window: read 7 of 32, write 8 of 48'] | stress ['3759 MB/s, 0 wrong words', '11723 MB/s, 0 wrong words'] | Linux OK ['passes 13 secs 41 bad 0'] buck1 1160000
+13:25:25 3650 ['narrowest window: read 7 of 32, write 8 of 48'] | stress ['3744 MB/s, 0 wrong words', '11735 MB/s, 0 wrong words'] | Linux MEMORY ERRORS or hang ['passes 13 secs 40 bad 5'] buck1 1160000
+13:30:45 3666 ['narrowest window: read 7 of 32, write 8 of 48'] | stress ['3763 MB/s, 0 wrong words', '11799 MB/s, 0 wrong words'] | Linux MEMORY ERRORS or hang [] buck1 1160000
+13:33:37 3600 ['narrowest window: read 7 of 32, write 8 of 48'] | stress ['3751 MB/s, 0 wrong words', '11650 MB/s, 0 wrong words'] | Linux OK ['passes 13 secs 41 bad 0'] buck1 1160000
+13:36:28 3633 ['narrowest window: read 7 of 32, write 8 of 48'] | stress ['3756 MB/s, 0 wrong words', '11722 MB/s, 0 wrong words'] | Linux OK ['passes 13 secs 40 bad 0'] buck1 1160000
+13:39:19 3650 ['narrowest window: read 7 of 32, write 7 of 48'] | stress ['3760 MB/s, 0 wrong words', '11762 MB/s, 0 wrong words'] | Linux MEMORY ERRORS or hang ['passes 13 secs 41 bad 11'] buck1 1160000
+13:44:39 3666 ['narrowest window: read 7 of 32, write 8 of 48'] | stress ['3763 MB/s, 0 wrong words', '11796 MB/s, 0 wrong words'] | Linux MEMORY ERRORS or hang [] buck1 1160000
+13:47:32 3600 ['narrowest window: read 7 of 32, write 8 of 48'] | stress ['3753 MB/s, 0 wrong words', '11653 MB/s, 0 wrong words'] | Linux OK ['passes 13 secs 41 bad 0'] buck1 1160000
+13:50:23 3633 ['narrowest window: read 7 of 32, write 8 of 48'] | stress ['3757 MB/s, 0 wrong words', '11725 MB/s, 0 wrong words'] | Linux OK ['passes 13 secs 40 bad 0'] buck1 1160000
+13:53:15 3650 ['narrowest window: read 7 of 32, write 8 of 48'] | stress ['3760 MB/s, 0 wrong words', '11761 MB/s, 0 wrong words'] | Linux OK ['passes 13 secs 41 bad 0'] buck1 1160000
+13:58:35 3666 ['narrowest window: read 7 of 32, write 7 of 48'] | stress ['3762 MB/s, 0 wrong words', '11797 MB/s, 0 wrong words'] | Linux MEMORY ERRORS or hang [] buck1 1160000

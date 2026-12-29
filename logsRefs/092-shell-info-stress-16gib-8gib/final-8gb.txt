@@ -1,0 +1,56 @@
+
+8gb v10 FLASH OK (try 1)
+--- native 2666 (3.5 s)
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+PASS: 8192 MB at 2666 MT/s (fp2)
+SoC temperature, C: soc 35 package 35 gpu 36 cluster0 35 cluster1 35
+DRAM, for each die:
+  refresh code (MR4), 3 at 85 C, less if cooler: 1 1 1 1 1 1 1 1
+  ZQ self-test (MR0), 3 if good: 3 3 3 3 3 3 3 3
+  DQS oscillator, highest count: 1303 1287 1303 1287 1287 1287 1287 1287
+--- stress 10 (10.0 s)
+stress: 172 passes of 16 MiB in each rank, 1152 MB/s, 0 wrong words
+--- stress 150 (150.1 s)
+stress: 2577 passes of 16 MiB in each rank, 1152 MB/s, 0 wrong words
+SoC temperature, C: soc 34 package 34 gpu 35 cluster0 35 cluster1 35
+DRAM, for each die:
+  refresh code (MR4), 3 at 85 C, less if cooler: 1 1 1 1 1 1 1 1
+  ZQ self-test (MR0), 3 if good: 3 3 3 3 3 3 3 3
+  DQS oscillator, highest count: 1305 1289 1305 1289 1289 1289 1289 1289
+=== rate=3600 cl=36 vdd=1100 vdd1=1950
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+narrowest window: read 7 of 32, write 7 of 48
+PASS: 8192 MB at 3600 MT/s (fp2)
+stress: 171 passes of 16 MiB in each rank, 1143 MB/s, 2 wrong words
+  rank 0: 0, rank 1: 2; bytes 0 to 7 of the words: 0 0 0 0 2 0 0 0; whole bytes inverted, as by the DMI line: 0
+continue -> 'continue\nno good training to continue with\nDDR> '
+=== rate=3600 cl=40 vdd=1160 vdd1=1950
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+narrowest window: read 7 of 32, write 7 of 48
+PASS: 8192 MB at 3600 MT/s (fp2)
+stress: 171 passes of 16 MiB in each rank, 1142 MB/s, 0 wrong words
+=== rate=3700 cl=40 vdd=1160 vdd1=1950
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+narrowest window: read 6 of 32, write 7 of 48
+PASS: 8192 MB at 3700 MT/s (fp2)
+stress: 170 passes of 16 MiB in each rank, 1140 MB/s, 2 wrong words
+  rank 0: 0, rank 1: 2; bytes 0 to 7 of the words: 0 0 0 0 2 0 0 0; whole bytes inverted, as by the DMI line: 0
+continue -> 'continue\nno good training to continue with\nDDR> '
+=== rate=3500 cl=32 vdd=1100 vdd1=1950
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+narrowest window: read 7 of 32, write 8 of 48
+PASS: 8192 MB at 3500 MT/s (fp2)
+stress: 171 passes of 16 MiB in each rank, 1141 MB/s, 0 wrong words
+tries with errors seen 2
+--- train rate=2666 mem=4 vdd=900 vdd1=1800 (8.2 s)
+k1-ddr: vdd 900 mV, vdd2 1100 mV, vdd1 1800 mV
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 4 MiB in each rank, 0 wrong words
+narrowest window: read 9 of 32, write 10 of 48
+PASS: 8192 MB at 2666 MT/s (fp2)
+--- stress 10 (10.1 s)
+stress: 173 passes of 16 MiB in each rank, 1154 MB/s, 0 wrong words
+continue: ['k1-ddr: using the training of the shell']
+Linux
+['RESULT MiB 6000 passes 35 secs 61 bad 0 moved 7.20 GB/s'] kernel errors: ['0']

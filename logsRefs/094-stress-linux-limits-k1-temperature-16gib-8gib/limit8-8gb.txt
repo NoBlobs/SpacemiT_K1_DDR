@@ -1,0 +1,41 @@
+--- native 2666 (1.5 s)
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+PASS: 8192 MB at 2666 MT/s (fp2)
+--- stress 10 core=8 (10.1 s)
+stress: 8 cores, 1011 passes of 16 MiB in each rank, 6704 MB/s, 0 wrong words
+  passes of each core: 126 127 127 127 126 126 126 126
+=== 3300 #1 narrowest window: read 8 of 32, write 9 of 48 PASS: 8192 MB at 3300 MT/s (fp2)
+   stress 10 core=1 -> 1797 MB/s, 0 wrong words
+   stress 40 core=8 -> 7709 MB/s, 0 wrong words
+=== 3300 #2 narrowest window: read 8 of 32, write 9 of 48 PASS: 8192 MB at 3300 MT/s (fp2)
+   stress 10 core=1 -> 1808 MB/s, 0 wrong words
+   stress 40 core=8 -> 7713 MB/s, 0 wrong words
+=== 3400 #1 narrowest window: read 8 of 32, write 8 of 48 PASS: 8192 MB at 3400 MT/s (fp2)
+   stress 10 core=1 -> 1839 MB/s, 0 wrong words
+   stress 40 core=8 -> 7913 MB/s, 0 wrong words
+=== 3400 #2 narrowest window: read 7 of 32, write 8 of 48 PASS: 8192 MB at 3400 MT/s (fp2)
+   stress 10 core=1 -> 1823 MB/s, 0 wrong words
+   stress 40 core=8 -> 7865 MB/s, 0 wrong words
+=== 3450 #1 narrowest window: read 8 of 32, write 8 of 48 PASS: 8192 MB at 3450 MT/s (fp2)
+   stress 10 core=1 -> 1835 MB/s, 0 wrong words
+   stress 40 core=8 -> 7941 MB/s, 0 wrong words
+=== 3450 #2 narrowest window: read 7 of 32, write 8 of 48 PASS: 8192 MB at 3450 MT/s (fp2)
+   stress 10 core=1 -> 1833 MB/s, 0 wrong words
+   stress 40 core=8 -> 7955 MB/s, 0 wrong words
+=== 3500 #1 narrowest window: read 7 of 32, write 8 of 48 PASS: 8192 MB at 3500 MT/s (fp2)
+   stress 10 core=1 -> 1823 MB/s, 0 wrong words
+   stress 40 core=8 -> 8032 MB/s, 0 wrong words
+=== 3500 #2 narrowest window: read 7 of 32, write 8 of 48 PASS: 8192 MB at 3500 MT/s (fp2)
+   stress 10 core=1 -> 1841 MB/s, 0 wrong words
+   stress 40 core=8 -> 8016 MB/s, 0 wrong words
+--- train rate=2666 mem=4 vdd=1050 vdd1=1800 (3.6 s)
+k1-ddr: vdd 1050 mV, vdd2 1100 mV, vdd1 1800 mV
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 4 MiB in each rank, 0 wrong words
+narrowest window: read 9 of 32, write 10 of 48
+PASS: 8192 MB at 2666 MT/s (fp2)
+--- stress 10 core=8 (10.1 s)
+stress: 8 cores, 1002 passes of 16 MiB in each rank, 6667 MB/s, 0 wrong words
+  passes of each core: 125 125 126 126 125 125 125 125
+Linux, cores ['8']

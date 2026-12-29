@@ -1,0 +1,17 @@
+volt k1-ddr: vdd 900 mV, vdd2 1100 mV, vdd1 1800 mV
+2666: die 0 min 766 median 801.0 max 1293; common [(802, 17), (801, 9), (800, 8), (799, 7)]; die1/die0 0.9874 +-0.0004
+2666 start twice: die 0 min 779 median 800.0 max 1296; common [(799, 5), (798, 4), (800, 4), (801, 4)]; die1/die0 0.9874 +-0.0004
+2666 cs0 only: die 0 min 777 median 790.0 max 793; common [(791, 5), (790, 3), (789, 3), (792, 2)]; die1/die0 0.9875 +-0.0005
+2666 vdd2 1060: die 0 min 750 median 773.0 max 1253; common [(773, 9), (776, 4), (775, 4), (774, 4)]; die1/die0 0.9860 +-0.0006
+2666 vdd2 1100: die 0 min 765 median 800.5 max 1304; common [(804, 5), (799, 4), (800, 4), (803, 4)]; die1/die0 0.9873 +-0.0004
+2666 vdd2 1170: die 0 min 817 median 848.0 max 1380; common [(848, 7), (849, 4), (851, 4), (847, 3)]; die1/die0 0.9895 +-0.0003
+2666 vdd2 1100: die 0 min 770 median 799.0 max 1308; common [(799, 8), (797, 5), (804, 4), (800, 4)]; die1/die0 0.9875 +-0.0003
+2666 vdd1 1700: die 0 min 786 median 801.0 max 1302; common [(801, 7), (799, 6), (803, 5), (802, 5)]; die1/die0 0.9872 +-0.0005
+2666 vdd1 1950: die 0 min 780 median 800.0 max 1301; common [(801, 5), (802, 5), (798, 4), (800, 4)]; die1/die0 0.9874 +-0.0004
+2666 vdd1 1800: die 0 min 782 median 800.0 max 1307; common [(802, 5), (799, 5), (803, 4), (797, 4)]; die1/die0 0.9873 +-0.0005
+2666 vdd 1050: die 0 min 774 median 801.0 max 1307; common [(804, 5), (797, 5), (801, 4), (803, 3)]; die1/die0 0.9875 +-0.0002
+2666 vdd 900: die 0 min 765 median 799.0 max 1296; common [(799, 6), (797, 5), (800, 5), (794, 3)]; die1/die0 0.9873 +-0.0005
+rate 2400: die 0 min 769 median 806.5 max 1275; common [(808, 9), (807, 5), (783, 4), (804, 3)]; die1/die0 0.9872 +-0.0005
+rate 1333: die 0 min 1482 median 1528.5 max 1988; common [(1531, 5), (1524, 4), (1529, 4), (1534, 3)]; die1/die0 0.9873 +-0.0003
+rate 1066: die 0 min 0 median 1050.5 max 1363; common [(1057, 4), (1048, 3), (1049, 3), (1050, 3)]; die1/die0 0.9873 +-0.0004
+train True k1-ddr: vdd 900 mV, vdd2 1100 mV, vdd1 1800 mV

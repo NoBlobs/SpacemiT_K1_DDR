@@ -1,0 +1,173 @@
+training at 3600 MT/s (fp2)
+RESULT MiB 13600 passes 13 secs 41 bad 0 moved 9.13 GB/s
+training at 3633 MT/s (fp2)
+RESULT MiB 13600 passes 13 secs 41 bad 0 moved 9.08 GB/s
+training at 3650 MT/s (fp2)
+BAD pat 2 off 0x1dcabff10 got ffffffc1db6e90df want ffffffc1db6e90ef xor 0000000000000030 again ffffffc1db6e90df
+BAD pat 2 off 0x1dcabff18 got ffffffc1db6e90d7 want ffffffc1db6e90e7 xor 0000000000000030 again ffffffc1db6e90d7
+STAT passes 9 bad 2 readerr 2 writeerr 0 other 0 byteinv 0 bit0to1 2 bit1to0 2 word8 0 0 1 1 0 0 0 0 byte 2 0 0 0 0 0 0 0
+RESULT MiB 13600 passes 13 secs 41 bad 2 moved 9.13 GB/s
+training at 3666 MT/s (fp2)
+BAD pat 5 off 0x277955190 got 0000000100000000 want 0000000040000000 xor 0000000140000000 again 0000000100000000
+STAT passes 6 bad 1 readerr 1 writeerr 0 other 0 byteinv 0 bit0to1 1 bit1to0 1 word8 0 0 1 0 0 0 0 0 byte 0 0 0 1 1 0 0 0
+BAD pat 1 off 0xccdf8a50 got 0000003d282f7a60 want 0000003d282f7a50 xor 0000000000000030 again 0000003d282f7a60
+STAT passes 8 bad 2 readerr 2 writeerr 0 other 0 byteinv 0 bit0to1 2 bit1to0 2 word8 0 0 2 0 0 0 0 0 byte 1 0 0 1 1 0 0 0
+BAD pat 2 off 0x29aed9210 got ffffffc109c27ddf want ffffffc109c27def xor 0000000000000030 again ffffffc109c27ddf
+BAD pat 2 off 0x16c273210 got ffffffc23888dddf want ffffffc23888ddef xor 0000000000000030 again ffffffc23888dddf
+BAD pat 2 off 0x16c273218 got ffffffc23888ddd7 want ffffffc23888dde7 xor 0000000000000030 again ffffffc23888ddd7
+BAD pat 2 off 0x16c273220 got ffffffc23888ddef want ffffffc23888dddf xor 0000000000000030 again ffffffc23888ddef
+BAD pat 2 off 0x16c273228 got ffffffc23888dde7 want ffffffc23888ddd7 xor 0000000000000030 again ffffffc23888dde7
+BAD pat 2 off 0x2ac451fc0 got ffffffc0f86af02f want ffffffc0f86af03f xor 0000000000000010 again ffffffc0f86af02f
+training at 3683 MT/s (fp2)
+BAD pat 2 off 0x20a778fe0 got ffffffc19d10600f want ffffffc19d10601f xor 0000000000000010 again ffffffc19d10600f
+STAT passes 3 bad 1 readerr 1 writeerr 0 other 0 byteinv 0 bit0to1 0 bit1to0 1 word8 0 0 0 0 1 0 0 0 byte 1 0 0 0 0 0 0 0
+BAD pat 5 off 0x1280f9bd0 got 0000010000000000 want 0000004000000000 xor 0000014000000000 again 0000010000000000
+BAD pat 5 off 0x1280f9bd8 got 0000020000000000 want 0000008000000000 xor 0000028000000000 again 0000020000000000
+BAD pat 5 off 0x1280f9be0 got 0000004000000000 want 0000010000000000 xor 0000014000000000 again 0000004000000000
+BAD pat 5 off 0x1280f9be8 got 0000008000000000 want 0000020000000000 xor 0000028000000000 again 0000008000000000
+STAT passes 6 bad 5 readerr 5 writeerr 0 other 0 byteinv 0 bit0to1 4 bit1to0 5 word8 0 0 1 1 2 1 0 0 byte 1 0 0 0 4 4 0 0
+BAD pat 1 off 0x292d0cbd0 got 0000003eeb48dbe0 want 0000003eeb48dbd0 xor 0000000000000030 again 0000003eeb48dbe0
+BAD pat 1 off 0x2ffeb9b10 got 0000003f5863ab20 want 0000003f5863ab10 xor 0000000000000030 again 0000003f5863ab20
+BAD pat 1 off 0x2ffeb9b18 got 0000003f5863ab28 want 0000003f5863ab18 xor 0000000000000030 again 0000003f5863ab28
+STAT passes 8 bad 2212 readerr 2212 writeerr 0 other 0 byteinv 0 bit0to1 2197 bit1to0 2198 word8 260 260 295 294 293 292 259 259 byte 160 2048 0 0 4 4 0 0
+training at 3700 MT/s (fp2)
+BAD pat 1 off 0x169bb96c0 got 0000003db1e3e6d0 want 0000003db1e3e6c0 xor 0000000000000010 again 0000003db1e3e6d0
+BAD pat 1 off 0x2606f4060 got 0000003ea8979070 want 0000003ea8979060 xor 0000000000000010 again 0000003ea8979070
+BAD pat 1 off 0x2606f4140 got 0000003ea8979150 want 0000003ea8979140 xor 0000000000000010 again 0000003ea8979150
+BAD pat 1 off 0x2606f4148 got 0000003ea8979158 want 0000003ea8979148 xor 0000000000000010 again 0000003ea8979158
+BAD pat 1 off 0x2606f4150 got 0000003ea8979140 want 0000003ea8979150 xor 0000000000000010 again 0000003ea8979140
+BAD pat 1 off 0x2cd508960 got 0000003f1578d970 want 0000003f1578d960 xor 0000000000000010 again 0000003f1578d970
+BAD pat 1 off 0x2cd508968 got 0000003f1578d978 want 0000003f1578d968 xor 0000000000000010 again 0000003f1578d978
+BAD pat 1 off 0x2cd508970 got 0000003f1578d960 want 0000003f1578d970 xor 0000000000000010 again 0000003f1578d960
+STAT passes 2 bad 21 readerr 21 writeerr 0 other 0 byteinv 0 bit0to1 14 bit1to0 11 word8 3 2 3 2 4 3 2 2 byte 21 0 0 0 0 0 0 0
+training at 3633 MT/s (fp2)
+RESULT MiB 13600 passes 13 secs 41 bad 0 moved 9.14 GB/s
+training at 3650 MT/s (fp2)
+BAD pat 2 off 0xb40e68e0 got ffffffc2e060470f want ffffffc2e060471f xor 0000000000000010 again ffffffc2e060470f
+BAD pat 2 off 0x342b54860 got ffffffc051b9678f want ffffffc051b9679f xor 0000000000000010 again ffffffc051b9678f
+BAD pat 2 off 0x2e33b46d0 got ffffffc0b133691f want ffffffc0b133692f xor 0000000000000030 again ffffffc0b133691f
+STAT passes 9 bad 3 readerr 3 writeerr 0 other 0 byteinv 0 bit0to1 1 bit1to0 3 word8 0 0 1 0 2 0 0 0 byte 3 0 0 0 0 0 0 0
+RESULT MiB 13600 passes 13 secs 40 bad 3 moved 9.19 GB/s
+training at 3666 MT/s (fp2)
+BAD pat 1 off 0x231509440 got 0000003e90ad7450 want 0000003e90ad7440 xor 0000000000000010 again 0000003e90ad7450
+BAD pat 1 off 0x168ea9ed0 got 0000003dc8477ee0 want 0000003dc8477ed0 xor 0000000000000030 again 0000003dc8477ee0
+BAD pat 1 off 0x168ea9ed8 got 0000003dc8477ee8 want 0000003dc8477ed8 xor 0000000000000030 again 0000003dc8477ee8
+BAD pat 1 off 0x168ea9ee0 got 0000003dc8477ed0 want 0000003dc8477ee0 xor 0000000000000030 again 0000003dc8477ed0
+BAD pat 1 off 0x168ea9ee8 got 0000003dc8477ed8 want 0000003dc8477ee8 xor 0000000000000030 again 0000003dc8477ed8
+BAD pat 1 off 0x189454aa0 got 0000003de8a22ab0 want 0000003de8a22aa0 xor 0000000000000010 again 0000003de8a22ab0
+BAD pat 1 off 0x207802d50 got 0000003e66dd0d60 want 0000003e66dd0d50 xor 0000000000000030 again 0000003e66dd0d60
+BAD pat 1 off 0x13acd0ca0 got 0000003d9a29ecb0 want 0000003d9a29eca0 xor 0000000000000010 again 0000003d9a29ecb0
+STAT passes 8 bad 11 readerr 11 writeerr 0 other 0 byteinv 0 bit0to1 9 bit1to0 7 word8 1 0 2 1 3 2 1 1 byte 11 0 0 0 0 0 0 0
+training at 3683 MT/s (fp2)
+BAD pat 2 off 0x175b04920 got ffffffc239db06cf want ffffffc239db06df xor 0000000000000010 again ffffffc239db06cf
+BAD pat 2 off 0xcd6caea0 got ffffffc2e21ea14f want ffffffc2e21ea15f xor 0000000000000010 again ffffffc2e21ea14f
+STAT passes 3 bad 2 readerr 2 writeerr 0 other 0 byteinv 0 bit0to1 0 bit1to0 2 word8 0 0 0 0 2 0 0 0 byte 2 0 0 0 0 0 0 0
+BAD pat 5 off 0x2c5fc4300 got 0000000000004000 want 0000000000001000 xor 0000000000005000 again 0000000000004000
+BAD pat 5 off 0xb421a550 got 0000000001000000 want 0000000000400000 xor 0000000001400000 again 0000000001000000
+BAD pat 5 off 0xb421a558 got 0000000002000000 want 0000000000800000 xor 0000000002800000 again 0000000002000000
+BAD pat 5 off 0xb4f41910 got 0000000000010000 want 0000000000004000 xor 0000000000014000 again 0000000000010000
+BAD pat 5 off 0xb4f41918 got 0000000000020000 want 0000000000008000 xor 0000000000028000 again 0000000000020000
+BAD pat 5 off 0xb4f41920 got 0000000000004000 want 0000000000010000 xor 0000000000014000 again 0000000000004000
+STAT passes 6 bad 25 readerr 25 writeerr 0 other 0 byteinv 0 bit0to1 23 bit1to0 25 word8 3 2 4 4 5 3 2 2 byte 2 5 6 6 4 0 4 4
+STAT passes 8 bad 278 readerr 278 writeerr 0 other 0 byteinv 0 bit0to1 184 bit1to0 177 word8 36 32 43 43 37 35 26 26 byte 255 7 8 8 4 0 4 4
+training at 3700 MT/s (fp2)
+BAD pat 1 off 0x28a1bbf80 got 0000003ef5276f90 want 0000003ef5276f80 xor 0000000000000010 again 0000003ef5276f90
+BAD pat 1 off 0xf52e5040 got 0000003d603a0050 want 0000003d603a0040 xor 0000000000000010 again 0000003d603a0050
+BAD pat 1 off 0xf52e5048 got 0000003d603a0058 want 0000003d603a0048 xor 0000000000000010 again 0000003d603a0058
+BAD pat 1 off 0xf52e5050 got 0000003d603a0040 want 0000003d603a0050 xor 0000000000000010 again 0000003d603a0040
+BAD pat 1 off 0xf52e5058 got 0000003d603a0048 want 0000003d603a0058 xor 0000000000000010 again 0000003d603a0048
+BAD pat 1 off 0x186d5f860 got 0000003df1e1a870 want 0000003df1e1a860 xor 0000000000000010 again 0000003df1e1a870
+BAD pat 1 off 0x186d5f868 got 0000003df1e1a878 want 0000003df1e1a868 xor 0000000000000010 again 0000003df1e1a878
+BAD pat 1 off 0x186d5f870 got 0000003df1e1a860 want 0000003df1e1a870 xor 0000000000000010 again 0000003df1e1a860
+STAT passes 2 bad 64 readerr 64 writeerr 0 other 0 byteinv 0 bit0to1 45 bit1to0 43 word8 6 5 11 11 11 11 5 4 byte 64 0 0 0 0 0 0 0
+training at 3600 MT/s (fp2)
+RESULT MiB 13600 passes 13 secs 41 bad 0 moved 9.11 GB/s
+training at 3600 MT/s (fp2)
+RESULT MiB 13600 passes 13 secs 41 bad 0 moved 9.03 GB/s
+training at 3633 MT/s (fp2)
+RESULT MiB 13600 passes 13 secs 41 bad 0 moved 9.12 GB/s
+training at 3650 MT/s (fp2)
+BAD pat 2 off 0x1909a69d0 got ffffffc223ce961f want ffffffc223ce962f xor 0000000000000030 again ffffffc223ce961f
+STAT passes 9 bad 1 readerr 1 writeerr 0 other 0 byteinv 0 bit0to1 1 bit1to0 1 word8 0 0 1 0 0 0 0 0 byte 1 0 0 0 0 0 0 0
+BAD pat 5 off 0x33d01bad0 got 0000000400000000 want 0000000100000000 xor 0000000500000000 again 0000000400000000
+BAD pat 5 off 0x33d01bad8 got 0000000800000000 want 0000000200000000 xor 0000000a00000000 again 0000000800000000
+BAD pat 5 off 0x33d01bae0 got 0000000100000000 want 0000000400000000 xor 0000000500000000 again 0000000100000000
+BAD pat 5 off 0x33d01bae8 got 0000000200000000 want 0000000800000000 xor 0000000a00000000 again 0000000200000000
+STAT passes 12 bad 5 readerr 5 writeerr 0 other 0 byteinv 0 bit0to1 5 bit1to0 5 word8 0 0 2 1 1 1 0 0 byte 1 0 0 0 4 0 0 0
+RESULT MiB 13600 passes 13 secs 41 bad 5 moved 9.02 GB/s
+training at 3666 MT/s (fp2)
+BAD pat 1 off 0x1ab5f5700 got 0000003df106d710 want 0000003df106d700 xor 0000000000000010 again 0000003df106d710
+BAD pat 1 off 0x1cf355950 got 0000003e14dcd960 want 0000003e14dcd950 xor 0000000000000030 again 0000003e14dcd960
+BAD pat 1 off 0x17a902460 got 0000003dc037a470 want 0000003dc037a460 xor 0000000000000010 again 0000003dc037a470
+BAD pat 1 off 0x279561600 got 0000003ebefd9610 want 0000003ebefd9600 xor 0000000000000010 again 0000003ebefd9610
+BAD pat 1 off 0x279561608 got 0000003ebefd9618 want 0000003ebefd9608 xor 0000000000000010 again 0000003ebefd9618
+BAD pat 1 off 0x279561610 got 0000003ebefd9600 want 0000003ebefd9610 xor 0000000000000010 again 0000003ebefd9600
+BAD pat 1 off 0x279561618 got 0000003ebefd9608 want 0000003ebefd9618 xor 0000000000000010 again 0000003ebefd9608
+STAT passes 8 bad 7 readerr 7 writeerr 0 other 0 byteinv 0 bit0to1 5 bit1to0 3 word8 2 1 2 1 1 0 0 0 byte 7 0 0 0 0 0 0 0
+BAD pat 2 off 0x294823260 got ffffffc125d64d8f want ffffffc125d64d9f xor 0000000000000010 again ffffffc125d64d8f
+training at 3600 MT/s (fp2)
+training at 3600 MT/s (fp2)
+RESULT MiB 13600 passes 13 secs 41 bad 0 moved 9.00 GB/s
+training at 3633 MT/s (fp2)
+RESULT MiB 13600 passes 13 secs 41 bad 0 moved 9.05 GB/s
+training at 3650 MT/s (fp2)
+BAD pat 2 off 0x2540f9a40 got ffffffc145d6d5af want ffffffc145d6d5bf xor 0000000000000010 again ffffffc145d6d5af
+BAD pat 2 off 0x1f29cca20 got ffffffc1a749a5cf want ffffffc1a749a5df xor 0000000000000010 again ffffffc1a749a5cf
+BAD pat 2 off 0x1f29cca28 got ffffffc1a749a5c7 want ffffffc1a749a5d7 xor 0000000000000010 again ffffffc1a749a5c7
+BAD pat 2 off 0x1f29cca30 got ffffffc1a749a5df want ffffffc1a749a5cf xor 0000000000000010 again ffffffc1a749a5df
+BAD pat 2 off 0x1f29cca38 got ffffffc1a749a5d7 want ffffffc1a749a5c7 xor 0000000000000010 again ffffffc1a749a5d7
+STAT passes 9 bad 5 readerr 5 writeerr 0 other 0 byteinv 0 bit0to1 2 bit1to0 3 word8 1 0 0 0 1 1 1 1 byte 5 0 0 0 0 0 0 0
+RESULT MiB 13600 passes 13 secs 40 bad 5 moved 9.17 GB/s
+training at 3666 MT/s (fp2)
+BAD pat 5 off 0x42849f90 got 0000000100000000 want 0000000040000000 xor 0000000140000000 again 0000000100000000
+STAT passes 6 bad 1 readerr 1 writeerr 0 other 0 byteinv 0 bit0to1 1 bit1to0 1 word8 0 0 1 0 0 0 0 0 byte 0 0 0 1 1 0 0 0
+BAD pat 0 off 0x28c30f518 got 3050b7415e77696e want 3050b7405e77696e xor 0000000100000000 again 3050b7415e77696e
+STAT passes 7 bad 2 readerr 2 writeerr 0 other 0 byteinv 0 bit0to1 2 bit1to0 1 word8 0 0 1 1 0 0 0 0 byte 0 0 0 1 2 0 0 0
+BAD pat 1 off 0x23a739700 got 0000003e67c89710 want 0000003e67c89700 xor 0000000000000010 again 0000003e67c89710
+BAD pat 1 off 0x31cf58e90 got 0000003f4a4a8ea0 want 0000003f4a4a8e90 xor 0000000000000030 again 0000003f4a4a8ea0
+BAD pat 1 off 0x24d1bad90 got 0000003e7a70ada0 want 0000003e7a70ad90 xor 0000000000000030 again 0000003e7a70ada0
+BAD pat 1 off 0x2bf5bfc50 got 0000003eecb0fc60 want 0000003eecb0fc50 xor 0000000000000030 again 0000003eecb0fc60
+BAD pat 1 off 0x3318c1f50 got 0000003f5ee11f60 want 0000003f5ee11f50 xor 0000000000000030 again 0000003f5ee11f60
+BAD pat 1 off 0x25e482710 got 0000003e8b9d2720 want 0000003e8b9d2710 xor 0000000000000030 again 0000003e8b9d2720
+STAT passes 8 bad 64 readerr 64 writeerr 0 other 0 byteinv 0 bit0to1 58 bit1to0 56 word8 3 2 19 14 12 12 1 1 byte 62 0 0 1 2 0 0 0
+training at 3600 MT/s (fp2)
+RESULT MiB 13600 passes 13 secs 41 bad 0 moved 9.15 GB/s
+training at 3633 MT/s (fp2)
+RESULT MiB 13600 passes 13 secs 40 bad 0 moved 9.21 GB/s
+training at 3650 MT/s (fp2)
+BAD pat 2 off 0x329c11f80 got ffffffc084db006f want ffffffc084db007f xor 0000000000000010 again ffffffc084db006f
+BAD pat 2 off 0x139861d10 got ffffffc2751602df want ffffffc2751602ef xor 0000000000000030 again ffffffc2751602df
+BAD pat 2 off 0x139861d18 got ffffffc2751602d7 want ffffffc2751602e7 xor 0000000000000030 again ffffffc2751602d7
+BAD pat 2 off 0x279515610 got ffffffc1354ac9df want ffffffc1354ac9ef xor 0000000000000030 again ffffffc1354ac9df
+BAD pat 2 off 0x279515618 got ffffffc1354ac9d7 want ffffffc1354ac9e7 xor 0000000000000030 again ffffffc1354ac9d7
+BAD pat 2 off 0x279515620 got ffffffc1354ac9ef want ffffffc1354ac9df xor 0000000000000030 again ffffffc1354ac9ef
+BAD pat 2 off 0x279515628 got ffffffc1354ac9e7 want ffffffc1354ac9d7 xor 0000000000000030 again ffffffc1354ac9e7
+BAD pat 2 off 0x350ae7b10 got ffffffc05deda4df want ffffffc05deda4ef xor 0000000000000030 again ffffffc05deda4df
+STAT passes 9 bad 11 readerr 11 writeerr 0 other 0 byteinv 0 bit0to1 10 bit1to0 11 word8 1 0 3 3 2 2 0 0 byte 11 0 0 0 0 0 0 0
+RESULT MiB 13600 passes 13 secs 41 bad 11 moved 9.12 GB/s
+training at 3666 MT/s (fp2)
+BAD pat 1 off 0xd8b01e60 got 0000003d22b69e70 want 0000003d22b69e60 xor 0000000000000010 again 0000003d22b69e70
+BAD pat 1 off 0x1444e43c0 got 0000003d8e54c3d0 want 0000003d8e54c3c0 xor 0000000000000010 again 0000003d8e54c3d0
+BAD pat 1 off 0x2846a02c0 got 0000003ece7082d0 want 0000003ece7082c0 xor 0000000000000010 again 0000003ece7082d0
+BAD pat 1 off 0x2a1adbee0 got 0000003eebb43ef0 want 0000003eebb43ee0 xor 0000000000000010 again 0000003eebb43ef0
+BAD pat 1 off 0x2a1adbee8 got 0000003eebb43ef8 want 0000003eebb43ee8 xor 0000000000000010 again 0000003eebb43ef8
+BAD pat 1 off 0x2a1adbef0 got 0000003eebb43ee0 want 0000003eebb43ef0 xor 0000000000000010 again 0000003eebb43ee0
+BAD pat 1 off 0x2a1adbef8 got 0000003eebb43ee8 want 0000003eebb43ef8 xor 0000000000000010 again 0000003eebb43ee8
+BAD pat 1 off 0x2bbfc3b20 got 0000003f0602bb30 want 0000003f0602bb20 xor 0000000000000010 again 0000003f0602bb30
+STAT passes 8 bad 27 readerr 27 writeerr 0 other 0 byteinv 0 bit0to1 19 bit1to0 16 word8 3 1 3 3 6 5 3 3 byte 27 0 0 0 0 0 0 0
+training at 3600 MT/s (fp2)
+RESULT MiB 13600 passes 13 secs 41 bad 0 moved 9.01 GB/s
+training at 3633 MT/s (fp2)
+RESULT MiB 13600 passes 13 secs 40 bad 0 moved 9.17 GB/s
+training at 3650 MT/s (fp2)
+RESULT MiB 13600 passes 13 secs 41 bad 0 moved 9.13 GB/s
+training at 3666 MT/s (fp2)
+BAD pat 1 off 0x219f28a50 got 0000003e7627ca60 want 0000003e7627ca50 xor 0000000000000030 again 0000003e7627ca60
+BAD pat 1 off 0x2fccf3f90 got 0000003f59047fa0 want 0000003f59047f90 xor 0000000000000030 again 0000003f59047fa0
+BAD pat 1 off 0x2fccf3f98 got 0000003f59047fa8 want 0000003f59047f98 xor 0000000000000030 again 0000003f59047fa8
+BAD pat 1 off 0x2fccf3fa0 got 0000003f59047f90 want 0000003f59047fa0 xor 0000000000000030 again 0000003f59047f90
+BAD pat 1 off 0x2fccf3fa8 got 0000003f59047f98 want 0000003f59047fa8 xor 0000000000000030 again 0000003f59047f98
+BAD pat 1 off 0x29a2f9f90 got 0000003ef664dfa0 want 0000003ef664df90 xor 0000000000000030 again 0000003ef664dfa0
+BAD pat 1 off 0x29a2f9f98 got 0000003ef664dfa8 want 0000003ef664df98 xor 0000000000000030 again 0000003ef664dfa8
+BAD pat 1 off 0x29a2f9fa0 got 0000003ef664df90 want 0000003ef664dfa0 xor 0000000000000030 again 0000003ef664df90
+STAT passes 8 bad 323 readerr 323 writeerr 0 other 0 byteinv 0 bit0to1 291 bit1to0 291 word8 13 13 80 77 67 67 3 3 byte 323 0 0 0 0 0 0 0

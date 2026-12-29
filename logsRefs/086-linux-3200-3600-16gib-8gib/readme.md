@@ -58,6 +58,7 @@ The latency at a core of 1.00 V is higher because the CPU runs at 1.23 GHz. At 1
 - **3600 is clean on this board**, in 7 of 7 boots at a core of 1.16 V. Higher rates were not run in Linux.
 - **VDD1 can stay at its normal 1.80 V at every rate.** The core alone sets the limit: 1.00 V up to 3300, then about 0.05 V more for each 100 MT/s.
 - **All classified or printed errors are in byte 0**, bits 4 and 5. All classified ones are read errors.
+  - *Correction, 2026-12-29:* these are not errors of a data line. The value is the right one of the word 16 bytes before or after, and only byte 0 differs between the two addresses (log 094).
 - **The hangs in the memory test start as read errors.** In 4 of 4 such boots wrong words were printed before the silence; one ended in `Oops - illegal instruction` and a kernel panic.
 - Every point trained at the first try, also those that hang. The software windows were 7 to 9 steps wide, and 8 or 9 at the points that failed.
 - The fixed RX Vref step 4 was at most one step from the middle of the widest windows in every training, on both boards.

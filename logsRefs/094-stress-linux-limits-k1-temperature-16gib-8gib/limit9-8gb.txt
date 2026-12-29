@@ -1,0 +1,47 @@
+--- native 2666 (1.5 s)
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+PASS: 8192 MB at 2666 MT/s (fp2)
+--- stress 10 core=8 (10.1 s)
+stress: 8 cores, 1344 passes of 16 MiB in each rank, 8976 MB/s, 0 wrong words
+  passes of each core: 168 168 168 168 168 168 168 168
+=== 3300 #1 narrowest window: read 7 of 32, write 8 of 48 PASS: 8192 MB at 3300 MT/s (fp2)
+   stress 10 core=1 -> 3699 MB/s, 0 wrong words
+   stress 40 core=8 -> 10909 MB/s, 0 wrong words
+=== 3300 #2 narrowest window: read 8 of 32, write 8 of 48 PASS: 8192 MB at 3300 MT/s (fp2)
+   stress 10 core=1 -> 3725 MB/s, 0 wrong words
+   stress 40 core=8 -> 10927 MB/s, 0 wrong words
+=== 3400 #1 narrowest window: read 8 of 32, write 8 of 48 PASS: 8192 MB at 3400 MT/s (fp2)
+   stress 10 core=1 -> 3736 MB/s, 0 wrong words
+   stress 40 core=8 -> 11187 MB/s, 0 wrong words
+=== 3400 #2 narrowest window: read 8 of 32, write 8 of 48 PASS: 8192 MB at 3400 MT/s (fp2)
+   stress 10 core=1 -> 3713 MB/s, 0 wrong words
+   stress 40 core=8 -> 11168 MB/s, 0 wrong words
+=== 3450 #1 narrowest window: read 8 of 32, write 8 of 48 PASS: 8192 MB at 3450 MT/s (fp2)
+   stress 10 core=1 -> 3743 MB/s, 0 wrong words
+   stress 40 core=8 -> 11329 MB/s, 0 wrong words
+=== 3450 #2 narrowest window: read 7 of 32, write 8 of 48 PASS: 8192 MB at 3450 MT/s (fp2)
+   stress 10 core=1 -> 3726 MB/s, 0 wrong words
+   stress 40 core=8 -> 11307 MB/s, 0 wrong words
+=== 3500 #1 narrowest window: read 7 of 32, write 8 of 48 PASS: 8192 MB at 3500 MT/s (fp2)
+   stress 10 core=1 -> 3733 MB/s, 0 wrong words
+   stress 40 core=8 -> 11436 MB/s, 0 wrong words
+=== 3500 #2 narrowest window: read 7 of 32, write 8 of 48 PASS: 8192 MB at 3500 MT/s (fp2)
+   stress 10 core=1 -> 3748 MB/s, 3 wrong words rank 0: 0, rank 1: 3; bytes 0 to 7 of the words: 0 0 0 0 3 0 0 0; whole bytes inverted, as by the DMI line: 0 words with the data of 16 bytes before or after: 0
+   stress 40 core=8 -> 11451 MB/s, 248 wrong words rank 0: 0, rank 1: 248; bytes 0 to 7 of the words: 0 0 0 0 248 0 0 0; whole bytes inverted, as by the DMI line: 0 words with the data of 16 bytes before or after: 0
+=== 3600 #1 narrowest window: read 7 of 32, write 8 of 48 PASS: 8192 MB at 3600 MT/s (fp2)
+   stress 10 core=1 -> 3760 MB/s, 0 wrong words
+   stress 40 core=8 -> 11655 MB/s, 18 wrong words rank 0: 4, rank 1: 14; bytes 0 to 7 of the words: 0 0 0 0 18 0 0 0; whole bytes inverted, as by the DMI line: 0 words with the data of 16 bytes before or after: 0
+=== 3600 #2 narrowest window: read 6 of 32, write 8 of 48 PASS: 8192 MB at 3600 MT/s (fp2)
+   stress 10 core=1 -> 3761 MB/s, 4 wrong words rank 0: 0, rank 1: 4; bytes 0 to 7 of the words: 0 0 0 0 0 0 4 0; whole bytes inverted, as by the DMI line: 0 words with the data of 16 bytes before or after: 0
+   stress 40 core=8 -> 11655 MB/s, 16 wrong words rank 0: 0, rank 1: 16; bytes 0 to 7 of the words: 0 0 0 0 16 0 0 0; whole bytes inverted, as by the DMI line: 0 words with the data of 16 bytes before or after: 0
+--- train rate=2666 mem=4 vdd=1050 vdd1=1800 (3.6 s)
+k1-ddr: vdd 1050 mV, vdd2 1100 mV, vdd1 1800 mV
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 4 MiB in each rank, 0 wrong words
+narrowest window: read 8 of 32, write 10 of 48
+PASS: 8192 MB at 2666 MT/s (fp2)
+--- stress 10 core=8 (10.1 s)
+stress: 8 cores, 1344 passes of 16 MiB in each rank, 8974 MB/s, 0 wrong words
+  passes of each core: 168 168 168 168 168 168 168 168
+Linux, cores ['8']

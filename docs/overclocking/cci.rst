@@ -72,20 +72,21 @@ Which clock to use
      - the state after boot; holds the CPU at 7.6 GB/s
    * - 1
      - 614.4 MHz
-     - –
-     - not tried: its clock is off after boot
+     - 0.95 V
+     - clean in SPL, 8 cores
    * - **2**
      - **819.2 MHz**
      - 0.95 to 1.16 V
-     - **the one to use**; needs a change in Linux, see below. No hang came from the clock itself
+     - **the one to use**; needs a change in Linux, see below. **in SPL it hangs at 0.95 V** and works
+       at 1.05 V, on both boards; Linux ran at 0.95 V in two boots
    * - 3
      - 1000 MHz
      - 1.10 and 1.16 V
      - **not worth it**: 2 to 5 % more reads at 3200 and 10 to 15 ns less latency, but 2 of 7 boots hung, both at 1.10 V.
-       Whether the clock is the cause is open
+       Whether the clock is the cause is open. In SPL on the 8 GiB board it hangs with 8 cores even at 1.16 V
 
-There is no step between 819.2 MHz and 1 GHz, and the divider field had no effect. The lowest core voltage of each
-source was not searched.
+There is no step between 819.2 MHz and 1 GHz, and the divider field had no effect. The SPL results are in
+``logsRefs/093-shell-clocks-multicore-stress-16gib-8gib/readme.md``. **Use 1.05 V for 819.2 MHz.**
 
 How to set it
 =============

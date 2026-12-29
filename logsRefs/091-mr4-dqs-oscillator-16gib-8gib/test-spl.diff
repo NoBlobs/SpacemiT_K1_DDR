@@ -1,0 +1,67 @@
+diff --git a/drivers/ram/spacemit/Makefile b/drivers/ram/spacemit/Makefile
+index 58ce7cd0cc..f765f0e2ed 100644
+--- a/drivers/ram/spacemit/Makefile
++++ b/drivers/ram/spacemit/Makefile
+@@ -14,3 +14,5 @@ obj-$(CONFIG_SPL_SPACEMIT_K1_DDR_TUNE) += k1_ddr_tune.o
+ ifneq ($(filter-out 0,$(CONFIG_SPL_SPACEMIT_K1_DDR_SHELL)),)
+ obj-y += k1_ddr_shell.o
+ endif
++CFLAGS_k1_ddr_shell.o += -DDEBUG
++CFLAGS_k1_ddr_spl.o += -DDEBUG
+diff --git a/drivers/ram/spacemit/k1_ddr_shell.c b/drivers/ram/spacemit/k1_ddr_shell.c
+index fcc862eb39..e3327fc0b3 100644
+--- a/drivers/ram/spacemit/k1_ddr_shell.c
++++ b/drivers/ram/spacemit/k1_ddr_shell.c
+@@ -18,6 +18,7 @@
+ #include "k1_ddr_shell.h"
+ #include "k1_ddr_tune.h"
+ #include "k1_ddrt_io.h"
++#include "k1_ddrt_priv.h"
+ 
+ #define K1_SHELL_WAIT_S		CONFIG_SPL_SPACEMIT_K1_DDR_SHELL
+ #define K1_SHELL_LINE		256
+@@ -291,6 +292,21 @@ static void k1_shell_train(struct k1_shell *s, char *args)
+ 		k1_shell_run(s, k1_tune.rate, true);
+ }
+ 
++static void k1_test_mrr(struct k1_shell *s, u32 mr)
++{
++	const struct k1_ddrt_cfg mc = { .ddr = s->cfg.ddr, .cs_num = s->cfg.cs_num };
++
++	printf("mr%u", mr);
++	for (u32 cs = 0; cs < s->cfg.cs_num; cs++)
++		for (u32 ch = 0; ch < 2; ch++) {
++			u8 v = 0;
++			const int rc = k1_ddrt_mr_read(&mc, s->env, cs, ch, mr, &v);
++
++			printf(" %d:%08x", rc, k1_r32(s->cfg.ddr + 0x370));
++		}
++	puts("\n");
++}
++
+ static void k1_shell_cmd(struct k1_shell *s, const char *cmd, char *args)
+ {
+ 	u32 v;
+@@ -306,6 +322,22 @@ static void k1_shell_cmd(struct k1_shell *s, const char *cmd, char *args)
+ 		   (v == 2666 || k1_ddr_fallback_rate(v) || v == 1066)) {
+ 		if (k1_shell_args(s, args, K1_TUNE_CENEYE, K1_TUNE_CENTXV))
+ 			k1_shell_run(s, v, false);
++	} else if (!strcmp(cmd, "mrr") && s->used) {
++		k1_test_mrr(s, simple_strtoul(args, NULL, 10));
++	} else if (!strcmp(cmd, "osc") && s->used) {
++		/* osc PORT A [B]: hex words to the port, then the mode registers */
++		char *p = args;
++		const u32 port = simple_strtoul(strsep(&p, " "), NULL, 16);
++		const char *w;
++
++		while ((w = strsep(&p, " "))) {
++			k1_w32(s->cfg.ddr + port, simple_strtoul(w, NULL, 16));
++			k1_udelay(s->env, 20);
++		}
++		k1_test_mrr(s, 5);
++		k1_test_mrr(s, 18);
++		k1_test_mrr(s, 19);
++		printf("status %08x\n", k1_r32(s->cfg.ddr + 8));
+ 	} else if (!strcmp(cmd, "read") && s->used) {
+ 		v = simple_strtoul(args, NULL, 16);
+ 		if (v < 0x4000 && !(v & 3))

@@ -1,0 +1,176 @@
+== a 23:49:24
+[   1] prompt
+[   1] ok  help 
+[   1] ok  volt 
+[   1] ok  continue 
+[   1] ok  read 300 
+[   1] ok  train rate=3700 
+[   1] ok  train rate=699 
+[   1] ok  volt vdd=1165 
+[   1] ok  volt vdd=850 
+[   1] ok  volt vdd2=1300 
+[   1] ok  volt vdd1=2500 
+[   1] ok  train rate=2666 vdd=1200 
+[   1] ok  train rate=2666 txfix=37 
+[   1] ok  train rate=2666 foo=1 
+[   1] ok  train rate=2666 cl=27 
+[   1] ok  train rate=2666 020=1 
+[   2] ok  train rate=2666 3a0[15:8]=256 
+[   2] ok  volt rate=2666 
+[   2] ok  train rate 
+[   2] ok  train fp=2 
+[   2] ok  volt 
+[   5] ok  native 2400 
+[   8] ok  native 2133 
+[  11] ok  native 1200 
+[  14] ok  train rate=2666 
+[  14] ok  all timing words as in the test version
+[  18] ok  train rate=2666 fp=3 trcd=20ns trp=26 trfc=280ns 3a0[15:8]=9 388=0c000000 rxodt=3 txfix=24 
+[  18] ok  read 394 
+[  18] ok  read 3ac 
+[  18] ok  read 3b0 
+[  18] ok  read 3a0 
+[  18] ok  read 388 
+[  18] ok  read 30c 
+[  21] ok  train rate=2666 fp=3 
+[  21] ok  read 388 
+[  25] ok  train rate=1066 fp=0 
+[  28] ok  train rate=2000 fp=1 
+[ 119] ok  train rate=2666 mem=64 
+[ 120] ok  volt vdd=1000 vdd2=1120 vdd1=1850 
+[ 120] ok  quit sets the normal voltages
+[ 124] ok  the driver trains as usual
+[ 124] sending u-boot.itb
+[ 243] itb True
+[ 251] U-Boot prompt
+[ 252] [b'7481e6ac']
+[ 254] [b'7481e6ac']
+[ 254] RESULT all as expected
+
+== b 23:53:53
+[   1] prompt
+[   1] ok  wdt 1 
+[   2] ok  'wdt 1' restarted the board during a training
+[   5] prompt
+[   5] ok  wdt 20 
+[  13] ok  train rate=2800 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 rxfix=4 mem=4 vdd=1100 vdd1=1900 
+[  21] ok  train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 rxfix=4 mem=4 
+[  28] ok  train rate=3200 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 rxfix=4 mem=4 
+[  36] ok  train rate=3300 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 rxfix=4 mem=4 
+[  44] ok  train rate=3400 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 rxfix=4 mem=4 
+[ 104] STOP: no \nDDR> $ b', vdd2 1100 mV, vdd1 1900 mV\r\ntraining at 3200 MT/s (fp2)\r\nsys: 0x1000\r\nbm:2\r\nROM: usb download handler\r\nusb2d_initialize : enter \r\nController Run\r\nusb rst int\r\nSETUP: 0x80 0x6 0x100 \r\nusb rst int\r\nSETUP: 0x0 0x5 0x18 \r\nSETUP: 0x80 0x6 0x100 \r\nSETUP: 0x80 0x6 0x200 \r\nSETUP: 0x80 0x6 0x200 \r\nSETUP: 0x80 0x6 0x300 \r\nSETUP: 0x80 0x6 0x302 \r\nSETUP: 0x80 0x6 0x301 \r\nSETUP: 0x80 0x6 0x30a \r\nSETUP: 0x0 0x9 0x1 \r\nusb_rx_bytes : len= 4096 pBuf= 0xc0838720\r\nSETUP: 0x80 0x6 0x302 \r\nSETUP: 0x80 0x6 0x304 \r\n'
+mode b stopped, rc 1
+== c 23:55:41
+[   1] ok  training requested at 3200 MT/s \(fp2\), with values of the configuration
+[   1] ok  vdd 1100 mV, vdd2 1100 mV, vdd1 1900 mV
+[   4] ok  , 0 wrong words
+[   4] ok  detected LPDDR4X \d+ MB
+[   4] ok  training successful! running at 3200 MT/s
+[   4] ok  timings: CL32 WL14 .*1600 MHz
+[   4] sending u-boot.itb
+[ 124] itb True
+[ 132] U-Boot prompt
+[ 133] [b'7481e6ac']
+[ 135] [b'7481e6ac']
+[ 135] RESULT all as expected
+
+== d 23:58:11
+[   1] ok  with values of the configuration
+[   1] ok  vdd 1000 mV
+[   2] ok  training at 3200 MT/s \(fp2\) failed!
+[   2] ok  vdd 900 mV, vdd2 1100 mV, vdd1 1800 mV
+[   2] ok  training requested at 2666
+[   7] ok  training successful! running at 2666 MT/s
+[   7] ok  timings: CL26 WL12 .*1333 MHz
+[   7] sending u-boot.itb
+[ 126] itb True
+[ 134] U-Boot prompt
+[ 136] [b'7481e6ac']
+[ 137] [b'7481e6ac']
+[ 137] RESULT all as expected
+
+all done
+== b 00:02:21
+[   1] prompt
+[   1] ok  wdt 1 
+[   2] ok  'wdt 1' restarted the board during a training
+[   5] prompt
+[   5] ok  wdt 20 
+[  15] ok  train rate=2800 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 rxfix=4 mem=4 vdd=1100 vdd1=1900 
+[  24] ok  train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 rxfix=4 mem=4 
+[  34] ok  train rate=3200 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 rxfix=4 mem=4 
+[  43] ok  train rate=3300 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 rxfix=4 mem=4 
+[  52] ok  train rate=3400 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 rxfix=4 mem=4 
+[  84] ok  train rate=3200 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 rxfix=4 mem=16 
+[  84] ok  all timing words as in the test version
+[  84] sending u-boot.itb
+[ 204] itb True
+[ 211] U-Boot prompt
+[ 213] [b'7481e6ac']
+[ 215] [b'7481e6ac']
+[ 284] ok  the watchdog of 'continue 200' restarted the board after 200 s
+[ 288] prompt
+[ 288] ok  volt 
+[ 291] ok  train rate=2666 
+[ 297] FDL again
+[ 297] RESULT all as expected
+== c 00:07:23
+[   1] ok  training requested at 3200 MT/s \(fp2\), with values of the configuration
+[   1] ok  vdd 1100 mV, vdd2 1100 mV, vdd1 1900 mV
+[   4] ok  , 0 wrong words
+[   4] ok  detected LPDDR4X \d+ MB
+[   4] ok  training successful! running at 3200 MT/s
+[   4] ok  timings: CL32 WL14 .*1600 MHz
+[   4] sending u-boot.itb
+[ 125] itb True
+[ 132] U-Boot prompt
+[ 134] [b'7481e6ac']
+[ 136] [b'7481e6ac']
+[ 136] RESULT all as expected
+
+== d 00:09:54
+[   1] ok  with values of the configuration
+[   1] ok  vdd 1000 mV
+[   2] ok  training at 3200 MT/s \(fp2\) failed!
+[   2] ok  vdd 900 mV, vdd2 1100 mV, vdd1 1800 mV
+[   2] ok  training requested at 2666
+[   6] ok  training successful! running at 2666 MT/s
+[   6] ok  timings: CL26 WL12 .*1333 MHz
+[   6] sending u-boot.itb
+[ 127] itb True
+[ 135] U-Boot prompt
+[ 136] [b'7481e6ac']
+[ 138] [b'7481e6ac']
+[ 138] RESULT all as expected
+
+all done
+[   1] ok  with values of the configuration
+[   1] ok  vdd 1000 mV
+[   2] ok  training at 3200 MT/s \(fp2\) failed!
+[   2] ok  vdd 900 mV, vdd2 1100 mV, vdd1 1800 mV
+[   2] ok  training requested at 2666
+[   7] ok  training successful! running at 2666 MT/s
+[   7] ok  timings: CL26 WL12 .*1333 MHz
+[   7] RESULT all as expected
+no U-Boot prompt: b''
+[  10] fastboot  Traceback (most recent call last):
+  File "~/0-git/NoBlobs/bpi-f3-16gb-testes/ambiente/shim/fastboot", line 36, in <module>
+    out(fd, b"download:%08x" % len(data)); r = reply(fd)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/0-git/NoBlobs/bpi-f3-16gb-testes/ambiente/shim/fastboot", line 21, in out
+    if xfer(fd, 0x02, b, len(c), 10000) != len(c): sys.exit("short USB write")
+       ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/0-git/NoBlobs/bpi-f3-16gb-testes/ambiente/shim/fastboot", line 17, in xfer
+    return fcntl.ioctl(fd, BULK, Bulk(ep, n, to, ctypes.addressof(buf)))
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: [Errno 110] Connection timed out
+
+[  13] shell from the eMMC
+[  14] ok  help 0.2 s 
+[  14] ok  wdt 20 0.0 s 
+[  17] ok  train rate=2666 3.5 s 
+[  25] ok  train rate=3200 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 rxfix=4 mem=4 vdd=1100 vdd1=1900 8.2 s 
+[  58] ok  train rate=3200 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 rxfix=4 mem=20 32.3 s 
+[  62] quit: 2666, normal voltages
+[ 112] Linux
+[ 112] RESULT 0 wrong

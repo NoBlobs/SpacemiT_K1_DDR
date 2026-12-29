@@ -1,0 +1,36 @@
+16gb v20 FLASH OK (try 1)
+--- native 2666 (1.5 s)
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+PASS: 16384 MB at 2666 MT/s (fp2)
+--- stress 10 core=8 (10.1 s)
+stress: 8 cores, 1183 passes of 16 MiB in each rank, 7879 MB/s, 0 wrong words
+  passes of each core: 147 148 148 148 148 148 148 148
+=== 3633 #1 narrowest window: read 7 of 32, write 8 of 48 PASS: 16384 MB at 3633 MT/s (fp2)
+   stress 10 core=1 -> 3237 MB/s, 0 wrong words
+   stress 40 core=8 -> 9578 MB/s, 0 wrong words
+=== 3633 #2 narrowest window: read 7 of 32, write 8 of 48 PASS: 16384 MB at 3633 MT/s (fp2)
+   stress 10 core=1 -> 3138 MB/s, 0 wrong words
+   stress 40 core=8 -> 9569 MB/s, 0 wrong words
+=== 3650 #1 narrowest window: read 7 of 32, write 8 of 48 PASS: 16384 MB at 3650 MT/s (fp2)
+   stress 10 core=1 -> 3137 MB/s, 0 wrong words
+   stress 40 core=8 -> 9609 MB/s, 0 wrong words
+=== 3650 #2 narrowest window: read 7 of 32, write 8 of 48 PASS: 16384 MB at 3650 MT/s (fp2)
+   stress 10 core=1 -> 3206 MB/s, 0 wrong words
+   stress 40 core=8 -> 9608 MB/s, 0 wrong words
+=== 3666 #1 narrowest window: read 7 of 32, write 7 of 48 PASS: 16384 MB at 3666 MT/s (fp2)
+   stress 10 core=1 -> 3135 MB/s, 0 wrong words
+   stress 40 core=8 -> 9634 MB/s, 0 wrong words
+=== 3666 #2 narrowest window: read 7 of 32, write 7 of 48 PASS: 16384 MB at 3666 MT/s (fp2)
+   stress 10 core=1 -> 3218 MB/s, 0 wrong words
+   stress 40 core=8 -> 9613 MB/s, 0 wrong words
+--- train rate=2666 mem=4 vdd=1050 vdd1=1800 (3.6 s)
+k1-ddr: vdd 1050 mV, vdd2 1100 mV, vdd1 1800 mV
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 4 MiB in each rank, 0 wrong words
+narrowest window: read 10 of 32, write 10 of 48
+PASS: 16384 MB at 2666 MT/s (fp2)
+--- stress 10 core=8 (10.2 s)
+stress: 8 cores, 1191 passes of 16 MiB in each rank, 7885 MB/s, 0 wrong words
+  passes of each core: 148 149 149 149 149 149 149 149
+Linux, cores ['8']

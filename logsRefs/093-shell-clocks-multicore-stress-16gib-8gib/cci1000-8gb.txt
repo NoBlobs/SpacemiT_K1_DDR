@@ -1,0 +1,17 @@
+=== train rate=2666 vdd=1160, cpu 1600, cci 1000, stress 5 core=8, cci 819, cci 1000, stress 5 core=8, volt
+   cci 1000 -> CCI at 1000 MHz
+   HANG at: stress 5 core=8
+=== train rate=2666 vdd=1160, cpu 1600, cci 1000, stress 5 core=8, cci 819, cci 1000, stress 5 core=8, volt
+   cci 1000 -> CCI at 1000 MHz
+   HANG at: stress 5 core=8
+=== train rate=2666 vdd=1130, cpu 1600, cci 1000, stress 5 core=8, cci 819, cci 1000, stress 5 core=8, volt
+   cci 1000 -> CCI at 1000 MHz
+   HANG at: stress 5 core=8
+=== train rate=2666 vdd=1130, cpu 1600, cci 1000, stress 5 core=8, cci 819, cci 1000, stress 5 core=8, volt
+   cci 1000 -> CCI at 1000 MHz
+   HANG at: stress 5 core=8
+=== train rate=2666 vdd=1100, cpu 1600, cci 1000, stress 5 core=8, cci 819, cci 1000, stress 5 core=8, volt
+   HANG at: cci 1000
+=== train rate=2666 vdd=1100, cpu 1600, cci 1000, stress 5 core=8, cci 819, cci 1000, stress 5 core=8, volt
+   HANG at: cci 1000
+Linux

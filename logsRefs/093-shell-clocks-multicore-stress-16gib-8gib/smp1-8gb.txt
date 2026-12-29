@@ -1,0 +1,78 @@
+8gb dbg FLASH OK (try 1)
+--- cpu (0.0 s)
+CPU at 614 MHz, 614 measured
+--- native 2666 (2.6 s)
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+PASS: 8192 MB at 2666 MT/s (fp2)
+--- stress 3 core=9 (0.0 s)
+stress [1..3600] [core=1..8]
+--- stress core=0 (0.0 s)
+stress [1..3600] [core=1..8]
+--- stress 3 core=1 (3.1 s)
+DBG off c0=00000240 c1=00000240 cci=00000110 acgr=0024f1d3 st=b6dbb680 00000004 00000000 p1=58b98fff/b30ccccd p2=00000000/3fe00000 p3=00000000/43eaaaab idle=0 0 0 0
+stress: 1 core, 105 passes of 16 MiB in each rank, 2339 MB/s, 0 wrong words
+--- stress 3 core=2 (3.1 s)
+DBG off c0=00000240 c1=00000240 cci=00000110 acgr=0024f1d3 st=b6dbb680 00000004 00000000 p1=58b98fff/b30ccccd p2=00000000/3fe00000 p3=00000000/43eaaaab idle=0 1b 0 0
+stress: 2 cores, 184 passes of 16 MiB in each rank, 4068 MB/s, 0 wrong words
+  passes of each core: 92 92
+--- stress 3 core=2 (3.1 s)
+DBG off c0=00000240 c1=00000240 cci=00000110 acgr=0024f1d3 st=b6dbb680 00000004 00000000 p1=58b98fff/b30ccccd p2=00000000/3fe00000 p3=00000000/43eaaaab idle=0 1b 0 0
+stress: 2 cores, 184 passes of 16 MiB in each rank, 4064 MB/s, 0 wrong words
+  passes of each core: 92 92
+--- stress 3 core=4 (3.1 s)
+DBG off c0=00000240 c1=00000240 cci=00000110 acgr=0024f1d3 st=b6dbb680 00000004 00000000 p1=58b98fff/b30ccccd p2=00000000/3fe00000 p3=00000000/43eaaaab idle=0 1b 0 0
+stress: 4 cores, 263 passes of 16 MiB in each rank, 5787 MB/s, 0 wrong words
+  passes of each core: 65 66 66 66
+--- stress 3 core=5 (3.1 s)
+DBG off c0=00000240 c1=00000240 cci=00000110 acgr=0024f1d3 st=b6d3b680 00000004 00000000 p1=58b98fff/b30ccccd p2=00000000/3fe00000 p3=00000000/43eaaaab idle=0 1b 1b 0
+stress: 5 cores, 317 passes of 16 MiB in each rank, 6945 MB/s, 0 wrong words
+  passes of each core: 54 54 54 54 101
+--- stress 3 core=8 (3.1 s)
+DBG off c0=00000240 c1=00000240 cci=00000110 acgr=0024f1d3 st=b6d3b680 00000004 00000000 p1=58b98fff/b30ccccd p2=00000000/3fe00000 p3=00000000/43eaaaab idle=0 1b 1b 1b
+stress: 8 cores, 351 passes of 16 MiB in each rank, 7595 MB/s, 0 wrong words
+  passes of each core: 43 45 44 44 44 44 43 44
+--- stress 3 core=8 (3.1 s)
+DBG off c0=00000240 c1=00000240 cci=00000110 acgr=0024f1d3 st=b6d3b680 00000004 00000000 p1=58b98fff/b30ccccd p2=00000000/3fe00000 p3=00000000/43eaaaab idle=0 1b 1b 1b
+stress: 8 cores, 345 passes of 16 MiB in each rank, 7600 MB/s, 0 wrong words
+  passes of each core: 42 43 43 43 44 43 43 44
+--- volt vdd=1050 (0.1 s)
+k1-ddr: vdd 1050 mV, vdd2 1100 mV, vdd1 1800 mV
+--- cpu 1600 (0.1 s)
+DBG before c0=00000240 c1=00000240 cci=00000110 acgr=0024f1d3 st=b6d3b680 00000004 00000000 p1=58b98fff/b30ccccd p2=00000000/3fe00000 p3=00000002/c3eaaaab idle=0 1b 1b 1b
+DBG after c0=00000247 c1=00000240 cci=00000110 acgr=0024f1d3 st=b6d3b680 00000004 00000000 p1=58b98fff/b30ccccd p2=00000000/3fe00000 p3=00000002/c3eaaaab idle=0 1b 1b 1b
+CPU at 1600 MHz, 1600 measured
+--- stress 5 core=4 (5.1 s)
+DBG off c0=00000247 c1=00000247 cci=00000110 acgr=0024f1d3 st=b6d3b680 00000004 00000000 p1=58b98fff/b30ccccd p2=00000000/3fe00000 p3=00000002/c3eaaaab idle=0 1b 1b 1b
+stress: 4 cores, 561 passes of 16 MiB in each rank, 7440 MB/s, 0 wrong words
+  passes of each core: 140 140 140 141
+--- stress 5 core=8 (5.1 s)
+DBG off c0=00000247 c1=00000247 cci=00000110 acgr=0024f1d3 st=b6d3b680 00000004 00000000 p1=58b98fff/b30ccccd p2=00000000/3fe00000 p3=00000002/c3eaaaab idle=0 1b 1b 1b
+stress: 8 cores, 585 passes of 16 MiB in each rank, 7777 MB/s, 0 wrong words
+  passes of each core: 72 74 73 73 73 73 73 74
+--- stress 5 (5.0 s)
+DBG off c0=00000247 c1=00000247 cci=00000110 acgr=0024f1d3 st=b6d3b680 00000004 00000000 p1=58b98fff/b30ccccd p2=00000000/3fe00000 p3=00000002/c3eaaaab idle=0 1b 1b 1b
+stress: 1 core, 425 passes of 16 MiB in each rank, 5697 MB/s, 0 wrong words
+--- cpu 614 (0.1 s)
+DBG before c0=00000247 c1=00000247 cci=00000110 acgr=0024f1d3 st=b6d3b680 00000004 00000000 p1=58b98fff/b30ccccd p2=00000000/3fe00000 p3=00000002/c3eaaaab idle=0 1b 1b 1b
+DBG after c0=00000240 c1=00000247 cci=00000110 acgr=0024f1d3 st=b6d3b680 00000004 00000000 p1=58b98fff/b30ccccd p2=00000000/3fe00000 p3=00000002/c3eaaaab idle=0 1b 1b 1b
+CPU at 614 MHz, 614 measured
+--- stress 3 core=8 (3.1 s)
+DBG off c0=00000240 c1=00000240 cci=00000110 acgr=0024f1d3 st=b6d3b680 00000004 00000000 p1=58b98fff/b30ccccd p2=00000000/3fe00000 p3=00000002/c3eaaaab idle=0 1b 1b 1b
+stress: 8 cores, 347 passes of 16 MiB in each rank, 7567 MB/s, 0 wrong words
+  passes of each core: 43 43 44 44 42 43 44 44
+--- cpu 1600 (0.1 s)
+DBG before c0=00000240 c1=00000240 cci=00000110 acgr=0024f1d3 st=b6d3b680 00000004 00000000 p1=58b98fff/b30ccccd p2=00000000/3fe00000 p3=00000002/c3eaaaab idle=0 1b 1b 1b
+DBG after c0=00000247 c1=00000240 cci=00000110 acgr=0024f1d3 st=b6d3b680 00000004 00000000 p1=58b98fff/b30ccccd p2=00000000/3fe00000 p3=00000002/c3eaaaab idle=0 1b 1b 1b
+CPU at 1600 MHz, 1600 measured
+--- native 2666 (1.9 s)
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+PASS: 8192 MB at 2666 MT/s (fp2)
+--- stress 5 core=8 (5.1 s)
+DBG off c0=00000247 c1=00000247 cci=00000110 acgr=0024f1d3 st=b6d3b680 00000004 00000000 p1=58b98fff/b30ccccd p2=00000000/3fe00000 p3=00000002/c3eaaaab idle=0 1b 1b 1b
+stress: 8 cores, 584 passes of 16 MiB in each rank, 7743 MB/s, 0 wrong words
+  passes of each core: 73 73 74 74 73 73 72 72
+continue: ['k1-ddr: using the training of the shell']
+Linux, cores ['8']
+['RESULT MiB 6000 passes 35 secs 61 bad 0 moved 7.21 GB/s'] kernel errors: ['0']

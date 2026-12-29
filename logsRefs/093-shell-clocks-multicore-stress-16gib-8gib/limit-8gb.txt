@@ -1,0 +1,72 @@
+8gb v13 FLASH OK (try 1)
+--- native 2666 (3.5 s)
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+PASS: 8192 MB at 2666 MT/s (fp2)
+--- cpu 614 (0.0 s)
+CPU at 614 MHz
+--- stress 3 core=8 (3.2 s)
+stress: 8 cores, 356 passes of 16 MiB in each rank, 7638 MB/s, 0 wrong words
+  passes of each core: 44 45 45 45 45 44 45 43
+SoC temperature, C: soc 29 package 30 gpu 30 cluster0 30 cluster1 30
+DRAM, for each die:
+  refresh code (MR4), 3 at 85 C, less if cooler: 1 1 1 1 1 1 1 1
+  ZQ self-test (MR0), 3 if good: 3 3 3 3 3 3 3 3
+  DQS oscillator, highest count: 1305 1288 1305 1288 1288 1289 1288 1289
+--- stress 60 core=8 (60.1 s)
+stress: 8 cores, 6973 passes of 16 MiB in each rank, 7789 MB/s, 0 wrong words
+  passes of each core: 864 875 872 872 874 871 876 869
+SoC temperature, C: soc 33 package 34 gpu 33 cluster0 34 cluster1 35
+DRAM, for each die:
+  refresh code (MR4), 3 at 85 C, less if cooler: 1 1 1 1 1 1 1 1
+  ZQ self-test (MR0), 3 if good: 3 3 3 3 3 3 3 3
+  DQS oscillator, highest count: 1301 1285 1301 1285 1287 1287 1287 1287
+---  (0.1 s)
+stress: 8 cores, 354 passes of 16 MiB in each rank, 7716 MB/s, 0 wrong words
+  passes of each core: 43 44 42 44 46 46 45 44
+=== 3300 #1 narrowest window: read 8 of 32, write 9 of 48 PASS: 8192 MB at 3300 MT/s (fp2)
+   stress 10 core=1 -> 5793 MB/s, 0 wrong words
+   stress 40 core=8 -> 8760 MB/s, 0 wrong words
+=== 3300 #2 narrowest window: read 7 of 32, write 9 of 48 PASS: 8192 MB at 3300 MT/s (fp2)
+   stress 10 core=1 -> 5793 MB/s, 0 wrong words
+   stress 40 core=8 -> 8736 MB/s, 0 wrong words
+=== 3400 #1 narrowest window: read 7 of 32, write 8 of 48 PASS: 8192 MB at 3400 MT/s (fp2)
+   stress 10 core=1 -> 5751 MB/s, 0 wrong words
+   stress 40 core=8 -> 8903 MB/s, 0 wrong words
+=== 3400 #2 narrowest window: read 8 of 32, write 8 of 48 PASS: 8192 MB at 3400 MT/s (fp2)
+   stress 10 core=1 -> 5846 MB/s, 0 wrong words
+   stress 40 core=8 -> 8904 MB/s, 0 wrong words
+=== 3450 #1 narrowest window: read 7 of 32, write 8 of 48 PASS: 8192 MB at 3450 MT/s (fp2)
+   stress 10 core=1 -> 5846 MB/s, 0 wrong words
+   stress 40 core=8 -> 9005 MB/s, 0 wrong words
+=== 3450 #2 narrowest window: read 8 of 32, write 8 of 48 PASS: 8192 MB at 3450 MT/s (fp2)
+   stress 10 core=1 -> 5763 MB/s, 0 wrong words
+   stress 40 core=8 -> 9032 MB/s, 0 wrong words
+=== 3500 #1 narrowest window: read 7 of 32, write 8 of 48 PASS: 8192 MB at 3500 MT/s (fp2)
+   stress 10 core=1 -> 5809 MB/s, 0 wrong words
+   stress 40 core=8 -> 9109 MB/s, 1 wrong words rank 0: 0, rank 1: 1; bytes 0 to 7 of the words: 0 0 0 0 1 0 0 0; whole bytes inverted, as by the DMI line: 0
+=== 3500 #2 narrowest window: read 7 of 32, write 8 of 48 PASS: 8192 MB at 3500 MT/s (fp2)
+   stress 10 core=1 -> 5810 MB/s, 0 wrong words
+   stress 40 core=8 -> 9096 MB/s, 0 wrong words
+=== 3600 #1 narrowest window: read 7 of 32, write 8 of 48 PASS: 8192 MB at 3600 MT/s (fp2)
+   stress 10 core=1 -> 5833 MB/s, 0 wrong words
+   stress 40 core=8 -> 9236 MB/s, 227 wrong words rank 0: 6, rank 1: 221; bytes 0 to 7 of the words: 0 0 0 0 227 0 0 0; whole bytes inverted, as by the DMI line: 0
+=== 3600 #2 narrowest window: read 7 of 32, write 8 of 48 PASS: 8192 MB at 3600 MT/s (fp2)
+   stress 10 core=1 -> 5833 MB/s, 0 wrong words
+   stress 40 core=8 -> 9219 MB/s, 84 wrong words rank 0: 6, rank 1: 78; bytes 0 to 7 of the words: 0 0 0 0 84 0 0 0; whole bytes inverted, as by the DMI line: 0
+=== 3700 #1 narrowest window: read 6 of 32, write 7 of 48 PASS: 8192 MB at 3700 MT/s (fp2)
+   stress 10 core=1 -> 5762 MB/s, 1 wrong words rank 0: 0, rank 1: 1; bytes 0 to 7 of the words: 0 0 0 0 1 0 0 0; whole bytes inverted, as by the DMI line: 0
+   stress 40 core=8 -> 
+=== 3700 #2 narrowest window: read 7 of 32, write 7 of 48 PASS: 8192 MB at 3700 MT/s (fp2)
+   stress 10 core=1 -> 5783 MB/s, 13 wrong words rank 0: 1, rank 1: 12; bytes 0 to 7 of the words: 0 0 1 0 2 0 10 0; whole bytes inverted, as by the DMI line: 0
+   stress 40 core=8 -> 
+--- train rate=2666 mem=4 vdd=1050 vdd1=1800 (4.5 s)
+k1-ddr: vdd 1050 mV, vdd2 1100 mV, vdd1 1800 mV
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 4 MiB in each rank, 0 wrong words
+narrowest window: read 9 of 32, write 10 of 48
+PASS: 8192 MB at 2666 MT/s (fp2)
+--- stress 10 core=8 (10.1 s)
+stress: 8 cores, 1160 passes of 16 MiB in each rank, 7738 MB/s, 0 wrong words
+  passes of each core: 145 146 147 146 143 145 144 144
+Linux, cores ['8']

@@ -1,0 +1,31 @@
+cold: []
+=== 3666 narrowest window: read 7 of 32, write 7 of 48 PASS: 16384 MB at 3666 MT/s (fp2)
+    24 s 11769 MB/s, 0 wrong words ['  refresh code (MR4), 3 at 85 C, less if cooler: 2 2 2 2 2 2 2 2']
+    44 s 11772 MB/s, 0 wrong words ['  refresh code (MR4), 3 at 85 C, less if cooler: 2 2 2 2 2 2 2 2']
+    64 s 11769 MB/s, 0 wrong words ['  refresh code (MR4), 3 at 85 C, less if cooler: 2 2 2 2 2 2 2 2']
+    84 s 11771 MB/s, 0 wrong words ['  refresh code (MR4), 3 at 85 C, less if cooler: 2 2 2 2 2 2 2 2']
+   105 s 11771 MB/s, 0 wrong words ['  refresh code (MR4), 3 at 85 C, less if cooler: 2 2 2 2 2 2 2 2']
+   125 s 11774 MB/s, 8 wrong words words with the data of 16 bytes before or after: 8 ['  refresh code (MR4), 3 at 85 C, less if cooler: 2 2 2 2 2 2 2 2']
+   145 s 11769 MB/s, 16 wrong words words with the data of 16 bytes before or after: 16 ['  refresh code (MR4), 3 at 85 C, less if cooler: 2 2 2 2 2 2 2 2']
+   165 s 11772 MB/s, 80 wrong words words with the data of 16 bytes before or after: 80 ['  refresh code (MR4), 3 at 85 C, less if cooler: 2 2 2 2 2 2 2 2']
+   185 s 11772 MB/s, 456 wrong words words with the data of 16 bytes before or after: 450 ['  refresh code (MR4), 3 at 85 C, less if cooler: 2 2 2 2 2 2 2 2']
+=== 3650 narrowest window: read 7 of 32, write 8 of 48 PASS: 16384 MB at 3650 MT/s (fp2)
+   209 s 11747 MB/s, 0 wrong words ['  refresh code (MR4), 3 at 85 C, less if cooler: 2 2 2 2 2 2 2 2']
+   229 s 11757 MB/s, 4 wrong words words with the data of 16 bytes before or after: 4 ['  refresh code (MR4), 3 at 85 C, less if cooler: 2 2 2 2 2 2 2 2']
+   250 s 11757 MB/s, 12 wrong words words with the data of 16 bytes before or after: 12 ['  refresh code (MR4), 3 at 85 C, less if cooler: 2 2 2 2 2 2 2 2']
+   270 s 11759 MB/s, 8 wrong words words with the data of 16 bytes before or after: 8 ['  refresh code (MR4), 3 at 85 C, less if cooler: 2 2 2 2 2 2 2 2']
+   290 s 11751 MB/s, 24 wrong words words with the data of 16 bytes before or after: 24 ['  refresh code (MR4), 3 at 85 C, less if cooler: 2 2 2 2 2 2 2 2']
+   310 s 11755 MB/s, 52 wrong words words with the data of 16 bytes before or after: 50 ['  refresh code (MR4), 3 at 85 C, less if cooler: 2 2 2 2 2 2 2 2']
+   331 s 11756 MB/s, 116 wrong words words with the data of 16 bytes before or after: 116 ['  refresh code (MR4), 3 at 85 C, less if cooler: 2 2 2 2 2 2 2 2']
+   351 s 11758 MB/s, 164 wrong words words with the data of 16 bytes before or after: 164 ['  refresh code (MR4), 3 at 85 C, less if cooler: 2 2 2 2 2 2 2 2']
+   371 s 11752 MB/s, 328 wrong words words with the data of 16 bytes before or after: 326 ['  refresh code (MR4), 3 at 85 C, less if cooler: 2 2 2 2 2 2 2 2']
+--- train rate=2666 mem=4 vdd=1050 vdd1=1800 (3.6 s)
+k1-ddr: vdd 1050 mV, vdd2 1100 mV, vdd1 1800 mV
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 4 MiB in each rank, 0 wrong words
+narrowest window: read 10 of 32, write 10 of 48
+PASS: 16384 MB at 2666 MT/s (fp2)
+--- stress 10 core=8 (10.1 s)
+stress: 8 cores, 1345 passes of 16 MiB in each rank, 8962 MB/s, 0 wrong words
+  passes of each core: 168 169 168 168 168 168 168 168
+Linux, cores ['8']

@@ -1,0 +1,105 @@
+diff --git a/drivers/ram/spacemit/k1_ddr_diag.c b/drivers/ram/spacemit/k1_ddr_diag.c
+index 4e94639bef..f292d7a94d 100644
+--- a/drivers/ram/spacemit/k1_ddr_diag.c
++++ b/drivers/ram/spacemit/k1_ddr_diag.c
+@@ -497,11 +497,12 @@ static __always_inline u64 k1_stress_next(u64 x, const struct k1_stress_pat *t)
+ 	return x ^ t->inv;
+ }
+ 
+-static void k1_stress_fill(u64 *p, const struct k1_stress_pat t)
++static u32 xmode __section(".data") = 0;
++static void k1_stress_fill(u64 *p, const struct k1_stress_pat t, u32 size)
+ {
+ 	u64 x = t.start;
+ 
+-	for (u64 *end = p + K1_STRESS_SIZE / 8; p < end; p += 8) {
++	for (u64 *end = p + size / 8; p < end; p += 8) {
+ #pragma GCC unroll 8
+ 		for (u32 i = 0; i < 8; i++) {
+ 			writeq_relaxed(x, p + i);
+@@ -531,12 +532,12 @@ static void k1_stress_count(u64 diff, u32 cs, struct k1_stress_bad *bad)
+ 	}
+ }
+ 
+-static void k1_stress_check(const u64 *p, const struct k1_stress_pat t, u32 cs,
++static void k1_stress_check(const u64 *p, const struct k1_stress_pat t, u32 size, u32 cs,
+ 			    struct k1_stress_bad *bad)
+ {
+ 	u64 x = t.start;
+ 
+-	for (const u64 *end = p + K1_STRESS_SIZE / 8; p < end; p += 8) {
++	for (const u64 *end = p + size / 8; p < end; p += 8) {
+ 		u64 want = x, diff = 0;
+ 
+ #pragma GCC unroll 8
+@@ -631,21 +632,38 @@ static bool k1_stress_sync(struct k1_stress_core *c)
+ 	return true;
+ }
+ 
+-/* write all of the regions of this core, then check them */
++static void xwalk(struct k1_stress_core *c, struct k1_stress_core *o, bool check)
++{
++	const u32 size = xmode & 2 ? SZ_4K : K1_STRESS_SIZE;
++	const u32 n = K1_STRESS_SIZE / size;
++
++	for (u32 j = 0; j < c->cs_num; j++) {
++		u32 cs = xmode & 1 && c->cs_num == 2 ? j ^ (c->id >> 1 & 1) : j;
++
++		for (u32 k = 0; k < n; k++) {
++			uintptr_t b = o->base[cs] +
++				((k * 1365 + 977 * o->id) & (n - 1)) * size;
++			if (xmode & 16 && k & 1)
++				b += (cs ? o->base[0] : o->base[1]) - o->base[cs];
++			if (check)
++				k1_stress_check((u64 *)b, k1_stress_pattern(c->pass, b), size, cs, &c->bad);
++			else
++				k1_stress_fill((u64 *)b, k1_stress_pattern(c->pass, b), size);
++		}
++	}
++	k1_io_fence();
++}
++
+ static bool k1_stress_pass(struct k1_stress_core *c)
+ {
+-	if (!k1_stress_sync(c))
++	struct k1_stress_core *o = xmode & 8 && c->cores == 8 ? &k1_stress_cores[c->id ^ 1] : c;
++
++	if (!(xmode & 4) && !k1_stress_sync(c))
+ 		return false;
+-	for (u32 cs = 0; cs < c->cs_num; cs++)
+-		k1_stress_fill((u64 *)c->base[cs],
+-			       k1_stress_pattern(c->pass, c->base[cs]));
+-	k1_io_fence();
+-	if (!k1_stress_sync(c))
++	xwalk(c, c, false);
++	if (!(xmode & 4) && !k1_stress_sync(c))
+ 		return false;
+-	for (u32 cs = 0; cs < c->cs_num; cs++)
+-		k1_stress_check((u64 *)c->base[cs],
+-				k1_stress_pattern(c->pass, c->base[cs]), cs,
+-				&c->bad);
++	xwalk(c, o, true);
+ 	c->pass++;
+ 	return true;
+ }
+@@ -784,6 +802,7 @@ int k1_ddr_diag_stress(const struct k1_ddr_boot_cfg *cfg, u32 secs, u32 cores,
+ 	const ulong cache = csr_read(K1_CSR_CACHE);
+ 	const ulong snoop = csr_read(K1_CSR_SNOOP);
+ 	struct k1_stress_core core[K1_DIAG_CORES] = {};
++	xmode = secs / 1000; secs %= 1000;
+ 	u8 stack[K1_DIAG_CORES - 1][K1_STRESS_STACK] __aligned(128);
+ 	u32 stop[K1_LINE / sizeof(u32)] __aligned(64) = {};
+ 	struct k1_stress_bad bad = {};
+diff --git a/drivers/ram/spacemit/k1_ddr_shell.c b/drivers/ram/spacemit/k1_ddr_shell.c
+index 85d51fb741..2dbe5d703d 100644
+--- a/drivers/ram/spacemit/k1_ddr_shell.c
++++ b/drivers/ram/spacemit/k1_ddr_shell.c
+@@ -24,7 +24,7 @@
+ #define K1_SHELL_WAIT_S		CONFIG_SPL_SPACEMIT_K1_DDR_SHELL
+ #define K1_SHELL_LINE		256
+ #define K1_STRESS_S		10
+-#define K1_STRESS_MAX_S		3600
++#define K1_STRESS_MAX_S 60000
+ 
+ /* SoC watchdog, counting at 256 Hz */
+ #define K1_WDT_BASE		0xd4080000UL

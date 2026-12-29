@@ -1,0 +1,4 @@
+12:01:43 3650 ['narrowest window: read 7 of 32, write 8 of 48'] | stress ['3205 MB/s, 0 wrong words', '10026 MB/s, 0 wrong words'] | Linux OK ['passes 692 secs 40 bad 0'] buck1 1160000
+12:04:18 3666 ['narrowest window: read 7 of 32, write 8 of 48'] | stress ['3131 MB/s, 0 wrong words', '10069 MB/s, 0 wrong words'] | Linux MEMORY ERRORS or hang ['passes 697 secs 40 bad 15'] buck1 1160000
+12:06:53 3650 ['narrowest window: read 7 of 32, write 8 of 48'] | stress ['3162 MB/s, 0 wrong words', '10040 MB/s, 0 wrong words'] | Linux MEMORY ERRORS or hang ['passes 685 secs 40 bad 6'] buck1 1160000
+12:12:13 3666 ['narrowest window: read 7 of 32, write 8 of 48'] | stress ['3153 MB/s, 0 wrong words', '10095 MB/s, 0 wrong words'] | Linux MEMORY ERRORS or hang [] buck1 1160000

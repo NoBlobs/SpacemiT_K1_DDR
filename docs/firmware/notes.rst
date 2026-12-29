@@ -165,8 +165,10 @@ The independent eye does not centre the DMI delays
 ``byte+0x50``, TX ``byte+0x20``) where the PI training put them. The read DBI is on,
 so a DMI bit read wrong inverts a whole byte. No error is known at the supported
 rates; above them it was the main cause of errors in Linux
-(``logsRefs/068-dmi-centering-3000-3200-8gib/readme.md``). Open: add the DMI line to
-the independent eye and measure its margin at 2666 on both boards.
+(``logsRefs/068-dmi-centering-3000-3200-8gib/readme.md``). At 2666 the hardware leaves
+the RX delay 2 to 4 steps from the edge on both boards, in windows of 7 to 11
+(``logsRefs/090-dmi-vref-centering-16gib-8gib/readme.md``, ``[measured]``). The U-Boot
+driver centres it (``CENTERING_DMI``, 0.41 s more). Open: do the same here.
 
 RX Vref keeps the first step of a plateau
 -----------------------------------------
@@ -176,7 +178,11 @@ several steps are equally wide this is the edge of the plateau, not its middle.
 At 3200 the training chose step 3 of 3 to 5, and step 4 gave far fewer read
 errors in Linux (1 and 8 wrong words against 67,
 ``logsRefs/064-linux-3000-3600-8gib/readme.md``). At the supported rates it
-causes no known error. Open: choose the middle step, and measure both boards.
+causes no known error. The TX search does the same with MR14, and ends at 36, while
+the plateau of the 16 GiB board goes to 39: it takes 28 to 30 where the middle is
+32 to 34 (``logsRefs/090-dmi-vref-centering-16gib-8gib/readme.md``, ``[measured]``). The
+U-Boot driver uses the mean of the widest steps (``CENTERING_RXVREF``,
+``CENTERING_TXVREF``). Open: do the same here.
 
 Rate fallback on training failure
 ---------------------------------

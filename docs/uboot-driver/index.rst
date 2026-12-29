@@ -99,7 +99,7 @@ timings and voltages, without a new build or a new image. A good training can go
 
 It is patch 5 of the series and is off by default. ``CONFIG_SPL_SPACEMIT_K1_DDR_SHELL`` is the time in seconds that the
 SPL waits for a key; **0 means no shell**. With 0 the SPL is identical, byte by byte, to one without the patch. With the
-shell it is about 10 KiB larger. The values that work can be made permanent with the
+shell it is about 18 KiB larger. The values that work can be made permanent with the
 :ref:`overrides <driver-overrides>`.
 
 .. warning::
@@ -140,17 +140,30 @@ Commands
      - One complete training with the settings given. Nothing is kept from the last one, except the voltages
    * - ``volt [vdd=] [vdd2=] [vdd1=]``
      - Sets the supplies, in mV, and reads them back. Without a value it only shows them
-   * - ``native RATE``
-     - Trains with the table of the driver, 1066 to 2666
+   * - ``native RATE [cen...=0 or 1]``
+     - Trains with the table of the driver, 1066 to 2666. Of the settings below it takes only the centring ones
    * - ``continue [SECONDS]``
      - Goes on to U-Boot with the last training, if it passed. With a time, up to 255, the watchdog restarts the board
        after it
    * - ``quit``
      - Normal voltages, then the usual boot
+   * - ``info``
+     - Supplies, temperatures, Vref, read gate and the window of each data line, for the last training
+   * - ``stress [SECONDS] [core=N]``
+     - Writes and checks 16 MiB of each rank through the caches, 10 s without a time. With ``core=N`` N cores (up to 8)
+       do it at the same time, each one in its own region. A key stops it. After an error ``continue`` asks
+       before it boots
+   * - ``cpu [MHz]``
+     - CPU clock: 614, 819, 1000, 1228 (``vdd`` of 950 mV) or 1600 (1050 mV). Without a value, measures it: SPL runs
+       at 307 MHz
+   * - ``cci [MHz]``
+     - Clock of the CCI-550, between the CPU and the DRAM: 491 (normal), 614 (950 mV), 819 (1050 mV) or 1000
+       (1130 mV, and it still hangs with ``core=8``). Stops at 819 by default (:ref:`driver-limits`)
    * - ``read OFFSET``
      - Reads a word of the DDR controller (hexadecimal offset), after a first training
    * - ``wdt SECONDS``
-     - Watchdog during each command, up to 255 s; 0 turns it off
+     - Watchdog: the board restarts if a command hangs for this time, up to 255 s; 0 turns it off. The memory check
+       tells the watchdog at each MiB, so a long one is not cut
    * - ``help``
      - The commands, and every setting with the limits of this build
 
@@ -177,16 +190,49 @@ Settings of ``train``
      - Terminations, drives and starting Vref, as register codes. Also ``txodt txpdrv txndrv cavref txvref rxvref rxpucal``
    * - ``rxfix=`` 0 to 15, ``txfix=`` 21 to 36
      - Fixed RX Vref step, fixed MR14, in place of the ones found
-   * - ``dm=`` 0 or 1
-     - DMI line left as it is, or centred (1, the default, :ref:`oc-dmi`)
+   * - ``ceneye=`` 0 or 1
+     - Centres the eye with memory patterns. 0 leaves everything as the hardware training found it: the three settings
+       below, ``rxfix=`` and ``txfix=`` then have no use, and there is no ``narrowest window``
+   * - ``cendmi=`` 0 or 1
+     - Centres the DMI line of each byte (:ref:`oc-dmi`)
+   * - ``cenrxv=``, ``centxv=`` 0 or 1
+     - Read Vref and write Vref (MR14) in the middle of the best steps; 0 takes the first of them
    * - ``mem=`` 1 to 512
-     - MiB to write and check in each rank; 1 without it
+     - MiB to write and check in each rank; 1 without it. About 1.5 s for each MiB with 2 ranks, because the caches are
+       off
    * - ``vdd=`` 900 to 1050 (1160)
      - Core, in mV. 1050 is the default limit and 1160 the highest one that can be configured
    * - ``vdd2=`` 1060 to 1170, ``vdd1=`` 1700 to 1950
      - DRAM supplies, in mV
 
+Without them, the four ``cen`` settings are the ``CENTERING_*`` options of the build
+(:doc:`configuration`).
+
 ``train`` works only with x8 DRAM parts. Voltages stay until they are changed, or until ``quit`` or a restart.
+
+How to read ``info``
+--------------------
+
+* **Window of each line:** the narrowest one limits the rate. If all the read ones are narrow, try ``rxodt``, ``rxdrv``
+  and ``socodt``; for the write ones ``txodt``, ``txpdrv`` and ``txndrv``. They are measured by the eye centring, so with
+  ``ceneye=0`` there is only ``-``.
+* **Refresh code (MR4):** temperature range of the DRAM, 3 at 85 °C and less when cooler.
+* **DQS oscillator:** grows with ``vdd2``. Compare it only with other counts of the same board and rate.
+* **SoC temperature:** of the K1 only. The DRAM can be much cooler or hotter.
+
+``stress`` finds errors that the check of ``train`` misses, but not in a few seconds: **the K1 must be hot**. After an
+error it tells how many words had the data of 16 bytes before or after. These come from the K1, not from a data line.
+
+For the highest load::
+
+   volt vdd=1050
+   cpu 1600
+   cci 819
+   stress 180 core=8
+
+``continue`` and ``quit`` go back to 614 MHz (CPU) and 491 MHz (CCI). Done like this, ``stress`` finds
+the limit of Linux on the 16 GiB board: 3633 MT/s is clean and 3650 fails. With the K1 below about 70 C even 3666 was
+clean. The 8 GiB board fails from 3500 on in both (``logsRefs/094-stress-linux-limits-k1-temperature-16gib-8gib/readme.md``).
 
 Example: 3200 MT/s for Linux
 ----------------------------
@@ -216,8 +262,8 @@ words are the same, but the lines differ:
 
 * its result is a ``SWEEP`` line, with ``bad`` for the wrong words and ``lat`` for the latency of each rank in ps, and a
   ``WIN`` line for the narrowest window;
-* ``continue`` was ``boot``, ``dm=1`` was ``dm=2``, and a core above 1100 mV needed ``keep=1`` to stay on;
-* ``stress``, ``lock``, ``hang``, ``set=``, ``force=``, ``pird=``, ``piwr=``, ``cfg4=`` and the latency measurement were
+* ``continue`` was ``boot``, ``cendmi=1`` was ``dm=2``, and a core above 1100 mV needed ``keep=1`` to stay on;
+* ``lock``, ``hang``, ``set=``, ``force=``, ``pird=``, ``piwr=``, ``cfg4=`` and the latency measurement were
   left out of the driver.
 
 State
@@ -227,6 +273,11 @@ State
   2666 MT/s, U-Boot and Linux, with memory tests without errors (log 085).
 * ``[measured]`` The fallback 2666 → 2400 → 2133 on both boards, with fp2 forced to fail
   (``logsRefs/058-fp3-2133-lpddr4x/readme.md``). The steps below 2133 were not run.
+* ``[measured]`` The shell and the overrides on both boards, up to 3400 MT/s, to the U-Boot prompt
+  (``logsRefs/089-driver-shell-overrides-16gib-8gib/readme.md``). Linux with a training of the shell at 2666
+  (``logsRefs/092-shell-info-stress-16gib-8gib/readme.md``); not yet above it.
+* ``[measured]`` The centring of the DMI lines and of both Vref, and their switches in the shell, on both boards at 2666
+  and 3200 MT/s (``logsRefs/090-dmi-vref-centering-16gib-8gib/readme.md``).
 * ``[open]`` LPDDR4 (non-X), 1 rank and x16: in the code, not tested on a board.
 
 .. toctree::

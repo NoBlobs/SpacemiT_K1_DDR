@@ -89,6 +89,25 @@ and at the end of ``k1_blob_retrain()``.
 meaning of bit 7, and whether the state is held by the dies or by the MC. An
 MR14 write alone was not isolated; it is assumed to behave like the MRR.
 
+Temperature and drift: MR4, MR18, MR19
+======================================
+
+No training uses these; ``info`` of the U-Boot driver shell shows them. ``[measured]`` on both boards
+(``logsRefs/091-mr4-dqs-oscillator-16gib-8gib/readme.md``):
+
+* **MR4** (refresh rate that the die asks for, by its temperature) reads 1 on the 8 GiB
+  Samsung board and 2 on the 16 GiB Micron one. A change with the temperature was not seen
+  yet; the DRAM had cooled for 98 s or more before the read.
+* In byte mode, ``MR_DATA`` has the value of the second die of the channel in bits 15:8.
+* **DQS oscillator:** ``MISC = 0x10200000 | cs_sel << 24`` (``ddr+0x28``, bit 21) starts it.
+  The count is then in MR18 (low byte) and MR19 (high byte). It grows with VDD2, by about
+  0.09 % for each mV, and not with VDD1 or the core voltage.
+
+``[open]``: the time that the oscillator runs is not constant, so one count alone says
+little; the ratio between dies is stable, and the highest of 256 counts repeats within 1 to 3
+(``logsRefs/092-shell-info-stress-16gib-8gib/readme.md``). Reads with Linux running were not tried, and on
+16 GiB parts each one needs MR21 again (:ref:`mr21-last`).
+
 Read quirks
 ===========
 

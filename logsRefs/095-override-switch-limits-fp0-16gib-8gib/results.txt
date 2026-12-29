@@ -1,0 +1,134 @@
+######## 16 GiB board, FSBL-emmc-x6
+--- cci 491 
+cci is limited to 614..819
+--- cci 
+CCI at 491 MHz
+--- volt vdd=950 
+k1-ddr: vdd 950 mV, vdd2 1100 mV, vdd1 1800 mV
+--- cci 614 
+CCI at 614 MHz
+--- cci 
+CCI at 614 MHz
+--- quit
+k1-ddr: vdd 900 mV, vdd2 1100 mV, vdd1 1800 mV
+k1-ddr: training requested at 3200 MT/s (fp2), with values of the configuration
+k1-ddr: vdd 1050 mV, vdd2 1100 mV, vdd1 1900 mV
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+k1-ddr: detected LPDDR4X 16384 MB (2 CS, x8)
+k1-ddr: training successful! running at 3200 MT/s (fp2)
+k1-ddr: timings: CL32 WL14 tRCD29 tRP29 tRAS68 tRC101 (clocks at 1600 MHz)
+DRAM:  16 GiB
+8
+1600000
+Linux memory: ['MEMT equal 16 of 16']
+######## 16 GiB board, FSBL-emmc-x7
+--- quit
+k1-ddr: vdd 900 mV, vdd2 1100 mV, vdd1 1800 mV
+k1-ddr: training requested at 1333 MT/s (fp0), with values of the configuration
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+k1-ddr: detected LPDDR4X 16384 MB (2 CS, x8)
+k1-ddr: training successful! running at 1333 MT/s (fp0)
+k1-ddr: timings: CL26 WL12 tRCD12 tRP12 tRAS28 tRC42 (clocks at 666 MHz)
+DRAM:  16 GiB
+8
+1600000
+Linux memory: ['MEMT equal 16 of 16']
+######## 16 GiB board, FSBL-emmc-v28
+--- cci 1000 
+cci is limited to 491..819
+--- volt vdd=1050 
+k1-ddr: vdd 1050 mV, vdd2 1100 mV, vdd1 1800 mV
+--- cpu 1600 
+CPU at 1599 MHz
+--- cci 819 
+CCI at 819 MHz
+--- train rate=1200 fp=0 
+k1-ddr: vdd 1050 mV, vdd2 1100 mV, vdd1 1800 mV
+training at 1200 MT/s (fp0)
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+narrowest window: read 25 of 32, write 25 of 48
+PASS: 16384 MB at 1200 MT/s (fp0)
+--- native 2666 
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+PASS: 16384 MB at 2666 MT/s (fp2)
+--- stress 20 core=8 
+stress: 8 cores, 2680 passes of 16 MiB in each rank, 8986 MB/s, 0 wrong words
+  passes of each core: 335 335 335 335 335 335 335 335
+--- quit
+k1-ddr: vdd 900 mV, vdd2 1100 mV, vdd1 1800 mV
+k1-ddr: training requested at 2666 MT/s (fp2), eye centering enabled
+k1-ddr: detected LPDDR4X 16384 MB (2 CS, x8)
+k1-ddr: training successful! running at 2666 MT/s (fp2)
+k1-ddr: timings: CL26 WL12 tRCD24 tRP24 tRAS56 tRC84 (clocks at 1333 MHz)
+DRAM:  16 GiB
+8
+1600000
+Linux memory: ['MEMT equal 16 of 16']
+######## 8 GiB board, FSBL-emmc-x6
+--- cci 491 
+cci is limited to 614..819
+--- cci 
+CCI at 491 MHz
+--- volt vdd=950 
+k1-ddr: vdd 950 mV, vdd2 1100 mV, vdd1 1800 mV
+--- cci 614 
+CCI at 614 MHz
+--- cci 
+CCI at 614 MHz
+--- quit
+k1-ddr: vdd 900 mV, vdd2 1100 mV, vdd1 1800 mV
+k1-ddr: training requested at 3200 MT/s (fp2), with values of the configuration
+k1-ddr: vdd 1050 mV, vdd2 1100 mV, vdd1 1900 mV
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+k1-ddr: detected LPDDR4X 8192 MB (2 CS, x8)
+k1-ddr: training successful! running at 3200 MT/s (fp2)
+k1-ddr: timings: CL32 WL14 tRCD29 tRP29 tRAS68 tRC101 (clocks at 1600 MHz)
+DRAM:  8 GiB
+8
+1600000
+Linux memory: ['MEMT equal 16 of 16']
+######## 8 GiB board, FSBL-emmc-x7
+--- quit
+k1-ddr: vdd 900 mV, vdd2 1100 mV, vdd1 1800 mV
+k1-ddr: training requested at 1333 MT/s (fp0), with values of the configuration
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+k1-ddr: detected LPDDR4X 8192 MB (2 CS, x8)
+k1-ddr: training successful! running at 1333 MT/s (fp0)
+k1-ddr: timings: CL26 WL12 tRCD12 tRP12 tRAS28 tRC42 (clocks at 666 MHz)
+DRAM:  8 GiB
+8
+1600000
+Linux memory: ['MEMT equal 16 of 16']
+######## 8 GiB board, FSBL-emmc-v28
+--- cci 1000 
+cci is limited to 491..819
+--- volt vdd=1050 
+k1-ddr: vdd 1050 mV, vdd2 1100 mV, vdd1 1800 mV
+--- cpu 1600 
+CPU at 1599 MHz
+--- cci 819 
+CCI at 819 MHz
+--- train rate=1200 fp=0 
+k1-ddr: vdd 1050 mV, vdd2 1100 mV, vdd1 1800 mV
+training at 1200 MT/s (fp0)
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+narrowest window: read 24 of 32, write 25 of 48
+PASS: 8192 MB at 1200 MT/s (fp0)
+--- native 2666 
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+PASS: 8192 MB at 2666 MT/s (fp2)
+--- stress 20 core=8 
+stress: 8 cores, 2681 passes of 16 MiB in each rank, 8982 MB/s, 0 wrong words
+  passes of each core: 335 336 335 335 335 335 335 335
+--- quit
+k1-ddr: vdd 900 mV, vdd2 1100 mV, vdd1 1800 mV
+k1-ddr: training requested at 2666 MT/s (fp2), eye centering enabled
+k1-ddr: detected LPDDR4X 8192 MB (2 CS, x8)
+k1-ddr: training successful! running at 2666 MT/s (fp2)
+k1-ddr: timings: CL26 WL12 tRCD24 tRP24 tRAS56 tRC84 (clocks at 1333 MHz)
+DRAM:  8 GiB
+8
+1600000
+Linux memory: ['MEMT equal 16 of 16']

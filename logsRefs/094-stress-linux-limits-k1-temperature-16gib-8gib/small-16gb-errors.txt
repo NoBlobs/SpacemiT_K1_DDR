@@ -1,0 +1,74 @@
+training at 3650 MT/s (fp2)
+RESULT MiB 256 passes 692 secs 40 bad 0 moved 9.28 GB/s
+training at 3666 MT/s (fp2)
+BAD pat 2 off 0x71d8250 got ffffffc0554a5d9f want ffffffc0554a5daf xor 0000000000000030 again ffffffc0554a5d9f
+STAT passes 513 bad 1 readerr 1 writeerr 0 other 0 byteinv 0 bit0to1 1 bit1to0 1 word8 0 0 1 0 0 0 0 0 byte 1 0 0 0 0 0 0 0
+BAD pat 2 off 0x623ad50 got ffffffc05644329f want ffffffc0564432af xor 0000000000000030 again ffffffc05644329f
+BAD pat 2 off 0x623ad58 got ffffffc056443297 want ffffffc0564432a7 xor 0000000000000030 again ffffffc056443297
+STAT passes 561 bad 3 readerr 3 writeerr 0 other 0 byteinv 0 bit0to1 3 bit1to0 3 word8 0 0 2 1 0 0 0 0 byte 3 0 0 0 0 0 0 0
+BAD pat 2 off 0xeaee5d0 got ffffffc04db8fa1f want ffffffc04db8fa2f xor 0000000000000030 again ffffffc04db8fa1f
+BAD pat 2 off 0xaa2af50 got ffffffc051c5309f want ffffffc051c530af xor 0000000000000030 again ffffffc051c5309f
+STAT passes 597 bad 5 readerr 5 writeerr 0 other 0 byteinv 0 bit0to1 5 bit1to0 5 word8 0 0 4 1 0 0 0 0 byte 5 0 0 0 0 0 0 0
+BAD pat 2 off 0x4461c50 got ffffffc05821c39f want ffffffc05821c3af xor 0000000000000030 again ffffffc05821c39f
+STAT passes 621 bad 6 readerr 6 writeerr 0 other 0 byteinv 0 bit0to1 6 bit1to0 6 word8 0 0 5 1 0 0 0 0 byte 6 0 0 0 0 0 0 0
+BAD pat 5 off 0x1c88d00 got 0400000000000000 want 0100000000000000 xor 0500000000000000 again 0400000000000000
+STAT passes 666 bad 7 readerr 7 writeerr 0 other 0 byteinv 0 bit0to1 7 bit1to0 7 word8 1 0 5 1 0 0 0 0 byte 6 0 0 0 0 0 0 1
+BAD pat 2 off 0x4018390 got ffffffc058665c5f want ffffffc058665c6f xor 0000000000000030 again ffffffc058665c5f
+STAT passes 669 bad 15 readerr 15 writeerr 0 other 0 byteinv 0 bit0to1 15 bit1to0 15 word8 1 0 7 3 2 2 0 0 byte 14 0 0 0 0 0 0 1
+RESULT MiB 256 passes 697 secs 40 bad 15 moved 9.35 GB/s
+training at 3650 MT/s (fp2)
+BAD pat 2 off 0x3852b90 got ffffffc07b5bc45f want ffffffc07b5bc46f xor 0000000000000030 again ffffffc07b5bc45f
+BAD pat 2 off 0x5849fd0 got ffffffc0795c501f want ffffffc0795c502f xor 0000000000000030 again ffffffc0795c501f
+STAT passes 411 bad 2 readerr 2 writeerr 0 other 0 byteinv 0 bit0to1 2 bit1to0 2 word8 0 0 2 0 0 0 0 0 byte 2 0 0 0 0 0 0 0
+BAD pat 2 off 0x89a0b50 got ffffffc07646e49f want ffffffc07646e4af xor 0000000000000030 again ffffffc07646e49f
+BAD pat 2 off 0x89a0b58 got ffffffc07646e497 want ffffffc07646e4a7 xor 0000000000000030 again ffffffc07646e497
+STAT passes 495 bad 4 readerr 4 writeerr 0 other 0 byteinv 0 bit0to1 4 bit1to0 4 word8 0 0 3 1 0 0 0 0 byte 4 0 0 0 0 0 0 0
+BAD pat 2 off 0x1603a50 got ffffffc07d80b59f want ffffffc07d80b5af xor 0000000000000030 again ffffffc07d80b59f
+STAT passes 501 bad 5 readerr 5 writeerr 0 other 0 byteinv 0 bit0to1 5 bit1to0 5 word8 0 0 4 1 0 0 0 0 byte 5 0 0 0 0 0 0 0
+BAD pat 2 off 0xf1ed110 got ffffffc06fc21edf want ffffffc06fc21eef xor 0000000000000030 again ffffffc06fc21edf
+STAT passes 669 bad 6 readerr 6 writeerr 0 other 0 byteinv 0 bit0to1 6 bit1to0 6 word8 0 0 5 1 0 0 0 0 byte 6 0 0 0 0 0 0 0
+RESULT MiB 256 passes 685 secs 40 bad 6 moved 9.18 GB/s
+training at 3666 MT/s (fp2)
+BAD pat 2 off 0x73a0 got ffffffc085352c4f want ffffffc085352c5f xor 0000000000000010 again ffffffc085352c4f
+STAT passes 327 bad 1 readerr 1 writeerr 0 other 0 byteinv 0 bit0to1 0 bit1to0 1 word8 0 0 0 0 1 0 0 0 byte 1 0 0 0 0 0 0 0
+BAD pat 1 off 0x7321380 got 0000003f81fc7390 want 0000003f81fc7380 xor 0000000000000010 again 0000003f81fc7390
+STAT passes 428 bad 2 readerr 2 writeerr 0 other 0 byteinv 0 bit0to1 1 bit1to0 1 word8 1 0 0 0 1 0 0 0 byte 2 0 0 0 0 0 0 0
+BAD pat 2 off 0x9badfa0 got ffffffc07b7ac04f want ffffffc07b7ac05f xor 0000000000000010 again ffffffc07b7ac04f
+BAD pat 2 off 0x9badfa8 got ffffffc07b7ac047 want ffffffc07b7ac057 xor 0000000000000010 again ffffffc07b7ac047
+BAD pat 2 off 0x9badfb0 got ffffffc07b7ac05f want ffffffc07b7ac04f xor 0000000000000010 again ffffffc07b7ac05f
+BAD pat 2 off 0x9badfb8 got ffffffc07b7ac057 want ffffffc07b7ac047 xor 0000000000000010 again ffffffc07b7ac057
+STAT passes 441 bad 6 readerr 6 writeerr 0 other 0 byteinv 0 bit0to1 3 bit1to0 3 word8 1 0 0 0 2 1 1 1 byte 6 0 0 0 0 0 0 0
+BAD pat 2 off 0xd900 got ffffffc08534c6ef want ffffffc08534c6ff xor 0000000000000010 again ffffffc08534c6ef
+STAT passes 459 bad 7 readerr 7 writeerr 0 other 0 byteinv 0 bit0to1 3 bit1to0 4 word8 2 0 0 0 2 1 1 1 byte 7 0 0 0 0 0 0 0
+BAD pat 2 off 0x40319e0 got ffffffc08132860f want ffffffc08132861f xor 0000000000000010 again ffffffc08132860f
+STAT passes 477 bad 8 readerr 8 writeerr 0 other 0 byteinv 0 bit0to1 3 bit1to0 5 word8 2 0 0 0 3 1 1 1 byte 8 0 0 0 0 0 0 0
+STAT passes 489 bad 12 readerr 12 writeerr 0 other 0 byteinv 0 bit0to1 5 bit1to0 7 word8 2 0 0 0 4 2 2 2 byte 12 0 0 0 0 0 0 0
+STAT passes 495 bad 20 readerr 20 writeerr 0 other 0 byteinv 0 bit0to1 9 bit1to0 11 word8 2 0 0 0 6 4 4 4 byte 20 0 0 0 0 0 0 0
+STAT passes 501 bad 24 readerr 24 writeerr 0 other 0 byteinv 0 bit0to1 11 bit1to0 13 word8 2 0 0 0 7 5 5 5 byte 24 0 0 0 0 0 0 0
+STAT passes 507 bad 28 readerr 28 writeerr 0 other 0 byteinv 0 bit0to1 13 bit1to0 15 word8 2 0 0 0 8 6 6 6 byte 28 0 0 0 0 0 0 0
+STAT passes 531 bad 36 readerr 36 writeerr 0 other 0 byteinv 0 bit0to1 17 bit1to0 19 word8 3 1 1 1 9 7 7 7 byte 36 0 0 0 0 0 0 0
+STAT passes 537 bad 40 readerr 40 writeerr 0 other 0 byteinv 0 bit0to1 19 bit1to0 21 word8 3 1 1 1 10 8 8 8 byte 40 0 0 0 0 0 0 0
+STAT passes 543 bad 176 readerr 176 writeerr 0 other 0 byteinv 0 bit0to1 87 bit1to0 89 word8 20 18 18 18 27 25 25 25 byte 176 0 0 0 0 0 0 0
+STAT passes 546 bad 180 readerr 180 writeerr 0 other 0 byteinv 0 bit0to1 91 bit1to0 93 word8 21 19 19 19 27 25 25 25 byte 176 0 0 4 0 0 0 0
+STAT passes 560 bad 184 readerr 184 writeerr 0 other 0 byteinv 0 bit0to1 93 bit1to0 95 word8 22 20 20 20 27 25 25 25 byte 180 0 0 4 0 0 0 0
+STAT passes 567 bad 201 readerr 201 writeerr 0 other 0 byteinv 0 bit0to1 101 bit1to0 104 word8 25 23 23 23 29 26 26 26 byte 197 0 0 4 0 0 0 0
+STAT passes 573 bad 205 readerr 205 writeerr 0 other 0 byteinv 0 bit0to1 103 bit1to0 106 word8 25 23 23 23 30 27 27 27 byte 201 0 0 4 0 0 0 0
+STAT passes 576 bad 213 readerr 213 writeerr 0 other 0 byteinv 0 bit0to1 111 bit1to0 114 word8 26 24 25 25 31 28 27 27 byte 201 0 0 4 0 0 0 8
+STAT passes 578 bad 221 readerr 221 writeerr 0 other 0 byteinv 0 bit0to1 115 bit1to0 118 word8 26 24 25 25 33 30 29 29 byte 209 0 0 4 0 0 0 8
+STAT passes 579 bad 225 readerr 225 writeerr 0 other 0 byteinv 0 bit0to1 117 bit1to0 120 word8 26 24 25 25 34 31 30 30 byte 213 0 0 4 0 0 0 8
+STAT passes 582 bad 229 readerr 229 writeerr 0 other 0 byteinv 0 bit0to1 121 bit1to0 124 word8 26 24 25 25 35 32 31 31 byte 213 0 0 8 0 0 0 8
+STAT passes 585 bad 249 readerr 249 writeerr 0 other 0 byteinv 0 bit0to1 131 bit1to0 134 word8 29 27 28 28 37 34 33 33 byte 233 0 0 8 0 0 0 8
+STAT passes 590 bad 253 readerr 253 writeerr 0 other 0 byteinv 0 bit0to1 133 bit1to0 136 word8 30 28 29 29 37 34 33 33 byte 237 0 0 8 0 0 0 8
+STAT passes 597 bad 261 readerr 261 writeerr 0 other 0 byteinv 0 bit0to1 137 bit1to0 140 word8 30 28 29 29 39 36 35 35 byte 245 0 0 8 0 0 0 8
+STAT passes 600 bad 269 readerr 269 writeerr 0 other 0 byteinv 0 bit0to1 145 bit1to0 148 word8 32 30 31 31 39 36 35 35 byte 245 0 4 8 0 0 4 8
+STAT passes 603 bad 281 readerr 281 writeerr 0 other 0 byteinv 0 bit0to1 151 bit1to0 154 word8 33 31 32 32 41 38 37 37 byte 257 0 4 8 0 0 4 8
+STAT passes 608 bad 285 readerr 285 writeerr 0 other 0 byteinv 0 bit0to1 153 bit1to0 156 word8 33 31 32 32 42 39 38 38 byte 261 0 4 8 0 0 4 8
+STAT passes 615 bad 289 readerr 289 writeerr 0 other 0 byteinv 0 bit0to1 155 bit1to0 158 word8 34 32 33 33 42 39 38 38 byte 265 0 4 8 0 0 4 8
+STAT passes 621 bad 305 readerr 305 writeerr 0 other 0 byteinv 0 bit0to1 163 bit1to0 166 word8 35 33 34 34 45 42 41 41 byte 281 0 4 8 0 0 4 8
+STAT passes 624 bad 309 readerr 309 writeerr 0 other 0 byteinv 0 bit0to1 167 bit1to0 170 word8 35 33 34 34 46 43 42 42 byte 285 4 4 8 0 0 4 8
+STAT passes 627 bad 325 readerr 325 writeerr 0 other 0 byteinv 0 bit0to1 175 bit1to0 178 word8 36 34 35 35 49 46 45 45 byte 301 4 4 8 0 0 4 8
+STAT passes 633 bad 373 readerr 373 writeerr 0 other 0 byteinv 0 bit0to1 199 bit1to0 202 word8 42 40 41 41 55 52 51 51 byte 349 4 4 8 0 0 4 8
+STAT passes 639 bad 390 readerr 390 writeerr 0 other 0 byteinv 0 bit0to1 207 bit1to0 211 word8 45 42 43 43 57 54 53 53 byte 366 4 4 8 0 0 4 8
+STAT passes 642 bad 394 readerr 394 writeerr 0 other 0 byteinv 0 bit0to1 211 bit1to0 215 word8 45 42 43 43 58 55 54 54 byte 366 4 4 8 0 0 4 12
+STAT passes 645 bad 466 readerr 466 writeerr 0 other 0 byteinv 0 bit0to1 255 bit1to0 265 word8 52 49 50 50 69 66 65 65 byte 436 6 6 10 0 0 4 12
+STAT passes 648 bad 470 readerr 470 writeerr 0 other 0 byteinv 0 bit0to1 259 bit1to0 269 word8 53 50 51 51 69 66 65 65 byte 436 6 6 10 0 0 4 16

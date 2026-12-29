@@ -1,0 +1,49 @@
+cold: []
+=== 3666 narrowest window: read 7 of 32, write 8 of 48 PASS: 16384 MB at 3666 MT/s (fp2)
+    24 s 11792 MB/s, 0 wrong words ['soc 65 package 64 gpu 61 cluster0 74 cluster1 73']
+    44 s 11787 MB/s, 0 wrong words ['soc 67 package 67 gpu 65 cluster0 76 cluster1 76']
+    64 s 11794 MB/s, 0 wrong words ['soc 68 package 69 gpu 66 cluster0 79 cluster1 78']
+    84 s 11790 MB/s, 4 wrong words words with the data of 16 bytes before or after: 4 ['soc 70 package 71 gpu 68 cluster0 81 cluster1 79']
+   105 s 11792 MB/s, 8 wrong words words with the data of 16 bytes before or after: 8 ['soc 71 package 71 gpu 69 cluster0 81 cluster1 78']
+   125 s 11796 MB/s, 88 wrong words words with the data of 16 bytes before or after: 88 ['soc 73 package 72 gpu 70 cluster0 83 cluster1 81']
+   173 s HANG 
+=== 3633 narrowest window: read 7 of 32, write 7 of 48 PASS: 16384 MB at 3633 MT/s (fp2)
+   197 s 11698 MB/s, 0 wrong words ['soc 69 package 69 gpu 67 cluster0 81 cluster1 78']
+   217 s 11702 MB/s, 0 wrong words ['soc 70 package 72 gpu 69 cluster0 82 cluster1 80']
+   237 s 11696 MB/s, 0 wrong words ['soc 72 package 73 gpu 70 cluster0 83 cluster1 82']
+   258 s 11685 MB/s, 0 wrong words ['soc 73 package 73 gpu 70 cluster0 84 cluster1 82']
+   278 s 11702 MB/s, 0 wrong words ['soc 73 package 74 gpu 71 cluster0 85 cluster1 84']
+   298 s 11696 MB/s, 0 wrong words ['soc 75 package 75 gpu 71 cluster0 86 cluster1 85']
+   318 s 11694 MB/s, 0 wrong words ['soc 75 package 75 gpu 72 cluster0 85 cluster1 83']
+   339 s 11706 MB/s, 0 wrong words ['soc 75 package 76 gpu 73 cluster0 87 cluster1 85']
+   359 s 11700 MB/s, 0 wrong words ['soc 76 package 76 gpu 74 cluster0 88 cluster1 85']
+=== 3600 narrowest window: read 7 of 32, write 8 of 48 PASS: 16384 MB at 3600 MT/s (fp2)
+   382 s 11648 MB/s, 0 wrong words ['soc 75 package 75 gpu 73 cluster0 85 cluster1 85']
+   403 s 11659 MB/s, 0 wrong words ['soc 77 package 76 gpu 73 cluster0 88 cluster1 86']
+   423 s 11655 MB/s, 0 wrong words ['soc 76 package 77 gpu 74 cluster0 87 cluster1 86']
+   443 s 11651 MB/s, 0 wrong words ['soc 77 package 77 gpu 74 cluster0 88 cluster1 86']
+   463 s 11652 MB/s, 0 wrong words ['soc 77 package 76 gpu 75 cluster0 88 cluster1 87']
+   484 s 11645 MB/s, 0 wrong words ['soc 77 package 78 gpu 74 cluster0 89 cluster1 86']
+   504 s 11650 MB/s, 0 wrong words ['soc 77 package 78 gpu 75 cluster0 89 cluster1 87']
+   524 s 11648 MB/s, 0 wrong words ['soc 77 package 78 gpu 75 cluster0 89 cluster1 87']
+   544 s 11645 MB/s, 0 wrong words ['soc 78 package 78 gpu 75 cluster0 90 cluster1 88']
+=== 3500 narrowest window: read 8 of 32, write 8 of 48 PASS: 16384 MB at 3500 MT/s (fp2)
+   568 s 11447 MB/s, 0 wrong words ['soc 77 package 77 gpu 73 cluster0 87 cluster1 86']
+   588 s 11454 MB/s, 0 wrong words ['soc 78 package 78 gpu 74 cluster0 89 cluster1 89']
+   608 s 11450 MB/s, 0 wrong words ['soc 77 package 78 gpu 75 cluster0 88 cluster1 86']
+   628 s 11450 MB/s, 0 wrong words ['soc 77 package 79 gpu 74 cluster0 88 cluster1 88']
+   649 s 11443 MB/s, 0 wrong words ['soc 77 package 78 gpu 75 cluster0 88 cluster1 87']
+   669 s 11446 MB/s, 0 wrong words ['soc 78 package 77 gpu 75 cluster0 88 cluster1 87']
+   689 s 11447 MB/s, 0 wrong words ['soc 77 package 78 gpu 74 cluster0 89 cluster1 87']
+   709 s 11449 MB/s, 0 wrong words ['soc 77 package 78 gpu 75 cluster0 89 cluster1 86']
+   730 s 11439 MB/s, 0 wrong words ['soc 77 package 80 gpu 74 cluster0 88 cluster1 86']
+--- train rate=2666 mem=4 vdd=1050 vdd1=1800 (3.6 s)
+k1-ddr: vdd 1050 mV, vdd2 1100 mV, vdd1 1800 mV
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 4 MiB in each rank, 0 wrong words
+narrowest window: read 10 of 32, write 10 of 48
+PASS: 16384 MB at 2666 MT/s (fp2)
+--- stress 10 core=8 (10.1 s)
+stress: 8 cores, 1344 passes of 16 MiB in each rank, 8976 MB/s, 0 wrong words
+  passes of each core: 168 168 168 168 168 168 168 168
+Linux, cores ['8']

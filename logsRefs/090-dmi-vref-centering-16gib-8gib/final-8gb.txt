@@ -1,0 +1,4 @@
+native 2666, MR14: [('PASS', 30), ('PASS', 29), ('PASS', 30), ('PASS', 31), ('PASS', 30), ('PASS', 29), ('PASS', 31), ('PASS', 30)]
+['memory: 8 MiB in each rank, 0 wrong words', 'narrowest window: read 7 of 32, write 8 of 48', 'PASS: 8192 MB at 3200 MT/s (fp2)']
+RESULT MiB 6000 passes 35 secs 61 bad 0 moved 7.21 GB/s
+LAT 313.0 ns 

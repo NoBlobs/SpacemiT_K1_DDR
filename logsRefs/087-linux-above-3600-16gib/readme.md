@@ -49,6 +49,7 @@ Wrong 64-bit words, one entry per boot.
 - At 3633: writes 11.2 to 11.3 GB/s, reads 9.4 to 10.3 GB/s, latency in 1 GiB 356 to 358 ns. That is the same as at 3600 (log 086).
 - **3666 is at the edge**: 1 clean boot of 3.
 - **The errors are mostly reads of byte 0**, as in log 086. At 3666 and 3700 the other bytes appear too, and one boot at 3666 had errors only in bytes 1 and 2.
+  - *Correction, 2026-12-29:* these are not errors of a data line. The value is the right one of the word 16 bytes before or after, and only byte 0 differs between the two addresses (log 094).
 - **First write errors on this board:** 16 of the first 20 wrong words of one boot at 3700, all in byte 6. That training had chosen MR14 = 31. The two boots with 26 had read errors only. One boot does not prove that the write Vref was the cause.
 - The training keeps the first of the widest MR14 steps, so its choice moved between 21 and 31 at 3666 and 3700 with nearly equal windows. A step in the middle of the plateau would vary less; the same open point exists for RX Vref.
 

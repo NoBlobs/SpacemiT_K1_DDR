@@ -1,0 +1,45 @@
+--- native 2666 (3.5 s)
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+PASS: 8192 MB at 2666 MT/s (fp2)
+--- cpu 614 (0.0 s)
+CPU at 614 MHz
+--- stress 3 core=8 (3.1 s)
+stress: 8 cores, 353 passes of 16 MiB in each rank, 7653 MB/s, 0 wrong words
+  passes of each core: 44 45 44 44 44 44 44 44
+--- volt vdd=950 (0.0 s)
+k1-ddr: vdd 950 mV, vdd2 1100 mV, vdd1 1800 mV
+--- cci 819 (0.0 s)
+819 MHz needs vdd=1050 or more, see volt
+--- cci 614 (0.0 s)
+CCI at 614 MHz
+--- stress 3 core=8 (3.1 s)
+stress: 8 cores, 355 passes of 16 MiB in each rank, 7764 MB/s, 0 wrong words
+  passes of each core: 44 44 44 44 44 45 45 45
+--- volt vdd=1050 (0.1 s)
+k1-ddr: vdd 1050 mV, vdd2 1100 mV, vdd1 1800 mV
+--- cci 1000 (0.0 s)
+1000 MHz needs vdd=1130 or more, see volt
+--- cpu 1600 (0.0 s)
+CPU at 1600 MHz
+--- cci 819 (0.0 s)
+CCI at 819 MHz
+--- volt vdd=1000 (0.0 s)
+the clocks of cpu and cci need vdd=1050
+voltage not changed
+--- native 2666 (1.5 s)
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+PASS: 8192 MB at 2666 MT/s (fp2)
+--- stress 20 core=8 (20.1 s)
+stress: 8 cores, 2413 passes of 16 MiB in each rank, 8063 MB/s, 0 wrong words
+  passes of each core: 298 301 299 299 304 303 304 305
+--- cci (0.0 s)
+CCI at 819 MHz
+--- cpu (0.0 s)
+CPU at 1600 MHz
+--- volt (0.0 s)
+k1-ddr: vdd 1050 mV, vdd2 1100 mV, vdd1 1800 mV
+continue: ['k1-ddr: using the training of the shell']
+Linux, cores ['8']
+['RESULT MiB 6000 passes 35 secs 61 bad 0 moved 7.20 GB/s'] kernel errors: ['0']

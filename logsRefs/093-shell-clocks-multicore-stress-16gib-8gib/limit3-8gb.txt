@@ -1,0 +1,60 @@
+--- native 2666 (1.5 s)
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+PASS: 8192 MB at 2666 MT/s (fp2)
+--- stress 10 core=8 (10.1 s)
+stress: 8 cores, 1211 passes of 16 MiB in each rank, 8062 MB/s, 0 wrong words
+  passes of each core: 150 150 152 150 152 152 153 152
+=== 3300 #1 narrowest window: read 8 of 32, write 9 of 48 PASS: 8192 MB at 3300 MT/s (fp2)
+   stress 10 core=1 -> 5840 MB/s, 0 wrong words
+   stress 40 core=8 -> 9505 MB/s, 0 wrong words
+   cci 1000 -> 
+   stress 40 core=8 -> HANG, watchdog []
+=== 3300 #2 narrowest window: read 8 of 32, write 8 of 48 PASS: 8192 MB at 3300 MT/s (fp2)
+   stress 10 core=1 -> 5775 MB/s, 0 wrong words
+   stress 40 core=8 -> 9524 MB/s, 0 wrong words
+   cci 1000 -> 
+   stress 40 core=8 -> HANG, watchdog []
+=== 3400 #1 narrowest window: read 8 of 32, write 8 of 48 PASS: 8192 MB at 3400 MT/s (fp2)
+   stress 10 core=1 -> 5932 MB/s, 0 wrong words
+   stress 40 core=8 -> 9705 MB/s, 0 wrong words
+   cci 1000 -> 
+   stress 40 core=8 -> HANG, watchdog []
+=== 3400 #2 narrowest window: read 7 of 32, write 8 of 48 PASS: 8192 MB at 3400 MT/s (fp2)
+   stress 10 core=1 -> 5932 MB/s, 0 wrong words
+   stress 40 core=8 -> 9691 MB/s, 0 wrong words
+   cci 1000 -> 
+   stress 40 core=8 -> HANG, watchdog []
+=== 3450 #1 narrowest window: read 7 of 32, write 8 of 48 PASS: 8192 MB at 3450 MT/s (fp2)
+   stress 10 core=1 -> 6001 MB/s, 0 wrong words
+   stress 40 core=8 -> 9807 MB/s, 0 wrong words
+   cci 1000 -> 
+   stress 40 core=8 -> HANG, watchdog []
+=== 3450 #2 narrowest window: read 8 of 32, write 8 of 48 PASS: 8192 MB at 3450 MT/s (fp2)
+   stress 10 core=1 -> 5968 MB/s, 0 wrong words
+   stress 40 core=8 -> 9834 MB/s, 0 wrong words
+   cci 1000 -> 
+   stress 40 core=8 -> HANG, watchdog []
+=== 3500 #1 narrowest window: read 7 of 32, write 8 of 48 PASS: 8192 MB at 3500 MT/s (fp2)
+   stress 10 core=1 -> 5979 MB/s, 0 wrong words
+   stress 40 core=8 -> 9980 MB/s, 0 wrong words
+   cci 1000 -> 
+   stress 40 core=8 -> HANG, watchdog []
+=== 3500 #2 narrowest window: read 7 of 32, write 8 of 48 PASS: 8192 MB at 3500 MT/s (fp2)
+   stress 10 core=1 -> 5964 MB/s, 0 wrong words
+   stress 40 core=8 -> 9938 MB/s, 0 wrong words
+   cci 1000 -> 
+   stress 40 core=8 -> HANG, watchdog []
+=== 3600 #1 narrowest window: read 6 of 32, write 8 of 48 PASS: 8192 MB at 3600 MT/s (fp2)
+   stress 10 core=1 -> 5977 MB/s, 20 wrong words rank 0: 6, rank 1: 14; bytes 0 to 7 of the words: 0 0 5 0 0 0 15 0; whole bytes inverted, as by the DMI line: 0
+   stress 40 core=8 -> 
+=== 3600 #2 narrowest window: read 6 of 32, write 8 of 48 PASS: 8192 MB at 3600 MT/s (fp2)
+   stress 10 core=1 -> 5977 MB/s, 0 wrong words
+   stress 40 core=8 -> 10141 MB/s, 131 wrong words rank 0: 11, rank 1: 120; bytes 0 to 7 of the words: 0 0 0 0 131 0 0 0; whole bytes inverted, as by the DMI line: 0
+   cci 1000 -> 
+   stress 40 core=8 -> 
+--- train rate=2666 mem=4 vdd=1050 vdd1=1800 (0.0 s)
+the clocks of cpu and cci need vdd=1100
+--- stress 10 core=8 (0.0 s)
+no good training
+Linux, cores ['8']

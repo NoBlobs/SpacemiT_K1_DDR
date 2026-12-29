@@ -1,0 +1,37 @@
+16gb x1 FLASH OK (try 1)
+--- native 2666 (1.5 s)
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+PASS: 16384 MB at 2666 MT/s (fp2)
+--- stress 5 core=8 (5.1 s)
+stress: 8 cores, 599 passes of 16 MiB in each rank, 7891 MB/s, 0 wrong words
+  passes of each core: 74 75 75 75 75 75 75 75
+=== training narrowest window: read 7 of 32, write 8 of 48 PASS: 16384 MB at 3666 MT/s (fp2)
+    0 as v20                              9635 MB/s, 0 wrong words
+    1 half of the cores in each rank      11364 MB/s, 0 wrong words
+    2 4 KiB pages scattered               11969 MB/s, 0 wrong words
+    3 1+2                                 12094 MB/s, 0 wrong words
+    8 read what another core wrote        9628 MB/s, 8388608 wrong words rank 0: 4194304, rank 1: 4194304; bytes 0 to 7 of the words: 8388608 8388608 8388608 8388608 8388608 8388608 8388608 8388608; whole bytes inverted, as by the DMI line: 0
+   18 pages scattered, ranks alternate    10030 MB/s, 20 wrong words rank 0: 20, rank 1: 0; bytes 0 to 7 of the words: 20 18 18 18 16 16 16 16; whole bytes inverted, as by the DMI line: 0
+   26 18+8                                9929 MB/s, 8388676 wrong words rank 0: 4194372, rank 1: 4194304; bytes 0 to 7 of the words: 8388676 8388660 8388660 8388660 8388660 8388660 8388660 8388660; whole bytes inverted, as by the DMI line: 67108868
+   22 18 without sync                     8883 MB/s, 4 wrong words rank 0: 4, rank 1: 0; bytes 0 to 7 of the words: 4 4 4 4 4 4 4 4; whole bytes inverted, as by the DMI line: 0
+=== training narrowest window: read 7 of 32, write 8 of 48 PASS: 16384 MB at 3666 MT/s (fp2)
+   22 18 without sync                     8898 MB/s, 0 wrong words
+   26 18+8                                9955 MB/s, 8388856 wrong words rank 0: 4194532, rank 1: 4194324; bytes 0 to 7 of the words: 8388846 8356046 8356046 8388810 6291658 4194504 4194506 4194508; whole bytes inverted, as by the DMI line: 15007756
+   18 pages scattered, ranks alternate    10057 MB/s, 880 wrong words rank 0: 716, rank 1: 164; bytes 0 to 7 of the words: 842 494 494 506 504 492 498 505; whole bytes inverted, as by the DMI line: 18
+    8 read what another core wrote        9707 MB/s, 0 wrong words
+    3 1+2                                 12083 MB/s, 1774 wrong words rank 0: 868, rank 1: 906; bytes 0 to 7 of the words: 1740 1384 1390 1390 1384 1386 1378 1386; whole bytes inverted, as by the DMI line: 40
+    2 4 KiB pages scattered               HANG
+=== training narrowest window: read 7 of 32, write 8 of 48 PASS: 16384 MB at 3666 MT/s (fp2)
+    1 half of the cores in each rank      11375 MB/s, 0 wrong words
+    0 as v20                              9620 MB/s, 0 wrong words
+--- train rate=2666 mem=4 vdd=1050 vdd1=1800 (3.6 s)
+k1-ddr: vdd 1050 mV, vdd2 1100 mV, vdd1 1800 mV
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 4 MiB in each rank, 0 wrong words
+narrowest window: read 9 of 32, write 10 of 48
+PASS: 16384 MB at 2666 MT/s (fp2)
+--- stress 5 core=8 (5.1 s)
+stress: 8 cores, 599 passes of 16 MiB in each rank, 7844 MB/s, 0 wrong words
+  passes of each core: 74 75 75 75 75 75 75 75
+Linux, cores ['8']

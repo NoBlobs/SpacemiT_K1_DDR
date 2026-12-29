@@ -169,7 +169,7 @@ DMI delays and RX Vref
 ======================
 
 **The DMI delays must be centred.** The hardware training leaves them near an edge and the
-independent eye does not move them. The read DBI is on, so one wrong DMI bit inverts a byte.
+independent eye did not move them. The read DBI is on, so one wrong DMI bit inverts a byte.
 At 3000 and 3200 this gave 852 wrong words in 100 passes; with the delays centred, none in 200
 (``logsRefs/068-dmi-centering-3000-3200-8gib/readme.md``).
 
@@ -178,7 +178,9 @@ widest windows. At 3200 that was step 3 of 3 to 5; the tests fix step 4, with fa
 (``logsRefs/064-linux-3000-3600-8gib/readme.md``). A fixed step is right for one board only; step 4 was
 also within one step of the middle on the 16 GiB one, from 3200 to 3600 (log 086).
 
-Both are open points of the firmware at its supported rates too
+The U-Boot driver now does both, and the middle of MR14 too, by default. In its shell ``cendmi=``, ``cenrxv=``
+and ``centxv=`` turn each one off to compare (:ref:`driver-shell`,
+``logsRefs/090-dmi-vref-centering-16gib-8gib/readme.md``). They are still open points of the free firmware
 (:doc:`../firmware/notes`).
 
 .. _oc-limits:

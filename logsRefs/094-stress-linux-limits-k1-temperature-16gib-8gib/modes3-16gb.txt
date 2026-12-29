@@ -1,0 +1,35 @@
+16gb x3 FLASH OK (try 1)
+--- native 2666 (1.5 s)
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+PASS: 16384 MB at 2666 MT/s (fp2)
+--- stress 5 core=8 (5.1 s)
+stress: 8 cores, 444 passes of 16 MiB in each rank, 5848 MB/s, 0 wrong words
+  passes of each core: 55 56 56 56 56 55 55 55
+=== training narrowest window: read 7 of 32, write 8 of 48 PASS: 16384 MB at 3666 MT/s (fp2)
+    0 alternate ranks                     6996 MB/s, 0 wrong words
+    2 one rank after the other            11636 MB/s, 0 wrong words
+    3 half the cores in each rank         11866 MB/s, 0 wrong words
+=== training narrowest window: read 7 of 32, write 8 of 48 PASS: 16384 MB at 3666 MT/s (fp2)
+    3 half the cores in each rank         11889 MB/s, 0 wrong words
+    2 one rank after the other            11665 MB/s, 16 wrong words rank 0: 8, rank 1: 8; bytes 0 to 7 of the words: 16 16 16 16 16 16 16 16; whole bytes inverted, as by the DMI line: 0 words with the data of 16 bytes before or after: 16
+    0 alternate ranks                     7068 MB/s, 0 wrong words
+=== training narrowest window: read 7 of 32, write 8 of 48 PASS: 16384 MB at 3666 MT/s (fp2)
+    0 alternate ranks                     7062 MB/s, 0 wrong words
+    2 one rank after the other            11667 MB/s, 152 wrong words rank 0: 64, rank 1: 88; bytes 0 to 7 of the words: 152 122 120 120 120 120 120 120; whole bytes inverted, as by the DMI line: 10 words with the data of 16 bytes before or after: 152
+    3 half the cores in each rank         11883 MB/s, 3348 wrong words rank 0: 1600, rank 1: 1748; bytes 0 to 7 of the words: 3330 2636 2632 2628 2630 2620 2620 2624; whole bytes inverted, as by the DMI line: 84 words with the data of 16 bytes before or after: 3324
+=== training narrowest window: read 7 of 32, write 8 of 48 PASS: 16384 MB at 3666 MT/s (fp2)
+    3 half the cores in each rank         HANG
+=== training narrowest window: read 7 of 32, write 8 of 48 PASS: 16384 MB at 3666 MT/s (fp2)
+    2 one rank after the other            11659 MB/s, 16 wrong words rank 0: 16, rank 1: 0; bytes 0 to 7 of the words: 16 12 12 12 12 12 12 12; whole bytes inverted, as by the DMI line: 0 words with the data of 16 bytes before or after: 16
+    0 alternate ranks                     7066 MB/s, 0 wrong words
+--- train rate=2666 mem=4 vdd=1050 vdd1=1800 (3.6 s)
+k1-ddr: vdd 1050 mV, vdd2 1100 mV, vdd1 1800 mV
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 4 MiB in each rank, 0 wrong words
+narrowest window: read 10 of 32, write 10 of 48
+PASS: 16384 MB at 2666 MT/s (fp2)
+--- stress 5 core=8 (5.1 s)
+stress: 8 cores, 444 passes of 16 MiB in each rank, 5859 MB/s, 0 wrong words
+  passes of each core: 55 56 56 56 56 55 55 55
+Linux, cores ['8']

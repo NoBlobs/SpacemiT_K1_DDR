@@ -1,0 +1,49 @@
+started
+16gb v18 FLASH OK (try 1)
+--- native 2666 (1.5 s)
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+PASS: 16384 MB at 2666 MT/s (fp2)
+--- stress 10 core=8 (10.1 s)
+stress: 8 cores, 1186 passes of 16 MiB in each rank, 7929 MB/s, 0 wrong words
+  passes of each core: 147 148 147 148 148 149 150 149
+=== 3600 #1 narrowest window: read 7 of 32, write 8 of 48 PASS: 16384 MB at 3600 MT/s (fp2)
+   stress 10 core=1 -> 3140 MB/s, 0 wrong words
+   stress 40 core=8 -> 9927 MB/s, 0 wrong words
+=== 3600 #2 narrowest window: read 7 of 32, write 8 of 48 PASS: 16384 MB at 3600 MT/s (fp2)
+   stress 10 core=1 -> 3111 MB/s, 0 wrong words
+   stress 40 core=8 -> 9936 MB/s, 0 wrong words
+=== 3633 #1 narrowest window: read 7 of 32, write 8 of 48 PASS: 16384 MB at 3633 MT/s (fp2)
+   stress 10 core=1 -> 3140 MB/s, 0 wrong words
+   stress 40 core=8 -> 10003 MB/s, 0 wrong words
+=== 3633 #2 narrowest window: read 7 of 32, write 8 of 48 PASS: 16384 MB at 3633 MT/s (fp2)
+   stress 10 core=1 -> 3139 MB/s, 0 wrong words
+   stress 40 core=8 -> 9985 MB/s, 0 wrong words
+=== 3650 #1 narrowest window: read 7 of 32, write 8 of 48 PASS: 16384 MB at 3650 MT/s (fp2)
+   stress 10 core=1 -> 3218 MB/s, 0 wrong words
+   stress 40 core=8 -> 10025 MB/s, 0 wrong words
+=== 3650 #2 narrowest window: read 7 of 32, write 8 of 48 PASS: 16384 MB at 3650 MT/s (fp2)
+   stress 10 core=1 -> 3121 MB/s, 0 wrong words
+   stress 40 core=8 -> 10044 MB/s, 0 wrong words
+=== 3666 #1 narrowest window: read 7 of 32, write 8 of 48 PASS: 16384 MB at 3666 MT/s (fp2)
+   stress 10 core=1 -> 3123 MB/s, 0 wrong words
+   stress 40 core=8 -> 10074 MB/s, 0 wrong words
+=== 3666 #2 narrowest window: read 7 of 32, write 8 of 48 PASS: 16384 MB at 3666 MT/s (fp2)
+   stress 10 core=1 -> 3123 MB/s, 0 wrong words
+   stress 40 core=8 -> 10074 MB/s, 0 wrong words
+=== 3700 #1 narrowest window: read 7 of 32, write 7 of 48 PASS: 16384 MB at 3700 MT/s (fp2)
+   stress 10 core=1 -> 3115 MB/s, 0 wrong words
+   stress 40 core=8 -> HANG, watchdog []
+=== 3700 #2 narrowest window: read 7 of 32, write 7 of 48 PASS: 16384 MB at 3700 MT/s (fp2)
+   stress 10 core=1 -> 3224 MB/s, 0 wrong words
+   stress 40 core=8 -> HANG, watchdog ['cores 0xf0 did not stop']
+--- train rate=2666 mem=4 vdd=1050 vdd1=1800 (3.5 s)
+k1-ddr: vdd 1050 mV, vdd2 1100 mV, vdd1 1800 mV
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 4 MiB in each rank, 0 wrong words
+narrowest window: read 10 of 32, write 10 of 48
+PASS: 16384 MB at 2666 MT/s (fp2)
+--- stress 10 core=8 (10.1 s)
+stress: 8 cores, 1199 passes of 16 MiB in each rank, 7978 MB/s, 0 wrong words
+  passes of each core: 149 150 147 147 151 152 153 150
+Linux, cores ['8']

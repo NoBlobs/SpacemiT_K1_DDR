@@ -1,0 +1,32 @@
+=== volt vdd=950, cci 819, stress 3 core=8
+   HANG at: cci 819
+=== volt vdd=950, cci 614, stress 3 core=8, cci 491, stress 3 core=8
+   cci 614 -> CCI at 614 MHz
+   stress 3 core=8 -> 5965 MB/s, 0 wrong words
+   cci 491 -> CCI at 491 MHz
+   stress 3 core=8 -> 5979 MB/s, 0 wrong words
+   ok
+=== volt vdd=1050, cci 819, stress 3 core=8
+   cci 819 -> CCI at 819 MHz
+   stress 3 core=8 -> 7759 MB/s, 0 wrong words
+   ok
+=== volt vdd=950, cpu 614, cci 819, stress 3 core=8
+   HANG at: cci 819
+=== volt vdd=950, cpu 1228, cci 819, stress 3 core=8
+   HANG at: cci 819
+=== volt vdd=1050, cpu 1228, cci 819, stress 3 core=8
+   cci 819 -> CCI at 819 MHz
+   stress 3 core=8 -> 8137 MB/s, 0 wrong words
+   ok
+=== volt vdd=1050, cpu 1600, cci 819, stress 3 core=8
+   cci 819 -> CCI at 819 MHz
+   stress 3 core=8 -> 8092 MB/s, 0 wrong words
+   ok
+=== volt vdd=1050, cpu 1600, cci 614, cci 819, stress 3 core=8
+   cci 614 -> CCI at 614 MHz
+   cci 819 -> CCI at 819 MHz
+   stress 3 core=8 -> 7984 MB/s, 0 wrong words
+   ok
+=== volt vdd=1050, cpu 1600, cci 1000, stress 3 core=8
+   HANG at: cci 1000
+Linux

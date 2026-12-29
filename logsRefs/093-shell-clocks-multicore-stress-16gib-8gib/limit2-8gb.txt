@@ -1,0 +1,74 @@
+8gb v14 FLASH OK (try 1)
+--- cci (0.0 s)
+CCI at 491 MHz
+--- cci 819 (0.0 s)
+819 MHz needs vdd=950 or more, see volt
+--- cci 1000 (0.0 s)
+1000 MHz needs vdd=1050 or more, see volt
+--- cci 700 (0.2 s)
+train rate=MT/s [NAME=VALUE ...]  train and check the DRAM
+volt [vdd=mV] [vdd2=mV] [vdd1=mV] set or show the supply voltages
+native RATE [cen...=0|1]  train with the table of the driver
+info                temperatures, margins and results of the last training
+stress [SECONDS] [core=N]  write and check the DRAM through the caches (10 s),
+                    with N cores (1); a key stops it
+cpu [MHz]           CPU clock: 614, 819, 1000, 1228 or 1600; all but 614 need
+                    vdd=950, the last one vdd=1050
+cci [MHz]           clock between CPU and DRAM: 491, 614 or 819 with vdd=950, or
+                    1000 with vdd=1050
+read OFFSET         controller register, in hex
+wdt SECONDS         reset if a command hangs for this long, 0 to turn it off
+continue [SECONDS]  continue the boot with the last training, if it passed,
+                    and reset after SECONDS
+quit                normal voltages, and the training of the driver
+Every train starts from the 2666 MT/s timings, as the same time in ns.
+Only the voltages are kept from the one before. The cen... ones are as
+configured if not given. NAME:
+  3a0[15:8]=N       field of a controller register, 3a0=HEX the whole word
+      rate 700..4300  MT/s
+       vdd 900..1160  mV, core and DDR PHY
+      vdd2 1060..1170  mV, DRAM
+      vdd1 1700..1950  mV, DRAM
+        cl 10..40  x8: 10 16 22 26 32 36 40 (26)
+        wl 4..63  clocks (the one of cl)
+      gate 1..9  read gate, clocks before cl (5)
+      trcd 1..255  clocks, or as 18ns after rate=
+       trp 1..255  the same
+      tras 1..255  the same
+       trc 1..255  the same
+      trfc 1..65535  the same
+    cavref 0..255  code, CA Vref
+    txvref 0..255  code, first write Vref
+    socodt 0..7  code, SoC ODT
+     txodt 0..7  code, DRAM ODT
+     rxdrv 0..15  code, DRAM drive
+    txpdrv 0..7  code, PHY pull-up drive
+    txndrv 0..7  code, PHY pull-down drive
+     rxodt 0..7  code, PHY ODT
+    rxvref 0..255  code, first read Vref
+     rxfix 0..15  final read Vref (the best one)
+     txfix 21..36  final MR14 (the best one)
+        fp 0..3  frequency point (2)
+   rxpucal 0..1  code, DRAM pull-up calibration
+    ceneye 0..1  center the eye; 0: none of these
+    cendmi 0..1  center the DMI lines
+    cenrxv 0..1  center the read Vref
+    centxv 0..1  center the write Vref
+       mem 1..512  MiB to check in each rank (1)
+--- native 2666 (3.5 s)
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+PASS: 8192 MB at 2666 MT/s (fp2)
+--- cci 491 (0.0 s)
+CCI at 491 MHz
+--- stress 5 core=8 (5.2 s)
+stress: 8 cores, 458 passes of 16 MiB in each rank, 5995 MB/s, 0 wrong words
+  passes of each core: 59 59 59 59 55 56 56 55
+--- volt vdd=950 (0.0 s)
+k1-ddr: vdd 950 mV, vdd2 1100 mV, vdd1 1800 mV
+--- cci 614 (0.0 s)
+CCI at 614 MHz
+--- stress 5 core=8 (5.2 s)
+stress: 8 cores, 467 passes of 16 MiB in each rank, 6112 MB/s, 0 wrong words
+  passes of each core: 58 59 58 58 59 59 58 58
+STOP no b'\\nDDR> $' b'26 - 09:48:28 -0300)\r\nFail to detect board:-2\r\nvdd_core, value:950000\r\nvdd_1v8, value:1800000\r\nk1-ddr: vdd 900 mV, vdd2 1100 mV, vdd1 1800 mV\r\nk1-ddr: press a key for the DDR shell (3 s)\r\nk1-ddr: training requested at 2666 MT/s (fp2), eye centering enabled\r\nk1-ddr: detected LPDDR4X 8192 MB (2 CS, x8)\r\nk1-ddr: training successful! running at 2666 MT/s (fp2)\r\nk1-ddr: timings: CL26 WL12 tRCD24 tRP24 tRAS56 tRC84 (clocks at 1333 MHz)\r\nDDR is ready\r\nNo SPI controller (-19)\r\nTrying to boot from MMC1\r\n'

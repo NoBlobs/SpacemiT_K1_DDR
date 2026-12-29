@@ -152,8 +152,11 @@ The same test on the BPI-F3 with 16 GiB (Micron), CL32, DMI centred
 
 * **On this board the core alone sets the limit.** VDD1 stays at its normal 1.80 V.
 * Up to 3400 the core stays inside the design guide (1.05 V). 3500 and more are above it.
-* **Up to 3633 its errors are in byte 0**, those of the 8 GiB board nearly all in byte 4. From 3666 other bytes
-  fail too. They are read errors, except in one boot at 3700.
+* **Its errors are blocks of 16 bytes in the wrong place**, not wrong bits as in byte 4 of the 8 GiB board. They come
+  from the K1 and not from a data line, and nearly all are read errors.
+* **It has no fan, and the 8 GiB board has one** for the K1 and the DRAM, so the limits are not from the same temperature.
+* **Its limit depends on the temperature of the K1.** 3650 and 3666 are clean below about 70 C and fail above, 3633 was
+  clean up to 76 C (``logsRefs/094-stress-linux-limits-k1-temperature-16gib-8gib/readme.md``).
 * **A hang can be a read error.** In every boot that hung during the memory test, 8 in the two logs, wrong words
   came first.
 * Only one board of each size was tested. The difference may come from the DRAM, the SoC or the board, so

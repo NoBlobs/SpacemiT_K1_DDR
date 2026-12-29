@@ -1,0 +1,41 @@
+diff --git a/drivers/ram/spacemit/k1_ddr_diag.c b/drivers/ram/spacemit/k1_ddr_diag.c
+index fccc12ce99..8c65b7d8e4 100644
+--- a/drivers/ram/spacemit/k1_ddr_diag.c
++++ b/drivers/ram/spacemit/k1_ddr_diag.c
+@@ -636,11 +636,13 @@ static bool k1_stress_sync(struct k1_stress_core *c)
+  * operating system. In order, a board had no error 70 MT/s above its limit in
+  * Linux.
+  */
++static u32 xmode __section(".data") = 0;
+ static void k1_stress_walk(struct k1_stress_core *c, bool check)
+ {
+ 	for (u32 i = 0; i < K1_STRESS_PAGES * c->cs_num; i++) {
+-		const u32 cs = i % c->cs_num;
+-		const u32 page = (i / c->cs_num * 1365 + c->id * 977) %
++		const u32 h = c->id >> 1 & 1;
++		const u32 cs = xmode == 0 ? i % 2 : xmode == 1 ? (i % 2) ^ h : xmode == 2 ? i / K1_STRESS_PAGES : xmode == 3 ? (i / K1_STRESS_PAGES) ^ h : (i >> 2 & 1) ^ h;
++		const u32 page = ((xmode < 2 ? i / 2 : xmode < 4 ? i % K1_STRESS_PAGES : (i >> 3 << 2 | (i & 3))) * 1365 + c->id * 977) %
+ 				 K1_STRESS_PAGES;
+ 		const uintptr_t p = c->base[cs] + page * K1_STRESS_PAGE;
+ 		struct k1_stress_pat t;
+@@ -801,6 +803,7 @@ int k1_ddr_diag_stress(const struct k1_ddr_boot_cfg *cfg, u32 secs, u32 cores,
+ 	const ulong cache = csr_read(K1_CSR_CACHE);
+ 	const ulong snoop = csr_read(K1_CSR_SNOOP);
+ 	struct k1_stress_core core[K1_DIAG_CORES] = {};
++	xmode = secs / 1000; secs %= 1000;
+ 	u8 stack[K1_DIAG_CORES - 1][K1_STRESS_STACK] __aligned(128);
+ 	u32 stop[K1_LINE / sizeof(u32)] __aligned(64) = {};
+ 	struct k1_stress_bad bad = {};
+diff --git a/drivers/ram/spacemit/k1_ddr_shell.c b/drivers/ram/spacemit/k1_ddr_shell.c
+index 85d51fb741..2dbe5d703d 100644
+--- a/drivers/ram/spacemit/k1_ddr_shell.c
++++ b/drivers/ram/spacemit/k1_ddr_shell.c
+@@ -24,7 +24,7 @@
+ #define K1_SHELL_WAIT_S		CONFIG_SPL_SPACEMIT_K1_DDR_SHELL
+ #define K1_SHELL_LINE		256
+ #define K1_STRESS_S		10
+-#define K1_STRESS_MAX_S		3600
++#define K1_STRESS_MAX_S 60000
+ 
+ /* SoC watchdog, counting at 256 Hz */
+ #define K1_WDT_BASE		0xd4080000UL

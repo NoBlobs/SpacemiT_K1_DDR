@@ -1,0 +1,42 @@
+16gb stuck FLASH OK (try 1)
+--- native 2666 (3.5 s)
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+PASS: 16384 MB at 2666 MT/s (fp2)
+--- stress 2 core=3 (2.1 s)
+stress: 3 cores, 78 passes of 16 MiB in each rank, 2487 MB/s, 0 wrong words
+  passes of each core: 26 26 26
+stress 2 core=5
+stress: cores 0x8 did not stop
+reset
+sys: 0x0
+try sd...
+bm:3
+ERROR:   CMD8
+ERROR:   sd f! l:76
+bm:0
+j...
+
+<debug_uart>
+
+U-Boot SPL 2027.01-rc5-00013-gf9a9344b742c-dirty (Dec 29 2026 - 
+--- cpu (0.0 s)
+CPU at 307 MHz
+--- native 2666 (3.5 s)
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+PASS: 16384 MB at 2666 MT/s (fp2)
+--- stress 2 core=2 (2.1 s)
+stress: 2 cores, 62 passes of 16 MiB in each rank, 2018 MB/s, 0 wrong words
+  passes of each core: 31 31
+Linux, cores ['8']
+16gb v12 FLASH OK (try 2)
+--- cpu (0.0 s)
+CPU at 307 MHz
+--- native 2666 (3.5 s)
+training at 2666 MT/s (fp2)
+k1-ddr: memory: 1 MiB in each rank, 0 wrong words
+PASS: 16384 MB at 2666 MT/s (fp2)
+--- cpu 614 (0.0 s)
+CPU at 614 MHz
+STOP no b'\\nDDR> $' b'ally in 6s.                 \x1b[5;78H\x1b[23;1H   The highlighted entry will be executed automatically in 5s.                 \x1b[5;78H\x1b[23;1H   The highlighted entry will be executed automatically in 4s.                 \x1b[5;78H\x1b[23;1H   The highlighted entry will be executed automatically in 3s.                 \x1b[5;78H\x1b[23;1H   The highlighted entry will be executed automatically in 2s.                 \x1b[5;78H\x1b[23;1H   The highlighted entry will be executed automatically in 1s.                 \x1b[5;78H'
