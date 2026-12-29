@@ -1,0 +1,42 @@
+fastboot_handle_command: 000243e0
+Starting download of 148448 bytes
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+usb_rx_bytes : len= 148448 pBuf= 0xc0800000
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+usb_rx_bytes : len= 4096 pBuf= 0xc0838720
+fastboot_handle_command: continue
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+j...
+
+<debug_uart>
+
+U-Boot SPL 2027.01-rc5 (Dec 27 2026 - 16:36:35 -0300)
+Fail to detect board:-2
+vdd_core, value:900000
+vdd_1v8, value:1800000
+SWEEP start guard fp0 high, cs_num 2
+TRY 2400 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 11) widths 8 8 8 9 10 10 11 11 10 10 9 9 8 0 0 0
+indep: fp2 rx vref B best 7 (min window 11) widths 7 7 8 8 9 10 10 11 10 9 9 8 7 0 0 0
+indep: fp2 tx mr14 best 23 (min window 11) widths 10 10 11 11 11 11 11 11 11 11 11 11 11 11 10 10
+NATIVE 2400 fp2 prof 0 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10@6 tx 10@31 eye 0 bad 0 cs0 lat 294181 trap 0 end 1 slow 0 cs1 lat 292404 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+SWEEP guard self-test: trap 6, end 0, slow 1, works
+TRY 2133 fp0 prof 0
+indep: fp0 rx vref A best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp0 rx vref B best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp0 tx mr14 best 36 (min window 4) widths 0 0 0 0 0 0 1 1 3 2 3 3 3 2 2 4
+SWEEP 2133 fp0 prof 0 pll 203f0000 50dd6759 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 12@6 tx 8@32 eye -5 bad 0 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 0000080e 805400a8 18330f22 FAIL
+TRY 2400 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 11) widths 7 8 8 9 10 10 11 10 10 10 9 9 8 0 0 0
+indep: fp2 rx vref B best 7 (min window 11) widths 7 7 8 9 9 10 10 11 10 10 9 9 7 0 0 0
+indep: fp2 tx mr14 best 25 (min window 11) widths 10 10 10 10 11 11 11 11 11 11 11 11 11 11 11 10
+NATIVE 2400 fp2 prof 0 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10@6 tx 10@31 eye 0 bad 0 cs0 lat 294151 trap 0 end 1 slow 0 cs1 lat 292579 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2133 fp0 prof 0
+indep: fp0 rx vref A best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp0 rx vref B best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp0 tx mr14 best 30 (min window 4) widths 0 0 0 0 0 1 1 1 2 4 2 4 2 2 4 4
+SWEEP 2133 fp0 prof 0 pll 203f0000 50dd6759 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 12@6 tx 8@31 eye -5 bad 0 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 0000080e 805400a8 18330f22 FAIL
+TRY 2133 fp0 prof 4
+indep: fp0 rx vref A best 4 (min window 12) widths 9 11 11 11 12 12 12 12 12 12 11 10 9 0 0 0
+indep: fp0 rx vref B best 5 (min window 12) widths 9 10 10 11 11 12 12 12 12 12 11 10 9 0 0 0
+indep: fp0 tx mr14 best 32 (min window 10) widths 8 8 8 8 8 8 8 8 9 9 9 10 10 10 10 10

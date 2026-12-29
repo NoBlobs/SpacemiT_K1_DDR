@@ -1,0 +1,195 @@
+[    8] training PASS window 8
+sent tgv
+sent gpuload.sh
+sent gpurun.sh
+sent reglat
+[   39.373124] powervr cac00000.gpu: [drm] FW version v1.2 (build 1 OS)
+pll1_d3 users 0, GPU enabled 1 on
+gpu_clk 1000000000 pll2_d3
+SRC pll1_d8_307p2 users 0
+REG gates 307p2 1 245p76 1
+REG APMU 00000000 89.5 ns
+REG GPU 003400b6 85.5 ns
+-- GPU 1000000000 ACLK 0
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+REG gates 307p2 1 245p76 1
+REG APMU 00000000 89.5 ns
+REG GPU 003400b6 85.5 ns
+PASS    bench-bandwidth   15335.7 ms  median GB/s: write 2.55, read 4.78; both ways added: copy 2.67, texture 0.95
+        write                                    26.11       26.31       26.35 ms/64MiB (4)
+        read                                     14.00       14.03       14.05 ms/64MiB (4)
+        copy                                     50.19       50.23       50.28 ms/64MiB (4)
+        texture to render target, 2048x2048       35.47       35.47       35.49 ms/frame (4)
+PASS    bench-memlat       4166.5 ms  one read at a time, random 64-byte lines: 369 ns in 4 KiB, 663 ns in 64 MiB
+        4 KiB                                   368.68      368.69      368.76 ns/read (4)
+        16 KiB                                  368.82      368.85      368.92 ns/read (4)
+        64 KiB                                  497.15      497.18      497.21 ns/read (4)
+        256 KiB                                 502.62      502.66      502.72 ns/read (4)
+        1 MiB                                   529.06      529.24      529.33 ns/read (4)
+        4 MiB                                   552.36      552.47      552.56 ns/read (4)
+        16 MiB                                  615.90      616.14      616.47 ns/read (4)
+        64 MiB                                  663.17      663.23      663.28 ns/read (4)
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+-- GPU 1000000000 ACLK 1
+CCI reg 00000012 source MHz 819.20 aclk reg 00000001 MHz 307.20
+REG gates 307p2 1 245p76 1
+REG APMU 00000001 78.4 ns
+REG GPU 003400b6 82.7 ns
+PASS    bench-bandwidth   15434.5 ms  median GB/s: write 2.53, read 4.81; both ways added: copy 2.73, texture 0.95
+        write                                    26.35       26.52       26.65 ms/64MiB (4)
+        read                                     13.95       13.96       13.99 ms/64MiB (4)
+        copy                                     49.16       49.18       49.27 ms/64MiB (4)
+        texture to render target, 2048x2048       35.49       35.50       35.51 ms/frame (4)
+PASS    bench-memlat       4175.0 ms  one read at a time, random 64-byte lines: 369 ns in 4 KiB, 663 ns in 64 MiB
+        4 KiB                                   368.75      368.78      368.82 ns/read (4)
+        16 KiB                                  368.83      368.86      369.24 ns/read (4)
+        64 KiB                                  497.17      497.20      497.26 ns/read (4)
+        256 KiB                                 502.37      502.45      502.49 ns/read (4)
+        1 MiB                                   529.26      529.29      529.30 ns/read (4)
+        4 MiB                                   552.29      552.43      552.49 ns/read (4)
+        16 MiB                                  616.22      616.60      616.64 ns/read (4)
+        64 MiB                                  663.16      663.29      663.44 ns/read (4)
+CCI reg 00000012 source MHz 819.20 aclk reg 00000001 MHz 307.20
+-- GPU 1000000000 ACLK 0
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+REG gates 307p2 1 245p76 1
+REG APMU 00000000 89.5 ns
+REG GPU 003400b6 85.5 ns
+PASS    bench-bandwidth   15389.8 ms  median GB/s: write 2.60, read 4.93; both ways added: copy 2.74, texture 0.95
+        write                                    25.77       25.78       26.04 ms/64MiB (4)
+        read                                     13.55       13.62       13.73 ms/64MiB (4)
+        copy                                     49.01       49.06       49.09 ms/64MiB (4)
+        texture to render target, 2048x2048       35.47       35.48       35.49 ms/frame (4)
+PASS    bench-memlat       4170.0 ms  one read at a time, random 64-byte lines: 369 ns in 4 KiB, 663 ns in 64 MiB
+        4 KiB                                   368.74      368.75      368.76 ns/read (4)
+        16 KiB                                  368.74      368.84      368.98 ns/read (4)
+        64 KiB                                  498.29      498.30      498.37 ns/read (4)
+        256 KiB                                 502.62      502.63      502.76 ns/read (4)
+        1 MiB                                   529.06      529.15      529.27 ns/read (4)
+        4 MiB                                   552.21      552.33      552.39 ns/read (4)
+        16 MiB                                  616.05      616.16      616.45 ns/read (4)
+        64 MiB                                  662.69      663.25      663.34 ns/read (4)
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+-- GPU 1000000000 ACLK 1
+CCI reg 00000012 source MHz 819.20 aclk reg 00000001 MHz 307.20
+REG gates 307p2 1 245p76 1
+REG APMU 00000001 78.3 ns
+REG GPU 003400b6 82.6 ns
+PASS    bench-bandwidth   15157.1 ms  median GB/s: write 2.55, read 4.87; both ways added: copy 2.67, texture 0.95
+        write                                    26.34       26.36       26.49 ms/64MiB (4)
+        read                                     13.76       13.79       13.79 ms/64MiB (4)
+        copy                                     50.21       50.26       50.32 ms/64MiB (4)
+        texture to render target, 2048x2048       35.47       35.49       35.50 ms/frame (4)
+PASS    bench-memlat       4168.0 ms  one read at a time, random 64-byte lines: 369 ns in 4 KiB, 663 ns in 64 MiB
+        4 KiB                                   368.67      368.70      368.87 ns/read (4)
+        16 KiB                                  368.72      368.80      368.85 ns/read (4)
+        64 KiB                                  498.19      498.49      498.90 ns/read (4)
+        256 KiB                                 502.32      502.44      502.67 ns/read (4)
+        1 MiB                                   529.36      529.45      529.49 ns/read (4)
+        4 MiB                                   552.28      552.37      552.41 ns/read (4)
+        16 MiB                                  616.85      617.00      617.28 ns/read (4)
+        64 MiB                                  662.97      663.21      663.45 ns/read (4)
+CCI reg 00000012 source MHz 819.20 aclk reg 00000001 MHz 307.20
+[  122.936288] powervr cac00000.gpu: [drm] FW version v1.2 (build 1 OS)
+pll1_d3 users 1, GPU enabled 1 on
+gpu_clk 819200000 pll1_d3_819p2
+SRC pll1_d8_307p2 users 0
+REG gates 307p2 1 245p76 1
+REG APMU 00000001 78.2 ns
+REG GPU 003400b6 86.4 ns
+-- GPU 819200000 ACLK 0
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+REG gates 307p2 1 245p76 1
+REG APMU 00000000 89.5 ns
+REG GPU 003400b6 93.6 ns
+PASS    bench-bandwidth   15404.3 ms  median GB/s: write 2.30, read 4.52; both ways added: copy 2.67, texture 0.78
+        write                                    28.50       29.19       29.53 ms/64MiB (4)
+        read                                     14.80       14.85       14.88 ms/64MiB (4)
+        copy                                     50.31       50.33       50.35 ms/64MiB (4)
+        texture to render target, 2048x2048       43.09       43.09       43.12 ms/frame (4)
+PASS    bench-memlat       4178.2 ms  one read at a time, random 64-byte lines: 450 ns in 4 KiB, 757 ns in 64 MiB
+        4 KiB                                   450.16      450.19      450.30 ns/read (4)
+        16 KiB                                  450.23      450.28      450.33 ns/read (4)
+        64 KiB                                  581.14      581.20      581.26 ns/read (4)
+        256 KiB                                 589.63      589.68      589.80 ns/read (4)
+        1 MiB                                   619.76      619.80      619.96 ns/read (4)
+        4 MiB                                   645.00      645.01      645.15 ns/read (4)
+        16 MiB                                  709.19      709.42      709.68 ns/read (4)
+        64 MiB                                  756.87      757.07      757.19 ns/read (4)
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+-- GPU 819200000 ACLK 1
+CCI reg 00000012 source MHz 819.20 aclk reg 00000001 MHz 307.20
+REG gates 307p2 1 245p76 1
+REG APMU 00000001 78.2 ns
+REG GPU 003400b6 86.4 ns
+PASS    bench-bandwidth   15361.6 ms  median GB/s: write 2.29, read 4.58; both ways added: copy 2.67, texture 0.78
+        write                                    28.83       29.36       29.46 ms/64MiB (4)
+        read                                     14.63       14.66       14.70 ms/64MiB (4)
+        copy                                     50.18       50.24       50.34 ms/64MiB (4)
+        texture to render target, 2048x2048       43.09       43.09       43.10 ms/frame (4)
+PASS    bench-memlat       4177.1 ms  one read at a time, random 64-byte lines: 450 ns in 4 KiB, 757 ns in 64 MiB
+        4 KiB                                   450.17      450.20      450.34 ns/read (4)
+        16 KiB                                  450.24      450.31      450.35 ns/read (4)
+        64 KiB                                  581.04      581.12      581.15 ns/read (4)
+        256 KiB                                 589.67      589.71      589.74 ns/read (4)
+        1 MiB                                   619.58      619.59      619.72 ns/read (4)
+        4 MiB                                   644.38      644.53      644.68 ns/read (4)
+        16 MiB                                  709.56      709.78      710.00 ns/read (4)
+        64 MiB                                  757.04      757.12      757.33 ns/read (4)
+CCI reg 00000012 source MHz 819.20 aclk reg 00000001 MHz 307.20
+-- GPU 819200000 ACLK 0
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+REG gates 307p2 1 245p76 1
+REG APMU 00000000 89.5 ns
+REG GPU 003400b6 93.6 ns
+PASS    bench-bandwidth   15606.8 ms  median GB/s: write 2.27, read 4.65; both ways added: copy 2.72, texture 0.78
+        write                                    29.44       29.55       29.62 ms/64MiB (4)
+        read                                     14.43       14.44       14.55 ms/64MiB (4)
+        copy                                     49.29       49.30       49.33 ms/64MiB (4)
+        texture to render target, 2048x2048       43.10       43.10       43.10 ms/frame (4)
+PASS    bench-memlat       4178.8 ms  one read at a time, random 64-byte lines: 450 ns in 4 KiB, 757 ns in 64 MiB
+        4 KiB                                   450.14      450.17      450.26 ns/read (4)
+        16 KiB                                  450.25      450.35      450.42 ns/read (4)
+        64 KiB                                  581.21      581.22      581.36 ns/read (4)
+        256 KiB                                 589.62      589.74      589.76 ns/read (4)
+        1 MiB                                   619.50      619.54      619.69 ns/read (4)
+        4 MiB                                   645.16      645.28      645.48 ns/read (4)
+        16 MiB                                  709.79      709.91      710.19 ns/read (4)
+        64 MiB                                  756.75      757.10      757.15 ns/read (4)
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+-- GPU 819200000 ACLK 1
+CCI reg 00000012 source MHz 819.20 aclk reg 00000001 MHz 307.20
+REG gates 307p2 1 245p76 1
+REG APMU 00000001 78.3 ns
+REG GPU 003400b6 86.6 ns
+PASS    bench-bandwidth   15585.5 ms  median GB/s: write 2.29, read 4.55; both ways added: copy 2.71, texture 0.78
+        write                                    29.05       29.26       29.36 ms/64MiB (4)
+        read                                     14.76       14.77       14.81 ms/64MiB (4)
+        copy                                     49.50       49.59       49.60 ms/64MiB (4)
+        texture to render target, 2048x2048       43.09       43.10       43.11 ms/frame (4)
+PASS    bench-memlat       4177.6 ms  one read at a time, random 64-byte lines: 450 ns in 4 KiB, 757 ns in 64 MiB
+        4 KiB                                   450.17      450.29      450.41 ns/read (4)
+        16 KiB                                  450.24      450.33      450.39 ns/read (4)
+        64 KiB                                  581.12      581.17      581.21 ns/read (4)
+        256 KiB                                 589.65      589.72      589.83 ns/read (4)
+        1 MiB                                   619.65      619.72      619.86 ns/read (4)
+        4 MiB                                   645.22      645.26      645.29 ns/read (4)
+        16 MiB                                  709.67      709.87      709.91 ns/read (4)
+        64 MiB                                  756.66      757.14      757.25 ns/read (4)
+CCI reg 00000012 source MHz 819.20 aclk reg 00000001 MHz 307.20
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+BW 8 threads write 9.84 GB/s
+BW 8 threads read 10.61 GB/s
+BW 8 threads copy 4.25 GB/s
+LATENCY 1024 MiB 380.5 ns
+CCI reg 00000012 source MHz 819.20 aclk reg 00000001 MHz 307.20
+BW 8 threads write 10.02 GB/s
+BW 8 threads read 10.76 GB/s
+BW 8 threads copy 4.30 GB/s
+LATENCY 1024 MiB 376.0 ns
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+dldo4 1900000
+buck1 1100000
+1600000
+[  266] OK
+ALL DONE 10:57:19

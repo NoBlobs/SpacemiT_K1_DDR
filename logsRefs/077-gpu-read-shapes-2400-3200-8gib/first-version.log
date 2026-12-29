@@ -1,0 +1,62 @@
+== 3200 11:07:21
+[    8] training PASS window 8
+sent gpuload.sh
+sent gpurun.sh
+sent tgv.tgz
+MAKE 0
+47ad4a786960a2063cd471d1a5313d703c3ac68cb57b0c75c085207a0f294cb4  /tmp/tgv
+[   72.109436] powervr cac00000.gpu: [drm] FW version v1.2 (build 1 OS)
+gpu_clk 1000000000 pll2_d3
+-- GPU 1000000000
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-read        27724.5 ms  median GB/s: 3.55 as in bench-bandwidth; best 4.88, 256 bytes per step
+                                                   min      median         p95
+        as in bench-bandwidth                    18.87       18.91       19.03 ms/64MiB (6)
+        16 bytes per step                        23.42       23.51       23.56 ms/64MiB (6)
+        256 bytes per step                       13.67       13.74       13.79 ms/64MiB (6)
+        4 bytes per step                         78.67       78.85       79.44 ms/64MiB (6)
+        fewer sums                               19.06       19.09       19.18 ms/64MiB (6)
+        more sums                                22.07       22.29       22.68 ms/64MiB (6)
+        lines taken in turn                      15.77       15.80       15.84 ms/64MiB (6)
+        groups of 128                            18.87       18.95       19.07 ms/64MiB (6)
+        8 KiB region                              8.24        8.24        8.24 ms/64MiB (6)
+        8 KiB region, fewer sums                  6.17        6.18        6.18 ms/64MiB (6)
+        1 invocation                           1040.77     1040.80     1040.84 ms/64MiB (6)
+        8 invocations                           193.12      193.14      193.27 ms/64MiB (6)
+        32 invocations                          113.50      113.51      113.55 ms/64MiB (6)
+        128 invocations                          83.27       83.28       83.30 ms/64MiB (6)
+        512 invocations                         204.08      204.57      204.88 ms/64MiB (6)
+        2048 invocations                        207.16      207.38      209.61 ms/64MiB (6)
+RC 0
+gpu_clk 1000000000
+[  105.868026] powervr cac00000.gpu: [drm] FW version v1.2 (build 1 OS)
+gpu_clk 819200000 pll1_d3_819p2
+-- GPU 819200000
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-read        29274.1 ms  median GB/s: 3.14 as in bench-bandwidth; best 4.65, 256 bytes per step
+                                                   min      median         p95
+        as in bench-bandwidth                    21.29       21.38       21.54 ms/64MiB (6)
+        16 bytes per step                        26.44       26.63       26.82 ms/64MiB (6)
+        256 bytes per step                       14.35       14.42       14.70 ms/64MiB (6)
+        4 bytes per step                         94.46       94.98       95.53 ms/64MiB (6)
+        fewer sums                               21.38       21.42       21.46 ms/64MiB (6)
+        more sums                                25.58       25.60       25.66 ms/64MiB (6)
+        lines taken in turn                      16.62       16.64       16.74 ms/64MiB (6)
+        groups of 128                            21.27       21.31       21.42 ms/64MiB (6)
+        8 KiB region                             10.05       10.05       10.06 ms/64MiB (6)
+        8 KiB region, fewer sums                  7.52        7.52        7.52 ms/64MiB (6)
+        1 invocation                           1234.63     1234.66     1234.73 ms/64MiB (6)
+        8 invocations                           219.42      219.45      219.50 ms/64MiB (6)
+        32 invocations                          123.37      123.38      123.40 ms/64MiB (6)
+        128 invocations                          85.62       85.63       85.73 ms/64MiB (6)
+        512 invocations                         192.70      193.33      194.02 ms/64MiB (6)
+        2048 invocations                        209.24      212.20      213.52 ms/64MiB (6)
+RC 0
+gpu_clk 819200000
+dldo4 1900000
+buck1 1100000
+1600000
+[  179] OK
+ALL DONE 11:10:24

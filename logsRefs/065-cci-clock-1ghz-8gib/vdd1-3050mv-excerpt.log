@@ -1,0 +1,67 @@
+BW 1 threads copy 3.43 GB/s
+BW 8 threads write 8.45 GB/s
+BW 8 threads read 9.34 GB/s
+BW 8 threads copy 3.74 GB/s
+LATENCY 4 MiB 190.2 ns
+LATENCY 64 MiB 237.6 ns
+LATENCY 1024 MiB 371.5 ns
+t 11 passes 6 bad 0
+t 21 passes 12 bad 0
+RESULT MiB 6800 passes 12 secs 21 bad 0 moved 8.03 GB/s
+LAT 272.4 ns 
+RC=0=
+[root@archlinux tmp]# 
+sys: 0x1000
+bm:2
+ROM: usb download handler
+usb2d_initialize : enter 
+Controller Run
+usb rst int
+SETUP: 0x80 0x6 0x100 
+usb rst int
+SETUP: 0x0 0x5 0x29 
+SETUP: 0x80 0x6 0x100 
+SETUP: 0x80 0x6 0x200 
+SETUP: 0x80 0x6 0x200 
+SETUP: 0x80 0x6 0x300 
+SETUP: 0x80 0x6 0x302 
+SETUP: 0x80 0x6 0x301 
+SETUP: 0x80 0x6 0x30a 
+SETUP: 0x0 0x9 0x1 
+usb_rx_bytes : len= 4096 pBuf= 0xc0838720
+SETUP: 0x80 0x6 0x302 
+SETUP: 0x80 0x6 0x304 
+fastboot_handle_command: 00026e00
+Starting download of 159232 bytes
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+usb_rx_bytes : len= 159232 pBuf= 0xc0800000
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+usb_rx_bytes : len= 4096 pBuf= 0xc0838720
+fastboot_handle_command: continue
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+j...
+
+<debug_uart>
+
+U-Boot SPL 2027.01-rc5 (Dec 27 2026 - 22:28:24 -0300)
+Fail to detect board:-2
+vdd_core, value:1100000
+vdd_1v8, value:1800000
+testing_driver: cs_num 2, rate 0, type LPDDR4X
+SWEEP vdd_core 900000 uV
+vdd2 1100000 uV
+ERR vdd1 reads 3050000 uV, range 1700000 to 1950000
+ERR voltage not set
+testing_driver: press a key
+DDR> 
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+vdd2 1100000 uV
+ERR vdd1 reads 3050000 uV, range 1700000 to 1950000
+ERR voltage not set
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+vdd2 1100000 uV
+ERR vdd1 reads 3050000 uV, range 1700000 to 1950000
+ERR voltage not set
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1100 vdd1=1950

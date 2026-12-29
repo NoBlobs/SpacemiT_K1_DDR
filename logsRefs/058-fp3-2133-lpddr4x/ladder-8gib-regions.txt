@@ -1,0 +1,173 @@
+version
+U-Boot 2027.01-rc5-00011-gc1c51ea21d33 (Dec 27 2026 - 08:13:25 -0300)
+
+riscv64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0
+GNU ld (GNU Binutils for Debian) 2.44
+=> 
+[ok 0.0 s] version
+bdinfo
+boot_params = 0x0000000000000000
+DRAM bank   = 0x0000000000000000
+-> start    = 0x0000000000000000
+-> size     = 0x0000000080000000
+DRAM bank   = 0x0000000000000001
+-> start    = 0x0000000100000000
+-> size     = 0x0000000180000000
+flashstart  = 0x0000000000000000
+flashsize   = 0x0000000000000 ... : none
+ reserved.count = 0x3
+ reserved[0]	[0x0-0x7ffff], 0x80000 bytes, flags: no-map
+ reserved[1]	[0x7e60fcd0-0x7fffffff], 0x19f0330 bytes, flags: no-overwrite
+ reserved[2]	[0x27fffd000-0x27fffffff], 0x3000 bytes, flags: no-notify, no-overwrite
+devicetree  = board
+serial addr = 0x00000000d4017000
+ width      = 0x0000000000000004
+ shift      = 0x0000000000000002
+ offset     = 0x0000000000000000
+ clock      = 0x0000000000dd89d8
+boot hart   = 0x0000000000000000
+firmware fdt= 0x00000000002c0160
+=> 
+[ok 0.1 s] bdinfo
+mw.q 0x10000000 0x7a60000000001000
+=> 
+[ok 0.0 s] mw.q 0x10000000 0x7a60000000001000
+mw.q 0x50000000 0x7a61000000005000
+=> 
+[ok 0.0 s] mw.q 0x50000000 0x7a61000000005000
+mw.q 0x110000000 0x7a62000000011000
+=> 
+[ok 0.0 s] mw.q 0x110000000 0x7a62000000011000
+mw.q 0x150000000 0x7a63000000015000
+=> 
+[ok 0.0 s] mw.q 0x150000000 0x7a63000000015000
+mw.q 0x190000000 0x7a64000000019000
+=> 
+[ok 0.0 s] mw.q 0x190000000 0x7a64000000019000
+mw.q 0x1d0000000 0x7a6500000001d000
+=> 
+[ok 0.0 s] mw.q 0x1d0000000 0x7a6500000001d000
+mw.q 0x210000000 0x7a66000000021000
+=> 
+[ok 0.0 s] mw.q 0x210000000 0x7a66000000021000
+mw.q 0x250000000 0x7a67000000025000
+=> 
+[ok 0.0 s] mw.q 0x250000000 0x7a67000000025000
+mw.q 0x30000000 0x5a5aa5a55a5aa5a5 0x400000
+=> 
+[ok 0.1 s] mw.q 0x30000000 0x5a5aa5a55a5aa5a5 0x400000
+crc32 0x30000000 0x2000000
+crc32 for 30000000 ... 31ffffff ==> 4af83c8b
+=> 
+[ok 0.8 s] crc32 0x30000000 0x2000000
+md.q 0x10000000 1; md.q 0x50000000 1; md.q 0x110000000 1; md.q 0x150000000 1
+10000000: 7a60000000001000                   ......`z
+50000000: 7a61000000005000                   .P....az
+110000000: 7a62000000011000                   ......bz
+150000000: 7a63000000015000                   .P....cz
+=> 
+[ok 0.0 s] md.q 0x10000000 1; md.q 0x50000000 1; md.q 0x110000000 1; md.q 0x150000000 1
+md.q 0x190000000 1; md.q 0x1d0000000 1; md.q 0x210000000 1; md.q 0x250000000 1
+190000000: 7a64000000019000                   ......dz
+1d0000000: 7a6500000001d000                   ......ez
+210000000: 7a66000000021000                   ......fz
+250000000: 7a67000000025000                   .P....gz
+=> 
+[ok 0.0 s] md.q 0x190000000 1; md.q 0x1d0000000 1; md.q 0x210000000 1; md.q 0x250000000 1
+md.l 0xc0000200 0x10
+c0000200: 00100001 00000000 00100001 00000001  ................
+c0000210: 00000000 00000000 00000000 00000000  ................
+c0000220: 05030732 05030732 00000000 00000000  2...2...........
+c0000230: 00003a3a 00003a3a 00003a3a 00000000  ::..::..::......
+=> 
+[ok 0.0 s] md.l 0xc0000200 0x10
+usb start
+starting USB...
+USB XHCI 1.10
+Bus usb@c0a00000: 4 USB Device(s) found
+       scanning usb for storage devices... 0 Storage Device(s) found
+=> 
+[ok 3.1 s] usb start
+usb tree
+USB device tree:
+  1  Hub (5 Gb/s, 0mA)
+  |  U-Boot XHCI Host Controller 
+  |
+  |+-2  Hub (5 Gb/s, 0mA)
+  |    VIA Labs, Inc.          USB3.0 Hub              
+  |  
+  |+-3  Hub (480 Mb/s, 0mA)
+    |  VIA Labs, Inc.          USB2.0 Hub              
+    |
+    |+-4   (480 Mb/s, 100mA)
+         VIA Labs, Inc.          USB Billboard Device    0000000000000001
+       
+=> 
+[ok 0.0 s] usb tree
+mmc dev 0
+switch to partitions #0, OK
+mmc0(part 0) is current device
+=> 
+[ok 0.8 s] mmc dev 0
+mmc info
+Device: mmc@d4281000
+Manufacturer ID: 15
+OEM: 0
+Name: BJTD4R
+Bus Speed: 200000000
+Mode: HS400ES (200MHz)
+Rd Block Len: 512
+MMC version 5.1
+High Capacity: Yes
+Capacity: 29.1 GiB
+Bus Width: 8-bit DDR
+Erase Group Size: 512 KiB
+HC WP Group Size: 8 MiB
+User Capacity: 29.1 GiB WRREL
+Boot Capacity: 4 MiB ENH
+RPMB Capacity: 4 MiB ENH
+Boot area 0 is not write protected
+Boot area 1 is not write protected
+Pre EOL info: Normal
+Life time type A: 0%-10% of device life time used
+Life time type B: 0%-10% of device life time used
+=> 
+[ok 0.1 s] mmc info
+ext4ls mmc 0:6 /boot
+            ./
+            ../
+  6131135   System.map-6.6.63
+  5982220   System.map-6.6.63-pvrmod
+ 29646336   vmlinuz-7.4.0-rc4-preempt
+   204426   bianbu.bmp
+   262432   config-6.6.63
+   262508   config-6.6.63-pvrmod
+ 29652992   vmlinuz-7.4.0-rc7
+      218   env_k1-x.txt
+       ... .0-rc4-00014-g1aec6762d79e
+   201594   config-7.4.0-rc4-00014-g1aec6762d79e
+ 29643776   vmlinuz-7.4.0-rc1-img
+ 15132008   initramfs-7.4.0-rc4-00014-g1aec6762d79e.img
+ 12814152   initrd.img-7.4.0-rc1-img
+            efi/
+            grub/
+ 15997421   initramfs-7.4.0-rc4-preempt.img
+ 29656064   vmlinuz-7.4.0-rc7-next-20261218
+ 15130781   initramfs-7.4.0-rc7-next-20261218.img
+ 29662208   vmlinuz-7.4.0-00022-gc83ecaf35c99
+ 15126757   initramfs-7.4.0-00022-gc83ecaf35c99.img
+
+24 file(s), 6 dir(s)
+
+=> 
+[ok 0.2 s] ext4ls mmc 0:6 /boot
+bootflow scan -l
+Flags not supported: enable CONFIG_BOOTSTD_FULL
+bootflow - Boot flows
+
+Usage:
+bootflow scan - boot first available bootflow
+
+=> 
+[ok 0.0 s] bootflow scan -l
+ALL COMMANDS RETURNED

@@ -1,0 +1,475 @@
+DDR> train rate=3200 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4 vdd=1050 vdd1=1950
+SWEEP vdd_core 1050000 uV
+vdd2 1100000 uV
+vdd1 1950000 uV
+TRY 3200 fp2 prof 6 d 5 uv 1050000
+SWEEP 3200 fp2 prof 6 pll 203d5555 50dd6743 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@3 tx 7@22 eye 0 bad 0 cs0 lat 273490 trap 0 end 1 slow 0 cs1 lat 273483 trap 0 end 1 slow 0 bank 00000e1c 80cb0195 41651d44 PASS
+WORDS 300=00000e1c 3b8=00001100 38c=00510000 390=06400030 394=80cb0195 398=01cc01cc 39c=00181818 3a0=09180c0c 3a8=00000217 3ac=41651d44 3b0=221d0c1d 3b4=08001300 13e4=1b000a02
+WIN 9 uv 1050000 fields 4
+DDR> boot
+DDR is ready
+Trying to boot from UART
+Cspl: ymodem err - Cancelled
+SPL: Unsupported Boot Device!
+Trying to boot from MMC1
+V aldo1 3300000
+V aldo2 500000
+V aldo3 500000
+V aldo4 500000
+V dldo1 1200000
+V dldo2 500000
+V dldo3 500000
+V dldo4 1950000
+V dldo5 500000
+V dldo6 1800000
+V dldo7 500000
+V buck1 1050000
+V buck2 900000
+V buck3 1800000
+V buck4 3300000
+V buck5 2100000
+V buck6 1100000
+CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+BW 1 threads write 8.17 GB/s
+BW 1 threads read 5.48 GB/s
+BW 1 threads copy 3.79 GB/s
+BW 8 threads write 9.93 GB/s
+BW 8 threads read 10.70 GB/s
+BW 8 threads copy 4.09 GB/s
+RESULT MiB 6800 passes 25 secs 40 bad 0 moved 8.85 GB/s
+LAT 270.5 ns 
+V aldo1 3300000
+V aldo2 500000
+V aldo3 500000
+V aldo4 500000
+V dldo1 1200000
+V dldo2 500000
+V dldo3 500000
+V dldo4 1950000
+V dldo5 500000
+V dldo6 1800000
+V dldo7 500000
+V buck1 1050000
+V buck2 900000
+V buck3 1800000
+V buck4 3300000
+V buck5 2100000
+V buck6 1100000
+U-Boot SPL 2027.01-rc5 (Dec 28 2026 - 00:01:34 -0300)
+vdd_core, value:1050000
+vdd_1v8, value:1800000
+SWEEP vdd_core 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+DDR> 
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+vdd 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+DDR> 
+DDR> volt
+vdd 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+DDR> 
+DDR> train rate=3200 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4 vdd=1000 vdd1=1950
+SWEEP vdd_core 1000000 uV
+vdd2 1100000 uV
+vdd1 1950000 uV
+TRY 3200 fp2 prof 6 d 5 uv 1000000
+SWEEP 3200 fp2 prof 6 pll 203d5555 50dd6743 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@4 tx 7@21 eye 0 bad 0 cs0 lat 278457 trap 0 end 1 slow 0 cs1 lat 278610 trap 0 end 1 slow 0 bank 00000e1c 80cb0195 41651d44 PASS
+WORDS 300=00000e1c 3b8=00001100 38c=00510000 390=06400030 394=80cb0195 398=01cc01cc 39c=00181818 3a0=09180c0c 3a8=00000217 3ac=41651d44 3b0=221d0c1d 3b4=08001300 13e4=1b000a02
+WIN 9 uv 1000000 fields 4
+DDR> boot
+DDR is ready
+Trying to boot from UART
+Cspl: ymodem err - Cancelled
+SPL: Unsupported Boot Device!
+Trying to boot from MMC1
+V aldo1 3300000
+V aldo2 500000
+V aldo3 500000
+V aldo4 500000
+V dldo1 1200000
+V dldo2 500000
+V dldo3 500000
+V dldo4 1950000
+V dldo5 500000
+V dldo6 1800000
+V dldo7 500000
+V buck1 1000000
+V buck2 900000
+V buck3 1800000
+V buck4 3300000
+V buck5 2100000
+V buck6 1100000
+CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+BW 1 threads write 8.16 GB/s
+BW 1 threads read 4.24 GB/s
+BW 1 threads copy 3.65 GB/s
+BW 8 threads write 9.87 GB/s
+BW 8 threads read 10.09 GB/s
+BW 8 threads copy 4.16 GB/s
+BAD pat 0 off 0x95e2dff8 got c2dbb9910c68ed07 want c2dbb9990c68ed07 xor 0000000800000000 again c2dbb9910c68ed07
+RESULT MiB 6800 passes 23 secs 41 bad 1 moved 7.93 GB/s
+BITS 35:1
+LAT 301.1 ns 
+V aldo1 3300000
+V aldo2 500000
+V aldo3 500000
+V aldo4 500000
+V dldo1 1200000
+V dldo2 500000
+V dldo3 500000
+V dldo4 1950000
+V dldo5 500000
+V dldo6 1800000
+V dldo7 500000
+V buck1 1000000
+V buck2 900000
+V buck3 1800000
+V buck4 3300000
+V buck5 2100000
+V buck6 1100000
+U-Boot SPL 2027.01-rc5 (Dec 28 2026 - 00:01:34 -0300)
+vdd_core, value:1000000
+vdd_1v8, value:1800000
+SWEEP vdd_core 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+DDR> 
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+vdd 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+DDR> 
+DDR> volt
+vdd 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+DDR> 
+DDR> train rate=3200 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4 vdd=950 vdd1=1950
+SWEEP vdd_core 950000 uV
+vdd2 1100000 uV
+vdd1 1950000 uV
+TRY 3200 fp2 prof 6 d 5 uv 950000
+SWEEP 3200 fp2 prof 6 pll 203d5555 50dd6743 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@3 tx 7@21 eye 0 bad 0 cs0 lat 273483 trap 0 end 1 slow 0 cs1 lat 273483 trap 0 end 1 slow 0 bank 00000e1c 80cb0195 41651d44 PASS
+WORDS 300=00000e1c 3b8=00001100 38c=00510000 390=06400030 394=80cb0195 398=01cc01cc 39c=00181818 3a0=09180c0c 3a8=00000217 3ac=41651d44 3b0=221d0c1d 3b4=08001300 13e4=1b000a02
+WIN 9 uv 950000 fields 4
+DDR> boot
+DDR is ready
+Trying to boot from UART
+Cspl: ymodem err - Cancelled
+SPL: Unsupported Boot Device!
+Trying to boot from MMC1
+V aldo1 3300000
+V aldo2 500000
+V aldo3 500000
+V aldo4 500000
+V dldo1 1200000
+V dldo2 500000
+V dldo3 500000
+V dldo4 1950000
+V dldo5 500000
+V dldo6 1800000
+V dldo7 500000
+V buck1 950000
+V buck2 900000
+V buck3 1800000
+V buck4 3300000
+V buck5 2100000
+V buck6 1100000
+CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+BW 1 threads write 8.15 GB/s
+BW 1 threads read 4.25 GB/s
+BW 1 threads copy 3.69 GB/s
+BW 8 threads write 10.33 GB/s
+BW 8 threads read 10.27 GB/s
+BW 8 threads copy 4.20 GB/s
+RESULT MiB 6800 passes 23 secs 41 bad 0 moved 8.00 GB/s
+LAT 294.5 ns 
+> 
+> 
+> sys: 0x1000
+U-Boot SPL 2027.01-rc5 (Dec 28 2026 - 00:01:34 -0300)
+vdd_core, value:950000
+vdd_1v8, value:1800000
+SWEEP vdd_core 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+DDR> 
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+vdd 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+DDR> 
+DDR> volt
+vdd 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+DDR> 
+DDR> train rate=3200 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4 vdd=900 vdd1=1950
+SWEEP vdd_core 900000 uV
+vdd2 1100000 uV
+vdd1 1950000 uV
+TRY 3200 fp2 prof 6 d 5 uv 900000
+SWEEP 3200 fp2 prof 6 pll 203d5555 50dd6743 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@3 tx 7@21 eye 0 bad 0 cs0 lat 273475 trap 0 end 1 slow 0 cs1 lat 273475 trap 0 end 1 slow 0 bank 00000e1c 80cb0195 41651d44 PASS
+WORDS 300=00000e1c 3b8=00001100 38c=00510000 390=06400030 394=80cb0195 398=01cc01cc 39c=00181818 3a0=09180c0c 3a8=00000217 3ac=41651d44 3b0=221d0c1d 3b4=08001300 13e4=1b000a02
+WIN 9 uv 900000 fields 4
+DDR> boot
+DDR is ready
+Trying to boot from UART
+Cspl: ymodem err - Cancelled
+SPL: Unsupported Boot Device!
+Trying to boot from MMC1
+U-Boot SPL 2027.01-rc5 (Dec 27 2026 - 19:46:53 -0300)
+vdd_core, value:900000
+vdd_1v8, value:1800000
+SWEEP vdd_core 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+vdd 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+DDR> 
+U-Boot SPL 2027.01-rc5 (Dec 28 2026 - 00:01:34 -0300)
+vdd_core, value:900000
+vdd_1v8, value:1800000
+SWEEP vdd_core 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+DDR> 
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+vdd 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+DDR> 
+DDR> volt
+vdd 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+DDR> 
+DDR> train rate=3200 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4 vdd=1000 vdd1=1950
+SWEEP vdd_core 1000000 uV
+vdd2 1100000 uV
+vdd1 1950000 uV
+TRY 3200 fp2 prof 6 d 5 uv 1000000
+SWEEP 3200 fp2 prof 6 pll 203d5555 50dd6743 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@3 tx 7@21 eye 0 bad 0 cs0 lat 278518 trap 0 end 1 slow 0 cs1 lat 278572 trap 0 end 1 slow 0 bank 00000e1c 80cb0195 41651d44 PASS
+WORDS 300=00000e1c 3b8=00001100 38c=00510000 390=06400030 394=80cb0195 398=01cc01cc 39c=00181818 3a0=09180c0c 3a8=00000217 3ac=41651d44 3b0=221d0c1d 3b4=08001300 13e4=1b000a02
+WIN 9 uv 1000000 fields 4
+DDR> boot wdt
+DDR is ready
+Trying to boot from UART
+Cspl: ymodem err - Cancelled
+SPL: Unsupported Boot Device!
+Trying to boot from MMC1
+V aldo1 3300000
+V aldo2 500000
+V aldo3 500000
+V aldo4 500000
+V dldo1 1200000
+V dldo2 500000
+V dldo3 500000
+V dldo4 1950000
+V dldo5 500000
+V dldo6 1800000
+V dldo7 500000
+V buck1 1000000
+V buck2 900000
+V buck3 1800000
+V buck4 3300000
+V buck5 2100000
+V buck6 1100000
+CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+BW 1 threads write 8.15 GB/s
+BW 1 threads read 4.24 GB/s
+BW 1 threads copy 3.56 GB/s
+BW 8 threads write 9.85 GB/s
+BW 8 threads read 10.26 GB/s
+BW 8 threads copy 4.07 GB/s
+RESULT MiB 6800 passes 23 secs 41 bad 0 moved 8.00 GB/s
+LAT 291.0 ns 
+V aldo1 3300000
+V aldo2 500000
+V aldo3 500000
+V aldo4 500000
+V dldo1 1200000
+V dldo2 500000
+V dldo3 500000
+V dldo4 1950000
+V dldo5 500000
+V dldo6 1800000
+V dldo7 500000
+V buck1 1000000
+V buck2 900000
+V buck3 1800000
+V buck4 3300000
+V buck5 2100000
+V buck6 1100000
+U-Boot SPL 2027.01-rc5 (Dec 28 2026 - 00:01:34 -0300)
+vdd_core, value:1000000
+vdd_1v8, value:1800000
+SWEEP vdd_core 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+DDR> 
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+vdd 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+DDR> 
+DDR> volt
+vdd 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+DDR> 
+DDR> train rate=3200 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4 vdd=950 vdd1=1950
+SWEEP vdd_core 950000 uV
+vdd2 1100000 uV
+vdd1 1950000 uV
+TRY 3200 fp2 prof 6 d 5 uv 950000
+SWEEP 3200 fp2 prof 6 pll 203d5555 50dd6743 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@4 tx 7@21 eye 0 bad 0 cs0 lat 273483 trap 0 end 1 slow 0 cs1 lat 273483 trap 0 end 1 slow 0 bank 00000e1c 80cb0195 41651d44 PASS
+WORDS 300=00000e1c 3b8=00001100 38c=00510000 390=06400030 394=80cb0195 398=01cc01cc 39c=00181818 3a0=09180c0c 3a8=00000217 3ac=41651d44 3b0=221d0c1d 3b4=08001300 13e4=1b000a02
+WIN 9 uv 950000 fields 4
+DDR> boot wdt
+DDR is ready
+Trying to boot from UART
+Cspl: ymodem err - Cancelled
+SPL: Unsupported Boot Device!
+Trying to boot from MMC1
+V aldo1 3300000
+V aldo2 500000
+V aldo3 500000
+V aldo4 500000
+V dldo1 1200000
+V dldo2 500000
+V dldo3 500000
+V dldo4 1950000
+V dldo5 500000
+V dldo6 1800000
+V dldo7 500000
+V buck1 950000
+V buck2 900000
+V buck3 1800000
+V buck4 3300000
+V buck5 2100000
+V buck6 1100000
+CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+BW 1 threads write 8.16 GB/s
+BW 1 threads read 4.25 GB/s
+BW 1 threads copy 3.52 GB/s
+BW 8 threads write 9.92 GB/s
+BW 8 threads read 10.17 GB/s
+BW 8 threads copy 4.04 GB/s
+RESULT MiB 6800 passes 23 secs 41 bad 0 moved 8.00 GB/s
+LAT 291.4 ns 
+bash: syntax error near unexpected token `do'
+> 
+> 
+> sys: 0x1000
+U-Boot SPL 2027.01-rc5 (Dec 28 2026 - 00:01:34 -0300)
+vdd_core, value:950000
+vdd_1v8, value:1800000
+SWEEP vdd_core 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+DDR> 
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+vdd 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+DDR> 
+DDR> volt
+vdd 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+DDR> 
+DDR> train rate=3200 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4 vdd=925 vdd1=1950
+SWEEP vdd_core 925000 uV
+vdd2 1100000 uV
+vdd1 1950000 uV
+TRY 3200 fp2 prof 6 d 5 uv 925000
+SWEEP 3200 fp2 prof 6 pll 203d5555 50dd6743 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@3 tx 7@22 eye 0 bad 0 cs0 lat 273483 trap 0 end 1 slow 0 cs1 lat 273490 trap 0 end 1 slow 0 bank 00000e1c 80cb0195 41651d44 PASS
+WORDS 300=00000e1c 3b8=00001100 38c=00510000 390=06400030 394=80cb0195 398=01cc01cc 39c=00181818 3a0=09180c0c 3a8=00000217 3ac=41651d44 3b0=221d0c1d 3b4=08001300 13e4=1b000a02
+WIN 9 uv 925000 fields 4
+DDR> boot wdt
+DDR is ready
+Trying to boot from UART
+Cspl: ymodem err - Cancelled
+SPL: Unsupported Boot Device!
+Trying to boot from MMC1
+[    1.367003] aldo2: failed to get the current voltage: -EINVAL
+[    1.367055] spacemit-p1-regulator spacemit-p1-regulator.1.auto: error -EINVAL: error registering regulator aldo2
+CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+CCI reg 00000010 source MHz 491.52 aclk reg 00000000 MHz 245.76
+BW 1 threads write 2.42 GB/s
+BW 1 threads read 1.05 GB/s
+BW 1 threads copy 1.19 GB/s
+BW 8 threads write 4.72 GB/s
+BW 8 threads read 3.26 GB/s
+BW 8 threads copy 3.04 GB/s
+RESULT MiB 6800 passes 7 secs 43 bad 0 moved 2.32 GB/s
+LAT 612.7 ns 
+[    1.367003] aldo2: failed to get the current voltage: -EINVAL
+[    1.367055] spacemit-p1-regulator spacemit-p1-regulator.1.auto: error -EINVAL: error registering regulator aldo2
+U-Boot SPL 2027.01-rc5 (Dec 28 2026 - 00:01:34 -0300)
+vdd_core, value:925000
+vdd_1v8, value:1800000
+SWEEP vdd_core 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+DDR> 
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+vdd 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+DDR> 
+DDR> volt
+vdd 900000 uV
+vdd2 1100000 uV
+vdd1 1800000 uV
+DDR> 
+DDR> train rate=3200 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4 vdd=900 vdd1=1950
+SWEEP vdd_core 900000 uV
+vdd2 1100000 uV
+vdd1 1950000 uV
+TRY 3200 fp2 prof 6 d 5 uv 900000
+SWEEP 3200 fp2 prof 6 pll 203d5555 50dd6743 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@3 tx 7@21 eye 0 bad 0 cs0 lat 273475 trap 0 end 1 slow 0 cs1 lat 273490 trap 0 end 1 slow 0 bank 00000e1c 80cb0195 41651d44 PASS
+WORDS 300=00000e1c 3b8=00001100 38c=00510000 390=06400030 394=80cb0195 398=01cc01cc 39c=00181818 3a0=09180c0c 3a8=00000217 3ac=41651d44 3b0=221d0c1d 3b4=08001300 13e4=1b000a02
+WIN 9 uv 900000 fields 4
+DDR> boot wdt
+DDR is ready
+Trying to boot from UART
+Cspl: ymodem err - Cancelled
+SPL: Unsupported Boot Device!
+Trying to boot from MMC1

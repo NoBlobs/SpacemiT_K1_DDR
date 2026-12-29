@@ -107,7 +107,7 @@ is touched in any of these cases (a test checks that the model saw zero MMIO
 writes).
 
 ``type == K1_DDR_LPDDR4`` is enabled in ``k1_ddr_boot()`` (using the LPDDR4 IO
-table, WDQS words, PHY LDO setting and the fp3 pass plan), but remains untested
+table, WDQS words and PHY LDO setting), but remains untested
 on silicon (:doc:`notes`).
 
 Rate handling — ``k1_ddr_final_fp()``
@@ -124,7 +124,7 @@ Rate handling — ``k1_ddr_final_fp()``
    * - 1066
      - 1
    * - 2133
-     - 3 for LPDDR4, 0 for LPDDR4X
+     - 3 (PLL2; both memory types, ``logsRefs/058``)
    * - 1333
      - 0 (PLL1 at the 2666 VCO; fp0 ≈1333 MT/s)
    * - anything else (1200, 1600, 0, 2667, 2700, 3200, 4266 …)
@@ -142,18 +142,21 @@ The frequency points trained after the second fp0 pass, in order:
    :header-rows: 1
    :widths: 40 60
 
-   * - type
+   * - final fp
      - plan
-   * - LPDDR4X
+   * - 0 or 1
+     - 1
+   * - 2
      - 1, 2
-   * - LPDDR4
-     - 1, 3, 2
+   * - 3
+     - 1, 3
 
-So an LPDDR4X boot always runs **four** passes (fp0, fp0, fp1, fp2) and
-**three** DFCs (fp1, fp2, final), regardless of the requested rate: the final
-DFC is issued even when the final fp is the one just trained (it is idempotent),
-and for a 1066/1200/1333 request the final DFC goes back down from fp2. The report
-keeps up to five pass summaries (enough for LPDDR4).
+Each attempt trains only the points its own rate needs. A 2666, 2400 or 2133
+request runs **four** passes (fp0, fp0, fp1, final) and **three** DFCs (fp1,
+final, final again: the last one is always issued, and is idempotent). A
+1333, 1200 or 1066 request runs three passes and two DFCs. fp2 used to be
+trained for every rate, so a part that could not train it failed at the slower
+rates too. The report keeps up to four pass summaries.
 
 x8 handling
 -----------
@@ -181,10 +184,12 @@ Rate fallback
 ``k1_ddr_boot_fallback()`` repeats it down a ladder when the failure is
 retryable:
 
-* 2666 → 2400 → 1066
-* 2133 or 1333 → 1200 → 1066
-* 2400 or 1200 → 1066
-* 1066: no next rate
+2666 → 2400 → 2133 → 1333 → 1200 → 1066
+
+A request starts at its own rate; 1066 has no next one. The PLLs give nothing
+between 2133 and 1333. The ladder was checked on both boards down to 2133
+(``[measured]`` in ``logsRefs/058-fp3-2133-lpddr4x/readme.md``, with the U-Boot
+driver and fp2 forced to fail); the steps below it are ``[open]`` on silicon.
 
 ``EINVAL`` / ``ENOSYS`` (bad arguments, unsupported MR8) and
 ``ETIMEDOUT`` at PLL lock or SW-FC are not retried. Training ``EIO``, a

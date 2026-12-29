@@ -1,0 +1,311 @@
+== 3400 12:54:20
+[    8] training PASS window 8
+sent gpuload.sh
+sent vkenv.sh
+sent vkm.tgz
+sent tgv
+sent cpuload
+sent vkload.sh
+gpu_clk 1000000000 pll2_d3
+-- GPU 1000000000
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+SHARED gpu read    cpu idle    | GPU    7.305 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    7.308 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.421 GB/s    busy  91 % | CPU    8.577 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.482 GB/s    busy  99 % | CPU    6.725 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    7.004 GB/s    busy  96 % | CPU  251.893 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.683 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.674 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.605 GB/s    busy  96 % | CPU    5.697 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.689 GB/s    busy  99 % | CPU    4.571 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.450 GB/s    busy  98 % | CPU  362.571 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  657.219 ns      busy  78 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  657.411 ns      busy  78 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  909.602 ns      busy  71 % | CPU   10.777 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  806.639 ns      busy  75 % | CPU    8.831 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   10.989 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU   10.366 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  235.829 ns | errors 0
+SHARED gpu read    cpu idle    | GPU    7.307 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    7.305 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.427 GB/s    busy  91 % | CPU    8.567 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.482 GB/s    busy  99 % | CPU    6.721 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    7.005 GB/s    busy  96 % | CPU  251.487 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.680 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.679 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.608 GB/s    busy  96 % | CPU    5.682 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.704 GB/s    busy  99 % | CPU    4.574 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.436 GB/s    busy  98 % | CPU  363.750 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  657.230 ns      busy  78 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  657.539 ns      busy  78 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  908.560 ns      busy  71 % | CPU   10.768 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  805.203 ns      busy  76 % | CPU    8.849 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   10.964 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU   10.377 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  235.940 ns | errors 0
+PASS    bench-shared      85977.8 ms  
+RC 0
+VKL idle clear 1365 frames, 683.1 FPS RC 0
+VKL idle cube 510 frames, 254.7 FPS RC 0
+VKL idle vertex 463 frames, 231.3 FPS RC 0
+VKL idle desktop 103 frames, 51.5 FPS RC 0
+VKL idle effect2d:kernel=blur 48 frames, 23.9 FPS RC 0
+VKL compute clear 1360 frames, 679.9 FPS RC 0
+VKL compute cube 508 frames, 254.0 FPS RC 0
+VKL compute vertex 464 frames, 232.0 FPS RC 0
+VKL compute desktop 104 frames, 51.5 FPS RC 0
+VKL compute effect2d:kernel=blur 48 frames, 23.9 FPS RC 0
+WITH CPULOAD compute 6 threads median 1.60 min 1.59 max 1.60 errors 0
+ALONE CPULOAD read 6 threads median 11.19 min 11.07 max 11.21 errors 0
+VKL read clear 627 frames, 313.4 FPS RC 0
+VKL read cube 333 frames, 166.2 FPS RC 0
+VKL read vertex 302 frames, 150.8 FPS RC 0
+VKL read desktop 91 frames, 45.4 FPS RC 0
+VKL read effect2d:kernel=blur 43 frames, 21.4 FPS RC 0
+WITH CPULOAD read 6 threads median 9.82 min 6.40 max 10.91 errors 0
+ALONE CPULOAD write 6 threads median 10.44 min 10.34 max 10.51 errors 0
+VKL write clear 810 frames, 405.0 FPS RC 0
+VKL write cube 396 frames, 198.2 FPS RC 0
+VKL write vertex 347 frames, 173.5 FPS RC 0
+VKL write desktop 95 frames, 47.3 FPS RC 0
+VKL write effect2d:kernel=blur 45 frames, 22.4 FPS RC 0
+WITH CPULOAD write 6 threads median 8.33 min 5.52 max 9.96 errors 0
+VKL idle clear 1359 frames, 679.3 FPS RC 0
+VKL idle cube 508 frames, 254.1 FPS RC 0
+VKL idle vertex 464 frames, 232.1 FPS RC 0
+VKL idle desktop 104 frames, 51.5 FPS RC 0
+VKL idle effect2d:kernel=blur 48 frames, 23.8 FPS RC 0
+VKL compute clear 1365 frames, 682.5 FPS RC 0
+VKL compute cube 507 frames, 253.5 FPS RC 0
+VKL compute vertex 463 frames, 231.6 FPS RC 0
+VKL compute desktop 103 frames, 51.5 FPS RC 0
+VKL compute effect2d:kernel=blur 48 frames, 23.8 FPS RC 0
+WITH CPULOAD compute 6 threads median 1.60 min 1.59 max 1.60 errors 0
+ALONE CPULOAD read 6 threads median 11.19 min 11.08 max 11.21 errors 0
+VKL read clear 623 frames, 311.2 FPS RC 0
+VKL read cube 329 frames, 164.4 FPS RC 0
+VKL read vertex 304 frames, 151.8 FPS RC 0
+VKL read desktop 91 frames, 45.3 FPS RC 0
+VKL read effect2d:kernel=blur 43 frames, 21.4 FPS RC 0
+WITH CPULOAD read 6 threads median 9.81 min 6.47 max 10.83 errors 0
+ALONE CPULOAD write 6 threads median 10.44 min 10.31 max 10.52 errors 0
+VKL write clear 814 frames, 407.0 FPS RC 0
+VKL write cube 397 frames, 198.6 FPS RC 0
+VKL write vertex 345 frames, 172.2 FPS RC 0
+VKL write desktop 95 frames, 47.2 FPS RC 0
+VKL write effect2d:kernel=blur 45 frames, 22.5 FPS RC 0
+WITH CPULOAD write 6 threads median 8.33 min 5.52 max 9.79 errors 0
+gpu_clk 1000000000
+dldo4 1950000
+buck1 1100000
+1600000
+[  297] OK
+== 3200 12:59:22
+[    8] training PASS window 8
+sent gpuload.sh
+sent vkenv.sh
+sent vkm.tgz
+sent tgv
+sent cpuload
+sent vkload.sh
+gpu_clk 1000000000 pll2_d3
+-- GPU 1000000000
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+SHARED gpu read    cpu idle    | GPU    7.223 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    7.225 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.259 GB/s    busy  91 % | CPU    8.241 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.428 GB/s    busy  99 % | CPU    6.459 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    6.908 GB/s    busy  96 % | CPU  260.840 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.619 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.627 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.556 GB/s    busy  95 % | CPU    5.568 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.653 GB/s    busy  99 % | CPU    4.361 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.369 GB/s    busy  98 % | CPU  380.292 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  664.977 ns      busy  78 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  665.432 ns      busy  78 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  940.829 ns      busy  71 % | CPU   10.444 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  821.453 ns      busy  75 % | CPU    8.395 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   10.653 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU    9.796 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  241.281 ns | errors 0
+SHARED gpu read    cpu idle    | GPU    7.223 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    7.225 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.250 GB/s    busy  91 % | CPU    8.248 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.426 GB/s    busy  99 % | CPU    6.457 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    6.908 GB/s    busy  96 % | CPU  260.795 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.627 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.617 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.558 GB/s    busy  95 % | CPU    5.544 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.661 GB/s    busy  99 % | CPU    4.376 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.364 GB/s    busy  98 % | CPU  380.360 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  665.007 ns      busy  78 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  665.291 ns      busy  78 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  942.662 ns      busy  71 % | CPU   10.443 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  821.993 ns      busy  75 % | CPU    8.381 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   10.656 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU    9.825 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  241.279 ns | errors 0
+PASS    bench-shared      87513.9 ms  
+RC 0
+VKL idle clear 1348 frames, 674.4 FPS RC 0
+VKL idle cube 506 frames, 252.8 FPS RC 0
+VKL idle vertex 459 frames, 229.4 FPS RC 0
+VKL idle desktop 103 frames, 51.4 FPS RC 0
+VKL idle effect2d:kernel=blur 48 frames, 23.8 FPS RC 0
+VKL compute clear 1346 frames, 672.8 FPS RC 0
+VKL compute cube 506 frames, 252.8 FPS RC 0
+VKL compute vertex 460 frames, 230.0 FPS RC 0
+VKL compute desktop 103 frames, 51.4 FPS RC 0
+VKL compute effect2d:kernel=blur 48 frames, 23.8 FPS RC 0
+WITH CPULOAD compute 6 threads median 1.60 min 1.59 max 1.60 errors 0
+ALONE CPULOAD read 6 threads median 10.85 min 10.77 max 10.88 errors 0
+VKL read clear 607 frames, 303.3 FPS RC 0
+VKL read cube 319 frames, 159.4 FPS RC 0
+VKL read vertex 294 frames, 146.9 FPS RC 0
+VKL read desktop 90 frames, 44.8 FPS RC 0
+VKL read effect2d:kernel=blur 43 frames, 21.1 FPS RC 0
+WITH CPULOAD read 6 threads median 9.50 min 6.33 max 10.80 errors 0
+ALONE CPULOAD write 6 threads median 9.87 min 9.78 max 9.91 errors 0
+VKL write clear 784 frames, 392.0 FPS RC 0
+VKL write cube 386 frames, 193.0 FPS RC 0
+VKL write vertex 334 frames, 167.2 FPS RC 0
+VKL write desktop 94 frames, 46.9 FPS RC 0
+VKL write effect2d:kernel=blur 45 frames, 22.3 FPS RC 0
+WITH CPULOAD write 6 threads median 7.93 min 5.25 max 9.24 errors 0
+VKL idle clear 1357 frames, 678.4 FPS RC 0
+VKL idle cube 504 frames, 252.0 FPS RC 0
+VKL idle vertex 460 frames, 229.7 FPS RC 0
+VKL idle desktop 103 frames, 51.4 FPS RC 0
+VKL idle effect2d:kernel=blur 48 frames, 23.8 FPS RC 0
+VKL compute clear 1343 frames, 671.2 FPS RC 0
+VKL compute cube 504 frames, 251.9 FPS RC 0
+VKL compute vertex 459 frames, 229.5 FPS RC 0
+VKL compute desktop 103 frames, 51.4 FPS RC 0
+VKL compute effect2d:kernel=blur 48 frames, 23.8 FPS RC 0
+WITH CPULOAD compute 6 threads median 1.60 min 1.60 max 1.60 errors 0
+ALONE CPULOAD read 6 threads median 10.84 min 10.75 max 10.88 errors 0
+VKL read clear 607 frames, 303.2 FPS RC 0
+VKL read cube 322 frames, 160.6 FPS RC 0
+VKL read vertex 295 frames, 147.3 FPS RC 0
+VKL read desktop 90 frames, 44.8 FPS RC 0
+VKL read effect2d:kernel=blur 43 frames, 21.1 FPS RC 0
+WITH CPULOAD read 6 threads median 9.48 min 6.30 max 10.69 errors 0
+ALONE CPULOAD write 6 threads median 9.85 min 9.73 max 9.92 errors 0
+VKL write clear 779 frames, 389.7 FPS RC 0
+VKL write cube 386 frames, 192.9 FPS RC 0
+VKL write vertex 335 frames, 167.3 FPS RC 0
+VKL write desktop 94 frames, 46.8 FPS RC 0
+VKL write effect2d:kernel=blur 45 frames, 22.4 FPS RC 0
+WITH CPULOAD write 6 threads median 7.91 min 5.25 max 9.29 errors 0
+gpu_clk 1000000000
+dldo4 1900000
+buck1 1100000
+1600000
+[  303] OK
+ALL DONE 13:04:29
+== 3400 13:04:29
+[    8] training PASS window 8
+sent gpuload.sh
+sent vkenv.sh
+sent vkm.tgz
+sent tgv
+sent cpuload
+sent vkload.sh
+gpu_clk 1000000000 pll2_d3
+-- GPU 1000000000
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+SHARED gpu read    cpu idle    | GPU    7.318 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    7.320 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.412 GB/s    busy  91 % | CPU    8.601 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.485 GB/s    busy  99 % | CPU    6.725 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    7.045 GB/s    busy  96 % | CPU  247.467 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.644 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.643 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.550 GB/s    busy  96 % | CPU    5.549 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.662 GB/s    busy  99 % | CPU    4.479 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.385 GB/s    busy  99 % | CPU  362.865 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  650.250 ns      busy  78 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  650.474 ns      busy  78 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  909.363 ns      busy  71 % | CPU   10.818 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  799.198 ns      busy  75 % | CPU    8.816 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   11.027 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU   10.357 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  231.468 ns | errors 0
+SHARED gpu read    cpu idle    | GPU    7.320 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    7.318 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.414 GB/s    busy  91 % | CPU    8.594 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.488 GB/s    busy  99 % | CPU    6.729 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    7.045 GB/s    busy  96 % | CPU  247.559 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.641 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.646 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.566 GB/s    busy  96 % | CPU    5.568 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.653 GB/s    busy  99 % | CPU    4.473 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.390 GB/s    busy  99 % | CPU  362.681 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  650.332 ns      busy  78 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  650.543 ns      busy  78 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  909.469 ns      busy  71 % | CPU   10.809 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  799.963 ns      busy  76 % | CPU    8.806 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   11.009 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU   10.340 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  231.418 ns | errors 0
+PASS    bench-shared      86378.5 ms  
+RC 0
+VKL idle clear 1366 frames, 683.2 FPS RC 0
+VKL idle cube 508 frames, 254.1 FPS RC 0
+VKL idle vertex 463 frames, 231.7 FPS RC 0
+VKL idle desktop 104 frames, 51.5 FPS RC 0
+VKL idle effect2d:kernel=blur 48 frames, 23.9 FPS RC 0
+VKL compute clear 1359 frames, 679.3 FPS RC 0
+VKL compute cube 508 frames, 254.1 FPS RC 0
+VKL compute vertex 464 frames, 232.0 FPS RC 0
+VKL compute desktop 104 frames, 51.6 FPS RC 0
+VKL compute effect2d:kernel=blur 48 frames, 23.9 FPS RC 0
+WITH CPULOAD compute 6 threads median 1.60 min 1.60 max 1.60 errors 0
+ALONE CPULOAD read 6 threads median 11.27 min 11.21 max 11.33 errors 0
+VKL read clear 629 frames, 314.3 FPS RC 0
+VKL read cube 333 frames, 166.2 FPS RC 0
+VKL read vertex 303 frames, 151.4 FPS RC 0
+VKL read desktop 91 frames, 45.3 FPS RC 0
+VKL read effect2d:kernel=blur 43 frames, 21.4 FPS RC 0
+WITH CPULOAD read 6 threads median 9.90 min 6.45 max 10.96 errors 0
+ALONE CPULOAD write 6 threads median 10.41 min 10.23 max 10.53 errors 0
+VKL write clear 814 frames, 406.7 FPS RC 0
+VKL write cube 400 frames, 199.8 FPS RC 0
+VKL write vertex 347 frames, 173.5 FPS RC 0
+VKL write desktop 95 frames, 47.3 FPS RC 0
+VKL write effect2d:kernel=blur 45 frames, 22.5 FPS RC 0
+WITH CPULOAD write 6 threads median 8.32 min 5.51 max 9.87 errors 0
+VKL idle clear 1357 frames, 678.7 FPS RC 0
+VKL idle cube 508 frames, 254.0 FPS RC 0
+VKL idle vertex 464 frames, 232.0 FPS RC 0
+VKL idle desktop 104 frames, 51.6 FPS RC 0
+VKL idle effect2d:kernel=blur 48 frames, 23.9 FPS RC 0
+VKL compute clear 1358 frames, 678.9 FPS RC 0
+VKL compute cube 508 frames, 254.1 FPS RC 0
+VKL compute vertex 465 frames, 232.4 FPS RC 0
+VKL compute desktop 104 frames, 51.5 FPS RC 0
+VKL compute effect2d:kernel=blur 48 frames, 23.9 FPS RC 0
+WITH CPULOAD compute 6 threads median 1.60 min 1.59 max 1.60 errors 0
+ALONE CPULOAD read 6 threads median 11.26 min 11.18 max 11.29 errors 0
+VKL read clear 626 frames, 312.9 FPS RC 0
+VKL read cube 330 frames, 164.6 FPS RC 0
+VKL read vertex 304 frames, 151.8 FPS RC 0
+VKL read desktop 91 frames, 45.4 FPS RC 0
+VKL read effect2d:kernel=blur 43 frames, 21.4 FPS RC 0
+WITH CPULOAD read 6 threads median 9.90 min 6.46 max 10.88 errors 0
+ALONE CPULOAD write 6 threads median 10.43 min 10.36 max 10.49 errors 0
+VKL write clear 817 frames, 408.3 FPS RC 0
+VKL write cube 399 frames, 199.1 FPS RC 0
+VKL write vertex 346 frames, 173.2 FPS RC 0
+VKL write desktop 95 frames, 47.3 FPS RC 0
+VKL write effect2d:kernel=blur 45 frames, 22.5 FPS RC 0
+WITH CPULOAD write 6 threads median 8.36 min 5.51 max 9.88 errors 0
+gpu_clk 1000000000
+dldo4 1950000
+buck1 1100000
+1600000
+[  298] OK
+ALL DONE 13:09:32

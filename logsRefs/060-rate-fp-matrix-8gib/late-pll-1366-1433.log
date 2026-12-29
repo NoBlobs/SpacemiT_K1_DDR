@@ -1,0 +1,75 @@
+fastboot_handle_command: 00023d00
+Starting download of 146688 bytes
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+usb_rx_bytes : len= 146688 pBuf= 0xc0800000
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+usb_rx_bytes : len= 4096 pBuf= 0xc0838720
+fastboot_handle_command: continue
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+j...
+
+<debug_uart>
+
+U-Boot SPL 2027.01-rc5 (Dec 27 2026 - 15:44:23 -0300)
+Fail to detect board:-2
+vdd_core, value:900000
+vdd_1v8, value:1800000
+SWEEP start late, cs_num 2
+SWEEP 1100 fp0 pll 203eaaab 50dd632e rc 0 step - pass 3 fp0 stage 0 phy 0x0 rx 26 tx 23 eye 0 bad 0 lat 394935 PASS
+SWEEP 1133 fp0 pll 2021aaab 50dd632f rc 0 step - pass 3 fp0 stage 0 phy 0x0 rx 25 tx 22 eye 0 bad 0 lat 382835 PASS
+SWEEP 1166 fp0 pll 203caaab 50dd6431 rc 0 step - pass 3 fp0 stage 0 phy 0x0 rx 25 tx 21 eye 0 bad 0 lat 382652 PASS
+SWEEP 1200 fp0 pll 20200000 50dd6432 rc 0 step - pass 3 fp0 stage 0 phy 0x0 rx 24 tx 21 eye 0 bad 0 lat 372894 PASS
+SWEEP 1233 fp0 pll 20230000 50dd6433 rc 0 step - pass 3 fp0 stage 0 phy 0x0 rx 23 tx 19 eye 0 bad 0 lat 367683 PASS
+SWEEP 1266 fp0 pll 203e0000 50dd6435 rc 0 step - pass 3 fp0 stage 0 phy 0x0 rx 23 tx 19 eye 0 bad 0 lat 363960 PASS
+SWEEP 1300 fp0 pll 20215555 50dd6536 rc 0 step - pass 3 fp0 stage 0 phy 0x0 rx 22 tx 18 eye 0 bad 0 lat 357955 PASS
+SWEEP 1333 fp0 pll 203c5555 50dd6538 rc 0 step - pass 3 fp0 stage 0 phy 0x0 rx 21 tx 17 eye 0 bad 0 lat 351577 PASS
+SWEEP 1366 fp0 pll 203f5555 50dd6539 rc 0 step - pass 3 fp0 stage 0 phy 0x0 rx 20 tx 17 eye 0 bad 0 lat 351562 PASS
+SWEEP 1400 fp0 pll 2022aaab 50dd663a rc 0 step - pass 3 fp0 stage 0 phy 0x0 rx 20 tx 17 eye 0 bad 0 lat 342323 PASS
+SWEEP 1433 fp0 pll 203daaab 50dd663c rc 0 step - pass 3 fp0 stage 0 phy 0x0 rx 20 tx 16 eye 0 bad 0 lat 336158 PASS
+SWEEP 1466 fp0 pll 2020aaab 50dd663d rc 0 step - pass 3 fp0 stage 0 phy 0x0 rx 19 tx 15 eye 0 bad 0 lat 335960 PASS
+SWEEP 1500 fp0 pll 203c0000 50dd663f rc 0 step - pass 3 fp0 stage 0 phy 0x0 rx 19 tx 15 eye 0 bad 0 lat 332710 PASS
+SWEEP 1533 fp0 pll 203f0000 50dd6640 rc 0 step - pass 3 fp0 stage 0 phy 0x0 rx 18 tx 14 eye 0 bad 0 lat 328155 PASS
+SWEEP 1566 fp0 pll 20220000 50dd6741 rc 0 step - pass 3 fp0 stage 0 phy 0x0 rx 18 tx 14 eye 0 bad 0 lat 324989 PASS
+SWEEP 1600 fp0 pll 203d5555 50dd6743 rc 0 step - pass 3 fp0 stage 0 phy 0x0 rx 17 tx 13 eye 0 bad 0 lat 320350 PASS
+SWEEP late pll1 203daaab 50cd613c rc 0 clksel 00033b04 -> 00033b04
+SWEEP 1433 fp2 pll 203daaab 50cd613c rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 20 tx 19 eye 0 bad 0 lat 382835 PASS
+SWEEP LATE 1433 fp2 half try 1 PASS
+SWEEP late pll1 203daaab 50cd613c rc 0 clksel 00033b04 -> 00033b04
+SWEEP 1433 fp2 pll 203daaab 50cd613c rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 19 tx 19 eye 0 bad 0 lat 382835 PASS
+SWEEP LATE 1433 fp2 half try 2 PASS
+SWEEP late pll1 203daaab 50cd613c rc 0 clksel 00033b04 -> 00033b04
+SWEEP 1433 fp2 pll 203daaab 50cd613c rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 20 tx 19 eye 0 bad 0 lat 382843 PASS
+SWEEP LATE 1433 fp2 half try 3 PASS
+SWEEP late pll1 203ed555 50dd611e rc 0 clksel 00033b04 -> 00033b04
+SWEEP 1433 fp2 pll 203ed555 50dd611e rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 20 tx 19 eye 0 bad 0 lat 382835 PASS
+SWEEP LATE 1433 fp2 direct try 4 PASS
+SWEEP late pll1 2022aaab 50cd613a rc 0 clksel 00033b04 -> 00033b04
+SWEEP 1400 fp2 pll 2022aaab 50cd613a rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 20 tx 19 eye 0 bad 0 lat 382858 PASS
+SWEEP LATE 1400 fp2 half try 1 PASS
+SWEEP late pll1 2022aaab 50cd613a rc 0 clksel 00033b04 -> 00033b04
+SWEEP 1400 fp2 pll 2022aaab 50cd613a rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 20 tx 19 eye 0 bad 0 lat 382843 PASS
+SWEEP LATE 1400 fp2 half try 2 PASS
+SWEEP late pll1 2022aaab 50cd613a rc 0 clksel 00033b04 -> 00033b04
+SWEEP 1400 fp2 pll 2022aaab 50cd613a rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 20 tx 19 eye 0 bad 0 lat 382850 PASS
+SWEEP LATE 1400 fp2 half try 3 PASS
+SWEEP late pll1 20215555 50dd611d rc 0 clksel 00033b04 -> 00033b04
+SWEEP 1400 fp2 pll 20215555 50dd611d rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 20 tx 19 eye 0 bad 0 lat 382850 PASS
+SWEEP LATE 1400 fp2 direct try 4 PASS
+SWEEP late pll1 203f5555 50cd6139 rc 0 clksel 00033b04 -> 00033b04
+SWEEP 1366 fp2 pll 203f5555 50cd6139 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 21 tx 20 eye 0 bad 0 lat 398460 PASS
+SWEEP LATE 1366 fp2 half try 1 PASS
+SWEEP late pll1 203f5555 50cd6139 rc 0 clksel 00033b04 -> 00033b04
+SWEEP 1366 fp2 pll 203f5555 50cd6139 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 20 tx 20 eye 0 bad 0 lat 398460 PASS
+SWEEP LATE 1366 fp2 half try 2 PASS
+SWEEP late pll1 203f5555 50cd6139 rc 0 clksel 00033b04 -> 00033b04
+SWEEP 1366 fp2 pll 203f5555 50cd6139 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 21 tx 20 eye 0 bad 0 lat 398475 PASS
+SWEEP LATE 1366 fp2 half try 3 PASS
+SWEEP late pll1 2023aaab 50dd611c rc 0 clksel 00033b04 -> 00033b04
+SWEEP 1366 fp2 pll 2023aaab 50dd611c rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 20 tx 20 eye 0 bad 0 lat 398460 PASS
+SWEEP LATE 1366 fp2 direct try 4 PASS
+SWEEP 2666 fp2 pll 203c5555 50dd6538 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 21 tx 17 eye 0 bad 0 lat 279678 PASS
+SWEEP-DONE rc 0, 53717 ms
+DDR is ready
+No SPI controller (-19)
+Trying to boot from UART
+C

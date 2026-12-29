@@ -1,0 +1,3 @@
+5446d2ac795d2f14a339c7e8186e1d4d010bddf6b4f87f38cbedd2f4f17b1679  FSBL.bin, U-Boot driver that tries both fp3 words (both-words-*)
+771481bcfc22b49da52583de1b0d304babedd4235cf120f25bc9309f48502bab  FSBL.bin, U-Boot driver with the new ladder, fp2 forced to fail (ladder-*)
+8d95f28cec2c00316482d65a835ed1e27fbf9a4c6a168643242807fc1c75701b  free_spacemit_k1_ddr_fw.bin with the change (riscv64-linux-gnu-gcc 14.2.0), NOT run on a board

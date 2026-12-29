@@ -1,0 +1,837 @@
+fastboot_handle_command: 00024640
+Starting download of 149056 bytes
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+usb_rx_bytes : len= 149056 pBuf= 0xc0800000
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+usb_rx_bytes : len= 4096 pBuf= 0xc0838720
+fastboot_handle_command: continue
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+j...
+
+<debug_uart>
+
+U-Boot SPL 2027.01-rc5 (Dec 27 2026 - 16:57:22 -0300)
+Fail to detect board:-2
+vdd_core, value:900000
+vdd_1v8, value:1800000
+SWEEP start fp2 fp3 high, cs_num 2
+TRY 2400 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 11) widths 8 8 8 9 9 10 11 11 10 10 9 9 8 0 0 0
+indep: fp2 rx vref B best 7 (min window 11) widths 7 7 8 9 9 10 10 11 10 10 9 9 8 0 0 0
+indep: fp2 tx mr14 best 24 (min window 11) widths 10 10 10 11 11 11 11 11 11 11 11 11 11 11 11 10
+MEM bad 0
+NATIVE 2400 fp2 prof 0 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10@5 tx 10@31 eye 0 bad 0 cs0 lat 294013 trap 0 end 1 slow 0 cs1 lat 292503 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+SWEEP guard self-test: trap 6, end 0, slow 1, works
+TRY 2666 fp2 prof 0
+indep: fp2 rx vref A best 5 (min window 9) widths 6 7 7 8 8 9 9 9 9 9 8 7 6 0 0 0
+indep: fp2 rx vref B best 5 (min window 9) widths 3 7 7 8 8 9 9 9 8 8 7 6 5 0 0 0
+indep: fp2 tx mr14 best 28 (min window 10) widths 9 9 9 9 9 9 9 10 10 10 10 10 9 9 9 8
+MEM bad 0
+SWEEP 2666 fp2 prof 0 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@6 tx 8@24 eye 0 bad 0 cs0 lat 289100 trap 0 end 1 slow 0 cs1 lat 289100 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2666 fp2 prof 5
+indep: fp2 rx vref A best 5 (min window 9) widths 6 7 7 8 8 9 9 9 8 9 8 7 7 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 7 7 8 8 8 9 9 8 8 7 6 5 0 0 0
+indep: fp2 tx mr14 best 28 (min window 10) widths 8 9 9 9 9 9 9 10 10 10 10 10 10 9 8 8
+MEM bad 0
+SWEEP 2666 fp2 prof 5 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@6 tx 8@23 eye 0 bad 0 cs0 lat 281501 trap 0 end 1 slow 0 cs1 lat 281333 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a90151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2666 fp2 prof 6
+indep: fp2 rx vref A best 5 (min window 9) widths 7 7 7 8 8 9 9 9 9 8 8 7 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 7 7 8 8 8 9 9 8 8 7 6 0 0 0 0
+indep: fp2 tx mr14 best 26 (min window 10) widths 9 9 9 9 9 10 9 10 10 10 10 10 10 9 9 8
+MEM bad 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@4 tx 8@25 eye 0 bad 0 cs0 lat 281463 trap 0 end 1 slow 0 cs1 lat 281455 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a90151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2666 fp3 prof 0
+indep: fp3 rx vref A best 6 (min window 9) widths 4 6 7 8 8 8 9 8 8 8 7 7 4 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 2 6 6 7 8 8 9 8 8 7 7 6 5 0 0 0
+indep: fp3 tx mr14 best 28 (min window 10) widths 8 9 9 9 9 9 9 10 10 10 10 10 10 9 9 8
+MEM bad 0
+SWEEP 2666 fp3 prof 0 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 9@34 eye 0 bad 0 cs0 lat 278694 trap 0 end 1 slow 0 cs1 lat 278694 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+WORDS 38c=00360020 390=042a0020 394=8096012b 398=01330133 39c=00101010 3a0=06100808 3a8=0000020f 3ac=2044142d 3b0=17140814 3b4=08001400 13e4=15000802
+TRY 2666 fp3 prof 5
+indep: fp3 rx vref A best 6 (min window 9) widths 6 7 7 7 8 8 9 8 8 8 7 7 1 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 1 6 6 7 7 8 9 9 8 6 8 6 4 0 0 0
+indep: fp3 tx mr14 best 28 (min window 10) widths 8 9 9 9 9 9 9 10 10 10 10 10 9 9 9 8
+MEM bad 0
+SWEEP 2666 fp3 prof 5 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 8@24 eye 0 bad 0 cs0 lat 278358 trap 0 end 1 slow 0 cs1 lat 277404 trap 0 end 1 slow 0 bank 00000c18 80a90151 2044142d PASS
+WORDS 38c=00360020 390=042a0020 394=80a90151 398=01330133 39c=00101010 3a0=06100808 3a8=0000020f 3ac=2044142d 3b0=17140814 3b4=08001400 13e4=15000802
+TRY 2666 fp3 prof 3
+indep: fp3 rx vref A best 6 (min window 9) widths 2 6 7 8 8 8 9 8 9 8 7 7 6 0 0 0
+indep: fp3 rx vref B best 5 (min window 9) widths 1 6 6 7 7 9 9 9 8 8 7 6 4 0 0 0
+indep: fp3 tx mr14 best 27 (min window 10) widths 9 9 9 9 9 9 10 10 10 10 10 10 9 9 9 8
+MEM bad 0
+SWEEP 2666 fp3 prof 3 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 8@24 eye 0 bad 0 cs0 lat 281417 trap 0 end 1 slow 0 cs1 lat 281372 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2666 fp3 prof 6
+indep: fp3 rx vref A best 4 (min window 8) widths 5 7 7 7 8 8 8 8 8 8 7 6 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 3 6 6 6 8 8 9 9 8 8 7 6 3 0 0 0
+indep: fp3 tx mr14 best 29 (min window 10) widths 9 9 9 9 9 9 9 9 10 10 10 10 9 9 8 8
+MEM bad 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@4 tx 8@24 eye 0 bad 0 cs0 lat 289085 trap 0 end 1 slow 0 cs1 lat 289100 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a90151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2700 fp2 prof 0
+indep: fp2 rx vref A best 4 (min window 9) widths 6 7 7 8 9 9 9 9 9 8 8 7 4 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 7 7 7 8 8 9 8 8 7 7 6 2 0 0 0
+indep: fp2 tx mr14 best 28 (min window 10) widths 8 9 9 9 9 9 9 10 10 10 10 10 9 9 9 8
+MEM bad 0
+SWEEP 2700 fp2 prof 0 pll 20220000 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@6 tx 8@25 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278694 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2700 fp2 prof 5
+indep: fp2 rx vref A best 4 (min window 9) widths 6 7 7 8 9 9 9 9 9 8 8 7 4 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 7 7 7 8 8 9 8 8 7 7 6 1 0 0 0
+indep: fp2 tx mr14 best 28 (min window 10) widths 8 9 9 9 9 9 9 10 10 10 10 9 9 9 9 8
+MEM bad 0
+SWEEP 2700 fp2 prof 5 pll 20220000 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@6 tx 8@25 eye 0 bad 0 cs0 lat 278701 trap 0 end 1 slow 0 cs1 lat 278701 trap 0 end 1 slow 0 bank 00000c18 80ab0156 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80ab0156 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2700 fp2 prof 6
+indep: fp2 rx vref A best 4 (min window 9) widths 6 7 7 8 9 9 9 9 9 8 8 7 3 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 7 6 7 8 8 9 8 8 7 7 6 1 0 0 0
+indep: fp2 tx mr14 best 28 (min window 10) widths 8 9 9 9 9 9 9 10 10 10 10 10 9 8 8 8
+MEM bad 0
+SWEEP 2700 fp2 prof 6 pll 20220000 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@6 tx 8@24 eye 0 bad 0 cs0 lat 285461 trap 0 end 1 slow 0 cs1 lat 285270 trap 0 end 1 slow 0 bank 00000c18 80ab0156 37561939 PASS
+WORDS 38c=00440000 390=06360029 394=80ab0156 398=01840184 39c=00151515 3a0=08150b0b 3a8=00000214 3ac=37561939 3b0=1d190b19 3b4=08001000 13e4=15000802
+TRY 2700 fp3 prof 0
+indep: fp3 rx vref A best 5 (min window 9) widths 6 6 7 7 8 9 9 9 8 8 7 6 1 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 5 7 7 7 8 8 9 9 8 8 7 5 1 0 0 0
+indep: fp3 tx mr14 best 30 (min window 10) widths 8 9 9 9 9 9 9 9 9 10 10 9 9 9 8 8
+MEM bad 0
+SWEEP 2700 fp3 prof 0 pll 20220000 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 8@25 eye 0 bad 0 cs0 lat 273490 trap 0 end 1 slow 0 cs1 lat 273483 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+WORDS 38c=00360020 390=042a0020 394=8096012b 398=01330133 39c=00101010 3a0=06100808 3a8=0000020f 3ac=2044142d 3b0=17140814 3b4=08001400 13e4=15000802
+TRY 2700 fp3 prof 5
+indep: fp3 rx vref A best 5 (min window 9) widths 6 7 6 8 8 9 8 9 8 7 8 7 0 0 0 0
+indep: fp3 rx vref B best 5 (min window 9) widths 6 7 7 7 8 9 9 9 8 8 7 3 0 0 0 0
+indep: fp3 tx mr14 best 28 (min window 10) widths 8 9 9 9 9 9 9 10 10 10 10 10 9 9 8 8
+MEM bad 0
+SWEEP 2700 fp3 prof 5 pll 20220000 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 8@24 eye 0 bad 0 cs0 lat 273475 trap 0 end 1 slow 0 cs1 lat 273490 trap 0 end 1 slow 0 bank 00000c18 80ab0156 2044142d PASS
+WORDS 38c=00360020 390=042a0020 394=80ab0156 398=01330133 39c=00101010 3a0=06100808 3a8=0000020f 3ac=2044142d 3b0=17140814 3b4=08001400 13e4=15000802
+TRY 2700 fp3 prof 3
+indep: fp3 rx vref A best 5 (min window 9) widths 6 7 7 8 8 9 9 9 9 8 7 5 1 0 0 0
+indep: fp3 rx vref B best 4 (min window 9) widths 6 6 7 7 9 9 9 9 8 7 7 1 0 0 0 0
+indep: fp3 tx mr14 best 29 (min window 10) widths 8 8 9 9 9 9 9 9 10 10 10 9 9 9 9 8
+MEM bad 0
+SWEEP 2700 fp3 prof 3 pll 20220000 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@5 tx 8@24 eye 0 bad 0 cs0 lat 285125 trap 0 end 1 slow 0 cs1 lat 286720 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2700 fp3 prof 6
+indep: fp3 rx vref A best 5 (min window 9) widths 6 6 7 8 8 9 8 9 8 8 8 7 1 0 0 0
+indep: fp3 rx vref B best 5 (min window 9) widths 6 6 7 8 7 9 8 8 8 7 7 7 0 0 0 0
+indep: fp3 tx mr14 best 29 (min window 10) widths 9 9 9 9 9 9 9 9 10 10 10 10 9 9 9 8
+MEM bad 0
+SWEEP 2700 fp3 prof 6 pll 20220000 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 8@26 eye 0 bad 0 cs0 lat 289108 trap 0 end 1 slow 0 cs1 lat 289108 trap 0 end 1 slow 0 bank 00000c18 80ab0156 37561939 PASS
+WORDS 38c=00440000 390=06360029 394=80ab0156 398=01840184 39c=00151515 3a0=08150b0b 3a8=00000214 3ac=37561939 3b0=1d190b19 3b4=08001000 13e4=15000802
+TRY 2733 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 9) widths 6 7 7 8 8 8 9 9 8 8 8 6 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 7 7 7 8 8 9 8 8 8 7 6 3 0 0 0
+indep: fp2 tx mr14 best 30 (min window 10) widths 8 8 9 9 9 9 9 9 9 10 10 9 9 9 8 8
+MEM bad 0
+SWEEP 2733 fp2 prof 0 pll 203f8000 50dd6539 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@4 tx 8@26 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278686 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2733 fp2 prof 5
+indep: fp2 rx vref A best 4 (min window 9) widths 6 7 7 8 9 9 9 9 8 8 8 7 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 5 6 7 7 8 8 9 8 8 7 7 6 0 0 0 0
+indep: fp2 tx mr14 best 30 (min window 10) widths 8 8 9 9 9 9 9 9 9 10 9 9 9 9 8 8
+MEM bad 0
+SWEEP 2733 fp2 prof 5 pll 203f8000 50dd6539 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@4 tx 8@26 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278694 trap 0 end 1 slow 0 bank 00000c18 80ad015a 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80ad015a 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2733 fp2 prof 6
+indep: fp2 rx vref A best 4 (min window 9) widths 6 7 7 8 9 9 9 9 9 8 8 7 2 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 0 6 7 7 8 8 9 8 8 7 7 6 1 0 0 0
+indep: fp2 tx mr14 best 24 (min window 9) widths 8 8 8 9 9 9 9 9 9 9 9 9 9 9 8 8
+MEM bad 0
+SWEEP 2733 fp2 prof 6 pll 203f8000 50dd6539 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@6 tx 8@26 eye 0 bad 0 cs0 lat 282615 trap 0 end 1 slow 0 cs1 lat 282165 trap 0 end 1 slow 0 bank 00000c18 80ad015a 3857193a PASS
+WORDS 38c=00450000 390=06370029 394=80ad015a 398=01890189 39c=00151515 3a0=08150b0b 3a8=00000214 3ac=3857193a 3b0=1d190b19 3b4=08001000 13e4=15000802
+TRY 2733 fp3 prof 0
+indep: fp3 rx vref A best 4 (min window 9) widths 5 7 7 8 9 9 9 9 8 8 7 7 5 0 0 0
+indep: fp3 rx vref B best 7 (min window 10) widths 6 7 7 7 8 8 9 10 8 7 7 6 3 0 0 0
+indep: fp3 tx mr14 best 23 (min window 9) widths 8 8 9 9 9 9 9 9 9 9 9 9 9 9 8 8
+MEM bad 0
+SWEEP 2733 fp3 prof 0 pll 203f8000 50dd6539 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 8@26 eye 0 bad 0 cs0 lat 273338 trap 0 end 1 slow 0 cs1 lat 273422 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+WORDS 38c=00360020 390=042a0020 394=8096012b 398=01330133 39c=00101010 3a0=06100808 3a8=0000020f 3ac=2044142d 3b0=17140814 3b4=08001400 13e4=15000802
+TRY 2733 fp3 prof 5
+indep: fp3 rx vref A best 5 (min window 9) widths 6 7 7 8 8 9 9 9 9 8 8 7 6 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 5 6 7 7 8 8 9 8 8 7 7 6 2 0 0 0
+indep: fp3 tx mr14 best 31 (min window 10) widths 8 8 8 9 9 9 9 9 9 9 10 9 9 9 8 9
+MEM bad 0
+SWEEP 2733 fp3 prof 5 pll 203f8000 50dd6539 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 8@26 eye 0 bad 0 cs0 lat 273475 trap 0 end 1 slow 0 cs1 lat 273475 trap 0 end 1 slow 0 bank 00000c18 80ad015a 2044142d PASS
+WORDS 38c=00360020 390=042a0020 394=80ad015a 398=01330133 39c=00101010 3a0=06100808 3a8=0000020f 3ac=2044142d 3b0=17140814 3b4=08001400 13e4=15000802
+TRY 2733 fp3 prof 3
+indep: fp3 rx vref A best 5 (min window 9) widths 6 7 7 8 8 9 9 9 9 8 7 7 4 0 0 0
+indep: fp3 rx vref B best 5 (min window 9) widths 5 6 7 7 8 9 9 8 8 7 7 6 3 0 0 0
+indep: fp3 tx mr14 best 23 (min window 9) widths 8 8 9 9 9 9 9 9 9 9 9 9 9 9 9 8
+MEM bad 0
+SWEEP 2733 fp3 prof 3 pll 203f8000 50dd6539 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@5 tx 8@25 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278686 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2733 fp3 prof 6
+indep: fp3 rx vref A best 5 (min window 9) widths 6 7 7 8 8 9 9 9 9 8 8 7 3 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 6 6 7 7 8 8 9 9 8 8 7 6 3 0 0 0
+indep: fp3 tx mr14 best 32 (min window 10) widths 8 8 8 9 9 9 9 9 9 9 9 10 9 8 8 8
+MEM bad 0
+SWEEP 2733 fp3 prof 6 pll 203f8000 50dd6539 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@5 tx 8@26 eye 0 bad 0 cs0 lat 289093 trap 0 end 1 slow 0 cs1 lat 289085 trap 0 end 1 slow 0 bank 00000c18 80ad015a 3857193a PASS
+WORDS 38c=00450000 390=06370029 394=80ad015a 398=01890189 39c=00151515 3a0=08150b0b 3a8=00000214 3ac=3857193a 3b0=1d190b19 3b4=08001000 13e4=15000802
+TRY 2766 fp2 prof 0
+indep: fp2 rx vref A best 7 (min window 9) widths 6 7 6 8 8 8 8 9 8 8 7 7 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 5 6 6 7 8 8 9 8 8 7 6 6 1 0 0 0
+indep: fp2 tx mr14 best 25 (min window 9) widths 8 8 8 8 9 9 9 9 9 9 9 9 9 9 8 8
+MEM bad 0
+SWEEP 2766 fp2 prof 0 pll 203d0000 50dd663a rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@5 tx 8@28 eye 0 bad 0 cs0 lat 281181 trap 0 end 1 slow 0 cs1 lat 281089 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2766 fp2 prof 5
+indep: fp2 rx vref A best 4 (min window 9) widths 5 7 7 8 9 8 9 9 9 8 7 6 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 5 6 6 7 8 8 9 8 8 7 6 6 0 0 0 0
+indep: fp2 tx mr14 best 24 (min window 9) widths 8 8 8 9 9 9 9 9 9 9 9 9 9 9 8 8
+MEM bad 0
+SWEEP 2766 fp2 prof 5 pll 203d0000 50dd663a rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@5 tx 8@26 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278694 trap 0 end 1 slow 0 bank 00000c18 80af015e 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80af015e 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2766 fp2 prof 6
+indep: fp2 rx vref A best 4 (min window 9) widths 6 7 7 8 9 8 9 9 9 8 7 7 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 5 7 6 7 8 8 9 8 7 7 6 6 0 0 0 0
+indep: fp2 tx mr14 best 25 (min window 9) widths 8 8 8 8 9 9 9 9 9 9 9 9 9 9 9 8
+MEM bad 0
+SWEEP 2766 fp2 prof 6 pll 203d0000 50dd663a rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@5 tx 8@27 eye 0 bad 0 cs0 lat 278816 trap 0 end 1 slow 0 cs1 lat 278701 trap 0 end 1 slow 0 bank 00000c18 80af015e 3958193b PASS
+WORDS 38c=00460000 390=0637002a 394=80af015e 398=018e018e 39c=00151515 3a0=08150b0b 3a8=00000214 3ac=3958193b 3b0=1e190b19 3b4=08001000 13e4=15000802
+TRY 2766 fp3 prof 0
+indep: fp3 rx vref A best 4 (min window 9) widths 5 7 7 8 9 9 9 9 8 8 7 7 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 5 6 6 7 8 8 9 9 8 8 7 6 1 0 0 0
+indep: fp3 tx mr14 best 24 (min window 9) widths 8 8 8 9 8 9 9 9 9 9 9 9 9 8 8 8
+MEM bad 133
+SWEEP 2766 fp3 prof 0 pll 203d0000 50dd663a rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@5 tx 8@28 eye 0 bad 133 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 00000c18 8096012b 2044142d FAIL
+WORDS 38c=00360020 390=042a0020 394=8096012b 398=01330133 39c=00101010 3a0=06100808 3a8=0000020f 3ac=2044142d 3b0=17140814 3b4=08001400 13e4=15000802
+TRY 2400 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 11) widths 8 8 8 9 10 10 11 11 10 10 9 9 8 0 0 0
+indep: fp2 rx vref B best 7 (min window 11) widths 7 8 8 8 9 10 10 11 10 10 9 8 7 0 0 0
+indep: fp2 tx mr14 best 24 (min window 11) widths 10 10 10 11 11 11 11 11 11 11 11 11 11 11 11 10
+MEM bad 0
+NATIVE 2400 fp2 prof 0 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10@6 tx 10@30 eye 0 bad 0 cs0 lat 294021 trap 0 end 1 slow 0 cs1 lat 292488 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2766 fp3 prof 0
+indep: fp3 rx vref A best 5 (min window 9) widths 6 7 7 8 8 9 9 9 8 8 8 7 1 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 5 6 6 7 8 8 9 8 8 7 7 6 0 0 0 0
+indep: fp3 tx mr14 best 25 (min window 9) widths 8 8 8 8 9 9 9 9 9 9 9 9 9 9 8 8
+MEM bad 138
+SWEEP 2766 fp3 prof 0 pll 203d0000 50dd663a rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@5 tx 8@26 eye 0 bad 138 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 00000c18 8096012b 2044142d FAIL
+WORDS 38c=00360020 390=042a0020 394=8096012b 398=01330133 39c=00101010 3a0=06100808 3a8=0000020f 3ac=2044142d 3b0=17140814 3b4=08001400 13e4=15000802
+TRY 2766 fp3 prof 5
+indep: fp3 rx vref A best 5 (min window 9) widths 6 7 7 8 8 9 9 9 9 8 7 4 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 6 6 7 7 8 8 9 8 8 7 6 6 0 0 0 0
+indep: fp3 tx mr14 best 24 (min window 9) widths 8 8 8 9 9 9 9 9 9 9 9 9 9 8 8 8
+MEM bad 0
+SWEEP 2766 fp3 prof 5 pll 203d0000 50dd663a rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@5 tx 8@27 eye 0 bad 0 cs0 lat 270484 trap 0 end 1 slow 0 cs1 lat 269767 trap 0 end 1 slow 0 bank 00000c18 80af015e 2044142d PASS
+WORDS 38c=00360020 390=042a0020 394=80af015e 398=01330133 39c=00101010 3a0=06100808 3a8=0000020f 3ac=2044142d 3b0=17140814 3b4=08001400 13e4=15000802
+TRY 2766 fp3 prof 3
+indep: fp3 rx vref A best 6 (min window 9) widths 6 7 7 7 8 8 9 9 8 8 7 7 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 6 6 6 7 8 8 9 8 8 7 7 6 0 0 0 0
+indep: fp3 tx mr14 best 25 (min window 9) widths 8 8 8 8 9 9 9 9 9 9 9 9 9 9 8 8
+MEM bad 0
+SWEEP 2766 fp3 prof 3 pll 203d0000 50dd663a rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@5 tx 8@27 eye 0 bad 0 cs0 lat 281135 trap 0 end 1 slow 0 cs1 lat 281097 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2766 fp3 prof 6
+indep: fp3 rx vref A best 6 (min window 9) widths 6 7 7 8 8 8 9 9 8 8 7 7 2 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 0 6 7 7 8 8 9 8 8 7 7 6 5 0 0 0
+indep: fp3 tx mr14 best 25 (min window 9) widths 8 8 8 8 9 9 9 9 9 9 9 9 9 9 8 8
+MEM bad 0
+SWEEP 2766 fp3 prof 6 pll 203d0000 50dd663a rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@6 tx 8@27 eye 0 bad 0 cs0 lat 278701 trap 0 end 1 slow 0 cs1 lat 278686 trap 0 end 1 slow 0 bank 00000c18 80af015e 3958193b PASS
+WORDS 38c=00460000 390=0637002a 394=80af015e 398=018e018e 39c=00151515 3a0=08150b0b 3a8=00000214 3ac=3958193b 3b0=1e190b19 3b4=08001000 13e4=15000802
+TRY 2800 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 9) widths 6 7 7 8 8 8 9 9 8 8 7 6 1 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 5 6 7 7 8 8 9 8 7 7 6 6 1 0 0 0
+indep: fp2 tx mr14 best 25 (min window 9) widths 8 8 8 8 9 9 9 9 9 9 9 9 9 8 8 8
+MEM bad 0
+SWEEP 2800 fp2 prof 0 pll 2022aaab 50dd663a rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@6 tx 8@28 eye 0 bad 0 cs0 lat 277580 trap 0 end 1 slow 0 cs1 lat 273536 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2800 fp2 prof 5
+indep: fp2 rx vref A best 6 (min window 9) widths 5 7 6 8 8 8 9 9 8 8 7 6 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 0 6 7 7 8 8 9 8 8 7 6 6 1 0 0 0
+indep: fp2 tx mr14 best 26 (min window 9) widths 8 8 8 8 8 9 9 9 9 9 9 9 9 9 8 8
+MEM bad 0
+SWEEP 2800 fp2 prof 5 pll 2022aaab 50dd663a rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@6 tx 8@25 eye 0 bad 0 cs0 lat 277938 trap 0 end 1 slow 0 cs1 lat 277595 trap 0 end 1 slow 0 bank 00000c18 80b10162 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80b10162 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2800 fp2 prof 6
+indep: fp2 rx vref A best 6 (min window 9) widths 6 7 7 8 8 8 9 9 8 8 7 6 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 5 6 6 7 8 8 9 8 8 7 6 6 5 0 0 0
+indep: fp2 tx mr14 best 26 (min window 9) widths 8 8 8 8 8 9 9 9 9 9 9 9 9 9 8 8
+MEM bad 0
+SWEEP 2800 fp2 prof 6 pll 2022aaab 50dd663a rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@6 tx 8@28 eye 0 bad 0 cs0 lat 278694 trap 0 end 1 slow 0 cs1 lat 278686 trap 0 end 1 slow 0 bank 00000c18 80b10162 39591a3b PASS
+WORDS 38c=00470000 390=0638002a 394=80b10162 398=01930193 39c=00151515 3a0=08150b0b 3a8=00000214 3ac=39591a3b 3b0=1e1a0b1a 3b4=08001000 13e4=15000802
+TRY 2800 fp3 prof 0
+indep: fp3 rx vref A best 6 (min window 9) widths 6 7 7 7 8 8 9 9 8 8 7 6 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 0 6 7 7 8 8 9 8 8 7 7 6 1 0 0 0
+indep: fp3 tx mr14 best 25 (min window 9) widths 8 8 8 8 9 9 9 9 9 9 9 9 9 9 8 8
+MEM bad 259
+SWEEP 2800 fp3 prof 0 pll 2022aaab 50dd663a rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@6 tx 8@27 eye 0 bad 259 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 00000c18 8096012b 2044142d FAIL
+WORDS 38c=00360020 390=042a0020 394=8096012b 398=01330133 39c=00101010 3a0=06100808 3a8=0000020f 3ac=2044142d 3b0=17140814 3b4=08001400 13e4=15000802
+TRY 2400 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 11) widths 7 8 8 9 10 10 11 11 11 10 9 9 8 0 0 0
+indep: fp2 rx vref B best 7 (min window 11) widths 8 7 8 8 9 10 10 11 10 10 9 9 8 0 0 0
+indep: fp2 tx mr14 best 25 (min window 11) widths 10 10 10 10 11 11 11 11 11 11 11 11 11 10 11 10
+MEM bad 0
+NATIVE 2400 fp2 prof 0 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10@6 tx 10@30 eye 0 bad 0 cs0 lat 300285 trap 0 end 1 slow 0 cs1 lat 299514 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2800 fp3 prof 0
+indep: fp3 rx vref A best 6 (min window 9) widths 6 7 6 7 8 8 9 9 8 8 7 6 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 5 6 6 7 8 8 9 8 8 7 7 6 0 0 0 0
+indep: fp3 tx mr14 best 26 (min window 9) widths 8 8 8 8 8 9 9 9 9 9 9 9 9 8 9 8
+MEM bad 293
+SWEEP 2800 fp3 prof 0 pll 2022aaab 50dd663a rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@5 tx 8@27 eye 0 bad 293 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 00000c18 8096012b 2044142d FAIL
+WORDS 38c=00360020 390=042a0020 394=8096012b 398=01330133 39c=00101010 3a0=06100808 3a8=0000020f 3ac=2044142d 3b0=17140814 3b4=08001400 13e4=15000802
+TRY 2800 fp3 prof 5
+indep: fp3 rx vref A best 6 (min window 9) widths 5 6 7 7 7 8 9 8 8 8 7 7 1 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 5 6 7 7 8 8 9 8 8 7 7 6 5 0 0 0
+indep: fp3 tx mr14 best 26 (min window 9) widths 8 8 8 8 8 9 9 9 9 9 9 9 9 9 8 8
+MEM bad 0
+SWEEP 2800 fp3 prof 5 pll 2022aaab 50dd663a rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@6 tx 8@28 eye 0 bad 0 cs0 lat 269302 trap 0 end 1 slow 0 cs1 lat 269760 trap 0 end 1 slow 0 bank 00000c18 80b10162 2044142d PASS
+WORDS 38c=00360020 390=042a0020 394=80b10162 398=01330133 39c=00101010 3a0=06100808 3a8=0000020f 3ac=2044142d 3b0=17140814 3b4=08001400 13e4=15000802
+TRY 2800 fp3 prof 3
+indep: fp3 rx vref A best 7 (min window 9) widths 6 6 7 7 8 8 8 9 8 8 7 6 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 5 6 7 7 8 8 9 8 8 7 7 6 0 0 0 0
+indep: fp3 tx mr14 best 26 (min window 9) widths 8 8 8 8 8 9 9 9 9 9 9 9 9 9 8 8
+MEM bad 0
+SWEEP 2800 fp3 prof 3 pll 2022aaab 50dd663a rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@5 tx 8@30 eye 0 bad 0 cs0 lat 277603 trap 0 end 1 slow 0 cs1 lat 273513 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2800 fp3 prof 6
+indep: fp3 rx vref A best 6 (min window 9) widths 6 7 7 7 8 8 9 9 8 8 7 6 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 5 6 6 7 8 8 9 8 7 7 6 6 0 0 0 0
+indep: fp3 tx mr14 best 25 (min window 9) widths 8 8 8 8 9 8 9 9 9 9 9 9 9 9 9 8
+MEM bad 0
+SWEEP 2800 fp3 prof 6 pll 2022aaab 50dd663a rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@5 tx 8@28 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278694 trap 0 end 1 slow 0 bank 00000c18 80b10162 39591a3b PASS
+WORDS 38c=00470000 390=0638002a 394=80b10162 398=01930193 39c=00151515 3a0=08150b0b 3a8=00000214 3ac=39591a3b 3b0=1e1a0b1a 3b4=08001000 13e4=15000802
+TRY 2833 fp2 prof 0
+indep: fp2 rx vref A best 7 (min window 9) widths 0 6 6 7 8 8 8 9 8 8 7 6 1 0 0 0
+indep: fp2 rx vref B best 4 (min window 8) widths 0 6 6 7 8 8 8 8 7 7 6 5 1 0 0 0
+indep: fp2 tx mr14 best 25 (min window 9) widths 8 8 8 8 9 9 9 9 9 9 9 9 9 8 8 8
+MEM bad 0
+SWEEP 2833 fp2 prof 0 pll 20202aab 50dd663b rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@6 tx 8@27 eye 0 bad 0 cs0 lat 273506 trap 0 end 1 slow 0 cs1 lat 273490 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2833 fp2 prof 5
+indep: fp2 rx vref A best 6 (min window 9) widths 0 6 6 7 7 8 9 9 8 8 7 6 1 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 0 6 6 7 8 8 9 8 7 7 6 5 5 0 0 0
+indep: fp2 tx mr14 best 27 (min window 9) widths 8 8 8 8 8 8 9 9 9 9 9 9 9 8 8 8
+MEM bad 0
+SWEEP 2833 fp2 prof 5 pll 20202aab 50dd663b rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@6 tx 8@31 eye 0 bad 0 cs0 lat 273513 trap 0 end 1 slow 0 cs1 lat 273506 trap 0 end 1 slow 0 bank 00000c18 80b40167 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80b40167 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2833 fp2 prof 6
+indep: fp2 rx vref A best 7 (min window 9) widths 0 6 7 7 8 8 8 9 8 7 7 6 6 0 0 0
+indep: fp2 rx vref B best 4 (min window 8) widths 0 6 6 7 8 8 8 8 8 7 7 6 5 0 0 0
+indep: fp2 tx mr14 best 26 (min window 9) widths 8 8 8 8 8 9 9 9 9 9 9 9 8 8 8 8
+MEM bad 0
+SWEEP 2833 fp2 prof 6 pll 20202aab 50dd663b rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@7 tx 8@30 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278686 trap 0 end 1 slow 0 bank 00000c18 80b40167 3a5a1a3c PASS
+WORDS 38c=00480000 390=0639002b 394=80b40167 398=01970197 39c=00161616 3a0=08160b0b 3a8=00000215 3ac=3a5a1a3c 3b0=1e1a0b1a 3b4=08001000 13e4=15000802
+TRY 2833 fp3 prof 5
+indep: fp3 rx vref A best 6 (min window 9) widths 6 6 6 7 8 8 9 9 8 8 7 6 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 0 6 6 7 8 8 9 8 8 7 6 6 2 0 0 0
+indep: fp3 tx mr14 best 25 (min window 9) widths 8 8 8 8 9 9 9 9 9 9 9 9 9 8 8 8
+MEM bad 0
+SWEEP 2833 fp3 prof 5 pll 20202aab 50dd663b rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@6 tx 8@31 eye 0 bad 0 cs0 lat 268440 trap 0 end 1 slow 0 cs1 lat 268737 trap 0 end 1 slow 0 bank 00000c18 80b40167 2044142d PASS
+WORDS 38c=00360020 390=042a0020 394=80b40167 398=01330133 39c=00101010 3a0=06100808 3a8=0000020f 3ac=2044142d 3b0=17140814 3b4=08001400 13e4=15000802
+TRY 2833 fp3 prof 3
+indep: fp3 rx vref A best 7 (min window 9) widths 6 6 6 7 8 8 8 9 8 8 7 6 0 0 0 0
+indep: fp3 rx vref B best 4 (min window 8) widths 0 6 6 7 8 8 8 8 8 7 6 5 0 0 0 0
+indep: fp3 tx mr14 best 26 (min window 9) widths 8 8 8 8 8 9 9 9 9 9 9 9 9 8 8 8
+MEM bad 0
+SWEEP 2833 fp3 prof 3 pll 20202aab 50dd663b rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@6 tx 8@31 eye 0 bad 0 cs0 lat 273490 trap 0 end 1 slow 0 cs1 lat 273529 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2833 fp3 prof 6
+indep: fp3 rx vref A best 6 (min window 9) widths 5 6 7 7 8 8 9 9 8 7 7 4 0 0 0 0
+indep: fp3 rx vref B best 13 (min window 32) widths 1 6 6 7 8 8 9 8 7 7 6 5 5 32 32 32
+indep: fp3 tx mr14 best 21 (min window 9) widths 9 9 9 9 9 9 9 0 0 0 0 0 0 0 0 0
+SWEEP 2833 fp3 prof 6 pll 20202aab 50dd663b rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@6 tx 8@28 eye -5 bad 0 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 00000c18 80b40167 3a5a1a3c FAIL
+WORDS 38c=00480000 390=0639002b 394=80b40167 398=01970197 39c=00161616 3a0=08160b0b 3a8=00000215 3ac=3a5a1a3c 3b0=1e1a0b1a 3b4=08001000 13e4=15000802
+TRY 2400 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 11) widths 7 8 8 9 10 10 11 11 10 10 9 9 8 0 0 0
+indep: fp2 rx vref B best 7 (min window 11) widths 7 7 8 9 9 10 10 11 10 10 9 9 8 0 0 0
+indep: fp2 tx mr14 best 24 (min window 11) widths 10 10 10 11 11 11 11 11 11 11 11 11 11 11 11 10
+MEM bad 0
+NATIVE 2400 fp2 prof 0 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10@6 tx 10@32 eye 0 bad 0 cs0 lat 294059 trap 0 end 1 slow 0 cs1 lat 292488 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2833 fp3 prof 6
+indep: fp3 rx vref A best 7 (min window 9) widths 4 6 6 7 8 8 8 9 7 8 7 6 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 0 6 6 7 8 8 9 8 7 7 6 6 1 0 0 0
+indep: fp3 tx mr14 best 25 (min window 9) widths 8 8 8 8 9 9 9 9 9 9 9 9 9 8 8 8
+MEM bad 0
+SWEEP 2833 fp3 prof 6 pll 20202aab 50dd663b rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@6 tx 8@30 eye 0 bad 0 cs0 lat 278694 trap 0 end 1 slow 0 cs1 lat 278686 trap 0 end 1 slow 0 bank 00000c18 80b40167 3a5a1a3c PASS
+WORDS 38c=00480000 390=0639002b 394=80b40167 398=01970197 39c=00161616 3a0=08160b0b 3a8=00000215 3ac=3a5a1a3c 3b0=1e1a0b1a 3b4=08001000 13e4=15000802
+TRY 2866 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 9) widths 0 6 6 7 7 8 9 9 8 8 7 6 1 0 0 0
+indep: fp2 rx vref B best 5 (min window 8) widths 0 6 6 7 7 8 8 8 7 7 6 5 4 0 0 0
+indep: fp2 tx mr14 best 27 (min window 9) widths 8 8 8 8 8 8 9 9 9 9 9 9 8 8 8 8
+MEM bad 0
+SWEEP 2866 fp2 prof 0 pll 203daaab 50dd663c rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@6 tx 7@21 eye 0 bad 0 cs0 lat 273483 trap 0 end 1 slow 0 cs1 lat 273490 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2866 fp2 prof 5
+indep: fp2 rx vref A best 6 (min window 9) widths 0 6 6 7 7 8 9 8 9 8 7 7 2 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 5 6 6 7 7 8 9 8 7 7 6 6 0 0 0 0
+indep: fp2 tx mr14 best 26 (min window 9) widths 8 8 8 8 8 9 9 9 9 9 9 8 9 8 8 8
+MEM bad 0
+SWEEP 2866 fp2 prof 5 pll 203daaab 50dd663c rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@5 tx 8@32 eye 0 bad 0 cs0 lat 273483 trap 0 end 1 slow 0 cs1 lat 273483 trap 0 end 1 slow 0 bank 00000c18 80b6016b 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80b6016b 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2866 fp2 prof 6
+indep: fp2 rx vref A best 7 (min window 9) widths 0 6 6 7 7 8 8 9 8 8 7 6 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 8) widths 0 6 6 7 8 8 8 8 7 7 6 5 5 0 0 0
+indep: fp2 tx mr14 best 26 (min window 9) widths 8 8 8 8 8 9 9 9 9 9 9 9 8 8 8 8
+MEM bad 0
+SWEEP 2866 fp2 prof 6 pll 203daaab 50dd663c rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@6 tx 8@32 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278694 trap 0 end 1 slow 0 bank 00000c18 80b6016b 3b5b1a3d PASS
+WORDS 38c=00490000 390=0639002b 394=80b6016b 398=019c019c 39c=00161616 3a0=08160b0b 3a8=00000215 3ac=3b5b1a3d 3b0=1f1a0b1a 3b4=08001000 13e4=15000802
+TRY 2866 fp3 prof 5
+indep: fp3 rx vref A best 6 (min window 9) widths 0 6 6 7 7 8 9 8 7 8 7 6 2 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 0 5 6 7 8 8 9 8 8 7 6 6 5 0 0 0
+indep: fp3 tx mr14 best 25 (min window 9) widths 8 8 8 8 9 9 9 9 9 9 9 9 8 8 8 8
+MEM bad 0
+SWEEP 2866 fp3 prof 5 pll 203daaab 50dd663c rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@7 tx 8@32 eye 0 bad 0 cs0 lat 268188 trap 0 end 1 slow 0 cs1 lat 268264 trap 0 end 1 slow 0 bank 00000c18 80b6016b 2044142d PASS
+WORDS 38c=00360020 390=042a0020 394=80b6016b 398=01330133 39c=00101010 3a0=06100808 3a8=0000020f 3ac=2044142d 3b0=17140814 3b4=08001400 13e4=15000802
+TRY 2866 fp3 prof 3
+indep: fp3 rx vref A best 6 (min window 9) widths 6 5 6 7 7 8 9 9 8 8 7 7 0 0 0 0
+indep: fp3 rx vref B best 4 (min window 8) widths 5 6 6 7 8 8 8 8 7 7 6 6 0 0 0 0
+indep: fp3 tx mr14 best 26 (min window 9) widths 8 8 8 8 8 9 9 9 9 9 9 9 9 8 8 8
+MEM bad 0
+SWEEP 2866 fp3 prof 3 pll 203daaab 50dd663c rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 7@5 tx 8@29 eye 0 bad 0 cs0 lat 273483 trap 0 end 1 slow 0 cs1 lat 273483 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2866 fp3 prof 6
+indep: fp3 rx vref A best 7 (min window 9) widths 0 6 6 7 7 8 8 9 8 8 6 6 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 5 6 6 7 8 8 9 8 7 7 6 6 0 0 0 0
+indep: fp3 tx mr14 best 25 (min window 9) widths 8 8 8 8 9 9 9 9 9 9 9 8 9 8 8 8
+MEM bad 0
+SWEEP 2866 fp3 prof 6 pll 203daaab 50dd663c rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 7@5 tx 8@31 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278678 trap 0 end 1 slow 0 bank 00000c18 80b6016b 3b5b1a3d PASS
+WORDS 38c=00490000 390=0639002b 394=80b6016b 398=019c019c 39c=00161616 3a0=08160b0b 3a8=00000215 3ac=3b5b1a3d 3b0=1f1a0b1a 3b4=08001000 13e4=15000802
+TRY 2900 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 9) widths 0 6 6 7 7 8 9 8 8 8 7 5 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 5 6 6 7 8 8 9 8 7 7 6 3 0 0 0 0
+indep: fp2 tx mr14 best 26 (min window 9) widths 8 8 8 8 8 9 9 9 9 9 9 9 8 8 8 8
+MEM bad 0
+SWEEP 2900 fp2 prof 0 pll 20235555 50dd663c rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@5 tx 7@21 eye 0 bad 0 cs0 lat 273338 trap 0 end 1 slow 0 cs1 lat 271888 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2900 fp2 prof 5
+indep: fp2 rx vref A best 5 (min window 8) widths 0 5 6 7 7 8 8 8 8 8 7 6 1 0 0 0
+indep: fp2 rx vref B best 6 (min window 8) widths 5 6 6 7 7 7 8 8 7 7 6 5 0 0 0 0
+indep: fp2 tx mr14 best 25 (min window 9) widths 8 8 8 8 9 9 9 9 9 9 9 9 8 8 8 8
+MEM bad 0
+SWEEP 2900 fp2 prof 5 pll 20235555 50dd663c rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@5 tx 7@22 eye 0 bad 0 cs0 lat 273475 trap 0 end 1 slow 0 cs1 lat 273475 trap 0 end 1 slow 0 bank 00000c18 80b8016f 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80b8016f 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2900 fp2 prof 6
+indep: fp2 rx vref A best 7 (min window 9) widths 0 6 6 7 7 8 8 9 8 7 7 6 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 8) widths 5 5 6 7 7 7 8 8 7 7 6 5 0 0 0 0
+indep: fp2 tx mr14 best 26 (min window 9) widths 8 8 8 8 8 9 9 9 9 9 9 9 9 8 8 8
+MEM bad 0
+SWEEP 2900 fp2 prof 6 pll 20235555 50dd663c rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@5 tx 8@29 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278694 trap 0 end 1 slow 0 bank 00000c18 80b8016f 3b5c1b3d PASS
+WORDS 38c=00490000 390=063a002c 394=80b8016f 398=01a101a1 39c=00161616 3a0=08160b0b 3a8=00000215 3ac=3b5c1b3d 3b0=1f1b0b1b 3b4=08001000 13e4=15000802
+TRY 2900 fp3 prof 5
+indep: fp3 rx vref A best 7 (min window 9) widths 4 6 6 7 7 8 8 9 8 7 7 4 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 5 6 6 7 8 8 9 8 7 7 6 6 0 0 0 0
+indep: fp3 tx mr14 best 28 (min window 9) widths 8 8 8 8 8 8 8 9 9 9 9 9 9 8 8 7
+MEM bad 0
+SWEEP 2900 fp3 prof 5 pll 20235555 50dd663c rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 7@5 tx 7@21 eye 0 bad 0 cs0 lat 266189 trap 0 end 1 slow 0 cs1 lat 265975 trap 0 end 1 slow 0 bank 00000c18 80b8016f 2044142d PASS
+WORDS 38c=00360020 390=042a0020 394=80b8016f 398=01330133 39c=00101010 3a0=06100808 3a8=0000020f 3ac=2044142d 3b0=17140814 3b4=08001400 13e4=15000802
+TRY 2900 fp3 prof 3
+indep: fp3 rx vref A best 5 (min window 8) widths 1 5 6 7 7 8 8 8 7 7 7 6 0 0 0 0
+indep: fp3 rx vref B best 4 (min window 8) widths 5 6 6 7 8 8 8 8 7 7 6 1 0 0 0 0
+indep: fp3 tx mr14 best 27 (min window 9) widths 8 8 8 8 8 8 9 9 9 9 8 9 8 8 8 8
+MEM bad 0
+SWEEP 2900 fp3 prof 3 pll 20235555 50dd663c rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 7@5 tx 7@22 eye 0 bad 0 cs0 lat 272872 trap 0 end 1 slow 0 cs1 lat 271759 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2900 fp3 prof 6
+indep: fp3 rx vref A best 5 (min window 8) widths 2 6 6 7 7 8 8 8 7 8 7 6 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 8) widths 5 6 6 7 7 7 8 7 7 7 6 5 0 0 0 0
+indep: fp3 tx mr14 best 26 (min window 9) widths 8 8 8 8 8 9 9 9 9 9 8 9 8 8 8 8
+MEM bad 0
+SWEEP 2900 fp3 prof 6 pll 20235555 50dd663c rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 7@5 tx 8@30 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278686 trap 0 end 1 slow 0 bank 00000c18 80b8016f 3b5c1b3d PASS
+WORDS 38c=00490000 390=063a002c 394=80b8016f 398=01a101a1 39c=00161616 3a0=08160b0b 3a8=00000215 3ac=3b5c1b3d 3b0=1f1b0b1b 3b4=08001000 13e4=15000802
+TRY 2933 fp2 prof 0
+indep: fp2 rx vref A best 5 (min window 8) widths 0 5 6 7 7 8 8 8 7 8 7 6 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 8) widths 5 6 6 6 7 7 8 8 7 7 6 5 0 0 0 0
+indep: fp2 tx mr14 best 27 (min window 9) widths 8 8 8 8 8 8 9 9 9 8 8 8 8 8 7 7
+MEM bad 0
+SWEEP 2933 fp2 prof 0 pll 2020d555 50dd663d rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@5 tx 7@22 eye 0 bad 0 cs0 lat 270408 trap 0 end 1 slow 0 cs1 lat 269767 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2933 fp2 prof 5
+indep: fp2 rx vref A best 5 (min window 8) widths 0 5 6 7 7 8 8 8 7 7 7 6 0 0 0 0
+indep: fp2 rx vref B best 5 (min window 8) widths 5 6 5 6 7 8 8 7 7 7 6 0 0 0 0 0
+indep: fp2 tx mr14 best 27 (min window 9) widths 8 8 8 8 8 8 9 9 9 8 9 8 8 8 8 8
+MEM bad 0
+SWEEP 2933 fp2 prof 5 pll 2020d555 50dd663d rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@5 tx 7@22 eye 0 bad 0 cs0 lat 269584 trap 0 end 1 slow 0 cs1 lat 269027 trap 0 end 1 slow 0 bank 00000c18 80ba0173 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80ba0173 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2933 fp2 prof 6
+indep: fp2 rx vref A best 5 (min window 8) widths 0 5 6 6 7 8 8 8 8 7 7 6 1 0 0 0
+indep: fp2 rx vref B best 6 (min window 8) widths 4 6 6 6 7 7 8 7 7 7 6 5 0 0 0 0
+indep: fp2 tx mr14 best 26 (min window 9) widths 8 8 8 8 8 9 8 9 9 9 9 8 8 8 8 8
+MEM bad 0
+SWEEP 2933 fp2 prof 6 pll 2020d555 50dd663d rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@5 tx 7@23 eye 0 bad 0 cs0 lat 278533 trap 0 end 1 slow 0 cs1 lat 278617 trap 0 end 1 slow 0 bank 00000c18 80ba0173 3c5d1b3e PASS
+WORDS 38c=004a0000 390=063b002c 394=80ba0173 398=01a601a6 39c=00161616 3a0=08160b0b 3a8=00000215 3ac=3c5d1b3e 3b0=1f1b0b1b 3b4=08001000 13e4=15000802
+TRY 2933 fp3 prof 5
+indep: fp3 rx vref A best 6 (min window 8) widths 0 6 6 7 7 7 8 8 7 7 7 6 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 8) widths 5 6 6 7 7 7 8 8 7 7 6 0 0 0 0 0
+indep: fp3 tx mr14 best 27 (min window 9) widths 8 7 8 8 8 8 9 9 9 9 9 9 8 8 8 8
+MEM bad 0
+SWEEP 2933 fp3 prof 5 pll 2020d555 50dd663d rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 7@5 tx 7@22 eye 0 bad 0 cs0 lat 264045 trap 0 end 1 slow 0 cs1 lat 263320 trap 0 end 1 slow 0 bank 00000c18 80ba0173 2044142d PASS
+WORDS 38c=00360020 390=042a0020 394=80ba0173 398=01330133 39c=00101010 3a0=06100808 3a8=0000020f 3ac=2044142d 3b0=17140814 3b4=08001400 13e4=15000802
+TRY 2933 fp3 prof 3
+indep: fp3 rx vref A best 5 (min window 8) widths 0 5 6 7 7 8 8 8 8 7 7 6 0 0 0 0
+indep: fp3 rx vref B best 5 (min window 8) widths 5 6 6 7 7 8 8 8 7 7 6 5 0 0 0 0
+indep: fp3 tx mr14 best 26 (min window 9) widths 7 8 8 8 8 9 9 9 9 9 8 8 8 8 7 7
+MEM bad 0
+SWEEP 2933 fp3 prof 3 pll 2020d555 50dd663d rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 7@5 tx 7@23 eye 0 bad 0 cs0 lat 270385 trap 0 end 1 slow 0 cs1 lat 269592 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2933 fp3 prof 6
+indep: fp3 rx vref A best 5 (min window 8) widths 0 4 6 7 7 8 8 8 7 7 7 6 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 8) widths 5 5 6 7 7 7 8 7 7 7 6 2 0 0 0 0
+indep: fp3 tx mr14 best 26 (min window 9) widths 8 8 8 8 8 9 9 9 9 9 8 8 8 8 8 7
+MEM bad 0
+SWEEP 2933 fp3 prof 6 pll 2020d555 50dd663d rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 7@5 tx 7@23 eye 0 bad 0 cs0 lat 278526 trap 0 end 1 slow 0 cs1 lat 278587 trap 0 end 1 slow 0 bank 00000c18 80ba0173 3c5d1b3e PASS
+WORDS 38c=004a0000 390=063b002c 394=80ba0173 398=01a601a6 39c=00161616 3a0=08160b0b 3a8=00000215 3ac=3c5d1b3e 3b0=1f1b0b1b 3b4=08001000 13e4=15000802
+TRY 2966 fp2 prof 0
+indep: fp2 rx vref A best 5 (min window 8) widths 0 5 6 7 7 8 8 8 8 7 7 5 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 8) widths 4 5 6 6 7 7 8 7 7 6 6 1 0 0 0 0
+indep: fp2 tx mr14 best 27 (min window 9) widths 7 7 7 8 8 8 9 9 9 9 8 8 8 8 7 7
+MEM bad 0
+SWEEP 2966 fp2 prof 0 pll 203e5555 50dd663e rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@5 tx 7@24 eye 0 bad 0 cs0 lat 268432 trap 0 end 1 slow 0 cs1 lat 268272 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2966 fp2 prof 5
+indep: fp2 rx vref A best 5 (min window 8) widths 0 5 6 7 7 8 8 8 7 6 6 6 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 8) widths 0 5 5 6 7 7 8 7 7 6 6 0 0 0 0 0
+indep: fp2 tx mr14 best 27 (min window 9) widths 7 7 7 8 8 8 9 9 9 9 8 8 8 8 8 7
+MEM bad 0
+SWEEP 2966 fp2 prof 5 pll 203e5555 50dd663e rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@5 tx 7@25 eye 0 bad 0 cs0 lat 268272 trap 0 end 1 slow 0 cs1 lat 268524 trap 0 end 1 slow 0 bank 00000c18 80bc0177 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80bc0177 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2966 fp2 prof 6
+indep: fp2 rx vref A best 5 (min window 8) widths 0 5 6 7 7 8 8 7 7 7 6 6 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 8) widths 5 5 5 6 7 7 8 7 7 6 6 0 0 0 0 0
+indep: fp2 tx mr14 best 27 (min window 9) widths 7 7 8 8 8 8 9 9 9 9 8 8 8 8 8 7
+MEM bad 0
+SWEEP 2966 fp2 prof 6 pll 203e5555 50dd663e rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@5 tx 7@24 eye 0 bad 0 cs0 lat 273490 trap 0 end 1 slow 0 cs1 lat 273490 trap 0 end 1 slow 0 bank 00000c18 80bc0177 3d5e1b3f PASS
+WORDS 38c=004b0000 390=063b002d 394=80bc0177 398=01aa01aa 39c=00171717 3a0=08170c0c 3a8=00000216 3ac=3d5e1b3f 3b0=201b0c1b 3b4=08001000 13e4=15000802
+TRY 2966 fp3 prof 5
+indep: fp3 rx vref A best 5 (min window 8) widths 0 5 6 7 7 8 8 8 7 7 6 6 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 8) widths 5 5 5 6 7 7 8 7 7 7 6 2 0 0 0 0
+indep: fp3 tx mr14 best 26 (min window 9) widths 7 7 8 8 8 9 8 9 8 8 8 8 8 8 7 7
+MEM bad 0
+SWEEP 2966 fp3 prof 5 pll 203e5555 50dd663e rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 7@5 tx 7@24 eye 0 bad 0 cs0 lat 0 trap 6 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 00000c18 80bc0177 2044142d FAIL
+WORDS 38c=00360020 390=042a0020 394=80bc0177 398=01330133 39c=00101010 3a0=06100808 3a8=0000020f 3ac=2044142d 3b0=17140814 3b4=08001400 13e4=15000802
+TRY 2400 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 11) widths 8 8 8 9 10 10 11 11 10 10 9 9 8 0 0 0
+indep: fp2 rx vref B best 7 (min window 11) widths 7 7 9 8 9 10 10 11 10 10 9 8 8 0 0 0
+indep: fp2 tx mr14 best 23 (min window 11) widths 10 10 11 10 11 11 11 11 11 11 11 11 11 11 11 10
+MEM bad 0
+NATIVE 2400 fp2 prof 0 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10@5 tx 10@31 eye 0 bad 0 cs0 lat 294082 trap 0 end 1 slow 0 cs1 lat 292449 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2966 fp3 prof 5
+indep: fp3 rx vref A best 5 (min window 8) widths 0 3 6 7 7 8 8 8 7 7 7 6 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 8) widths 3 5 6 6 7 7 8 7 7 6 6 5 0 0 0 0
+indep: fp3 tx mr14 best 28 (min window 9) widths 7 7 8 8 8 8 8 9 9 9 8 8 8 8 8 7
+MEM bad 0
+SWEEP 2966 fp3 prof 5 pll 203e5555 50dd663e rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 7@5 tx 7@23 eye 0 bad 0 cs0 lat 0 trap 6 end 0 slow 1 cs1 lat 0 trap 0 end 0 slow 0 bank 00000c18 80bc0177 2044142d FAIL
+WORDS 38c=00360020 390=042a0020 394=80bc0177 398=01330133 39c=00101010 3a0=06100808 3a8=0000020f 3ac=2044142d 3b0=17140814 3b4=08001400 13e4=15000802
+TRY 2966 fp3 prof 3
+indep: fp3 rx vref A best 5 (min window 8) widths 0 5 6 7 7 8 8 8 7 7 6 6 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 8) widths 5 5 6 6 7 7 8 7 7 6 5 0 0 0 0 0
+indep: fp3 tx mr14 best 28 (min window 9) widths 7 7 8 8 8 8 8 9 9 9 8 8 8 8 7 7
+MEM bad 0
+SWEEP 2966 fp3 prof 3 pll 203e5555 50dd663e rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 7@5 tx 7@24 eye 0 bad 0 cs0 lat 268463 trap 0 end 1 slow 0 cs1 lat 268280 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2966 fp3 prof 6
+indep: fp3 rx vref A best 5 (min window 8) widths 0 5 6 7 7 8 8 8 8 7 7 5 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 8) widths 5 5 6 6 7 7 8 7 7 7 6 1 0 0 0 0
+indep: fp3 tx mr14 best 28 (min window 9) widths 7 8 7 8 8 8 8 9 9 9 8 8 8 8 8 7
+MEM bad 0
+SWEEP 2966 fp3 prof 6 pll 203e5555 50dd663e rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 7@5 tx 7@24 eye 0 bad 0 cs0 lat 273483 trap 0 end 1 slow 0 cs1 lat 273490 trap 0 end 1 slow 0 bank 00000c18 80bc0177 3d5e1b3f PASS
+WORDS 38c=004b0000 390=063b002d 394=80bc0177 398=01aa01aa 39c=00171717 3a0=08170c0c 3a8=00000216 3ac=3d5e1b3f 3b0=201b0c1b 3b4=08001000 13e4=15000802
+TRY 3000 fp2 prof 0
+indep: fp2 rx vref A best 5 (min window 8) widths 0 5 6 7 7 8 8 8 7 7 6 6 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 8) widths 4 5 5 6 7 7 8 7 7 6 6 0 0 0 0 0
+indep: fp2 tx mr14 best 28 (min window 9) widths 7 7 7 8 8 8 8 9 9 8 8 8 8 8 7 7
+MEM bad 0
+SWEEP 3000 fp2 prof 0 pll 203c0000 50dd663f rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@5 tx 7@26 eye 0 bad 0 cs0 lat 268272 trap 0 end 1 slow 0 cs1 lat 268272 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 3000 fp2 prof 5
+indep: fp2 rx vref A best 5 (min window 8) widths 0 5 6 7 7 8 8 8 7 6 6 6 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 8) widths 4 5 5 6 7 7 8 7 7 6 6 1 0 0 0 0
+indep: fp2 tx mr14 best 23 (min window 8) widths 7 7 8 8 8 8 8 8 8 8 8 8 8 7 7 7
+MEM bad 0
+SWEEP 3000 fp2 prof 5 pll 203c0000 50dd663f rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@5 tx 7@25 eye 0 bad 0 cs0 lat 268280 trap 0 end 1 slow 0 cs1 lat 268341 trap 0 end 1 slow 0 bank 00000c18 80be017c 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80be017c 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 3000 fp2 prof 6
+indep: fp2 rx vref A best 5 (min window 8) widths 0 5 6 6 7 8 8 8 7 7 6 6 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 8) widths 4 5 5 6 7 7 8 7 6 6 6 0 0 0 0 0
+indep: fp2 tx mr14 best 28 (min window 9) widths 7 7 8 8 8 8 8 9 9 8 8 8 8 7 7 7
+MEM bad 0
+SWEEP 3000 fp2 prof 6 pll 203c0000 50dd663f rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@5 tx 7@25 eye 0 bad 0 cs0 lat 273483 trap 0 end 1 slow 0 cs1 lat 273490 trap 0 end 1 slow 0 bank 00000c18 80be017c 3d5f1b3f PASS
+WORDS 38c=004c0000 390=063c002d 394=80be017c 398=01af01af 39c=00171717 3a0=08170c0c 3a8=00000216 3ac=3d5f1b3f 3b0=201b0c1b 3b4=08001000 13e4=15000802
+TRY 3000 fp3 prof 5
+indep: fp3 rx vref A best 5 (min window 8) widths 0 3 6 6 7 8 8 8 7 7 6 6 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 8) widths 4 5 5 6 7 7 8 7 7 6 6 3 0 0 0 0
+indep: fp3 tx mr14 best 24 (min window 8) widths 7 7 7 8 8 8 8 8 8 8 8 8 8 7 7 7
+MEM bad 1
+SWEEP 3000 fp3 prof 5 pll 203c0000 50dd663f rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 7@5 tx 7@25 eye 0 bad 1 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 00000c18 80be017c 2044142d FAIL
+WORDS 38c=00360020 390=042a0020 394=80be017c 398=01330133 39c=00101010 3a0=06100808 3a8=0000020f 3ac=2044142d 3b0=17140814 3b4=08001400 13e4=15000802
+TRY 2400 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 11) widths 7 8 8 9 10 10 11 11 11 10 9 9 8 0 0 0
+indep: fp2 rx vref B best 7 (min window 11) widths 8 7 8 8 10 10 10 11 10 10 9 8 8 0 0 0
+indep: fp2 tx mr14 best 24 (min window 11) widths 10 10 10 11 11 11 11 11 11 11 11 11 11 11 11 10
+MEM bad 0
+NATIVE 2400 fp2 prof 0 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10@5 tx 10@30 eye 0 bad 0 cs0 lat 294120 trap 0 end 1 slow 0 cs1 lat 292419 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 3000 fp3 prof 5
+indep: fp3 rx vref A best 5 (min window 8) widths 0 5 6 7 7 8 8 7 7 7 6 6 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 8) widths 4 5 5 6 7 7 8 7 7 6 6 0 0 0 0 0
+indep: fp3 tx mr14 best 24 (min window 8) widths 7 7 7 8 8 8 8 8 8 8 8 8 8 7 7 7
+MEM bad 0
+SWEEP 3000 fp3 prof 5 pll 203c0000 50dd663f rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 7@5 tx 7@26 eye 0 bad 0 cs0 lat 0 trap 6 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 00000c18 80be017c 2044142d FAIL
+WORDS 38c=00360020 390=042a0020 394=80be017c 398=01330133 39c=00101010 3a0=06100808 3a8=0000020f 3ac=2044142d 3b0=17140814 3b4=08001400 13e4=15000802
+TRY 3000 fp3 prof 3
+indep: fp3 rx vref A best 5 (min window 8) widths 0 2 6 6 7 8 8 8 7 7 7 6 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 8) widths 4 5 6 6 7 7 8 7 7 6 6 1 0 0 0 0
+indep: fp3 tx mr14 best 25 (min window 8) widths 7 7 7 7 8 8 8 8 8 8 8 8 8 7 7 7
+MEM bad 0
+SWEEP 3000 fp3 prof 3 pll 203c0000 50dd663f rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 7@5 tx 7@26 eye 0 bad 0 cs0 lat 268264 trap 0 end 1 slow 0 cs1 lat 268280 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 3000 fp3 prof 6
+indep: fp3 rx vref A best 5 (min window 8) widths 0 2 5 6 7 8 8 8 7 6 6 5 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 8) widths 0 5 6 6 7 7 8 7 7 6 6 0 0 0 0 0
+indep: fp3 tx mr14 best 23 (min window 8) widths 7 7 8 8 8 8 8 8 8 8 8 8 7 7 7 7
+MEM bad 0
+SWEEP 3000 fp3 prof 6 pll 203c0000 50dd663f rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 7@5 tx 7@25 eye 0 bad 0 cs0 lat 273483 trap 0 end 1 slow 0 cs1 lat 273483 trap 0 end 1 slow 0 bank 00000c18 80be017c 3d5f1b3f PASS
+WORDS 38c=004c0000 390=063c002d 394=80be017c 398=01af01af 39c=00171717 3a0=08170c0c 3a8=00000216 3ac=3d5f1b3f 3b0=201b0c1b 3b4=08001000 13e4=15000802
+TRY 3033 fp2 prof 0
+indep: fp2 rx vref A best 5 (min window 8) widths 0 5 6 7 7 8 7 7 7 7 6 0 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 8) widths 4 5 5 6 6 7 8 7 7 6 5 0 0 0 0 0
+indep: fp2 tx mr14 best 26 (min window 8) widths 7 7 7 7 7 8 8 8 8 8 8 8 8 7 7 7
+MEM bad 0
+SWEEP 3033 fp2 prof 0 pll 20218000 50dd663f rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 6@4 tx 7@26 eye 0 bad 0 cs0 lat 266403 trap 0 end 1 slow 0 cs1 lat 266365 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 3033 fp2 prof 5
+indep: fp2 rx vref A best 5 (min window 8) widths 0 5 6 7 7 8 8 8 7 7 6 4 0 0 0 0
+indep: fp2 rx vref B best 5 (min window 7) widths 0 5 5 6 6 7 7 7 7 6 6 5 0 0 0 0
+indep: fp2 tx mr14 best 25 (min window 8) widths 7 7 7 7 8 7 8 8 8 8 8 8 8 7 7 7
+MEM bad 0
+SWEEP 3033 fp2 prof 5 pll 20218000 50dd663f rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@6 tx 7@27 eye 0 bad 0 cs0 lat 266403 trap 0 end 1 slow 0 cs1 lat 267242 trap 0 end 1 slow 0 bank 00000c18 80c00180 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80c00180 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 3033 fp2 prof 6
+indep: fp2 rx vref A best 5 (min window 8) widths 0 5 6 7 7 8 8 7 7 6 6 5 0 0 0 0
+indep: fp2 rx vref B best 5 (min window 7) widths 4 5 5 6 6 7 7 7 7 6 5 0 0 0 0 0
+indep: fp2 tx mr14 best 25 (min window 8) widths 7 7 7 7 8 8 8 8 8 8 8 8 8 7 7 7
+MEM bad 0
+SWEEP 3033 fp2 prof 6 pll 20218000 50dd663f rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@5 tx 7@28 eye 0 bad 0 cs0 lat 273490 trap 0 end 1 slow 0 cs1 lat 273483 trap 0 end 1 slow 0 bank 00000c18 80c00180 3e601c40 PASS
+WORDS 38c=004d0000 390=063d002e 394=80c00180 398=01b401b4 39c=00171717 3a0=08170c0c 3a8=00000216 3ac=3e601c40 3b0=201c0c1c 3b4=08001000 13e4=15000802
+TRY 3033 fp3 prof 3
+indep: fp3 rx vref A best 5 (min window 8) widths 0 3 6 7 7 8 8 7 7 6 6 1 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 8) widths 0 3 5 6 7 7 8 7 6 6 6 1 0 0 0 0
+indep: fp3 tx mr14 best 25 (min window 8) widths 7 7 7 7 8 8 8 8 8 8 8 8 8 7 7 7
+MEM bad 0
+SWEEP 3033 fp3 prof 3 pll 20218000 50dd663f rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 6@5 tx 7@27 eye 0 bad 0 cs0 lat 266395 trap 0 end 1 slow 0 cs1 lat 266387 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 3033 fp3 prof 6
+indep: fp3 rx vref A best 5 (min window 8) widths 0 3 6 7 7 8 8 7 7 6 6 0 0 0 0 0
+indep: fp3 rx vref B best 4 (min window 7) widths 4 5 5 6 7 7 7 7 7 6 6 1 0 0 0 0
+indep: fp3 tx mr14 best 26 (min window 8) widths 7 7 7 7 7 8 8 8 8 8 8 8 8 7 7 7
+MEM bad 0
+SWEEP 3033 fp3 prof 6 pll 20218000 50dd663f rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 6@4 tx 7@27 eye 0 bad 0 cs0 lat 273483 trap 0 end 1 slow 0 cs1 lat 273483 trap 0 end 1 slow 0 bank 00000c18 80c00180 3e601c40 PASS
+WORDS 38c=004d0000 390=063d002e 394=80c00180 398=01b401b4 39c=00171717 3a0=08170c0c 3a8=00000216 3ac=3e601c40 3b0=201c0c1c 3b4=08001000 13e4=15000802
+TRY 3066 fp2 prof 0
+indep: fp2 rx vref A best 5 (min window 8) widths 0 0 0 6 7 8 7 7 7 6 6 5 0 0 0 0
+indep: fp2 rx vref B best 5 (min window 7) widths 0 0 5 6 6 7 7 7 7 6 5 5 0 0 0 0
+indep: fp2 tx mr14 best 26 (min window 8) widths 7 7 7 7 7 8 7 8 8 8 8 8 8 7 7 7
+MEM bad 0
+SWEEP 3066 fp2 prof 0 pll 203f0000 50dd6640 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@7 tx 7@27 eye 0 bad 0 cs0 lat 265388 trap 0 end 1 slow 0 cs1 lat 265075 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 3066 fp2 prof 5
+indep: fp2 rx vref A best 4 (min window 7) widths 0 0 0 6 7 7 7 7 7 6 6 5 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 8) widths 0 0 5 6 6 7 8 7 7 6 5 5 0 0 0 0
+indep: fp2 tx mr14 best 27 (min window 8) widths 7 7 7 7 7 7 8 8 8 8 8 8 8 7 7 7
+MEM bad 0
+SWEEP 3066 fp2 prof 5 pll 203f0000 50dd6640 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@7 tx 7@28 eye 0 bad 0 cs0 lat 265731 trap 0 end 1 slow 0 cs1 lat 266113 trap 0 end 1 slow 0 bank 00000c18 80c20184 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80c20184 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 3066 fp2 prof 6
+indep: fp2 rx vref A best 5 (min window 8) widths 0 2 6 6 7 8 7 7 7 6 5 4 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 8) widths 0 4 5 6 6 7 8 7 6 6 5 0 0 0 0 0
+indep: fp2 tx mr14 best 27 (min window 8) widths 7 7 7 7 7 7 8 8 8 8 8 8 8 7 7 7
+MEM bad 0
+SWEEP 3066 fp2 prof 6 pll 203f0000 50dd6640 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 6@5 tx 7@28 eye 0 bad 0 cs0 lat 273475 trap 0 end 1 slow 0 cs1 lat 273460 trap 0 end 1 slow 0 bank 00000c18 80c20184 3f611c41 PASS
+WORDS 38c=004e0000 390=063d002e 394=80c20184 398=01b901b9 39c=00171717 3a0=09170c0c 3a8=00000216 3ac=3f611c41 3b0=211c0c1c 3b4=08001000 13e4=15000802
+TRY 3066 fp3 prof 3
+indep: fp3 rx vref A best 6 (min window 8) widths 0 0 5 5 6 7 8 7 7 7 6 2 0 0 0 0
+indep: fp3 rx vref B best 5 (min window 7) widths 0 0 5 6 6 7 7 7 7 6 6 1 0 0 0 0
+indep: fp3 tx mr14 best 28 (min window 8) widths 7 7 7 7 7 7 7 8 8 8 8 8 8 8 7 7
+MEM bad 0
+SWEEP 3066 fp3 prof 3 pll 203f0000 50dd6640 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 6@5 tx 7@29 eye 0 bad 0 cs0 lat 265457 trap 0 end 1 slow 0 cs1 lat 265281 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 3066 fp3 prof 6
+indep: fp3 rx vref A best 7 (min window 8) widths 0 1 6 6 7 7 7 8 7 6 6 1 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 8) widths 0 5 5 6 7 7 8 7 7 6 6 5 0 0 0 0
+indep: fp3 tx mr14 best 27 (min window 8) widths 7 7 7 7 7 7 8 8 8 8 8 8 8 7 7 7
+MEM bad 0
+SWEEP 3066 fp3 prof 6 pll 203f0000 50dd6640 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 7@6 tx 7@28 eye 0 bad 0 cs0 lat 273468 trap 0 end 1 slow 0 cs1 lat 273376 trap 0 end 1 slow 0 bank 00000c18 80c20184 3f611c41 PASS
+WORDS 38c=004e0000 390=063d002e 394=80c20184 398=01b901b9 39c=00171717 3a0=09170c0c 3a8=00000216 3ac=3f611c41 3b0=211c0c1c 3b4=08001000 13e4=15000802
+TRY 3100 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 8) widths 0 1 6 6 6 7 8 7 7 6 6 1 0 0 0 0
+indep: fp2 rx vref B best 5 (min window 7) widths 0 1 5 6 6 7 7 7 6 6 5 0 0 0 0 0
+indep: fp2 tx mr14 best 29 (min window 8) widths 7 7 7 7 7 7 7 7 8 8 8 8 7 7 7 7
+MEM bad 6
+SWEEP 3100 fp2 prof 0 pll 203caaab 50dd6741 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 6@5 tx 7@29 eye 0 bad 6 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 00000c18 80a80151 36541838 FAIL
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2400 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 11) widths 7 8 8 9 10 10 11 11 11 10 9 9 8 0 0 0
+indep: fp2 rx vref B best 7 (min window 11) widths 8 7 8 8 9 10 10 11 10 10 9 9 8 0 0 0
+indep: fp2 tx mr14 best 24 (min window 11) widths 10 10 10 11 11 11 11 11 11 11 11 11 11 11 11 10
+MEM bad 0
+NATIVE 2400 fp2 prof 0 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10@6 tx 10@30 eye 0 bad 0 cs0 lat 294013 trap 0 end 1 slow 0 cs1 lat 292480 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 3100 fp2 prof 0
+indep: fp2 rx vref A best 4 (min window 7) widths 0 1 6 5 7 7 7 7 7 7 6 0 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 8) widths 0 0 5 6 6 7 8 7 6 6 5 0 0 0 0 0
+indep: fp2 tx mr14 best 29 (min window 8) widths 7 7 7 7 7 7 7 7 8 8 8 8 7 7 7 7
+MEM bad 9
+SWEEP 3100 fp2 prof 0 pll 203caaab 50dd6741 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 6@5 tx 7@28 eye 0 bad 9 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 00000c18 80a80151 36541838 FAIL
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 3100 fp2 prof 5
+indep: fp2 rx vref A best 5 (min window 7) widths 0 0 5 6 6 7 7 7 7 6 5 1 0 0 0 0
+indep: fp2 rx vref B best 5 (min window 7) widths 0 0 5 6 6 7 7 7 6 6 6 0 0 0 0 0
+indep: fp2 tx mr14 best 27 (min window 8) widths 7 7 7 7 7 7 8 8 8 8 8 7 7 7 7 7
+MEM bad 0
+SWEEP 3100 fp2 prof 5 pll 203caaab 50dd6741 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 6@5 tx 7@29 eye 0 bad 0 cs0 lat 263175 trap 0 end 1 slow 0 cs1 lat 263305 trap 0 end 1 slow 0 bank 00000c18 80c40188 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80c40188 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 3100 fp2 prof 6
+indep: fp2 rx vref A best 6 (min window 8) widths 0 1 6 6 6 7 8 7 7 6 6 0 0 0 0 0
+indep: fp2 rx vref B best 5 (min window 7) widths 0 2 5 6 6 7 7 7 6 6 6 0 0 0 0 0
+indep: fp2 tx mr14 best 28 (min window 8) widths 7 7 7 7 7 7 7 8 8 8 8 7 7 7 7 7
+MEM bad 0
+SWEEP 3100 fp2 prof 6 pll 203caaab 50dd6741 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 6@5 tx 7@30 eye 0 bad 0 cs0 lat 268562 trap 0 end 1 slow 0 cs1 lat 268898 trap 0 end 1 slow 0 bank 00000c18 80c40188 3f621c42 PASS
+WORDS 38c=004e0000 390=063e002f 394=80c40188 398=01be01be 39c=00181818 3a0=09180c0c 3a8=00000217 3ac=3f621c42 3b0=211c0c1c 3b4=08001000 13e4=15000802
+TRY 3100 fp3 prof 3
+indep: fp3 rx vref A best 5 (min window 7) widths 0 0 6 6 6 7 7 7 7 7 6 0 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 8) widths 0 0 5 6 6 7 8 7 7 6 5 5 0 0 0 0
+indep: fp3 tx mr14 best 29 (min window 8) widths 7 7 7 7 7 7 7 7 8 8 8 8 7 7 7 7
+MEM bad 12
+SWEEP 3100 fp3 prof 3 pll 203caaab 50dd6741 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 6@5 tx 7@29 eye 0 bad 12 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 00000c18 80a80151 36541838 FAIL
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2400 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 11) widths 7 8 9 9 10 10 11 11 10 10 9 9 8 0 0 0
+indep: fp2 rx vref B best 7 (min window 11) widths 7 7 8 8 9 10 10 11 10 10 9 9 8 0 0 0
+indep: fp2 tx mr14 best 24 (min window 11) widths 10 10 10 11 11 11 11 11 11 11 11 11 11 11 11 10
+MEM bad 0
+NATIVE 2400 fp2 prof 0 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10@6 tx 10@30 eye 0 bad 0 cs0 lat 294120 trap 0 end 1 slow 0 cs1 lat 292434 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 3100 fp3 prof 3
+indep: fp3 rx vref A best 5 (min window 7) widths 0 1 5 6 6 7 7 7 7 6 3 0 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 8) widths 0 3 5 6 6 7 8 7 6 6 6 0 0 0 0 0
+indep: fp3 tx mr14 best 28 (min window 8) widths 7 7 7 7 7 7 7 8 8 8 7 7 7 7 7 7
+MEM bad 5
+SWEEP 3100 fp3 prof 3 pll 203caaab 50dd6741 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 6@5 tx 7@29 eye 0 bad 5 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 00000c18 80a80151 36541838 FAIL
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 3100 fp3 prof 6
+indep: fp3 rx vref A best 5 (min window 7) widths 0 0 5 5 6 7 7 7 7 6 5 1 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 8) widths 0 1 5 6 6 7 8 7 7 6 5 5 0 0 0 0
+indep: fp3 tx mr14 best 29 (min window 8) widths 7 7 7 7 7 7 7 7 8 8 7 8 7 7 7 7
+MEM bad 0
+SWEEP 3100 fp3 prof 6 pll 203caaab 50dd6741 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 6@5 tx 7@28 eye 0 bad 0 cs0 lat 268592 trap 0 end 1 slow 0 cs1 lat 269180 trap 0 end 1 slow 0 bank 00000c18 80c40188 3f621c42 PASS
+WORDS 38c=004e0000 390=063e002f 394=80c40188 398=01be01be 39c=00181818 3a0=09180c0c 3a8=00000217 3ac=3f621c42 3b0=211c0c1c 3b4=08001000 13e4=15000802
+TRY 3133 fp2 prof 0
+k1-ddrt: phy-status failed: cs 0 rc -5 pi_status 0x80008067
+k1-ddr: training failed, rc -5
+SWEEP 3133 fp2 prof 0 pll 20222aab 50dd6741 rc -5 step training pass 4 fp2 stage 8 phy 0x8 rx 6@4 tx 6@22 eye 0 bad 0 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 00000c18 80a80151 36541838 FAIL
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2400 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 11) widths 7 8 8 9 10 10 11 11 10 10 9 9 8 0 0 0
+indep: fp2 rx vref B best 7 (min window 11) widths 7 7 8 8 9 10 10 11 10 10 9 8 7 0 0 0
+indep: fp2 tx mr14 best 24 (min window 11) widths 10 10 10 11 11 11 11 11 11 11 11 11 11 11 11 10
+MEM bad 0
+NATIVE 2400 fp2 prof 0 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10@6 tx 10@30 eye 0 bad 0 cs0 lat 294105 trap 0 end 1 slow 0 cs1 lat 292297 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 3133 fp2 prof 0
+k1-ddrt: phy-status failed: cs 0 rc -5 pi_status 0x80008067
+k1-ddr: training failed, rc -5
+SWEEP 3133 fp2 prof 0 pll 20222aab 50dd6741 rc -5 step training pass 4 fp2 stage 8 phy 0x8 rx 7@5 tx 7@30 eye 0 bad 0 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 00000c18 80a80151 36541838 FAIL
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 3133 fp2 prof 5
+k1-ddrt: phy-status failed: cs 0 rc -5 pi_status 0x80008067
+k1-ddr: training failed, rc -5
+SWEEP 3133 fp2 prof 5 pll 20222aab 50dd6741 rc -5 step training pass 4 fp2 stage 8 phy 0x8 rx 6@5 tx 7@28 eye 0 bad 0 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 00000c18 80c6018c 36541838 FAIL
+WORDS 38c=00430000 390=05350028 394=80c6018c 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2400 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 11) widths 7 8 8 9 10 10 11 11 10 10 9 9 8 0 0 0
+indep: fp2 rx vref B best 7 (min window 11) widths 7 8 9 9 9 10 10 11 10 10 9 8 8 0 0 0
+indep: fp2 tx mr14 best 25 (min window 11) widths 10 10 10 10 11 11 11 11 11 11 11 11 11 11 11 10
+MEM bad 0
+NATIVE 2400 fp2 prof 0 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10@6 tx 10@32 eye 0 bad 0 cs0 lat 294120 trap 0 end 1 slow 0 cs1 lat 292449 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 3133 fp2 prof 5
+indep: fp2 rx vref A best 5 (min window 7) widths 0 0 0 5 6 7 7 6 6 6 5 4 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 6) widths 0 0 0 5 6 6 6 6 6 5 5 4 0 0 0 0
+indep: fp2 tx mr14 best 28 (min window 8) widths 7 7 7 7 7 7 7 8 8 8 8 8 7 7 7 7
+MEM bad 0
+SWEEP 3133 fp2 prof 5 pll 20222aab 50dd6741 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 6@6 tx 7@28 eye 0 bad 0 cs0 lat 262908 trap 0 end 1 slow 0 cs1 lat 263122 trap 0 end 1 slow 0 bank 00000c18 80c6018c 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80c6018c 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 3133 fp2 prof 6
+indep: fp2 rx vref A best 6 (min window 7) widths 0 1 5 6 6 6 7 6 6 5 0 0 0 0 0 0
+indep: fp2 rx vref B best 5 (min window 7) widths 0 4 4 6 6 7 7 6 6 6 6 0 0 0 0 0
+indep: fp2 tx mr14 best 29 (min window 8) widths 7 7 7 7 7 7 7 7 8 8 8 8 7 7 7 7
+MEM bad 0
+SWEEP 3133 fp2 prof 6 pll 20222aab 50dd6741 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 6@5 tx 7@30 eye 0 bad 0 cs0 lat 273040 trap 0 end 1 slow 0 cs1 lat 273490 trap 0 end 1 slow 0 bank 00000c18 80c6018c 40631d42 PASS
+WORDS 38c=004f0000 390=063f002f 394=80c6018c 398=01c201c2 39c=00181818 3a0=09180c0c 3a8=00000217 3ac=40631d42 3b0=211d0c1d 3b4=08001000 13e4=15000802
+TRY 3133 fp3 prof 3
+indep: fp3 rx vref A best 5 (min window 7) widths 0 0 5 6 6 7 7 7 6 6 5 3 0 0 0 0
+indep: fp3 rx vref B best 5 (min window 7) widths 0 0 5 6 6 7 7 7 7 6 6 5 0 0 0 0
+indep: fp3 tx mr14 best 29 (min window 8) widths 7 7 7 7 7 7 7 7 8 8 7 7 7 7 7 7
+MEM bad 131
+SWEEP 3133 fp3 prof 3 pll 20222aab 50dd6741 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 6@6 tx 7@30 eye 0 bad 131 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 00000c18 80a80151 36541838 FAIL
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 2400 fp2 prof 0
+indep: fp2 rx vref A best 7 (min window 11) widths 7 8 8 9 10 10 10 11 11 10 9 9 8 0 0 0
+indep: fp2 rx vref B best 7 (min window 11) widths 7 7 9 8 9 10 10 11 10 10 9 8 7 0 0 0
+indep: fp2 tx mr14 best 24 (min window 11) widths 10 10 10 11 11 11 11 11 11 11 11 11 11 11 11 10
+MEM bad 0
+NATIVE 2400 fp2 prof 0 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10@6 tx 10@31 eye 0 bad 0 cs0 lat 293983 trap 0 end 1 slow 0 cs1 lat 292335 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 3133 fp3 prof 3
+indep: fp3 rx vref A best 5 (min window 7) widths 0 0 5 6 6 7 7 7 6 6 6 0 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 8) widths 0 0 5 6 6 7 8 7 7 6 6 5 0 0 0 0
+indep: fp3 tx mr14 best 29 (min window 8) widths 7 7 7 7 7 7 7 7 8 8 7 8 7 7 7 7
+MEM bad 124
+SWEEP 3133 fp3 prof 3 pll 20222aab 50dd6741 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 6@5 tx 7@29 eye 0 bad 124 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 00000c18 80a80151 36541838 FAIL
+WORDS 38c=00430000 390=05350028 394=80a80151 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 3133 fp3 prof 6
+indep: fp3 rx vref A best 5 (min window 7) widths 0 1 4 5 6 7 7 7 7 6 5 0 0 0 0 0
+indep: fp3 rx vref B best 5 (min window 7) widths 0 5 5 6 6 7 7 7 6 6 6 5 0 0 0 0
+indep: fp3 tx mr14 best 29 (min window 8) widths 7 7 7 7 7 7 7 7 8 8 8 7 7 7 7 7
+MEM bad 0
+SWEEP 3133 fp3 prof 6 pll 20222aab 50dd6741 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 6@5 tx 7@28 eye 0 bad 0 cs0 lat 273139 trap 0 end 1 slow 0 cs1 lat 273483 trap 0 end 1 slow 0 bank 00000c18 80c6018c 40631d42 PASS
+WORDS 38c=004f0000 390=063f002f 394=80c6018c 398=01c201c2 39c=00181818 3a0=09180c0c 3a8=00000217 3ac=40631d42 3b0=211d0c1d 3b4=08001000 13e4=15000802
+TRY 3166 fp2 prof 5
+indep: fp2 rx vref A best 5 (min window 7) widths 0 0 5 6 6 7 7 7 7 6 4 0 0 0 0 0
+indep: fp2 rx vref B best 5 (min window 7) widths 0 1 5 6 6 7 7 7 7 6 6 5 0 0 0 0
+indep: fp2 tx mr14 best 28 (min window 8) widths 7 7 7 7 7 7 7 8 8 8 7 7 7 7 7 7
+MEM bad 0
+SWEEP 3166 fp2 prof 5 pll 203faaab 50dd6742 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 6@5 tx 6@25 eye 0 bad 0 cs0 lat 262992 trap 0 end 1 slow 0 cs1 lat 263038 trap 0 end 1 slow 0 bank 00000c18 80c90191 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80c90191 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 3166 fp2 prof 6
+indep: fp2 rx vref A best 5 (min window 7) widths 0 0 5 5 6 7 7 7 6 6 5 0 0 0 0 0
+indep: fp2 rx vref B best 5 (min window 7) widths 0 1 5 6 6 7 7 7 7 6 5 3 0 0 0 0
+indep: fp2 tx mr14 best 29 (min window 8) widths 7 7 7 7 7 7 7 7 8 7 7 7 7 7 7 7
+MEM bad 0
+SWEEP 3166 fp2 prof 6 pll 203faaab 50dd6742 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 6@5 tx 6@23 eye 0 bad 0 cs0 lat 271575 trap 0 end 1 slow 0 cs1 lat 273376 trap 0 end 1 slow 0 bank 00000c18 80c90191 41641d43 PASS
+WORDS 38c=00500000 390=063f0030 394=80c90191 398=01c701c7 39c=00181818 3a0=09180c0c 3a8=00000217 3ac=41641d43 3b0=221d0c1d 3b4=08001000 13e4=15000802
+TRY 3166 fp3 prof 6
+indep: fp3 rx vref A best 5 (min window 7) widths 0 0 5 5 6 7 7 7 7 6 5 0 0 0 0 0
+indep: fp3 rx vref B best 5 (min window 7) widths 0 1 5 5 6 7 7 7 7 6 6 5 0 0 0 0
+indep: fp3 tx mr14 best 28 (min window 8) widths 7 7 7 7 7 7 7 8 8 8 8 7 7 7 7 7
+MEM bad 0
+SWEEP 3166 fp3 prof 6 pll 203faaab 50dd6742 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 6@6 tx 7@29 eye 0 bad 0 cs0 lat 272979 trap 0 end 1 slow 0 cs1 lat 273437 trap 0 end 1 slow 0 bank 00000c18 80c90191 41641d43 PASS
+WORDS 38c=00500000 390=063f0030 394=80c90191 398=01c701c7 39c=00181818 3a0=09180c0c 3a8=00000217 3ac=41641d43 3b0=221d0c1d 3b4=08001000 13e4=15000802
+TRY 3200 fp2 prof 5
+indep: fp2 rx vref A best 5 (min window 7) widths 0 0 4 6 6 7 7 7 7 6 1 0 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 7) widths 0 2 5 6 7 7 7 7 6 6 5 3 0 0 0 0
+indep: fp2 tx mr14 best 29 (min window 8) widths 7 7 7 7 7 7 7 7 8 7 7 7 7 7 7 7
+MEM bad 0
+SWEEP 3200 fp2 prof 5 pll 203d5555 50dd6743 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 6@5 tx 6@26 eye 0 bad 0 cs0 lat 262260 trap 0 end 1 slow 0 cs1 lat 262474 trap 0 end 1 slow 0 bank 00000c18 80cb0195 36541838 PASS
+WORDS 38c=00430000 390=05350028 394=80cb0195 398=017f017f 39c=00141414 3a0=07140a0a 3a8=00000213 3ac=36541838 3b0=1c180a18 3b4=08001000 13e4=15000802
+TRY 3200 fp2 prof 6
+indep: fp2 rx vref A best 5 (min window 7) widths 0 0 5 6 6 7 6 7 6 6 4 0 0 0 0 0
+indep: fp2 rx vref B best 5 (min window 7) widths 0 4 5 6 6 7 7 7 7 6 5 0 0 0 0 0
+indep: fp2 tx mr14 best 28 (min window 8) widths 7 7 7 7 7 7 7 8 8 7 7 7 7 7 7 7
+MEM bad 0
+SWEEP 3200 fp2 prof 6 pll 203d5555 50dd6743 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 5@4 tx 6@26 eye 0 bad 0 cs0 lat 268531 trap 0 end 1 slow 0 cs1 lat 268997 trap 0 end 1 slow 0 bank 00000c18 80cb0195 41651d44 PASS
+WORDS 38c=00510000 390=06400030 394=80cb0195 398=01cc01cc 39c=00181818 3a0=09180c0c 3a8=00000217 3ac=41651d44 3b0=221d0c1d 3b4=08001000 13e4=15000802
+TRY 3200 fp3 prof 6
+indep: fp3 rx vref A best 5 (min window 7) widths 0 0 5 5 6 7 7 7 7 5 3 0 0 0 0 0
+indep: fp3 rx vref B best 5 (min window 7) widths 0 5 5 6 6 7 7 7 7 6 5 5 0 0 0 0
+indep: fp3 tx mr14 best 21 (min window 7) widths 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7 7
+MEM bad 0
+SWEEP 3200 fp3 prof 6 pll 203d5555 50dd6743 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 6@5 tx 6@24 eye 0 bad 0 cs0 lat 268554 trap 0 end 1 slow 0 cs1 lat 268814 trap 0 end 1 slow 0 bank 00000c18 80cb0195 41651d44 PASS
+WORDS 38c=00510000 390=06400030 394=80cb0195 398=01cc01cc 39c=00181818 3a0=09180c0c 3a8=00000217 3ac=41651d44 3b0=221d0c1d 3b4=08001000 13e4=15000802
+TRY 2666 fp2 prof 0
+indep: fp2 rx vref A best 7 (min window 10) widths 6 6 7 8 8 9 9 10 9 8 8 7 2 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 7 7 8 8 8 9 9 8 8 7 6 1 0 0 0
+indep: fp2 tx mr14 best 27 (min window 10) widths 9 9 9 9 9 9 10 10 10 10 10 10 10 9 9 8
+MEM bad 0
+NATIVE 2666 fp2 prof 0 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@5 tx 8@23 eye 0 bad 0 cs0 lat 289108 trap 0 end 1 slow 0 cs1 lat 289085 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+SWEEP-DONE rc 0, 234560 ms
+DDR is ready
+No SPI controller (-19)
+Trying to boot from UART
+C

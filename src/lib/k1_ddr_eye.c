@@ -22,11 +22,17 @@
 
 #ifdef K1_DDRT_MOCK
 bool k1_mock_eye_fail(uint32_t fp);
+uint32_t k1_mock_eye_read(uint32_t fp, const volatile uint32_t *p, uint32_t i);
 #endif
 
 static constexpr uintptr_t K1_EYE_RANK_OFF = 0x0800'0000;	/* 128 MiB into the rank */
 static constexpr uint64_t  K1_CPU_HOLE     = 0x8000'0000;	/* 2–4 GiB MMIO */
-static constexpr uint32_t  K1_EYE_COARSE_W = 16;		/* 64 B, Vref metric */
+static constexpr uint32_t  K1_EYE_TXV_W    = 16;		/* 64 B, Tx Vref metric */
+/*
+ * 128 B, Rx Vref metric: two bursts with different data. Without a read strobe
+ * the last good burst can come back, and one burst would pass at every delay.
+ */
+static constexpr uint32_t  K1_EYE_RXV_W    = 32;
 static constexpr uint32_t  K1_EYE_RX_W     = 64;		/* 256 B, delay search */
 static constexpr uint32_t  K1_EYE_TX_W     = 32;		/* 128 B */
 static constexpr uint32_t  K1_EYE_FINE_W   = 1024;		/* 4 KiB, edge confirm */
@@ -34,7 +40,7 @@ static constexpr uint32_t  K1_EYE_VFY_W    = 2048;		/* 8 KiB */
 static constexpr uint32_t  K1_EYE_MRW_US   = 1;
 
 #ifdef K1_DDRT_MOCK
-static uint32_t k1_mock_rank[2][K1_EYE_VFY_W];
+uint32_t k1_mock_rank[2][K1_EYE_VFY_W];
 static uint32_t k1_mock_fp;
 #endif
 
@@ -54,6 +60,15 @@ static void k1_eye_fill(volatile uint32_t *p, uint32_t nwords, uint32_t salt)
 	k1_io_fence();
 }
 
+static inline uint32_t k1_eye_read(volatile uint32_t *p, uint32_t i)
+{
+#ifdef K1_DDRT_MOCK
+	return k1_mock_eye_read(k1_mock_fp, p, i);
+#else
+	return p[i];
+#endif
+}
+
 static uint32_t k1_eye_bad(volatile uint32_t *p, uint32_t nwords, uint32_t salt)
 {
 #ifdef K1_DDRT_MOCK
@@ -61,7 +76,7 @@ static uint32_t k1_eye_bad(volatile uint32_t *p, uint32_t nwords, uint32_t salt)
 		return 1;
 #endif
 	for (uint32_t i = 0; i < nwords; i++)
-		if (p[i] != k1_eye_pat(i, salt))
+		if (k1_eye_read(p, i) != k1_eye_pat(i, salt))
 			return 1;
 	return 0;
 }
@@ -244,8 +259,9 @@ static void k1_eye_train_byte(volatile uint32_t *mem,
 	uint8_t centre[K1_N_LANES];
 	uint8_t width[K1_N_LANES];
 
+	/* all that the edge check reads: data from before a MR14 write may be gone */
 	if (!rewrite)
-		k1_eye_fill(mem, words, 0);
+		k1_eye_fill(mem, K1_EYE_FINE_W, 0);
 	for (uint32_t l = 0; l < K1_N_LANES; l++) {
 		const uintptr_t a = k1_eye_lane(ddr, fp, cs, b, reg, l);
 		const uint32_t save = k1_r32(a);
@@ -311,7 +327,7 @@ static uint32_t k1_eye_train_rx_vref(volatile uint32_t *mem,
 			width[step] = k1_eye_min_width(mem, ddr, fp, 0, b0, 2,
 						       K1_BYTE_RX_DQ,
 						       K1_RX_DLY_MASK, 32,
-						       K1_EYE_COARSE_W, false);
+						       K1_EYE_RXV_W, false);
 			if (width[step] > win_best) {
 				win_best = width[step];
 				step_best = step;
@@ -345,7 +361,7 @@ static uint32_t k1_eye_train_tx_vref(volatile uint32_t *mem,
 		k1_eye_set_mr14(ddr, cs_num, v, env);
 		width[i] = k1_eye_min_width(mem, ddr, fp, 0, 0, K1_N_BYTES,
 					    K1_BYTE_TX_DQ, K1_TX_DLY_MASK, 48,
-					    K1_EYE_COARSE_W, true);
+					    K1_EYE_TXV_W, true);
 		if (width[i] > win_best) {
 			win_best = width[i];
 			step_best = i;

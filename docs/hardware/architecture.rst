@@ -50,9 +50,9 @@ context). ``slice(fp) = phy + (fp << 14)``. The banks are selected on the live
 MC by ``CTL_FREQ[31:28]`` and switched at run time by the hardware DFC engine
 (``[measured]`` across fp0, fp1 and fp2 in ``logsRefs/020-eeprom-cs-num-16gib/readme.md``
 and ``logsRefs/021-eeprom-cs-num-8gib/readme.md``).
-The LPDDR4X boot uses fp0, fp1 and fp2 (LPDDR4 adds fp3, ``[open]``,
-:dc:`configurations`); which one is left running depends on the requested rate
-(:doc:`../uboot-spl/boot-interface`).
+A boot trains fp0 and fp1, and then fp2 (2666 and 2400 MT/s) or fp3 (2133 MT/s)
+when the requested rate runs there (:doc:`../uboot-spl/boot-interface`). fp3 on
+LPDDR4X is ``[measured]`` in ``logsRefs/058-fp3-2133-lpddr4x/readme.md``.
 
 Reference hardware
 ==================

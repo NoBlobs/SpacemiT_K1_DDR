@@ -99,7 +99,7 @@ static int boot_on_pass(void *ctx, const struct k1_ddrt_result *r, uint32_t pp)
 	 * is the independent memory-pattern verify (and PHY_STATUS on the PI
 	 * pass, which already fails r->rc). */
 	if (!r->rc && !o->eye_rc && o->n >= 1 &&
-	    pp != k1_ddr_final_fp(K1_BLOB_DDR_TYPE, o->data_rate)) {
+	    pp != k1_ddr_final_fp(o->data_rate)) {
 		o->eye_rc = k1_ddr_eye_measure(o->ddr, o->cs_num, pp, env);
 		if (o->eye_rc)
 			o->bad++;

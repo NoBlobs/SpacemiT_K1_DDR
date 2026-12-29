@@ -31,6 +31,7 @@ T, I, B, TB = (
     "lib/k1_ddr_boot.c",
     "lib/k1_ddr_tables.c",
 )
+E = "lib/k1_ddr_eye.c"
 
 DUMMY = "\t(void)k1_ddrt_mr_read(&mc, b->env, 0, 0, 14, &discard);\n"
 CHECK = (
@@ -317,8 +318,11 @@ MUTANTS: list[tuple[str, str, str, str]] = [
      "\t\t\t\tk1_ddr_mr21_16g(&hw, rep->size_mb);\n", "\t\t\t\t(void)hw;\n"),
     ("mr21: sent for every size", I, "\tif (size_mb == 16384)\n\t\tk1_ddr_mr_write", "\tk1_ddr_mr_write"),
     ("boot: final DFC skipped", B, "\trc = k1_boot_dfc(&b, rep->final_pp);", "\trc = 0;"),
-    ("boot: fp3 in LPDDR4X plan", B,
-     "\tif (type == K1_DDR_LPDDR4)\n\t\tfps[n++] = 3;", "\tfps[n++] = 3;"),
+    ("boot: plan always trains fp2", B,
+     "\tif (final_fp > 1)\n\t\tfps[n++] = (uint8_t)final_fp;", "\tfps[n++] = 2;"),
+    ("boot: plan without the final fp", B, "\tif (final_fp > 1)\n", "\tif (0)\n"),
+    ("tables: x8 fp3 word of doc 31", TB,
+     "ROW(0x13e4, 0x1500'0802, 0x1500'0802,", "ROW(0x13e4, 0x1900'0a02, 0x1500'0802,"),
     ("boot: 2666 not fp2", B,
      "\tcase 2400:\n\tcase 2666:\n\t\treturn 2;",
      "\tcase 2400:\n\t\treturn 2;"),
@@ -326,8 +330,11 @@ MUTANTS: list[tuple[str, str, str, str]] = [
      "\tcase 1333:\t/* same fp0 bank as 1200; PLL1 uses the 2666 VCO */\n"
      "\t\treturn 0;",
      "\tcase 1333:\n\t\treturn 2;"),
-    ("boot: 2133 fp3 on LPDDR4X", B,
-     "return type == K1_DDR_LPDDR4 ? 3 : 0;", "return 3;"),
+    ("boot: 2133 is fp0", B, "\t\treturn 3;", "\t\treturn 0;"),
+    ("fallback: 2400 skips 2133", B,
+     "\tcase 2400:\n\t\treturn 2133;", "\tcase 2400:\n\t\treturn 1333;"),
+    ("fallback: 2133 skips 1333", B,
+     "\tcase 2133:\n\t\treturn 1333;", "\tcase 2133:\n\t\treturn 1200;"),
     ("boot: size not x cs_num", B,
      "rep->size_mb = g.area_mb * cfg->cs_num;", "rep->size_mb = g.area_mb;"),
     ("boot: MC read before clock", B,
@@ -358,6 +365,9 @@ MUTANTS: list[tuple[str, str, str, str]] = [
      "\t\treturn 0;\n\tdefault:\n\t\treturn 0;",
      "\tcase 1333:\t/* same fp0 bank as 1200; PLL1 uses the 2666 VCO */\n"
      "\t\treturn 0;\n\tdefault:\n\t\treturn data_rate > 2666 ? 2 : 0;"),
+    ("eye: RX search checks unwritten words", E, "k1_eye_fill(mem, K1_EYE_FINE_W, 0)",
+     "k1_eye_fill(mem, words, 0)"),
+    ("eye: one burst in the RX Vref search", E, "K1_EYE_RXV_W    = 32", "K1_EYE_RXV_W    = 16"),
     ("dummy: removed", B, DUMMY, ""),
     ("check: inverted", B,
      "\tif (k1_ddrt_check_mr14(&mc, b->env))\n",

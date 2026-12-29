@@ -1,0 +1,325 @@
+== 3200 10:03:37
+[    8] training PASS window 8
+[   54] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+sent tgv
+sent gpuload.sh
+sent gpurun.sh
+BW 1 threads write 8.18 GB/s
+BW 1 threads read 5.49 GB/s
+BW 1 threads copy 3.81 GB/s
+BW 8 threads write 9.92 GB/s
+BW 8 threads read 10.66 GB/s
+BW 8 threads copy 4.17 GB/s
+LATENCY 4 MiB 188.8 ns
+LATENCY 64 MiB 236.6 ns
+LATENCY 1024 MiB 373.3 ns
+-- GPU 1000000000
+86a010c618d2301d
+CCI reg 00000010 source MHz 491.52 aclk reg 00000000 MHz 245.76
+enabled 0 gpu                             off-0   
+INSMOD 0
+[   46.868288] gpuclk: 307200000 -> 1000000000 Hz, wanted 1000000000, err 0
+[   46.900206] powervr cac00000.gpu: [drm] FW version v1.2 (build 1 OS)
+card0  renderD128
+pll1_d3 users 0, GPU enabled 1 on
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+gpu_clk 1000000000 pll2_d3
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-hw          30516.8 ms  long jobs; if these change between two firmwares, the clock did
+                                                   min      median         p95
+        compute, 524M LCG steps                1050.93     1051.04     1051.22 ms (8)
+        fragment, 210M LCG steps                415.44      415.50      415.54 ms (8)
+        geometry, 1M triangles                   71.28       71.48       71.62 ms (8)
+        copies, 128 MiB                          66.72       66.80       67.38 ms (8)
+RC 0
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-bandwidth   29940.2 ms  median GB/s: write 2.66, read 4.89; both ways added: copy 2.82, texture 0.95
+                                                   min      median         p95
+        write                                    24.97       25.23       25.38 ms/64MiB (10)
+        read                                     13.68       13.72       13.74 ms/64MiB (10)
+        copy                                     47.46       47.55       47.62 ms/64MiB (10)
+        texture to render target, 2048x2048       35.44       35.47       35.49 ms/frame (10)
+RC 0
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-memlat       9135.3 ms  one read at a time, random 64-byte lines: 369 ns in 4 KiB, 655 ns in 64 MiB
+                                                   min      median         p95
+        4 KiB                                   368.66      368.69      368.87 ns/read (10)
+        16 KiB                                  368.73      368.78      369.02 ns/read (10)
+        64 KiB                                  494.28      494.30      494.43 ns/read (10)
+        256 KiB                                 501.06      501.11      501.19 ns/read (10)
+        1 MiB                                   525.07      525.14      525.59 ns/read (10)
+        4 MiB                                   547.09      547.15      547.24 ns/read (10)
+        16 MiB                                  607.24      607.47      607.55 ns/read (10)
+        64 MiB                                  654.08      654.58      655.16 ns/read (10)
+RC 0
+gpu_clk 1000000000
+dldo4 1900000
+buck1 1100000
+1600000
+-- GPU 819200000
+86a010c618d2301d
+CCI reg 00000010 source MHz 491.52 aclk reg 00000000 MHz 245.76
+enabled 0 gpu                             off-0   
+INSMOD 0
+[  125.907956] gpuclk: 1000000000 -> 819200000 Hz, wanted 819200000, err 0
+[  125.940067] powervr cac00000.gpu: [drm] FW version v1.2 (build 1 OS)
+card0  renderD128
+pll1_d3 users 1, GPU enabled 1 on
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+gpu_clk 819200000 pll1_d3_819p2
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-hw          33903.9 ms  long jobs; if these change between two firmwares, the clock did
+                                                   min      median         p95
+        compute, 524M LCG steps                1282.83     1283.00     1283.07 ms (8)
+        fragment, 210M LCG steps                506.84      506.93      507.07 ms (8)
+        geometry, 1M triangles                   85.46       85.56       85.80 ms (8)
+        copies, 128 MiB                          80.83       80.90       81.22 ms (8)
+RC 0
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-bandwidth   30424.8 ms  median GB/s: write 2.25, read 4.56; both ways added: copy 2.94, texture 0.78
+                                                   min      median         p95
+        write                                    28.79       29.76       29.82 ms/64MiB (10)
+        read                                     14.71       14.72       14.77 ms/64MiB (10)
+        copy                                     45.54       45.61       45.67 ms/64MiB (10)
+        texture to render target, 2048x2048       43.01       43.06       43.08 ms/frame (10)
+RC 0
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-memlat       9116.8 ms  one read at a time, random 64-byte lines: 450 ns in 4 KiB, 748 ns in 64 MiB
+                                                   min      median         p95
+        4 KiB                                   450.08      450.16      450.24 ns/read (10)
+        16 KiB                                  450.22      450.25      450.37 ns/read (10)
+        64 KiB                                  576.80      576.87      577.00 ns/read (10)
+        256 KiB                                 585.41      585.59      586.02 ns/read (10)
+        1 MiB                                   616.17      616.24      616.34 ns/read (10)
+        4 MiB                                   636.54      636.67      637.18 ns/read (10)
+        16 MiB                                  703.61      703.69      703.95 ns/read (10)
+        64 MiB                                  748.02      748.33      748.58 ns/read (10)
+RC 0
+gpu_clk 819200000
+dldo4 1900000
+buck1 1100000
+1600000
+[  243] OK
+== 2666 10:07:45
+[    4] training PASS window 10
+[   50] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+sent tgv
+sent gpuload.sh
+sent gpurun.sh
+BW 1 threads write 8.16 GB/s
+BW 1 threads read 5.48 GB/s
+BW 1 threads copy 3.51 GB/s
+BW 8 threads write 8.42 GB/s
+BW 8 threads read 9.26 GB/s
+BW 8 threads copy 3.83 GB/s
+LATENCY 4 MiB 198.0 ns
+LATENCY 64 MiB 246.0 ns
+LATENCY 1024 MiB 391.2 ns
+-- GPU 1000000000
+86a010c618d2301d
+CCI reg 00000010 source MHz 491.52 aclk reg 00000000 MHz 245.76
+enabled 0 gpu                             off-0   
+INSMOD 0
+[   47.253250] gpuclk: 307200000 -> 1000000000 Hz, wanted 1000000000, err 0
+[   47.285885] powervr cac00000.gpu: [drm] FW version v1.2 (build 1 OS)
+card0  renderD128
+pll1_d3 users 0, GPU enabled 1 on
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+gpu_clk 1000000000 pll2_d3
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-hw          31525.1 ms  long jobs; if these change between two firmwares, the clock did
+                                                   min      median         p95
+        compute, 524M LCG steps                1051.02     1051.10     1051.16 ms (8)
+        fragment, 210M LCG steps                415.49      415.55      415.58 ms (8)
+        geometry, 1M triangles                   71.71       72.02       72.29 ms (8)
+        copies, 128 MiB                          66.86       66.99       67.69 ms (8)
+RC 0
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-bandwidth   31020.0 ms  median GB/s: write 2.53, read 4.61; both ways added: copy 2.85, texture 0.94
+                                                   min      median         p95
+        write                                    26.49       26.57       26.67 ms/64MiB (10)
+        read                                     14.53       14.56       14.58 ms/64MiB (10)
+        copy                                     47.09       47.16       47.39 ms/64MiB (10)
+        texture to render target, 2048x2048       35.52       35.54       35.57 ms/frame (10)
+RC 0
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-memlat       9175.4 ms  one read at a time, random 64-byte lines: 369 ns in 4 KiB, 669 ns in 64 MiB
+                                                   min      median         p95
+        4 KiB                                   368.73      368.79      369.08 ns/read (10)
+        16 KiB                                  368.81      368.85      369.15 ns/read (10)
+        64 KiB                                  501.52      501.80      501.97 ns/read (10)
+        256 KiB                                 506.27      506.36      506.41 ns/read (10)
+        1 MiB                                   535.81      536.03      536.08 ns/read (10)
+        4 MiB                                   554.76      554.81      555.11 ns/read (10)
+        16 MiB                                  621.54      621.64      622.21 ns/read (10)
+        64 MiB                                  668.55      668.66      668.85 ns/read (10)
+RC 0
+gpu_clk 1000000000
+dldo4 1800000
+buck1 1100000
+1600000
+-- GPU 819200000
+86a010c618d2301d
+CCI reg 00000010 source MHz 491.52 aclk reg 00000000 MHz 245.76
+enabled 0 gpu                             off-0   
+INSMOD 0
+[  126.312373] gpuclk: 1000000000 -> 819200000 Hz, wanted 819200000, err 0
+[  126.345048] powervr cac00000.gpu: [drm] FW version v1.2 (build 1 OS)
+card0  renderD128
+pll1_d3 users 1, GPU enabled 1 on
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+gpu_clk 819200000 pll1_d3_819p2
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-hw          34923.2 ms  long jobs; if these change between two firmwares, the clock did
+                                                   min      median         p95
+        compute, 524M LCG steps                1282.83     1282.96     1283.05 ms (8)
+        fragment, 210M LCG steps                506.91      507.01      507.11 ms (8)
+        geometry, 1M triangles                   85.64       85.96       86.18 ms (8)
+        copies, 128 MiB                          80.97       81.03       81.58 ms (8)
+RC 0
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-bandwidth   31574.2 ms  median GB/s: write 2.29, read 4.36; both ways added: copy 3.01, texture 0.78
+                                                   min      median         p95
+        write                                    29.03       29.36       29.44 ms/64MiB (10)
+        read                                     15.30       15.39       15.49 ms/64MiB (10)
+        copy                                     44.53       44.59       44.67 ms/64MiB (10)
+        texture to render target, 2048x2048       43.08       43.12       43.14 ms/frame (10)
+RC 0
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-memlat       9149.4 ms  one read at a time, random 64-byte lines: 450 ns in 4 KiB, 765 ns in 64 MiB
+                                                   min      median         p95
+        4 KiB                                   450.17      450.24      450.42 ns/read (10)
+        16 KiB                                  450.29      450.34      450.62 ns/read (10)
+        64 KiB                                  585.01      585.11      585.19 ns/read (10)
+        256 KiB                                 595.40      595.50      595.92 ns/read (10)
+        1 MiB                                   625.02      625.10      625.20 ns/read (10)
+        4 MiB                                   650.48      650.51      650.56 ns/read (10)
+        16 MiB                                  716.15      716.35      716.49 ns/read (10)
+        64 MiB                                  764.82      765.33      765.84 ns/read (10)
+RC 0
+gpu_clk 819200000
+dldo4 1800000
+buck1 1100000
+1600000
+[  246] OK
+== 2400 10:11:56
+[    4] training PASS window 11
+[   51] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+sent tgv
+sent gpuload.sh
+sent gpurun.sh
+BW 1 threads write 7.59 GB/s
+BW 1 threads read 5.46 GB/s
+BW 1 threads copy 3.17 GB/s
+BW 8 threads write 7.61 GB/s
+BW 8 threads read 8.49 GB/s
+BW 8 threads copy 3.44 GB/s
+LATENCY 4 MiB 208.1 ns
+LATENCY 64 MiB 260.1 ns
+LATENCY 1024 MiB 411.0 ns
+-- GPU 1000000000
+86a010c618d2301d
+CCI reg 00000010 source MHz 491.52 aclk reg 00000000 MHz 245.76
+enabled 0 gpu                             off-0   
+INSMOD 0
+[   48.491051] gpuclk: 307200000 -> 1000000000 Hz, wanted 1000000000, err 0
+[   48.524518] powervr cac00000.gpu: [drm] FW version v1.2 (build 1 OS)
+card0  renderD128
+pll1_d3 users 0, GPU enabled 1 on
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+gpu_clk 1000000000 pll2_d3
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-hw          32557.5 ms  long jobs; if these change between two firmwares, the clock did
+                                                   min      median         p95
+        compute, 524M LCG steps                1051.06     1051.19     1051.33 ms (8)
+        fragment, 210M LCG steps                415.50      415.58      415.73 ms (8)
+        geometry, 1M triangles                   72.89       73.06       73.51 ms (8)
+        copies, 128 MiB                          67.10       67.32       68.19 ms (8)
+RC 0
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-bandwidth   31804.7 ms  median GB/s: write 2.44, read 4.42; both ways added: copy 2.69, texture 0.94
+                                                   min      median         p95
+        write                                    27.38       27.45       27.88 ms/64MiB (10)
+        read                                     15.14       15.19       15.33 ms/64MiB (10)
+        copy                                     49.71       49.83       50.09 ms/64MiB (10)
+        texture to render target, 2048x2048       35.61       35.64       35.66 ms/frame (10)
+RC 0
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-memlat       9179.2 ms  one read at a time, random 64-byte lines: 369 ns in 4 KiB, 690 ns in 64 MiB
+                                                   min      median         p95
+        4 KiB                                   368.78      368.83      369.06 ns/read (10)
+        16 KiB                                  368.86      368.89      368.91 ns/read (10)
+        64 KiB                                  510.69      510.75      510.83 ns/read (10)
+        256 KiB                                 519.60      519.83      520.39 ns/read (10)
+        1 MiB                                   545.69      545.86      545.93 ns/read (10)
+        4 MiB                                   565.24      565.34      565.45 ns/read (10)
+        16 MiB                                  638.63      638.92      639.18 ns/read (10)
+        64 MiB                                  689.97      690.34      690.48 ns/read (10)
+RC 0
+gpu_clk 1000000000
+dldo4 1800000
+buck1 1100000
+1600000
+-- GPU 819200000
+86a010c618d2301d
+CCI reg 00000010 source MHz 491.52 aclk reg 00000000 MHz 245.76
+enabled 0 gpu                             off-0   
+INSMOD 0
+[  127.509443] gpuclk: 1000000000 -> 819200000 Hz, wanted 819200000, err 0
+[  127.542711] powervr cac00000.gpu: [drm] FW version v1.2 (build 1 OS)
+card0  renderD128
+pll1_d3 users 1, GPU enabled 1 on
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+gpu_clk 819200000 pll1_d3_819p2
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-hw          35925.1 ms  long jobs; if these change between two firmwares, the clock did
+                                                   min      median         p95
+        compute, 524M LCG steps                1282.86     1283.03     1283.11 ms (8)
+        fragment, 210M LCG steps                507.04      507.10      507.16 ms (8)
+        geometry, 1M triangles                   86.54       86.65       87.03 ms (8)
+        copies, 128 MiB                          81.29       81.35       82.03 ms (8)
+RC 0
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-bandwidth   32754.9 ms  median GB/s: write 2.24, read 4.20; both ways added: copy 2.88, texture 0.78
+                                                   min      median         p95
+        write                                    29.74       29.94       30.10 ms/64MiB (10)
+        read                                     15.91       15.98       16.07 ms/64MiB (10)
+        copy                                     46.47       46.60       46.65 ms/64MiB (10)
+        texture to render target, 2048x2048       43.17       43.23       43.24 ms/frame (10)
+RC 0
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-memlat       9166.4 ms  one read at a time, random 64-byte lines: 450 ns in 4 KiB, 784 ns in 64 MiB
+                                                   min      median         p95
+        4 KiB                                   450.27      450.33      450.59 ns/read (10)
+        16 KiB                                  450.40      450.42      450.50 ns/read (10)
+        64 KiB                                  598.94      599.01      599.08 ns/read (10)
+        256 KiB                                 607.36      607.43      607.61 ns/read (10)
+        1 MiB                                   636.24      636.34      636.45 ns/read (10)
+        4 MiB                                   663.58      663.69      664.14 ns/read (10)
+        16 MiB                                  732.09      732.25      732.57 ns/read (10)
+        64 MiB                                  783.23      783.59      783.90 ns/read (10)
+RC 0
+gpu_clk 819200000
+dldo4 1800000
+buck1 1100000
+1600000
+[  248] OK
+ALL DONE 10:16:08

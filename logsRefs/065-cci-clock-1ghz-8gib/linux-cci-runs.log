@@ -1,0 +1,275 @@
+# cci-2666
+[    4] training PASS window 10
+[   13] U-Boot
+[   32] watchdog 150 s, starting Linux
+[   42] Linux shell
+[   42] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   50] {'dldo4': '1800000', 'buck1': '1050000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   50] CCI reg 00000110 acgr 002471d3 MHz 245.76
+[   50] CCI reg 00000110 acgr 002471d3 MHz 245.76
+[   77] ['1 threads write 7.75', '1 threads read 5.44', '1 threads copy 3.28', '8 threads write 7.81', '8 threads read 7.54', '8 threads copy 3.65'] ['4 MiB 204.0', '64 MiB 264.8', '1024 MiB 416.0'] [('MiB 6800 passes 3 secs 6 bad 0 moved 6.83 GB/s', '')]
+[   77] CCI refused, source off: acgr 002471d3
+[   77] after: [('dldo4', '1800000'), ('buck1', '1050000'), ('buck6', '1100000')]
+[  272] FDL again
+[  272] OK
+# cci-2666b
+[    4] training PASS window 10
+[   13] U-Boot
+[   32] watchdog 150 s, starting Linux
+[   42] Linux shell
+[   42] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   50] {'dldo4': '1800000', 'buck1': '1050000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   50] CCI reg 00000110 acgr 002471d3 MHz 245.76
+[   50] CCI reg 00000110 acgr 002471d3 MHz 245.76
+[   77] ['1 threads write 7.76', '1 threads read 5.46', '1 threads copy 3.33', '8 threads write 7.81', '8 threads read 7.57', '8 threads copy 3.75'] ['4 MiB 203.5', '64 MiB 264.4', '1024 MiB 415.9'] [('MiB 6800 passes 3 secs 6 bad 0 moved 6.77 GB/s', '')]
+[   77] CCI reg 00000112 acgr 002471d3 MHz 409.60
+[  104] ['1 threads write 8.16', '1 threads read 5.47', '1 threads copy 3.36', '8 threads write 8.62', '8 threads read 9.26', '8 threads copy 3.71'] ['4 MiB 198.3', '64 MiB 244.7', '1024 MiB 381.0'] [('MiB 6800 passes 4 secs 7 bad 0 moved 7.78 GB/s', '')]
+[  104] CCI reg 00000010 acgr 002471d3 MHz 491.52
+[  131] ['1 threads write 7.76', '1 threads read 5.45', '1 threads copy 3.29', '8 threads write 7.83', '8 threads read 7.55', '8 threads copy 3.67'] ['4 MiB 203.2', '64 MiB 262.2', '1024 MiB 412.3'] [('MiB 6800 passes 3 secs 6 bad 0 moved 6.78 GB/s', '')]
+[  131] CCI reg 00000012 acgr 002471d3 MHz 819.20
+[  158] ['1 threads write 8.16', '1 threads read 5.46', '1 threads copy 3.37', '8 threads write 8.44', '8 threads read 9.34', '8 threads copy 3.70'] ['4 MiB 198.1', '64 MiB 243.7', '1024 MiB 381.2'] [('MiB 6800 passes 4 secs 7 bad 0 moved 7.69 GB/s', '')]
+[  158] after: [('dldo4', '1800000'), ('buck1', '1050000'), ('buck6', '1100000')]
+[  272] FDL again
+[  272] OK
+# cci-2666-long
+[    4] training PASS window 10
+[   13] U-Boot
+[   32] watchdog 150 s, starting Linux
+[   42] Linux shell
+[   42] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   50] {'dldo4': '1800000', 'buck1': '1050000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   50] CCI reg 00000110 acgr 002471d3 MHz 245.76
+[   50] CCI reg 00000012 acgr 002471d3 MHz 819.20
+[  111] ['1 threads write 8.16', '1 threads read 5.48', '1 threads copy 3.50', '8 threads write 8.40', '8 threads read 9.36', '8 threads copy 3.84'] ['4 MiB 198.3', '64 MiB 248.2', '1024 MiB 389.4'] [('MiB 6800 passes 23 secs 41 bad 0 moved 7.98 GB/s', '')]
+[  111] after: [('dldo4', '1800000'), ('buck1', '1050000'), ('buck6', '1100000')]
+[  271] FDL again
+[  271] OK
+# cci-3200
+[    8] training PASS window 9
+[   16] U-Boot
+[   35] watchdog 150 s, starting Linux
+[   45] Linux shell
+[   45] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   53] {'dldo4': '1950000', 'buck1': '1100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   53] CCI reg 00000110 acgr 002471d3 MHz 245.76
+[   53] CCI reg 00000110 acgr 002471d3 MHz 245.76
+[   95] ['1 threads write 7.78', '1 threads read 5.48', '1 threads copy 3.66', '8 threads write 7.82', '8 threads read 7.57', '8 threads copy 4.14'] ['4 MiB 195.8', '64 MiB 256.6', '1024 MiB 398.7'] [('', 'STAT passes 3 bad 6 readerr 6 writeerr 0 other 0 byteinv 6 bit0to1 0 bit1to0 0 word8 1 0 0 0 5 0 0 0 byte 0 0 0 0 6 0 0 0'), ('', 'STAT passes 9 bad 8 readerr 8 writeerr 0 other 0 byteinv 8 bit0to1 0 bit1to0 0 word8 1 0 0 0 7 0 0 0 byte 0 0 0 0 8 0 0 0'), ('MiB 6800 passes 11 secs 22 bad 8 moved 7.21 GB/s', '')]
+[   95] CCI reg 00000012 acgr 002471d3 MHz 819.20
+[  136] ['1 threads write 8.18', '1 threads read 5.48', '1 threads copy 3.73', '8 threads write 10.01', '8 threads read 10.69', '8 threads copy 4.05'] ['4 MiB 188.7', '64 MiB 234.9', '1024 MiB 364.1'] [('', 'STAT passes 1 bad 1 readerr 1 writeerr 0 other 0 byteinv 1 bit0to1 0 bit1to0 0 word8 0 0 1 0 0 0 0 0 byte 0 0 0 0 1 0 0 0'), ('', 'STAT passes 3 bad 6 readerr 6 writeerr 0 other 0 byteinv 6 bit0to1 0 bit1to0 0 word8 2 0 1 0 3 0 0 0 byte 0 0 0 0 6 0 0 0'), ('', 'STAT passes 7 bad 7 readerr 7 writeerr 0 other 0 byteinv 7 bit0to1 0 bit1to0 0 word8 3 0 1 0 3 0 0 0 byte 0 0 0 0 7 0 0 0'), ('', 'STAT passes 9 bad 9 readerr 9 writeerr 0 other 0 byteinv 9 bit0to1 0 bit1to0 0 word8 3 0 1 0 5 0 0 0 byte 0 0 0 0 9 0 0 0'), ('MiB 6800 passes 13 secs 22 bad 9 moved 8.62 GB/s', '')]
+[  136] after: [('dldo4', '1950000'), ('buck1', '1100000'), ('buck6', '1100000')]
+[  275] FDL again
+[  275] MEMORY ERRORS or hang
+[?2004l
+[?2004h[root@archlinux tmp]# [?2004l
+[?2004h> [?2004l
+[?2004h> [?2004l
+Segmentation fault         (core dumped) python3 -c 'import mmap,os,struct as S;f=os.open("/dev/mem",os.O_RDWR|os.O_SYNC);m=mmap.mmap(f,4096,offset=0xd4080000)
+for r,v in((0xbc,256),(0xc8,1)):
+  for a,x in((0xb0,0xbaba),(0xb4,0xeb10),(r,v)):m[a:a+4]=S.pack("I",x)'
+[?2004h[root@archlinux tmp]# sys: 0x1000
+bm:2
+ROM: usb download handler
+
+# 3000-1160
+[    8] training PASS window 10
+[   16] U-Boot
+[   35] watchdog 150 s, starting Linux
+[   45] Linux shell
+[   46] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   54] {'dldo4': '1950000', 'buck1': '1160000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   54] CCI reg 00000110 acgr 002471d3 MHz 245.76
+[   54] CCI reg 00000110 acgr 002471d3 MHz 245.76
+[  116] ['1 threads write 7.76', '1 threads read 5.43', '1 threads copy 3.45', '8 threads write 7.82', '8 threads read 7.54', '8 threads copy 3.90'] ['4 MiB 205.1', '64 MiB 264.9', '1024 MiB 416.6'] [('', 'STAT passes 21 bad 1 readerr 1 writeerr 0 other 0 byteinv 1 bit0to1 0 bit1to0 0 word8 0 1 0 0 0 0 0 0 byte 0 0 0 0 1 0 0 0'), ('MiB 6800 passes 21 secs 42 bad 1 moved 7.17 GB/s', '')]
+[  116] CCI reg 00000012 acgr 002471d3 MHz 819.20
+[  177] ['1 threads write 8.17', '1 threads read 5.45', '1 threads copy 3.56', '8 threads write 9.41', '8 threads read 9.95', '8 threads copy 3.91'] ['4 MiB 198.9', '64 MiB 242.6', '1024 MiB 381.5'] [('MiB 6800 passes 25 secs 42 bad 0 moved 8.52 GB/s', '')]
+[  177] after: [('dldo4', '1950000'), ('buck1', '1160000'), ('buck6', '1100000')]
+[  275] FDL again
+[  275] MEMORY ERRORS or hang
+[?2004l
+[?2004h[root@archlinux tmp]# [?2004l
+[?2004h> [?2004l
+[?2004h> [?2004l
+[?2004h[root@archlinux tmp]# sys: 0x1000
+bm:2
+ROM: usb download handler
+
+# 3000-1050
+[    8] training PASS window 10
+[   16] U-Boot
+[   35] watchdog 150 s, starting Linux
+[   45] Linux shell
+[   45] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   54] {'dldo4': '1950000', 'buck1': '1050000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   54] CCI reg 00000110 acgr 002471d3 MHz 245.76
+[   54] CCI reg 00000110 acgr 002471d3 MHz 245.76
+[  116] ['1 threads write 7.76', '1 threads read 5.46', '1 threads copy 3.46', '8 threads write 7.82', '8 threads read 7.55', '8 threads copy 3.90'] ['4 MiB 200.9', '64 MiB 261.5', '1024 MiB 410.0'] [('MiB 6800 passes 21 secs 42 bad 0 moved 7.17 GB/s', '')]
+[  116] CCI reg 00000012 acgr 002471d3 MHz 819.20
+[  177] ['1 threads write 8.17', '1 threads read 5.46', '1 threads copy 3.57', '8 threads write 9.41', '8 threads read 10.10', '8 threads copy 3.94'] ['4 MiB 194.6', '64 MiB 241.7', '1024 MiB 376.3'] [('MiB 6800 passes 25 secs 42 bad 0 moved 8.50 GB/s', '')]
+[  177] after: [('dldo4', '1950000'), ('buck1', '1050000'), ('buck6', '1100000')]
+[  275] FDL again
+[  275] OK
+# g2666-1100
+[    4] training PASS window 10
+[   13] U-Boot
+[   32] watchdog 150 s, starting Linux
+[   42] Linux shell
+[   42] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   50] {'dldo4': '1800000', 'buck1': '1100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   50] CCI reg 00000110 source MHz 491.52
+[   50] CCI reg 00000012 source MHz 819.20
+[   91] ['1 threads write 8.16', '1 threads read 5.48', '1 threads copy 3.40', '8 threads write 8.40', '8 threads read 9.29', '8 threads copy 3.70'] ['4 MiB 198.2', '64 MiB 247.0', '1024 MiB 389.8'] [('MiB 6800 passes 12 secs 21 bad 0 moved 8.01 GB/s', '')]
+[   91] CCI reg 00000013 source MHz 1000.00 PLL2 before 0050dd66 00000000 3fe00000 lock 0
+[  132] ['1 threads write 8.17', '1 threads read 5.47', '1 threads copy 3.43', '8 threads write 8.45', '8 threads read 9.34', '8 threads copy 3.74'] ['4 MiB 190.2', '64 MiB 237.6', '1024 MiB 371.5'] [('MiB 6800 passes 12 secs 21 bad 0 moved 8.03 GB/s', '')]
+[  152] after: []
+[  272] FDL again
+[  272] OK
+# aclk-2666
+[    4] training PASS window 10
+[   13] U-Boot
+[   32] watchdog 150 s, starting Linux
+[   42] Linux shell
+[   42] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   50] {'dldo4': '1800000', 'buck1': '1050000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   50] CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[   50] CCI reg 00000010 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[   81] ['copied, 2.23884 s, 141 MB/s'] ['1 threads write 7.76', '1 threads read 5.47', '1 threads copy 3.33', '8 threads write 7.81', '8 threads read 7.56', '8 threads copy 3.75'] ['4 MiB 203.6', '64 MiB 263.0', '1024 MiB 414.3'] [('MiB 6800 passes 4 secs 8 bad 0 moved 6.99 GB/s', '')]
+[   81] CCI reg 00000010 source MHz 491.52 aclk reg 00000001 MHz 307.20
+[  112] ['copied, 2.25266 s, 140 MB/s'] ['1 threads write 7.76', '1 threads read 5.45', '1 threads copy 3.25', '8 threads write 7.83', '8 threads read 7.58', '8 threads copy 3.67'] ['4 MiB 203.8', '64 MiB 263.6', '1024 MiB 405.1'] [('MiB 6800 passes 4 secs 8 bad 0 moved 7.05 GB/s', '')]
+[  112] CCI reg 00000012 source MHz 819.20 aclk reg 00000001 MHz 307.20
+[  143] ['copied, 2.20947 s, 142 MB/s'] ['1 threads write 8.17', '1 threads read 5.49', '1 threads copy 3.48', '8 threads write 8.47', '8 threads read 9.19', '8 threads copy 3.81'] ['4 MiB 198.4', '64 MiB 245.7', '1024 MiB 389.1'] [('MiB 6800 passes 5 secs 9 bad 0 moved 7.94 GB/s', '')]
+[  143] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  174] ['copied, 2.19509 s, 143 MB/s'] ['1 threads write 8.17', '1 threads read 5.49', '1 threads copy 3.40', '8 threads write 8.44', '8 threads read 9.25', '8 threads copy 3.71'] ['4 MiB 197.9', '64 MiB 245.7', '1024 MiB 383.0'] [('MiB 6800 passes 5 secs 9 bad 0 moved 7.83 GB/s', '')]
+[  174] after: [('dldo4', '1800000'), ('buck1', '1050000'), ('buck4', '3300000'), ('buck5', '2100000'), ('buck6', '1100000')]
+[  272] FDL again
+[  272] MEMORY ERRORS or hang
+[?2004l
+[?2004h[root@archlinux tmp]# [?2004l
+[?2004h> [?2004l
+[?2004h> [?2004l
+[?2004h[root@archlinux tmp]# sys: 0x1000
+bm:2
+ROM: usb download handler
+
+# h2666-1160
+[    4] training PASS window 10
+[   13] U-Boot
+[   32] watchdog 150 s, starting Linux
+[   42] Linux shell
+[   42] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   50] {'dldo4': '1800000', 'buck1': '1160000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   50] CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[   50] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[   93] ['copied, 2.1154 s, 149 MB/s'] ['1 threads write 8.16', '1 threads read 5.47', '1 threads copy 3.50', '8 threads write 8.41', '8 threads read 9.32', '8 threads copy 3.83'] ['4 MiB 198.0', '64 MiB 246.0', '1024 MiB 388.3'] [('MiB 6800 passes 12 secs 21 bad 0 moved 8.05 GB/s', '')]
+[   93] CCI reg 00000013 source MHz 1000.00 aclk reg 00000000 MHz 245.76 PLL2 before 0050dd66 00000000 3fe00000 lock 0
+[  136] ['copied, 2.1715 s, 145 MB/s'] ['1 threads write 8.17', '1 threads read 5.49', '1 threads copy 3.44', '8 threads write 8.46', '8 threads read 9.27', '8 threads copy 3.76'] ['4 MiB 190.1', '64 MiB 239.6', '1024 MiB 373.1'] [('MiB 6800 passes 12 secs 21 bad 0 moved 8.01 GB/s', '')]
+[  146] 10 s idle at 1 GHz: alive
+[  146] CCI reg 00000013 source MHz 1000.00 aclk reg 00000000 MHz 245.76 PLL2 before 0050dd66 00000004 bfe00000 lock 1
+[  189] ['copied, 2.18159 s, 144 MB/s'] ['1 threads write 8.17', '1 threads read 5.48', '1 threads copy 3.43', '8 threads write 8.46', '8 threads read 9.20', '8 threads copy 3.73'] ['4 MiB 193.0', '64 MiB 238.6', '1024 MiB 379.6'] [('MiB 6800 passes 12 secs 21 bad 0 moved 8.04 GB/s', '')]
+[  199] 10 s idle at 1 GHz: alive
+[  199] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  200] after: [('dldo4', '1800000'), ('buck1', '1160000'), ('buck4', '3300000'), ('buck5', '2100000'), ('buck6', '1100000')]
+[  203] FDL again
+[  203] OK
+# h2666-1100
+[    4] training PASS window 10
+[   13] U-Boot
+[   32] watchdog 150 s, starting Linux
+[   42] Linux shell
+[   42] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   50] {'dldo4': '1800000', 'buck1': '1100000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   50] CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[   50] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[   94] ['copied, 2.20084 s, 143 MB/s'] ['1 threads write 8.16', '1 threads read 5.51', '1 threads copy 3.41', '8 threads write 8.58', '8 threads read 9.25', '8 threads copy 3.71'] ['4 MiB 198.2', '64 MiB 246.3', '1024 MiB 388.2'] [('MiB 6800 passes 12 secs 21 bad 0 moved 8.05 GB/s', '')]
+[   94] CCI reg 00000013 source MHz 1000.00 aclk reg 00000000 MHz 245.76 PLL2 before 0050dd66 00000000 3fe00000 lock 0
+[  137] ['copied, 2.003 s, 157 MB/s'] ['1 threads write 8.16', '1 threads read 5.50', '1 threads copy 3.38', '8 threads write 8.46', '8 threads read 9.28', '8 threads copy 3.70'] ['4 MiB 193.1', '64 MiB 240.9', '1024 MiB 373.0'] [('MiB 6800 passes 12 secs 21 bad 0 moved 8.03 GB/s', '')]
+[  147] 10 s idle at 1 GHz: alive
+[  147] CCI reg 00000013 source MHz 1000.00 aclk reg 00000000 MHz 245.76 PLL2 before 0050dd66 00000004 bfe00000 lock 1
+[  190] ['copied, 2.15485 s, 146 MB/s'] ['1 threads write 8.17', '1 threads read 5.48', '1 threads copy 3.42', '8 threads write 8.47', '8 threads read 9.13', '8 threads copy 3.73'] ['4 MiB 192.9', '64 MiB 237.9', '1024 MiB 378.1'] [('MiB 6800 passes 12 secs 21 bad 0 moved 8.01 GB/s', '')]
+[  200] 10 s idle at 1 GHz: alive
+[  200] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  200] after: [('dldo4', '1800000'), ('buck1', '1100000'), ('buck4', '3300000'), ('buck5', '2100000'), ('buck6', '1100000')]
+[  203] FDL again
+[  203] OK
+# h3000-1160
+[    8] training PASS window 10
+[   16] U-Boot
+[   35] watchdog 150 s, starting Linux
+[   45] Linux shell
+[   46] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   54] {'dldo4': '1950000', 'buck1': '1160000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   54] CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[   54] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[   98] ['copied, 2.18096 s, 144 MB/s'] ['1 threads write 8.17', '1 threads read 5.48', '1 threads copy 3.63', '8 threads write 9.37', '8 threads read 10.17', '8 threads copy 3.95'] ['4 MiB 194.6', '64 MiB 241.9', '1024 MiB 381.7'] [('MiB 6800 passes 13 secs 22 bad 0 moved 8.38 GB/s', '')]
+[   98] CCI reg 00000013 source MHz 1000.00 aclk reg 00000000 MHz 245.76 PLL2 before 0050dd66 00000000 3fe00000 lock 0
+[  141] ['copied, 1.9936 s, 158 MB/s'] ['1 threads write 8.17', '1 threads read 5.48', '1 threads copy 3.73', '8 threads write 9.46', '8 threads read 10.23', '8 threads copy 4.03'] ['4 MiB 189.2', '64 MiB 235.8', '1024 MiB 366.8'] [('MiB 6800 passes 13 secs 22 bad 0 moved 8.35 GB/s', '')]
+[  151] 10 s idle at 1 GHz: alive
+[  151] CCI reg 00000013 source MHz 1000.00 aclk reg 00000000 MHz 245.76 PLL2 before 0050dd66 00000004 bfe00000 lock 1
+[  194] ['copied, 2.08062 s, 151 MB/s'] ['1 threads write 8.18', '1 threads read 5.48', '1 threads copy 3.68', '8 threads write 9.49', '8 threads read 10.21', '8 threads copy 4.06'] ['4 MiB 185.9', '64 MiB 234.4', '1024 MiB 371.5'] [('MiB 6800 passes 13 secs 22 bad 0 moved 8.38 GB/s', '')]
+[  204] 10 s idle at 1 GHz: alive
+[  204] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  204] after: [('dldo4', '1950000'), ('buck1', '1160000'), ('buck4', '3300000'), ('buck5', '2100000'), ('buck6', '1100000')]
+[  207] FDL again
+[  207] OK
+# h3000-1100
+[    8] training PASS window 10
+[   16] U-Boot
+[   35] watchdog 150 s, starting Linux
+[   45] Linux shell
+[   46] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   54] {'dldo4': '1950000', 'buck1': '1100000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   54] CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[   54] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[   98] ['copied, 2.19326 s, 143 MB/s'] ['1 threads write 8.17', '1 threads read 5.47', '1 threads copy 3.75', '8 threads write 9.37', '8 threads read 10.20', '8 threads copy 4.06'] ['4 MiB 194.8', '64 MiB 242.9', '1024 MiB 384.0'] [('', 'STAT passes 1 bad 1 readerr 1 writeerr 0 other 0 byteinv 1 bit0to1 0 bit1to0 0 word8 0 0 0 0 0 0 0 1 byte 0 0 0 0 1 0 0 0'), ('', 'STAT passes 7 bad 3 readerr 3 writeerr 0 other 0 byteinv 3 bit0to1 0 bit1to0 0 word8 0 0 0 1 0 0 0 2 byte 0 0 0 0 3 0 0 0'), ('', 'STAT passes 9 bad 4 readerr 4 writeerr 0 other 0 byteinv 4 bit0to1 0 bit1to0 0 word8 0 0 0 1 0 0 0 3 byte 0 0 0 0 4 0 0 0'), ('MiB 6800 passes 13 secs 22 bad 4 moved 8.33 GB/s', '')]
+[   98] CCI reg 00000013 source MHz 1000.00 aclk reg 00000000 MHz 245.76 PLL2 before 0050dd66 00000000 3fe00000 lock 0
+[  141] ['copied, 1.99504 s, 158 MB/s'] ['1 threads write 8.17', '1 threads read 5.48', '1 threads copy 3.59', '8 threads write 9.48', '8 threads read 10.29', '8 threads copy 3.96'] ['4 MiB 186.9', '64 MiB 235.5', '1024 MiB 365.0'] [('', 'STAT passes 3 bad 4 readerr 4 writeerr 0 other 0 byteinv 4 bit0to1 0 bit1to0 0 word8 0 0 0 1 0 0 0 3 byte 0 0 0 0 4 0 0 0'), ('', 'STAT passes 9 bad 5 readerr 5 writeerr 0 other 0 byteinv 5 bit0to1 0 bit1to0 0 word8 0 0 0 1 0 0 0 4 byte 0 0 0 0 5 0 0 0'), ('MiB 6800 passes 13 secs 22 bad 5 moved 8.35 GB/s', '')]
+[  151] 10 s idle at 1 GHz: alive
+[  151] CCI reg 00000013 source MHz 1000.00 aclk reg 00000000 MHz 245.76 PLL2 before 0050dd66 00000004 bfe00000 lock 1
+[  194] ['copied, 1.9973 s, 157 MB/s'] ['1 threads write 8.17', '1 threads read 5.49', '1 threads copy 3.63', '8 threads write 9.49', '8 threads read 10.17', '8 threads copy 3.98'] ['4 MiB 186.8', '64 MiB 232.9', '1024 MiB 372.1'] [('', 'STAT passes 3 bad 1 readerr 1 writeerr 0 other 0 byteinv 1 bit0to1 0 bit1to0 0 word8 0 0 0 0 0 0 0 1 byte 0 0 0 0 1 0 0 0'), ('', 'STAT passes 7 bad 3 readerr 3 writeerr 0 other 0 byteinv 3 bit0to1 0 bit1to0 0 word8 0 0 0 1 0 0 0 2 byte 0 0 0 0 3 0 0 0'), ('MiB 6800 passes 13 secs 22 bad 3 moved 8.38 GB/s', '')]
+[  204] 10 s idle at 1 GHz: alive
+[  224] after: []
+[  227] FDL again
+[  227] MEMORY ERRORS or hang
+sys: 0x1000
+bm:2
+ROM: usb download handler
+u
+# k3200-1160
+[    8] training PASS window 9
+[   16] U-Boot
+[   36] watchdog 150 s, starting Linux
+[   46] Linux shell
+[   46] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   54] {'aldo1': '3300000', 'aldo2': '500000', 'aldo3': '500000', 'aldo4': '500000', 'dldo1': '1200000', 'dldo2': '500000', 'dldo3': '500000', 'dldo4': '1950000', 'dldo5': '500000', 'dldo6': '1800000', 'dldo7': '500000', 'buck1': '1160000', 'buck2': '900000', 'buck3': '1800000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   54] CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[   54] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[   96] ['copied, 1.99182 s, 158 MB/s'] ['1 threads write 8.17', '1 threads read 5.48', '1 threads copy 3.85', '8 threads write 9.96', '8 threads read 10.60', '8 threads copy 4.22'] ['4 MiB 188.8', '64 MiB 234.6', '1024 MiB 371.6'] [('MiB 6800 passes 13 secs 21 bad 0 moved 8.70 GB/s', '')]
+[   96] CCI reg 00000013 source MHz 1000.00 aclk reg 00000000 MHz 245.76 PLL2 before 0050dd66 00000000 3fe00000 lock 0
+[  139] ['copied, 2.18323 s, 144 MB/s'] ['1 threads write 8.18', '1 threads read 5.49', '1 threads copy 3.74', '8 threads write 10.01', '8 threads read 10.85', '8 threads copy 4.11'] ['4 MiB 183.4', '64 MiB 230.5', '1024 MiB 356.0'] [('MiB 6800 passes 13 secs 21 bad 0 moved 8.67 GB/s', '')]
+[  149] 10 s idle at 1 GHz: alive
+[  149] CCI reg 00000013 source MHz 1000.00 aclk reg 00000000 MHz 245.76 PLL2 before 0050dd66 00000004 bfe00000 lock 1
+[  191] ['copied, 2.08006 s, 151 MB/s'] ['1 threads write 8.17', '1 threads read 5.49', '1 threads copy 3.79', '8 threads write 10.08', '8 threads read 10.88', '8 threads copy 4.12'] ['4 MiB 182.4', '64 MiB 228.7', '1024 MiB 363.7'] [('MiB 6800 passes 13 secs 21 bad 0 moved 8.69 GB/s', '')]
+[  201] 10 s idle at 1 GHz: alive
+[  201] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  201] after: [('aldo1', '3300000'), ('aldo2', '500000'), ('aldo3', '500000'), ('aldo4', '500000'), ('dldo1', '1200000'), ('dldo2', '500000'), ('dldo3', '500000'), ('dldo4', '1950000'), ('dldo5', '500000'), ('dldo6', '1800000'), ('dldo7', '500000'), ('buck1', '1160000'), ('buck2', '900000'), ('buck3', '1800000'), ('buck4', '3300000'), ('buck5', '2100000'), ('buck6', '1100000')]
+[  204] FDL again
+[  204] OK
+# k3200-1100
+[    8] training PASS window 9
+[   16] U-Boot
+[   36] watchdog 150 s, starting Linux
+[   46] Linux shell
+[   46] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   54] {'aldo1': '3300000', 'aldo2': '500000', 'aldo3': '500000', 'aldo4': '500000', 'dldo1': '1200000', 'dldo2': '500000', 'dldo3': '500000', 'dldo4': '1950000', 'dldo5': '500000', 'dldo6': '1800000', 'dldo7': '500000', 'buck1': '1100000', 'buck2': '900000', 'buck3': '1800000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   54] CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[   54] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[   97] ['copied, 2.16816 s, 145 MB/s'] ['1 threads write 8.17', '1 threads read 5.48', '1 threads copy 3.92', '8 threads write 9.87', '8 threads read 10.58', '8 threads copy 4.25'] ['4 MiB 188.6', '64 MiB 235.1', '1024 MiB 371.9'] [('MiB 6800 passes 13 secs 21 bad 0 moved 8.72 GB/s', '')]
+[   97] CCI reg 00000013 source MHz 1000.00 aclk reg 00000000 MHz 245.76 PLL2 before 0050dd66 00000000 3fe00000 lock 0
+[  139] ['copied, 1.99544 s, 158 MB/s'] ['1 threads write 8.18', '1 threads read 5.50', '1 threads copy 3.70', '8 threads write 9.99', '8 threads read 10.74', '8 threads copy 4.08'] ['4 MiB 181.2', '64 MiB 230.6', '1024 MiB 354.5'] [('MiB 6800 passes 13 secs 21 bad 0 moved 8.72 GB/s', '')]
+[  149] 10 s idle at 1 GHz: alive
+[  149] CCI reg 00000013 source MHz 1000.00 aclk reg 00000000 MHz 245.76 PLL2 before 0050dd66 00000004 bfe00000 lock 1
+[  191] ['copied, 2.15735 s, 146 MB/s'] ['1 threads write 8.17', '1 threads read 5.50', '1 threads copy 3.79', '8 threads write 10.08', '8 threads read 11.13', '8 threads copy 4.16'] ['4 MiB 183.8', '64 MiB 229.8', '1024 MiB 364.0'] [('MiB 6800 passes 13 secs 21 bad 0 moved 8.68 GB/s', '')]
+[  201] 10 s idle at 1 GHz: alive
+[  201] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  201] after: [('aldo1', '3300000'), ('aldo2', '500000'), ('aldo3', '500000'), ('aldo4', '500000'), ('dldo1', '1200000'), ('dldo2', '500000'), ('dldo3', '500000'), ('dldo4', '1950000'), ('dldo5', '500000'), ('dldo6', '1800000'), ('dldo7', '500000'), ('buck1', '1100000'), ('buck2', '900000'), ('buck3', '1800000'), ('buck4', '3300000'), ('buck5', '2100000'), ('buck6', '1100000')]
+[  204] FDL again
+[  204] OK

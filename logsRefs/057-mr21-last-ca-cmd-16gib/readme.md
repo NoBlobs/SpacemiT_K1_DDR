@@ -56,7 +56,7 @@ The FSBL slot of eMMC `boot0` (0x200, 0x36000 bytes) was replaced from a RAM-onl
 - 16 regions all distinct (`emmc-16-regions.txt`);
 - the same four soaks, 0 errors: 47–49, 31, 22–23 and 31–33 loops (`emmc-soak.txt`).
 
-That U-Boot has no `mtest` command, so `mtest` did not run here.
+That U-Boot has no `mtest` command, so nothing evicted the caches between writing and reading the 16 tags: that check alone does not rule out aliasing here. The soaks do, since before the fix Linux froze with 2 GiB.
 
 ### 8 GiB board
 

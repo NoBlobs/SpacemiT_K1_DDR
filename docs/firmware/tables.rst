@@ -66,7 +66,8 @@ Tables
      - ``k1_mc_program``
    * - ``k1_mc_x8_overlay``
      - 2
-     - ``0x13e4`` and ``0x3b4`` per fp for x8 dies
+     - ``0x13e4`` and ``0x3b4`` per fp for x8 dies; fp3 ``0x13e4`` is
+       ``0x15000802``, not the specification's ``0x19000a02`` (:doc:`notes`)
      - ``k1_mc_program(x8)``
    * - ``k1_mc_wdqs``
      - 4

@@ -25,13 +25,14 @@ the model and the scripts live in ``tools/test/``.
        silicon in ``logsRefs/045-close-open-points-8gib/readme.md``;
        ``K1_EXP_DFC_TIMEOUT`` remains ``[open]`` on silicon, :dc:`dfc-engine`)
    * - ``make mutate``
-     - the suite actually detects deliberate bugs (132 mutants)
+     - the suite actually detects deliberate bugs (138 mutants)
    * - ``make check-tables SPEC_DOCS=…``
      - every register value in the code matches the specification tables
-       (265 facts)
+       (265 facts), except the two in ``DEVIATIONS``, which the silicon
+       proved wrong (``logsRefs/058``)
 
 A full run of the suite prints one ``ok``/``FAIL`` line per test and ends with
-``1681 checks, 0 failures``. Independent-eye cases include a 2-rank train, a
+``1718 checks, 0 failures``. Independent-eye cases include a 2-rank train, a
 linear fallback from a seed outside the window, and a forced pattern mismatch
 that must return ``K1_DDRT_EIO``.
 
@@ -106,7 +107,9 @@ Knobs (per test)
 ``final_status_bits``, ``latency``, ``clear_delay`` (stale done bits after a
 command), ``pll_never_locks``, ``swfc_stuck``, ``dfc_stuck``, ``dfi_stuck``,
 ``dram_init_stuck``, ``pmu_delay``, ``freq_read_or`` (stuck bits on ``CTL_FREQ``
-reads), ``win_alias``, ``dfc_no_mr14``, ``eye_force_fail``, ``time_step_us``,
+reads), ``win_alias``, ``dfc_no_mr14``, ``eye_force_fail``,
+``eye_stale_step`` (from this RX Vref step on, reads return the last good burst),
+``eye_mr14_moves`` (a MR14 write spoils the data in the DRAM), ``time_step_us``,
 ``rx_peak``,
 ``tx_peak``, custom margin functions, and ``mr[]`` contents (e.g. MR8).
 
@@ -182,7 +185,7 @@ for the board (``EXP=…``, :doc:`../uboot-spl/validation`).
 Mutation testing (``mutate.py``)
 ================================
 
-132 mutants, each a ``(name, file, old text, new text)`` substitution in one
+138 mutants, each a ``(name, file, old text, new text)`` substitution in one
 source file. For each mutant the runner copies ``src/`` and ``tools/`` to a
 temporary directory, applies the substitution under ``src/``, and runs
 ``make test`` there (with ``WARN=`` so a mutant that only triggers a warning

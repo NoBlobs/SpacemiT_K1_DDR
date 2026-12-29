@@ -15,6 +15,15 @@ SEP = re.compile(r'^=+( +=+)+\s*$')
 NUM = re.compile(r'0x[0-9a-fA-F]+|\d+')
 
 
+# spec fact -> value in the code, where the silicon proved the spec wrong
+DEVIATIONS = {
+    # logsRefs/058: the read gate fails at 2133 with the spec word
+    'overlay 3 0x13e4 0x19000a02': 'overlay 3 0x13e4 0x15000802',
+    # logsRefs/058: fp3 runs on LPDDR4X too
+    'rate lpddr4x 2133 0': 'rate lpddr4x 2133 3',
+}
+
+
 def first_num(s):
     m = NUM.search(s)
     if not m:
@@ -243,6 +252,11 @@ def main():
     dup = [l for l, n in Counter(c).items() if n > 1]
     c = set(c)
     docs = doc_facts(Path(sys.argv[2]))
+    for old, new in DEVIATIONS.items():
+        if old not in docs:
+            sys.exit(f'check-tables: deviation not in the spec any more: {old}')
+        docs = docs - {old} | {new}
+        print(f'  deviation: spec "{old}", code "{new}"')
     only_doc = sorted(docs - c)
     only_c = sorted(c - docs)
     kinds = Counter(l.split()[0] for l in docs & c)

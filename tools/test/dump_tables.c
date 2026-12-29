@@ -106,9 +106,9 @@ int main(void)
 			printf("size 0x%x %u\n", k1_ddr_size_code(mb), mb);
 	for (size_t i = 0; i < sizeof(rates) / sizeof(rates[0]); i++) {
 		printf("rate lpddr4x %u %u\n", rates[i],
-		       k1_ddr_final_fp(K1_DDR_LPDDR4X, rates[i]));
+		       k1_ddr_final_fp(rates[i]));
 		printf("rate lpddr4 %u %u\n", rates[i],
-		       k1_ddr_final_fp(K1_DDR_LPDDR4, rates[i]));
+		       k1_ddr_final_fp(rates[i]));
 	}
 	for (uint32_t io = 0; io < 2; io++) {
 		for (uint32_t dens = 0; dens < sizeof(dens_gb) / sizeof(dens_gb[0]); dens++) {

@@ -1,0 +1,145 @@
+fastboot_handle_command: 00023c20
+Starting download of 146464 bytes
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+usb_rx_bytes : len= 146464 pBuf= 0xc0800000
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+usb_rx_bytes : len= 4096 pBuf= 0xc0838720
+fastboot_handle_command: continue
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+j...
+
+<debug_uart>
+
+U-Boot SPL 2027.01-rc5 (Dec 27 2026 - 15:36:12 -0300)
+Fail to detect board:-2
+vdd_core, value:900000
+vdd_1v8, value:1800000
+SWEEP start, cs_num 2, EEPROM rate 0
+SWEEP 1066 fp1 pll 2a203b00 50dd6432 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 26 tx 24 eye 0 bad 0 lat 407485 PASS
+SWEEP 1100 fp0 pll 203eaaab 50dd632e rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 26 tx 24 eye 0 bad 0 lat 395309 PASS
+SWEEP RESULT 1100 fp0 PASS
+SWEEP 1133 fp0 pll 2021aaab 50dd632f rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 26 tx 24 eye 0 bad 0 lat 382850 PASS
+SWEEP RESULT 1133 fp0 PASS
+SWEEP 1166 fp0 pll 203caaab 50dd6431 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 26 tx 24 eye 0 bad 0 lat 382728 PASS
+SWEEP RESULT 1166 fp0 PASS
+SWEEP 1200 fp0 pll 20200000 50dd6432 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 26 tx 24 eye 0 bad 0 lat 372886 PASS
+SWEEP RESULT 1200 fp0 PASS
+SWEEP 1233 fp0 pll 20230000 50dd6433 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 26 tx 24 eye 0 bad 0 lat 368980 PASS
+SWEEP RESULT 1233 fp0 PASS
+SWEEP 1266 fp0 pll 203e0000 50dd6435 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 26 tx 24 eye 0 bad 0 lat 363922 PASS
+SWEEP RESULT 1266 fp0 PASS
+SWEEP 1300 fp0 pll 20215555 50dd6536 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 26 tx 24 eye 0 bad 0 lat 358535 PASS
+SWEEP RESULT 1300 fp0 PASS
+SWEEP 1333 fp0 pll 203c5555 50dd6538 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 26 tx 24 eye 0 bad 0 lat 351600 PASS
+SWEEP RESULT 1333 fp0 PASS
+SWEEP 1366 fp0 pll 203f5555 50dd6539 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 26 tx 24 eye 0 bad 0 lat 351585 PASS
+SWEEP RESULT 1366 fp0 PASS
+k1-ddr: dram-init failed, rc -110
+SWEEP 1366 fp2 pll 203f5555 50cd6139 rc -110 step dram-init pass 0 fp0 stage 0 phy 0x0 rx 0 tx 0 eye 0 bad 0 lat 0 FAIL
+SWEEP 2400 fp2 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10 tx 10 eye 0 bad 0 lat 294662 PASS
+k1-ddr: dram-init failed, rc -110
+SWEEP 1366 fp2 pll 2023aaab 50dd611c rc -110 step dram-init pass 0 fp0 stage 0 phy 0x0 rx 0 tx 0 eye 0 bad 0 lat 0 FAIL
+SWEEP RESULT 1366 fp2 FAIL
+SWEEP 1400 fp0 pll 2022aaab 50dd663a rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 26 tx 24 eye 0 bad 0 lat 343475 PASS
+SWEEP RESULT 1400 fp0 PASS
+k1-ddr: dram-init failed, rc -110
+SWEEP 1400 fp2 pll 2022aaab 50cd613a rc -110 step dram-init pass 0 fp0 stage 0 phy 0x0 rx 0 tx 0 eye 0 bad 0 lat 0 FAIL
+SWEEP 2400 fp2 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10 tx 10 eye 0 bad 0 lat 294502 PASS
+k1-ddr: dram-init failed, rc -110
+SWEEP 1400 fp2 pll 20215555 50dd611d rc -110 step dram-init pass 0 fp0 stage 0 phy 0x0 rx 0 tx 0 eye 0 bad 0 lat 0 FAIL
+SWEEP RESULT 1400 fp2 FAIL
+SWEEP 1433 fp0 pll 203daaab 50dd663c rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 26 tx 24 eye 0 bad 0 lat 337425 PASS
+SWEEP RESULT 1433 fp0 PASS
+SWEEP 1433 fp2 pll 203daaab 50cd613c rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 20 tx 19 eye 0 bad 0 lat 382843 PASS
+SWEEP RESULT 1433 fp2 PASS
+SWEEP 1466 fp0 pll 2020aaab 50dd663d rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 26 tx 24 eye 0 bad 0 lat 335968 PASS
+SWEEP RESULT 1466 fp0 PASS
+SWEEP 1466 fp2 pll 2020aaab 50cd613d rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 19 tx 19 eye 0 bad 0 lat 382843 PASS
+SWEEP RESULT 1466 fp2 PASS
+SWEEP 1500 fp0 pll 203c0000 50dd663f rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 26 tx 24 eye 0 bad 0 lat 333213 PASS
+SWEEP RESULT 1500 fp0 PASS
+SWEEP 1500 fp2 pll 203c0000 50cd613f rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 19 tx 18 eye 0 bad 0 lat 375740 PASS
+SWEEP RESULT 1500 fp2 PASS
+SWEEP 1533 fp0 pll 203f0000 50dd6640 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 26 tx 24 eye 0 bad 0 lat 329071 PASS
+SWEEP RESULT 1533 fp0 PASS
+SWEEP 1533 fp2 pll 203f0000 50cd6140 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 19 tx 17 eye 0 bad 0 lat 372482 PASS
+SWEEP RESULT 1533 fp2 PASS
+SWEEP 1566 fp0 pll 20220000 50dd6741 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 26 tx 24 eye 0 bad 0 lat 325553 PASS
+SWEEP RESULT 1566 fp0 PASS
+SWEEP 1566 fp2 pll 20220000 50cd6141 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 18 tx 17 eye 0 bad 0 lat 367202 PASS
+SWEEP RESULT 1566 fp2 PASS
+SWEEP 1600 fp0 pll 203d5555 50dd6743 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 26 tx 24 eye 0 bad 0 lat 320343 PASS
+SWEEP RESULT 1600 fp0 PASS
+SWEEP 1600 fp2 pll 203d5555 50cd6143 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 17 tx 17 eye 0 bad 0 lat 360565 PASS
+SWEEP RESULT 1600 fp2 PASS
+SWEEP 1633 fp2 pll 20205555 50cd6144 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 17 tx 16 eye 0 bad 0 lat 351615 PASS
+SWEEP RESULT 1633 fp2 PASS
+SWEEP 1666 fp2 pll 20235555 50cd6145 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 17 tx 16 eye 0 bad 0 lat 351593 PASS
+SWEEP RESULT 1666 fp2 PASS
+SWEEP 1700 fp2 pll 203eaaab 50cd6147 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 16 tx 15 eye 0 bad 0 lat 345710 PASS
+SWEEP RESULT 1700 fp2 PASS
+SWEEP 1733 fp2 pll 2021aaab 50cd6148 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 15 tx 15 eye 0 bad 0 lat 341178 PASS
+SWEEP RESULT 1733 fp2 PASS
+SWEEP 1766 fp2 pll 203caaab 50cd614a rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 15 tx 15 eye 0 bad 0 lat 341171 PASS
+SWEEP RESULT 1766 fp2 PASS
+SWEEP 1800 fp2 pll 20200000 50cd614b rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 14 tx 14 eye 0 bad 0 lat 341079 PASS
+SWEEP RESULT 1800 fp2 PASS
+SWEEP 1833 fp2 pll 20230000 50cd614c rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 14 tx 14 eye 0 bad 0 lat 335968 PASS
+SWEEP RESULT 1833 fp2 PASS
+SWEEP 1866 fp2 pll 203e0000 50cd614e rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 14 tx 13 eye 0 bad 0 lat 335960 PASS
+SWEEP RESULT 1866 fp2 PASS
+SWEEP 1900 fp2 pll 20215555 50cd624f rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 14 tx 13 eye 0 bad 0 lat 332366 PASS
+SWEEP RESULT 1900 fp2 PASS
+SWEEP 1933 fp2 pll 203c5555 50cd6251 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 14 tx 13 eye 0 bad 0 lat 320365 PASS
+SWEEP RESULT 1933 fp2 PASS
+SWEEP 1966 fp2 pll 203f5555 50cd6252 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 13 tx 13 eye 0 bad 0 lat 320365 PASS
+SWEEP RESULT 1966 fp2 PASS
+SWEEP 2000 fp2 pll 203d5555 50dd622a rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 13 tx 12 eye 0 bad 0 lat 320343 PASS
+SWEEP RESULT 2000 fp2 PASS
+SWEEP 2033 fp2 pll 2022d555 50dd622a rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 13 tx 12 eye 0 bad 0 lat 320343 PASS
+SWEEP RESULT 2033 fp2 PASS
+SWEEP 2066 fp2 pll 20205555 50dd622b rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 12 tx 12 eye 0 bad 0 lat 320335 PASS
+SWEEP RESULT 2066 fp2 PASS
+SWEEP 2100 fp2 pll 203e0000 50dd632c rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 12 tx 12 eye 0 bad 0 lat 314605 PASS
+SWEEP RESULT 2100 fp2 PASS
+SWEEP 2133 fp2 pll 20238000 50dd632c rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 12 tx 11 eye 0 bad 0 lat 310279 PASS
+SWEEP RESULT 2133 fp2 PASS
+SWEEP 2133 fp3 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp3 stage 0 phy 0x0 rx 12 tx 12 eye 0 bad 0 lat 301895 PASS
+SWEEP 2166 fp2 pll 20210000 50dd632d rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 11 tx 11 eye 0 bad 0 lat 315109 PASS
+SWEEP RESULT 2166 fp2 PASS
+SWEEP 2200 fp2 pll 203eaaab 50dd632e rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 11 tx 11 eye 0 bad 0 lat 311546 PASS
+SWEEP RESULT 2200 fp2 PASS
+SWEEP 2233 fp2 pll 203c2aab 50dd632f rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10 tx 11 eye 0 bad 0 lat 304725 PASS
+SWEEP RESULT 2233 fp2 PASS
+SWEEP 2266 fp2 pll 2021aaab 50dd632f rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10 tx 11 eye 0 bad 0 lat 307411 PASS
+SWEEP RESULT 2266 fp2 PASS
+SWEEP 2300 fp2 pll 203f5555 50dd6430 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10 tx 10 eye 0 bad 0 lat 304710 PASS
+SWEEP RESULT 2300 fp2 PASS
+SWEEP 2333 fp2 pll 203cd555 50dd6431 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10 tx 10 eye 0 bad 0 lat 304695 PASS
+SWEEP RESULT 2333 fp2 PASS
+SWEEP 2366 fp2 pll 20225555 50dd6431 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10 tx 10 eye 0 bad 0 lat 296958 PASS
+SWEEP RESULT 2366 fp2 PASS
+SWEEP 2400 fp2 pll 20200000 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10 tx 10 eye 0 bad 0 lat 294174 PASS
+SWEEP RESULT 2400 fp2 PASS
+SWEEP 2433 fp2 pll 203d8000 50dd6433 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10 tx 10 eye 0 bad 0 lat 299499 PASS
+SWEEP RESULT 2433 fp2 PASS
+SWEEP 2466 fp2 pll 20230000 50dd6433 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10 tx 10 eye 0 bad 0 lat 289093 PASS
+SWEEP RESULT 2466 fp2 PASS
+SWEEP 2500 fp2 pll 2020aaab 50dd6434 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9 tx 9 eye 0 bad 0 lat 289085 PASS
+SWEEP RESULT 2500 fp2 PASS
+SWEEP 2533 fp2 pll 203e2aab 50dd6435 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9 tx 9 eye 0 bad 0 lat 289085 PASS
+SWEEP RESULT 2533 fp2 PASS
+SWEEP 2566 fp2 pll 2023aaab 50dd6535 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9 tx 9 eye 0 bad 0 lat 289085 PASS
+SWEEP RESULT 2566 fp2 PASS
+SWEEP 2600 fp2 pll 20215555 50dd6536 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9 tx 9 eye 0 bad 0 lat 289070 PASS
+SWEEP RESULT 2600 fp2 PASS
+SWEEP 2633 fp2 pll 203ed555 50dd6537 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9 tx 9 eye 0 bad 0 lat 289077 PASS
+SWEEP RESULT 2633 fp2 PASS
+SWEEP 2666 fp2 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8 tx 8 eye 0 bad 0 lat 282142 PASS
+SWEEP RESULT 2666 fp2 PASS
+SWEEP 2666 fp2 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8 tx 8 eye 0 bad 0 lat 289085 PASS
+SWEEP-DONE rc 0, 110055 ms
+DDR is ready
+No SPI controller (-19)
+Trying to boot from UART
+C

@@ -1,0 +1,129 @@
+== 16 GiB board: PASS wN = window at the end of each training
+20/20  fp=2 mem=1 rate=2800 cl=22 vdd2=1100   | PASS w9; PASS w9; PASS w9; PASS w9; PASS w10; PASS w9; PASS w9; PASS w10; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w10; PASS w10; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9
+20/20  fp=2 mem=1 rate=2800 cl=32 vdd2=1100   | PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9
+3/3  mem=1 rate=2666 fp=2 vdd2=1100   | PASS w10; PASS w10; PASS w10
+3/3  mem=1 rate=2400 fp=2 vdd2=1100   | PASS w11; PASS w11; PASS w11
+3/3  mem=1 rate=3000 fp=2 cl=40 vdd2=1100   | PASS w8; PASS w8; PASS w8
+3/3  mem=1 rate=733 fp=2 vdd2=1100   | PASS w37; PASS w37; PASS w37
+-- per rate, with the one-burst search measured next to the new one
+2400 fp2 {'trainings': 5, 'PASS': 5, 'with a false window': 0, 'false 32': 0, 'old search would take it': 0}
+2800 fp2 {'trainings': 40, 'PASS': 40, 'with a false window': 18, 'false 32': 6, 'old search would take it': 6}
+2666 fp2 {'trainings': 3, 'PASS': 3, 'with a false window': 3, 'false 32': 0, 'old search would take it': 0}
+3000 fp2 {'trainings': 3, 'PASS': 3, 'with a false window': 2, 'false 32': 0, 'old search would take it': 0}
+733 fp2 {'trainings': 3, 'PASS': 3, 'with a false window': 0, 'false 32': 0, 'old search would take it': 0}
+      2 FALSE WINDOW fp2 sub 0 step 0: one burst 6, two bursts 0
+      1 FALSE WINDOW fp2 sub 0 step 12: one burst 5, two bursts 0
+      9 FALSE WINDOW fp2 sub 0 step 12: one burst 6, two bursts 0
+      4 FALSE WINDOW fp2 sub 0 step 12: one burst 6, two bursts 1
+      2 FALSE WINDOW fp2 sub 0 step 12: one burst 7, two bursts 1
+      6 FALSE WINDOW fp2 sub 0 step 13: one burst 32, two bursts 0
+      6 FALSE WINDOW fp2 sub 0 step 14: one burst 32, two bursts 0
+      6 FALSE WINDOW fp2 sub 0 step 15: one burst 32, two bursts 0
+      1 FALSE WINDOW fp2 sub 1 step 11: one burst 6, two bursts 0
+      3 FALSE WINDOW fp2 sub 1 step 11: one burst 6, two bursts 2
+-- memory regions read back, drv
+10000000: 7a60000000001000
+50000000: 7a61000000005000
+110000000: 7a62000000011000
+190000000: 7a63000000019000
+210000000: 7a64000000021000
+290000000: 7a65000000029000
+310000000: 7a66000000031000
+390000000: 7a67000000039000
+410000000: 7a68000000041000
+150000000: 7a69000000015000
+1d0000000: 7a6a00000001d000
+250000000: 7a6b000000025000
+2d0000000: 7a6c00000002d000
+350000000: 7a6d000000035000
+3d0000000: 7a6e00000003d000
+450000000: 7a6f000000045000
+-- memory regions read back, fw
+10000000: 7a60000000001000
+50000000: 7a61000000005000
+110000000: 7a62000000011000
+190000000: 7a63000000019000
+210000000: 7a64000000021000
+290000000: 7a65000000029000
+310000000: 7a66000000031000
+390000000: 7a67000000039000
+410000000: 7a68000000041000
+150000000: 7a69000000015000
+1d0000000: 7a6a00000001d000
+250000000: 7a6b000000025000
+2d0000000: 7a6c00000002d000
+350000000: 7a6d000000035000
+3d0000000: 7a6e00000003d000
+450000000: 7a6f000000045000
+-- memory regions read back, drv2
+10000000: 7a60000000001000
+50000000: 7a61000000005000
+110000000: 7a62000000011000
+190000000: 7a63000000019000
+210000000: 7a64000000021000
+290000000: 7a65000000029000
+310000000: 7a66000000031000
+390000000: 7a67000000039000
+410000000: 7a68000000041000
+150000000: 7a69000000015000
+1d0000000: 7a6a00000001d000
+250000000: 7a6b000000025000
+2d0000000: 7a6c00000002d000
+350000000: 7a6d000000035000
+3d0000000: 7a6e00000003d000
+450000000: 7a6f000000045000
+== 8 GiB board: PASS wN = window at the end of each training
+20/20  mem=1 fp=3 rate=2833 cl=22 vdd2=1100   | PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9
+20/20  mem=1 fp=2 rate=2800 cl=32 vdd2=1100   | PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9
+3/3  mem=1 rate=2666 fp=2 vdd2=1100   | PASS w10; PASS w10; PASS w10
+3/3  mem=1 rate=2400 fp=2 vdd2=1100   | PASS w11; PASS w11; PASS w11
+3/3  mem=1 rate=3000 fp=2 cl=40 vdd2=1100   | PASS w8; PASS w8; PASS w9
+3/3  mem=1 rate=733 fp=2 vdd2=1100   | PASS w37; PASS w38; PASS w37
+-- per rate, with the one-burst search measured next to the new one
+2400 fp2 {'trainings': 5, 'PASS': 5, 'with a false window': 1, 'false 32': 0, 'old search would take it': 0}
+2833 fp3 {'trainings': 20, 'PASS': 20, 'with a false window': 16, 'false 32': 0, 'old search would take it': 0}
+2800 fp2 {'trainings': 20, 'PASS': 20, 'with a false window': 17, 'false 32': 0, 'old search would take it': 0}
+2666 fp2 {'trainings': 3, 'PASS': 3, 'with a false window': 1, 'false 32': 0, 'old search would take it': 0}
+3000 fp2 {'trainings': 3, 'PASS': 3, 'with a false window': 1, 'false 32': 0, 'old search would take it': 0}
+733 fp2 {'trainings': 3, 'PASS': 3, 'with a false window': 0, 'false 32': 0, 'old search would take it': 0}
+      5 FALSE WINDOW fp2 sub 0 step 0: one burst 5, two bursts 0
+     10 FALSE WINDOW fp2 sub 0 step 0: one burst 6, two bursts 0
+      2 FALSE WINDOW fp2 sub 0 step 11: one burst 6, two bursts 1
+      3 FALSE WINDOW fp2 sub 0 step 11: one burst 6, two bursts 2
+      1 FALSE WINDOW fp2 sub 0 step 11: one burst 7, two bursts 1
+      2 FALSE WINDOW fp2 sub 0 step 11: one burst 7, two bursts 2
+      1 FALSE WINDOW fp2 sub 0 step 12: one burst 8, two bursts 4
+      1 FALSE WINDOW fp3 sub 0 step 0: one burst 4, two bursts 0
+      6 FALSE WINDOW fp3 sub 0 step 0: one burst 5, two bursts 0
+      2 FALSE WINDOW fp3 sub 0 step 0: one burst 6, two bursts 0
+      1 FALSE WINDOW fp3 sub 0 step 12: one burst 5, two bursts 0
+      1 FALSE WINDOW fp3 sub 0 step 12: one burst 6, two bursts 0
+      4 FALSE WINDOW fp3 sub 1 step 12: one burst 4, two bursts 0
+      3 FALSE WINDOW fp3 sub 1 step 12: one burst 5, two bursts 0
+-- memory regions read back, drv
+10000000: 7a60000000001000
+50000000: 7a61000000005000
+110000000: 7a62000000011000
+150000000: 7a63000000015000
+190000000: 7a64000000019000
+1d0000000: 7a6500000001d000
+210000000: 7a66000000021000
+250000000: 7a67000000025000
+-- memory regions read back, fw
+10000000: 7a60000000001000
+50000000: 7a61000000005000
+110000000: 7a62000000011000
+150000000: 7a63000000015000
+190000000: 7a64000000019000
+1d0000000: 7a6500000001d000
+210000000: 7a66000000021000
+250000000: 7a67000000025000
+-- memory regions read back, drv2
+10000000: 7a60000000001000
+50000000: 7a61000000005000
+110000000: 7a62000000011000
+150000000: 7a63000000015000
+190000000: 7a64000000019000
+1d0000000: 7a6500000001d000
+210000000: 7a66000000021000
+250000000: 7a67000000025000

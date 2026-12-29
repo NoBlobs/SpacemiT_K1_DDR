@@ -1,0 +1,2 @@
+9492d40b56e112ed57bdfac81b70597266f17230a203507b8ff3a2ed833f57a4  FSBL.bin, U-Boot driver, 2400 -> 2666 -> 2600 in one boot (rate-2600-*); its latency probe is invalid
+d58a2afd39468bd82c619489a7a031841ebbcda8245ca6b63bd8419e91997e44  FSBL.bin, U-Boot driver, 2400 -> 2666 -> 2700 -> 2733 -> 2800 in one boot (ladder-2800-*)

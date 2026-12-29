@@ -84,9 +84,13 @@ const struct k1_bank_row k1_mc_timing[K1_N_MC_TIMING] = {
 	ROW(0x13ec, 0x0000'0480, 0x0000'0450, 0x0000'0480, 0x0000'0480),
 };
 
-/* doc 31, byte-mode x8 re-init */
+/*
+ * doc 31, byte-mode x8 re-init. fp3 +0x13e4 is the fp2 word, as RL and WL
+ * are the same: with doc 31's 0x19000a02 the read gate fails at 2133
+ * (logsRefs/058, 16 GiB).
+ */
 const struct k1_bank_row k1_mc_x8_overlay[K1_N_X8_OVERLAY] = {
-	ROW(0x13e4, 0x1900'0a02, 0x1500'0802, 0x0c00'0402, 0x0c00'0402),
+	ROW(0x13e4, 0x1500'0802, 0x1500'0802, 0x0c00'0402, 0x0c00'0402),
 	ROW(0x3b4,  0x0800'1400, 0x0800'1000, 0x0800'0a00, 0x0800'0a00),
 };
 

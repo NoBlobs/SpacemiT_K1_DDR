@@ -1,0 +1,1500 @@
+# dmi
+SWEEP vdd_core 900000 uV
+DDR> train rate=2666 fp=2 mem=1
+indep: fp2 rx vref A best 5 (min window 9) widths 7 7 7 7 8 9 9 9 9 8 8 7 1 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 7 7 8 8 8 9 9 8 8 7 6 0 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@5 tx 8@24 eye 0 bad 0 cs0 lat 289077 trap 0 end 1 slow 0 cs1 lat 289085 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> train rate=3600 fp=2 cl=40 rxodt=5 rxdrv=5 socodt=6 vdd=1100 vdd1=1950 vdd2=1100 mem=4
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 3 (min window 7) widths 5 5 6 7 6 7 6 5 0 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 5 (min window 8) widths 5 5 6 6 7 8 6 6 4 0 0 0 0 0 0 0
+SWEEP 3600 fp2 prof 6 pll 20200000 50dd674b rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 6@3 tx 6@22 eye 0 bad 0 cs0 lat 273490 trap 0 end 1 slow 0 cs1 lat 273490 trap 0 end 1 slow 0 bank 00001224 80e401c7 4972214c PASS
+SWEEP vdd_core 900000 uV
+DDR> train rate=2666 fp=2 mem=1
+indep: fp2 rx vref A best 7 (min window 10) widths 6 7 7 8 8 9 9 10 9 8 8 7 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 6 6 7 8 8 9 9 9 8 7 6 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 14+8 now 18
+indep: fp2 cs0 rx b1 dmi was 18 window 15+9 now 19
+indep: fp2 cs0 rx b2 dmi was 17 window 15+8 now 19
+indep: fp2 cs0 rx b3 dmi was 17 window 14+10 now 19
+indep: fp2 cs0 tx b0 dmi was 32 window 27+10 now 32
+indep: fp2 cs0 tx b1 dmi was 33 window 29+11 now 34
+indep: fp2 cs0 tx b2 dmi was 32 window 29+8 now 33
+indep: fp2 cs0 tx b3 dmi was 35 window 31+10 now 36
+indep: fp2 cs1 rx b0 dmi was 18 window 15+8 now 19
+indep: fp2 cs1 rx b1 dmi was 18 window 15+9 now 19
+indep: fp2 cs1 rx b2 dmi was 17 window 14+9 now 18
+indep: fp2 cs1 rx b3 dmi was 18 window 14+9 now 18
+indep: fp2 cs1 tx b0 dmi was 32 window 28+11 now 33
+indep: fp2 cs1 tx b1 dmi was 33 window 29+11 now 34
+indep: fp2 cs1 tx b2 dmi was 32 window 28+9 now 32
+indep: fp2 cs1 tx b3 dmi was 35 window 31+11 now 36
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@4 tx 8@25 eye 0 bad 0 cs0 lat 282135 trap 0 end 1 slow 0 cs1 lat 282051 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> train rate=3600 fp=2 cl=40 rxodt=5 rxdrv=5 socodt=6 vdd=1100 vdd1=1950 vdd2=1100 mem=4
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 3 (min window 7) widths 5 5 6 7 7 7 6 5 0 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 3 (min window 7) widths 5 6 6 7 7 7 6 5 5 0 0 0 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 14+6 now 17
+indep: fp2 cs0 rx b1 dmi was 16 window 14+6 now 17
+indep: fp2 cs0 rx b2 dmi was 17 window 14+8 now 18
+indep: fp2 cs0 rx b3 dmi was 17 window 14+6 now 17
+indep: fp2 cs0 tx b0 dmi was 32 window 28+9 now 32
+indep: fp2 cs0 tx b1 dmi was 34 window 32+8 now 36
+indep: fp2 cs0 tx b2 dmi was 32 window 29+8 now 33
+indep: fp2 cs0 tx b3 dmi was 35 window 33+8 now 37
+indep: fp2 cs1 rx b0 dmi was 17 window 15+5 now 17
+indep: fp2 cs1 rx b1 dmi was 17 window 14+6 now 17
+indep: fp2 cs1 rx b2 dmi was 17 window 14+8 now 18
+indep: fp2 cs1 rx b3 dmi was 17 window 14+6 now 17
+indep: fp2 cs1 tx b0 dmi was 32 window 28+10 now 33
+indep: fp2 cs1 tx b1 dmi was 34 window 30+9 now 34
+indep: fp2 cs1 tx b2 dmi was 32 window 29+8 now 33
+indep: fp2 cs1 tx b3 dmi was 36 window 33+9 now 37
+SWEEP 3600 fp2 prof 6 pll 20200000 50dd674b rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 6@3 tx 6@22 eye 0 bad 0 cs0 lat 268280 trap 0 end 1 slow 0 cs1 lat 268791 trap 0 end 1 slow 0 bank 00001224 80e401c7 4972214c PASS
+DDR> train rate=3600 fp=2 cl=40 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 3 (min window 7) widths 4 5 6 7 7 6 6 5 0 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 7) widths 4 6 5 6 7 7 7 6 5 0 0 0 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 14+6 now 17
+indep: fp2 cs0 rx b1 dmi was 16 window 14+6 now 17
+indep: fp2 cs0 rx b2 dmi was 17 window 15+7 now 18
+indep: fp2 cs0 rx b3 dmi was 16 window 14+7 now 17
+indep: fp2 cs0 tx b0 dmi was 32 window 28+9 now 32
+indep: fp2 cs0 tx b1 dmi was 34 window 31+9 now 35
+indep: fp2 cs0 tx b2 dmi was 32 window 29+8 now 33
+indep: fp2 cs0 tx b3 dmi was 35 window 33+8 now 37
+indep: fp2 cs1 rx b0 dmi was 17 window 15+5 now 17
+indep: fp2 cs1 rx b1 dmi was 16 window 14+6 now 17
+indep: fp2 cs1 rx b2 dmi was 17 window 15+7 now 18
+indep: fp2 cs1 rx b3 dmi was 17 window 14+7 now 17
+indep: fp2 cs1 tx b0 dmi was 32 window 28+10 now 33
+indep: fp2 cs1 tx b1 dmi was 35 window 31+9 now 35
+indep: fp2 cs1 tx b2 dmi was 32 window 29+8 now 33
+indep: fp2 cs1 tx b3 dmi was 36 window 33+9 now 37
+SWEEP 3600 fp2 prof 6 pll 20200000 50dd674b rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 6@3 tx 6@21 eye 0 bad 0 cs0 lat 268295 trap 0 end 1 slow 0 cs1 lat 268676 trap 0 end 1 slow 0 bank 00001224 80e401c7 4972214c PASS
+DDR> boot
+SWEEP vdd_core 900000 uV
+DDR> train rate=3600 fp=2 cl=40 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 3 (min window 7) widths 5 5 6 7 7 7 6 5 0 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 3 (min window 7) widths 4 6 6 7 7 7 6 6 5 0 0 0 0 0 0 0
+SWEEP 3600 fp2 prof 6 pll 20200000 50dd674b rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 6@3 tx 6@21 eye 0 bad 0 cs0 lat 273483 trap 0 end 1 slow 0 cs1 lat 273483 trap 0 end 1 slow 0 bank 00001224 80e401c7 4972214c PASS
+DDR> boot
+SWEEP vdd_core 900000 uV
+DDR> train rate=3600 fp=2 cl=40 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 vdd=1160 vdd1=1950 keep=1
+SWEEP vdd_core 1160000 uV
+indep: fp2 rx vref A best 3 (min window 7) widths 5 6 6 7 7 6 6 4 0 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 3 (min window 7) widths 5 5 6 7 7 7 6 5 4 0 0 0 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 15+5 now 17
+indep: fp2 cs0 rx b1 dmi was 17 window 15+5 now 17
+indep: fp2 cs0 rx b2 dmi was 17 window 14+8 now 18
+indep: fp2 cs0 rx b3 dmi was 17 window 14+6 now 17
+indep: fp2 cs0 tx b0 dmi was 32 window 28+9 now 32
+indep: fp2 cs0 tx b1 dmi was 34 window 31+9 now 35
+indep: fp2 cs0 tx b2 dmi was 32 window 29+7 now 32
+indep: fp2 cs0 tx b3 dmi was 35 window 32+9 now 36
+indep: fp2 cs1 rx b0 dmi was 18 window 15+6 now 18
+indep: fp2 cs1 rx b1 dmi was 17 window 14+7 now 17
+indep: fp2 cs1 rx b2 dmi was 17 window 14+8 now 18
+indep: fp2 cs1 rx b3 dmi was 17 window 14+7 now 17
+indep: fp2 cs1 tx b0 dmi was 32 window 28+10 now 33
+indep: fp2 cs1 tx b1 dmi was 35 window 30+9 now 34
+indep: fp2 cs1 tx b2 dmi was 32 window 29+8 now 33
+indep: fp2 cs1 tx b3 dmi was 36 window 33+9 now 37
+SWEEP 3600 fp2 prof 6 pll 20200000 50dd674b rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 6@3 tx 6@21 eye 0 bad 0 cs0 lat 268272 trap 0 end 1 slow 0 cs1 lat 268272 trap 0 end 1 slow 0 bank 00001224 80e401c7 4972214c PASS
+DDR> boot wdt
+SWEEP vdd_core 900000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+DDR> train rate=2666 fp=2 vdd2=1100
+indep: fp2 rx vref A best 5 (min window 9) widths 6 7 6 7 8 9 9 9 9 8 7 4 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 9) widths 6 7 7 7 9 8 8 9 8 8 7 6 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 14+7 now 17
+indep: fp2 cs0 rx b1 dmi was 17 window 14+9 now 18
+indep: fp2 cs0 rx b2 dmi was 17 window 14+8 now 18
+indep: fp2 cs0 rx b3 dmi was 17 window 14+8 now 18
+indep: fp2 cs0 tx b0 dmi was 32 window 27+10 now 32
+indep: fp2 cs0 tx b1 dmi was 33 window 29+11 now 34
+indep: fp2 cs0 tx b2 dmi was 31 window 28+8 now 32
+indep: fp2 cs0 tx b3 dmi was 35 window 30+11 now 35
+indep: fp2 cs1 rx b0 dmi was 17 window 15+7 now 18
+indep: fp2 cs1 rx b1 dmi was 17 window 15+8 now 19
+indep: fp2 cs1 rx b2 dmi was 17 window 14+9 now 18
+indep: fp2 cs1 rx b3 dmi was 17 window 14+8 now 18
+indep: fp2 cs1 tx b0 dmi was 32 window 28+11 now 33
+indep: fp2 cs1 tx b1 dmi was 33 window 29+11 now 34
+indep: fp2 cs1 tx b2 dmi was 32 window 29+9 now 33
+indep: fp2 cs1 tx b3 dmi was 35 window 31+11 now 36
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@3 tx 8@25 eye 0 bad 0 cs0 lat 282203 trap 0 end 1 slow 0 cs1 lat 282073 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> stress 8
+STRESS passes 41 MB/s 343 bad 0 byteinv 0 up 0 down 0 rank 0 0 word 0 0 0 0 0 0 0 0 bits END
+SWEEP vdd_core 900000 uV
+DDR> train rate=3600 fp=2 cl=40 rxodt=5 rxdrv=5 socodt=6 vdd=1100 vdd1=1950 dm=0 vdd2=1100
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 3 (min window 7) widths 5 5 6 7 7 7 6 5 0 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 3 (min window 7) widths 5 5 6 7 7 7 6 5 5 0 0 0 0 0 0 0
+SWEEP 3600 fp2 prof 6 pll 20200000 50dd674b rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 6@3 tx 6@22 eye 0 bad 0 cs0 lat 273490 trap 0 end 1 slow 0 cs1 lat 273490 trap 0 end 1 slow 0 bank 00001224 80e401c7 4972214c PASS
+DDR> stress 8
+STRESS passes 43 MB/s 355 bad 0 byteinv 0 up 0 down 0 rank 0 0 word 0 0 0 0 0 0 0 0 bits END
+SWEEP vdd_core 900000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+DDR> train rate=3600 fp=2 cl=40 rxodt=5 rxdrv=5 socodt=6 vdd=1100 vdd1=1950 dm=0 vdd2=1100
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 3 (min window 7) widths 5 6 6 7 7 7 6 5 0 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 3 (min window 7) widths 5 5 6 7 7 7 6 5 4 0 0 0 0 0 0 0
+SWEEP 3600 fp2 prof 6 pll 20200000 50dd674b rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 6@3 tx 6@22 eye 0 bad 0 cs0 lat 273483 trap 0 end 1 slow 0 cs1 lat 273490 trap 0 end 1 slow 0 bank 00001224 80e401c7 4972214c PASS
+DDR> stress 8
+STRESS passes 43 MB/s 354 bad 0 byteinv 0 up 0 down 0 rank 0 0 word 0 0 0 0 0 0 0 0 bits END
+SWEEP vdd_core 900000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+SWEEP vdd_core 900000 uV
+DDR> train rate=2666 fp=2 vdd2=1100
+indep: fp2 rx vref A best 5 (min window 9) widths 6 6 7 8 8 9 9 9 8 8 8 7 1 0 0 0
+indep: fp2 rx vref B best 7 (min window 9) widths 6 6 7 8 8 8 8 9 7 8 7 6 3 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 14+8 now 18
+indep: fp2 cs0 rx b1 dmi was 18 window 14+9 now 18
+indep: fp2 cs0 rx b2 dmi was 18 window 15+9 now 19
+indep: fp2 cs0 rx b3 dmi was 18 window 15+9 now 19
+indep: fp2 cs0 tx b0 dmi was 31 window 27+10 now 32
+indep: fp2 cs0 tx b1 dmi was 33 window 29+11 now 34
+indep: fp2 cs0 tx b2 dmi was 31 window 28+9 now 32
+indep: fp2 cs0 tx b3 dmi was 35 window 31+11 now 36
+indep: fp2 cs1 rx b0 dmi was 17 window 15+6 now 18
+indep: fp2 cs1 rx b1 dmi was 18 window 14+9 now 18
+indep: fp2 cs1 rx b2 dmi was 18 window 15+8 now 19
+indep: fp2 cs1 rx b3 dmi was 18 window 15+9 now 19
+indep: fp2 cs1 tx b0 dmi was 31 window 26+11 now 31
+indep: fp2 cs1 tx b1 dmi was 33 window 29+11 now 34
+indep: fp2 cs1 tx b2 dmi was 32 window 28+9 now 32
+indep: fp2 cs1 tx b3 dmi was 35 window 31+11 now 36
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@5 tx 8@23 eye 0 bad 0 cs0 lat 282165 trap 0 end 1 slow 0 cs1 lat 281684 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> stress 8
+STRESS passes 122 MB/s 1021 bad 0 byteinv 0 up 0 down 0 rank 0 0 word 0 0 0 0 0 0 0 0 bits END
+SWEEP vdd_core 900000 uV
+DDR> train rate=3600 fp=2 cl=40 rxodt=5 rxdrv=5 socodt=6 vdd=1100 vdd1=1950 dm=0 vdd2=1100
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 3 (min window 7) widths 4 5 6 7 7 7 6 5 0 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 3 (min window 7) widths 4 6 6 7 7 7 6 6 4 0 0 0 0 0 0 0
+SWEEP 3600 fp2 prof 6 pll 20200000 50dd674b rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 6@3 tx 6@21 eye 0 bad 0 cs0 lat 273475 trap 0 end 1 slow 0 cs1 lat 273490 trap 0 end 1 slow 0 bank 00001224 80e401c7 4972214c PASS
+DDR> stress 8
+STRESS passes 122 MB/s 1020 bad 1 byteinv 0 up 1 down 0 rank 1 0 word 1 0 0 0 0 0 0 0 bits 35:1 END
+SWEEP vdd_core 900000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+DDR> train rate=3600 fp=2 cl=40 rxodt=5 rxdrv=5 socodt=6 vdd=1100 vdd1=1950 dm=0 vdd2=1100
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 3 (min window 7) widths 5 5 6 7 7 7 6 5 0 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 3 (min window 7) widths 5 5 6 7 7 7 6 5 4 0 0 0 0 0 0 0
+SWEEP 3600 fp2 prof 6 pll 20200000 50dd674b rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 6@3 tx 6@21 eye 0 bad 0 cs0 lat 273483 trap 0 end 1 slow 0 cs1 lat 273475 trap 0 end 1 slow 0 bank 00001224 80e401c7 4972214c PASS
+DDR> stress 30
+STRESS passes 457 MB/s 1020 bad 1 byteinv 0 up 0 down 1 rank 1 0 word 0 0 0 0 1 0 0 0 bits 35:1 END
+SWEEP vdd_core 900000 uV
+DDR> train rate=3600 fp=2 cl=40 rxodt=5 rxdrv=5 socodt=6 vdd=1100 vdd1=1950 dm=2 vdd2=1100
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 3 (min window 7) widths 5 5 6 7 7 7 6 5 0 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 3 (min window 7) widths 5 5 6 7 7 7 6 5 5 0 0 0 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 15+5 now 17
+indep: fp2 cs0 rx b1 dmi was 16 window 14+6 now 17
+indep: fp2 cs0 rx b2 dmi was 17 window 14+7 now 17
+indep: fp2 cs0 rx b3 dmi was 16 window 14+6 now 17
+indep: fp2 cs0 tx b0 dmi was 32 window 28+9 now 32
+indep: fp2 cs0 tx b1 dmi was 34 window 31+9 now 35
+indep: fp2 cs0 tx b2 dmi was 32 window 29+7 now 32
+indep: fp2 cs0 tx b3 dmi was 35 window 33+8 now 37
+indep: fp2 cs1 rx b0 dmi was 17 window 15+5 now 17
+indep: fp2 cs1 rx b1 dmi was 16 window 14+6 now 17
+indep: fp2 cs1 rx b2 dmi was 17 window 14+7 now 17
+indep: fp2 cs1 rx b3 dmi was 17 window 13+7 now 16
+indep: fp2 cs1 tx b0 dmi was 32 window 29+9 now 33
+indep: fp2 cs1 tx b1 dmi was 34 window 30+9 now 34
+indep: fp2 cs1 tx b2 dmi was 32 window 29+8 now 33
+indep: fp2 cs1 tx b3 dmi was 35 window 32+9 now 36
+SWEEP 3600 fp2 prof 6 pll 20200000 50dd674b rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 6@3 tx 6@22 eye 0 bad 0 cs0 lat 268554 trap 0 end 1 slow 0 cs1 lat 268600 trap 0 end 1 slow 0 bank 00001224 80e401c7 4972214c PASS
+DDR> stress 30
+STRESS passes 456 MB/s 1018 bad 5 byteinv 0 up 4 down 1 rank 3 2 word 0 0 1 0 2 0 2 0 bits 35:5 END
+SWEEP vdd_core 900000 uV
+DDR> train rate=3600 fp=2 cl=40 rxodt=5 rxdrv=5 socodt=6 vdd=1100 vdd1=1950 dm=0 vdd2=1100
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 3 (min window 7) widths 5 5 6 7 7 7 6 5 0 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 7) widths 4 5 6 6 7 7 6 5 5 0 0 0 0 0 0 0
+SWEEP 3600 fp2 prof 6 pll 20200000 50dd674b rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 6@3 tx 6@21 eye 0 bad 0 cs0 lat 268440 trap 0 end 1 slow 0 cs1 lat 268623 trap 0 end 1 slow 0 bank 00001224 80e401c7 4972214c PASS
+DDR> stress 30
+STRESS passes 456 MB/s 1018 bad 6 byteinv 0 up 3 down 3 rank 3 3 word 0 0 2 0 2 0 2 0 bits 32:1 34:1 35:4 END
+SWEEP vdd_core 900000 uV
+DDR> train rate=3600 fp=2 cl=40 rxodt=5 rxdrv=5 socodt=6 vdd=1100 vdd1=1950 dm=2 vdd2=1100
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 3 (min window 7) widths 5 5 6 7 7 7 6 5 0 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 7) widths 6 6 6 6 7 7 6 5 4 0 0 0 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 15+5 now 17
+indep: fp2 cs0 rx b1 dmi was 16 window 14+6 now 17
+indep: fp2 cs0 rx b2 dmi was 17 window 15+7 now 18
+indep: fp2 cs0 rx b3 dmi was 16 window 14+7 now 17
+indep: fp2 cs0 tx b0 dmi was 32 window 28+9 now 32
+indep: fp2 cs0 tx b1 dmi was 34 window 31+9 now 35
+indep: fp2 cs0 tx b2 dmi was 32 window 29+7 now 32
+indep: fp2 cs0 tx b3 dmi was 35 window 33+8 now 37
+indep: fp2 cs1 rx b0 dmi was 17 window 15+5 now 17
+indep: fp2 cs1 rx b1 dmi was 17 window 14+6 now 17
+indep: fp2 cs1 rx b2 dmi was 17 window 15+7 now 18
+indep: fp2 cs1 rx b3 dmi was 17 window 14+7 now 17
+indep: fp2 cs1 tx b0 dmi was 32 window 28+10 now 33
+indep: fp2 cs1 tx b1 dmi was 34 window 30+9 now 34
+indep: fp2 cs1 tx b2 dmi was 32 window 29+8 now 33
+indep: fp2 cs1 tx b3 dmi was 36 window 33+9 now 37
+SWEEP 3600 fp2 prof 6 pll 20200000 50dd674b rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 6@3 tx 6@21 eye 0 bad 0 cs0 lat 273475 trap 0 end 1 slow 0 cs1 lat 273490 trap 0 end 1 slow 0 bank 00001224 80e401c7 4972214c PASS
+DDR> stress 30
+STRESS passes 457 MB/s 1020 bad 7 byteinv 0 up 3 down 4 rank 3 4 word 0 0 3 0 1 0 3 0 bits 34:1 35:6 END
+SWEEP vdd_core 900000 uV
+DDR> train rate=3600 fp=2 cl=40 rxodt=5 rxdrv=5 socodt=6 vdd=1100 vdd1=1950 dm=0 vdd2=1100
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 3 (min window 7) widths 4 5 6 7 7 7 6 5 0 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 3 (min window 7) widths 5 6 6 7 7 7 6 5 1 0 0 0 0 0 0 0
+SWEEP 3600 fp2 prof 6 pll 20200000 50dd674b rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 6@3 tx 6@21 eye 0 bad 0 cs0 lat 273490 trap 0 end 1 slow 0 cs1 lat 273490 trap 0 end 1 slow 0 bank 00001224 80e401c7 4972214c PASS
+DDR> stress 30
+STRESS passes 456 MB/s 1019 bad 8 byteinv 0 up 6 down 2 rank 8 0 word 0 0 6 0 1 0 1 0 bits 35:8 END
+SWEEP vdd_core 900000 uV
+DDR> train rate=3600 fp=2 cl=40 rxodt=5 rxdrv=5 socodt=6 vdd=1100 vdd1=1950 dm=2 vdd2=1100
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 3 (min window 7) widths 5 5 6 7 7 7 6 5 0 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 3 (min window 7) widths 4 6 6 7 7 7 6 6 4 0 0 0 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 15+5 now 17
+indep: fp2 cs0 rx b1 dmi was 17 window 14+6 now 17
+indep: fp2 cs0 rx b2 dmi was 17 window 14+8 now 18
+indep: fp2 cs0 rx b3 dmi was 17 window 14+6 now 17
+indep: fp2 cs0 tx b0 dmi was 32 window 29+7 now 32
+indep: fp2 cs0 tx b1 dmi was 34 window 32+8 now 36
+indep: fp2 cs0 tx b2 dmi was 32 window 29+7 now 32
+indep: fp2 cs0 tx b3 dmi was 35 window 33+8 now 37
+indep: fp2 cs1 rx b0 dmi was 17 window 15+5 now 17
+indep: fp2 cs1 rx b1 dmi was 16 window 14+6 now 17
+indep: fp2 cs1 rx b2 dmi was 17 window 14+7 now 17
+indep: fp2 cs1 rx b3 dmi was 17 window 14+6 now 17
+indep: fp2 cs1 tx b0 dmi was 32 window 29+8 now 33
+indep: fp2 cs1 tx b1 dmi was 34 window 31+8 now 35
+indep: fp2 cs1 tx b2 dmi was 32 window 30+6 now 33
+indep: fp2 cs1 tx b3 dmi was 36 window 33+8 now 37
+SWEEP 3600 fp2 prof 6 pll 20200000 50dd674b rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 6@3 tx 6@22 eye 0 bad 0 cs0 lat 268386 trap 0 end 1 slow 0 cs1 lat 268600 trap 0 end 1 slow 0 bank 00001224 80e401c7 4972214c PASS
+DDR> stress 30
+STRESS passes 456 MB/s 1018 bad 3 byteinv 0 up 3 down 0 rank 3 0 word 0 0 2 0 0 0 1 0 bits 35:3 END
+SWEEP vdd_core 900000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+DDR> train rate=2666 fp=2 vdd2=1100 dm=2 vdd=1050 vdd1=1800
+SWEEP vdd_core 1050000 uV
+indep: fp2 rx vref A best 4 (min window 9) widths 6 7 7 8 9 9 9 9 9 8 8 7 6 0 0 0
+indep: fp2 rx vref B best 5 (min window 10) widths 7 7 8 8 9 10 10 9 8 8 7 6 5 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 14+6 now 17
+indep: fp2 cs0 rx b1 dmi was 18 window 14+8 now 18
+indep: fp2 cs0 rx b2 dmi was 18 window 13+9 now 17
+indep: fp2 cs0 rx b3 dmi was 17 window 13+9 now 17
+indep: fp2 cs0 tx b0 dmi was 32 window 28+10 now 33
+indep: fp2 cs0 tx b1 dmi was 33 window 29+11 now 34
+indep: fp2 cs0 tx b2 dmi was 32 window 30+9 now 34
+indep: fp2 cs0 tx b3 dmi was 35 window 31+10 now 36
+indep: fp2 cs1 rx b0 dmi was 17 window 14+7 now 17
+indep: fp2 cs1 rx b1 dmi was 18 window 13+9 now 17
+indep: fp2 cs1 rx b2 dmi was 17 window 13+9 now 17
+indep: fp2 cs1 rx b3 dmi was 17 window 13+9 now 17
+indep: fp2 cs1 tx b0 dmi was 31 window 28+11 now 33
+indep: fp2 cs1 tx b1 dmi was 33 window 29+11 now 34
+indep: fp2 cs1 tx b2 dmi was 33 window 30+9 now 34
+indep: fp2 cs1 tx b3 dmi was 35 window 30+11 now 35
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@6 tx 8@22 eye 0 bad 0 cs0 lat 278747 trap 0 end 1 slow 0 cs1 lat 278701 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> boot
+V dldo4 1800000
+V buck1 1050000
+V buck6 1100000
+BW 1 threads write 7.76 GB/s
+BW 1 threads read 5.45 GB/s
+BW 1 threads copy 3.32 GB/s
+BW 8 threads write 7.81 GB/s
+BW 8 threads read 7.57 GB/s
+BW 8 threads copy 3.76 GB/s
+LATENCY 4 MiB 203.4 ns
+LATENCY 64 MiB 263.3 ns
+LATENCY 1024 MiB 414.0 ns
+RESULT MiB 6800 passes 11 secs 22 bad 0 moved 7.19 GB/s
+V dldo4 1800000
+V buck1 1050000
+V buck6 1100000
+SWEEP vdd_core 900000 uV
+DDR> train rate=3200 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 3 (min window 8) widths 6 7 7 8 8 8 8 7 6 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 5 (min window 9) widths 6 7 7 8 8 9 8 7 6 0 0 0 0 0 0 0
+SWEEP 3200 fp2 prof 6 pll 203d5555 50dd6743 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@3 tx 7@21 eye 0 bad 0 cs0 lat 278450 trap 0 end 1 slow 0 cs1 lat 278564 trap 0 end 1 slow 0 bank 00000e1c 80cb0195 41651d44 PASS
+DDR> boot
+V dldo4 1950000
+V buck1 1100000
+V buck6 1100000
+BW 1 threads write 7.78 GB/s
+BW 1 threads read 5.48 GB/s
+BW 1 threads copy 3.60 GB/s
+BW 8 threads write 7.83 GB/s
+BW 8 threads read 7.58 GB/s
+BW 8 threads copy 4.09 GB/s
+LATENCY 4 MiB 199.5 ns
+LATENCY 64 MiB 258.8 ns
+LATENCY 1024 MiB 405.3 ns
+BAD pat 0 off 0x7e9626e0 got 7679a77c842e30fe want 7679a783842e30fe xor 000000ff00000000 again 7679a77c842e30fe
+STAT passes 1 bad 1 readerr 1 writeerr 0 other 0 byteinv 1 bit0to1 0 bit1to0 0 word8 0 0 0 0 1 0 0 0 byte 0 0 0 0 1 0 0 0
+BAD pat 2 off 0x3a188220 got ffffff3ebc330ddf want ffffffc1bc330ddf xor 000000ff00000000 again ffffff3ebc330ddf
+BAD pat 2 off 0x5007e020 got ffffff3ea643afdf want ffffffc1a643afdf xor 000000ff00000000 again ffffff3ea643afdf
+BAD pat 2 off 0x1a9c1110 got ffffff3edbaf7eef want ffffffc1dbaf7eef xor 000000ff00000000 again ffffff3edbaf7eef
+BAD pat 2 off 0x1d077120 got ffffff3ed9441edf want ffffffc1d9441edf xor 000000ff00000000 again ffffff3ed9441edf
+BAD pat 2 off 0xc51fa858 got ffffff3e312be7a7 want ffffffc1312be7a7 xor 000000ff00000000 again ffffff3e312be7a7
+BAD pat 2 off 0x2876b620 got ffffff3ecdd4d9df want ffffffc1cdd4d9df xor 000000ff00000000 again ffffff3ecdd4d9df
+BAD pat 2 off 0x60fa0220 got ffffff3e95518ddf want ffffffc195518ddf xor 000000ff00000000 again ffffff3e95518ddf
+STAT passes 3 bad 8 readerr 8 writeerr 0 other 0 byteinv 8 bit0to1 0 bit1to0 0 word8 0 0 1 1 6 0 0 0 byte 0 0 0 0 8 0 0 0
+STAT passes 7 bad 9 readerr 9 writeerr 0 other 0 byteinv 9 bit0to1 0 bit1to0 0 word8 0 0 1 1 7 0 0 0 byte 0 0 0 0 9 0 0 0
+STAT passes 9 bad 28 readerr 28 writeerr 0 other 0 byteinv 28 bit0to1 0 bit1to0 0 word8 5 0 3 1 19 0 0 0 byte 0 0 0 0 28 0 0 0
+STAT passes 15 bad 59 readerr 59 writeerr 0 other 0 byteinv 59 bit0to1 0 bit1to0 0 word8 10 0 5 2 41 0 0 1 byte 0 0 0 0 59 0 0 0
+STAT passes 21 bad 67 readerr 67 writeerr 0 other 0 byteinv 67 bit0to1 0 bit1to0 0 word8 11 0 6 2 47 0 0 1 byte 0 0 0 0 67 0 0 0
+RESULT MiB 6800 passes 21 secs 42 bad 67 moved 7.18 GB/s
+BITS 32:67 33:67 34:67 35:67 36:67 37:67 38:67 39:67
+V dldo4 1950000
+V buck1 1100000
+V buck6 1100000
+SWEEP vdd_core 900000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+SWEEP vdd_core 900000 uV
+DDR> train rate=2666 fp=2 dm=1 cfg4=0x314
+indep: fp2 rx vref A best 5 (min window 9) widths 6 6 7 8 8 9 9 9 9 9 7 7 2 0 0 0
+indep: fp2 rx vref B best 5 (min window 9) widths 6 6 7 8 8 9 9 9 8 8 7 6 5 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 14+7 now 17
+indep: fp2 cs0 rx b1 dmi was 18 window 14+9 now 18
+indep: fp2 cs0 rx b2 dmi was 18 window 14+9 now 18
+indep: fp2 cs0 rx b3 dmi was 18 window 14+8 now 18
+indep: fp2 cs0 tx b0 dmi was 31 window 27+10 now 31
+indep: fp2 cs0 tx b1 dmi was 33 window 29+11 now 33
+indep: fp2 cs0 tx b2 dmi was 31 window 28+10 now 31
+indep: fp2 cs0 tx b3 dmi was 35 window 31+11 now 35
+indep: fp2 cs1 rx b0 dmi was 18 window 15+7 now 18
+indep: fp2 cs1 rx b1 dmi was 18 window 14+9 now 18
+indep: fp2 cs1 rx b2 dmi was 18 window 14+9 now 18
+indep: fp2 cs1 rx b3 dmi was 18 window 14+9 now 18
+indep: fp2 cs1 tx b0 dmi was 32 window 28+11 now 32
+indep: fp2 cs1 tx b1 dmi was 33 window 29+11 now 33
+indep: fp2 cs1 tx b2 dmi was 32 window 28+9 now 32
+indep: fp2 cs1 tx b3 dmi was 35 window 31+11 now 35
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@6 tx 8@24 eye 0 bad 0 cs0 lat 282135 trap 0 end 1 slow 0 cs1 lat 281814 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> train rate=2666 fp=2 dm=1 cfg4=0x310
+indep: fp2 rx vref A best 7 (min window 10) widths 6 7 7 8 8 8 9 10 8 9 8 7 1 0 0 0
+indep: fp2 rx vref B best 7 (min window 9) widths 6 6 7 7 8 8 8 9 8 8 7 6 5 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 14+8 now 17
+indep: fp2 cs0 rx b1 dmi was 18 window 15+9 now 18
+indep: fp2 cs0 rx b2 dmi was 18 window 15+8 now 18
+indep: fp2 cs0 rx b3 dmi was 18 window 15+9 now 18
+indep: fp2 cs0 tx b0 dmi was 32 window 27+10 now 32
+indep: fp2 cs0 tx b1 dmi was 33 window 29+11 now 33
+indep: fp2 cs0 tx b2 dmi was 32 window 28+10 now 32
+indep: fp2 cs0 tx b3 dmi was 35 window 31+11 now 35
+indep: fp2 cs1 rx b0 dmi was 18 window 15+8 now 18
+indep: fp2 cs1 rx b1 dmi was 19 window 15+9 now 19
+indep: fp2 cs1 rx b2 dmi was 18 window 15+8 now 18
+indep: fp2 cs1 rx b3 dmi was 18 window 15+9 now 18
+indep: fp2 cs1 tx b0 dmi was 30 window 27+11 now 30
+indep: fp2 cs1 tx b1 dmi was 33 window 29+11 now 33
+indep: fp2 cs1 tx b2 dmi was 32 window 28+9 now 32
+indep: fp2 cs1 tx b3 dmi was 35 window 31+11 now 35
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@6 tx 8@24 eye 0 bad 0 cs0 lat 282112 trap 0 end 1 slow 0 cs1 lat 281883 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> train rate=2666 fp=2 dm=1 cfg4=0x304
+indep: fp2 rx vref A best 4 (min window 9) widths 6 7 7 8 9 9 9 9 9 8 7 0 0 0 0 0
+indep: fp2 rx vref B best 3 (min window 8) widths 5 7 6 8 8 8 8 8 8 8 0 0 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 16 window 14+7 now 16
+indep: fp2 cs0 rx b1 dmi was 17 window 14+8 now 17
+indep: fp2 cs0 rx b2 dmi was 17 window 14+7 now 17
+indep: fp2 cs0 rx b3 dmi was 16 window 14+8 now 16
+indep: fp2 cs0 tx b0 dmi was 32 window 27+10 now 32
+indep: fp2 cs0 tx b1 dmi was 33 window 29+11 now 33
+indep: fp2 cs0 tx b2 dmi was 32 window 27+10 now 32
+indep: fp2 cs0 tx b3 dmi was 35 window 31+11 now 35
+indep: fp2 cs1 rx b0 dmi was 17 window 15+6 now 17
+indep: fp2 cs1 rx b1 dmi was 17 window 14+8 now 17
+indep: fp2 cs1 rx b2 dmi was 17 window 14+8 now 17
+indep: fp2 cs1 rx b3 dmi was 17 window 14+7 now 17
+indep: fp2 cs1 tx b0 dmi was 31 window 27+11 now 31
+indep: fp2 cs1 tx b1 dmi was 33 window 29+11 now 33
+indep: fp2 cs1 tx b2 dmi was 32 window 28+9 now 32
+indep: fp2 cs1 tx b3 dmi was 35 window 31+11 now 35
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@3 tx 8@25 eye 0 bad 0 cs0 lat 289093 trap 0 end 1 slow 0 cs1 lat 289108 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> train rate=2666 fp=2 dm=1 cfg4=0x214
+indep: fp2 rx vref A best 7 (min window 10) widths 6 7 7 8 8 9 9 10 8 8 8 7 5 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 2 7 7 7 8 8 9 9 8 7 7 6 5 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 14+9 now 17
+indep: fp2 cs0 rx b1 dmi was 18 window 15+9 now 18
+indep: fp2 cs0 rx b2 dmi was 18 window 15+9 now 18
+indep: fp2 cs0 rx b3 dmi was 18 window 14+9 now 18
+indep: fp2 cs0 tx b0 dmi was 31 window 28+9 now 31
+indep: fp2 cs0 tx b1 dmi was 33 window 31+8 now 33
+indep: fp2 cs0 tx b2 dmi was 31 window 28+9 now 31
+indep: fp2 cs0 tx b3 dmi was 35 window 32+8 now 35
+indep: fp2 cs1 rx b0 dmi was 17 window 15+8 now 17
+indep: fp2 cs1 rx b1 dmi was 18 window 15+9 now 18
+indep: fp2 cs1 rx b2 dmi was 17 window 14+9 now 17
+indep: fp2 cs1 rx b3 dmi was 17 window 14+10 now 17
+indep: fp2 cs1 tx b0 dmi was 31 window 27+9 now 31
+indep: fp2 cs1 tx b1 dmi was 32 window 29+10 now 32
+indep: fp2 cs1 tx b2 dmi was 32 window 29+10 now 32
+indep: fp2 cs1 tx b3 dmi was 35 window 32+8 now 35
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@5 tx 8@23 eye 0 bad 0 cs0 lat 282188 trap 0 end 1 slow 0 cs1 lat 281906 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> train rate=2666 fp=2 dm=1 cfg4=0x114
+indep: fp2 rx vref A best 7 (min window 9) widths 6 6 7 8 7 8 8 9 8 8 7 7 0 0 0 0
+indep: fp2 rx vref B best 5 (min window 9) widths 5 6 7 8 8 9 8 9 9 8 7 5 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 0+32 now 17
+indep: fp2 cs0 rx b1 dmi was 18 window 0+32 now 18
+indep: fp2 cs0 rx b2 dmi was 17 window 0+32 now 17
+indep: fp2 cs0 rx b3 dmi was 17 window 0+32 now 17
+indep: fp2 cs0 tx b0 dmi was 32 window 27+10 now 32
+indep: fp2 cs0 tx b1 dmi was 33 window 29+11 now 33
+indep: fp2 cs0 tx b2 dmi was 32 window 28+9 now 32
+indep: fp2 cs0 tx b3 dmi was 35 window 30+10 now 35
+indep: fp2 cs1 rx b0 dmi was 16 window 0+32 now 16
+indep: fp2 cs1 rx b1 dmi was 17 window 0+32 now 17
+indep: fp2 cs1 rx b2 dmi was 16 window 0+32 now 16
+indep: fp2 cs1 rx b3 dmi was 16 window 0+32 now 16
+indep: fp2 cs1 tx b0 dmi was 32 window 27+11 now 32
+indep: fp2 cs1 tx b1 dmi was 33 window 29+11 now 33
+indep: fp2 cs1 tx b2 dmi was 32 window 28+9 now 32
+indep: fp2 cs1 tx b3 dmi was 35 window 31+11 now 35
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@3 tx 8@25 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278686 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> volt
+DDR> train rate=3200 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 cfg4=0x114 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 3 (min window 8) widths 6 7 7 8 8 8 7 7 6 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 3 (min window 8) widths 6 7 7 8 8 8 7 6 6 5 0 0 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 0+32 now 16
+indep: fp2 cs0 rx b1 dmi was 17 window 0+32 now 16
+indep: fp2 cs0 rx b2 dmi was 16 window 0+32 now 16
+indep: fp2 cs0 rx b3 dmi was 17 window 0+32 now 16
+indep: fp2 cs0 tx b0 dmi was 33 window 29+10 now 34
+indep: fp2 cs0 tx b1 dmi was 34 window 31+10 now 36
+indep: fp2 cs0 tx b2 dmi was 33 window 29+8 now 33
+indep: fp2 cs0 tx b3 dmi was 35 window 31+10 now 36
+indep: fp2 cs1 rx b0 dmi was 17 window 0+32 now 16
+indep: fp2 cs1 rx b1 dmi was 17 window 0+32 now 16
+indep: fp2 cs1 rx b2 dmi was 16 window 0+32 now 16
+indep: fp2 cs1 rx b3 dmi was 17 window 0+32 now 16
+indep: fp2 cs1 tx b0 dmi was 32 window 28+10 now 33
+indep: fp2 cs1 tx b1 dmi was 34 window 31+10 now 36
+indep: fp2 cs1 tx b2 dmi was 32 window 29+8 now 33
+indep: fp2 cs1 tx b3 dmi was 35 window 31+10 now 36
+SWEEP 3200 fp2 prof 6 pll 203d5555 50dd6743 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@3 tx 7@21 eye 0 bad 0 cs0 lat 268608 trap 0 end 1 slow 0 cs1 lat 268791 trap 0 end 1 slow 0 bank 00000e1c 80cb0195 41651d44 PASS
+DDR> boot
+V dldo4 1950000
+V buck1 1100000
+V buck6 1100000
+BW 1 threads write 7.79 GB/s
+BW 1 threads read 5.48 GB/s
+BW 1 threads copy 3.67 GB/s
+BW 8 threads write 7.83 GB/s
+BW 8 threads read 7.59 GB/s
+BW 8 threads copy 4.13 GB/s
+LATENCY 4 MiB 192.9 ns
+LATENCY 64 MiB 252.5 ns
+LATENCY 1024 MiB 392.7 ns
+BAD pat 0 off 0x13ec876f8 got f2f0b97fa01169a9 want f2f0b97ea01169a9 xor 0000000100000000 again f2f0b97fa01169a9
+BAD pat 0 off 0x9fc1bb08 got d889b937db188b01 want d889b936db188b01 xor 0000000100000000 again d889b937db188b01
+BAD pat 0 off 0x9fcb7d38 got 6b775a9f3f06ca88 want 6b775a973f06ca88 xor 0000000800000000 again 6b775a9f3f06ca88
+BAD pat 0 off 0xd4f20528 got d7fe6e5793d73253 want d7fe6e5693d73253 xor 0000000100000000 again d7fe6e5793d73253
+BAD pat 0 off 0x9fe4b278 got a662aff37e27b409 want a662aff27e27b409 xor 0000000100000000 again a662aff37e27b409
+BAD pat 0 off 0x15fdad8 got f8c9c95f79dfee67 want f8c9c95e79dfee67 xor 0000000100000000 again f8c9c95f79dfee67
+BAD pat 0 off 0xd60bc018 got d8cbbacbaa2c1749 want d8cbbac3aa2c1749 xor 0000000800000000 again d8cbbacbaa2c1749
+BAD pat 0 off 0x238d098 got 5665b7cf2b350d28 want 5665b7c72b350d28 xor 0000000800000000 again 5665b7cf2b350d28
+STAT passes 1 bad 266 readerr 266 writeerr 0 other 0 byteinv 0 bit0to1 266 bit1to0 0 word8 6 32 3 100 3 57 1 64 byte 0 0 0 0 266 0 0 0
+STAT passes 4 bad 393 readerr 393 writeerr 0 other 0 byteinv 0 bit0to1 393 bit1to0 0 word8 25 32 9 100 84 57 22 64 byte 127 0 0 0 266 0 0 0
+STAT passes 7 bad 634 readerr 634 writeerr 0 other 0 byteinv 0 bit0to1 634 bit1to0 0 word8 31 54 12 190 93 98 23 133 byte 127 0 0 0 507 0 0 0
+STAT passes 10 bad 761 readerr 761 writeerr 0 other 0 byteinv 0 bit0to1 761 bit1to0 0 word8 48 54 17 190 163 98 58 133 byte 254 0 0 0 507 0 0 0
+STAT passes 13 bad 966 readerr 966 writeerr 0 other 0 byteinv 0 bit0to1 966 bit1to0 0 word8 52 76 17 268 173 127 59 194 byte 254 0 0 0 712 0 0 0
+STAT passes 16 bad 1082 readerr 1082 writeerr 0 other 0 byteinv 0 bit0to1 1083 bit1to0 0 word8 68 76 22 268 240 127 87 194 byte 370 0 0 0 712 0 0 0
+STAT passes 19 bad 1267 readerr 1267 writeerr 0 other 0 byteinv 0 bit0to1 1268 bit1to0 0 word8 74 98 24 345 243 157 88 238 byte 370 0 0 0 897 0 0 0
+RESULT MiB 6800 passes 21 secs 42 bad 1267 moved 7.21 GB/s
+BITS 1:2 6:369 32:311 34:4 35:582
+V dldo4 1950000
+V buck1 1100000
+V buck6 1100000
+SWEEP vdd_core 900000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+DDR> volt
+DDR> train rate=3200 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 cfg4=0x114 rxfix=5 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 5 (min window 8) widths 6 6 7 7 8 8 7 7 5 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 5 (min window 8) widths 7 7 7 8 8 8 7 6 6 5 0 0 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 0+32 now 16
+indep: fp2 cs0 rx b1 dmi was 17 window 0+32 now 16
+indep: fp2 cs0 rx b2 dmi was 16 window 0+32 now 16
+indep: fp2 cs0 rx b3 dmi was 16 window 0+32 now 16
+indep: fp2 cs0 tx b0 dmi was 33 window 29+10 now 34
+indep: fp2 cs0 tx b1 dmi was 34 window 31+10 now 36
+indep: fp2 cs0 tx b2 dmi was 33 window 29+8 now 33
+indep: fp2 cs0 tx b3 dmi was 35 window 31+10 now 36
+indep: fp2 cs1 rx b0 dmi was 17 window 0+32 now 16
+indep: fp2 cs1 rx b1 dmi was 17 window 0+32 now 16
+indep: fp2 cs1 rx b2 dmi was 16 window 0+32 now 16
+indep: fp2 cs1 rx b3 dmi was 16 window 0+32 now 16
+indep: fp2 cs1 tx b0 dmi was 32 window 28+10 now 33
+indep: fp2 cs1 tx b1 dmi was 34 window 31+10 now 36
+indep: fp2 cs1 tx b2 dmi was 32 window 29+8 now 33
+indep: fp2 cs1 tx b3 dmi was 35 window 31+10 now 36
+SWEEP 3200 fp2 prof 6 pll 203d5555 50dd6743 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@3 tx 7@21 eye 0 bad 0 cs0 lat 268623 trap 0 end 1 slow 0 cs1 lat 268737 trap 0 end 1 slow 0 bank 00000e1c 80cb0195 41651d44 PASS
+DDR> boot
+V dldo4 1950000
+V buck1 1100000
+V buck6 1100000
+BW 1 threads write 7.79 GB/s
+BW 1 threads read 5.48 GB/s
+BW 1 threads copy 3.74 GB/s
+BW 8 threads write 7.83 GB/s
+BW 8 threads read 7.54 GB/s
+BW 8 threads copy 4.19 GB/s
+LATENCY 4 MiB 193.9 ns
+LATENCY 64 MiB 252.9 ns
+LATENCY 1024 MiB 394.7 ns
+BAD pat 0 off 0x6a43b58 got 8e36d296095f7265 want 8e36d29e095f7265 xor 0000000800000000 again 8e36d296095f7265
+BAD pat 0 off 0x11b6cc848 got 48d2b861de418387 want 48d2b869de418387 xor 0000000800000000 again 48d2b861de418387
+BAD pat 0 off 0xc73178b8 got 8a442b86b16c3f16 want 8a442b8eb16c3f16 xor 0000000800000000 again 8a442b86b16c3f16
+STAT passes 1 bad 3 readerr 3 writeerr 0 other 0 byteinv 0 bit0to1 0 bit1to0 3 word8 0 1 0 1 0 0 0 1 byte 0 0 0 0 3 0 0 0
+BAD pat 0 off 0x110577ad8 got 619500c3a837a8b5 want 619500cba837a8b5 xor 0000000800000000 again 619500c3a837a8b5
+BAD pat 0 off 0xaa385bf8 got ba9f57f1263a91d7 want ba9f57f9263a91d7 xor 0000000800000000 again ba9f57f1263a91d7
+BAD pat 0 off 0x116d8cbd8 got 648389314fda9841 want 648389394fda9841 xor 0000000800000000 again 648389314fda9841
+BAD pat 0 off 0xb3be6138 got 3f7923565bd15d07 want 3f79235e5bd15d07 xor 0000000800000000 again 3f7923565bd15d07
+STAT passes 7 bad 7 readerr 7 writeerr 0 other 0 byteinv 0 bit0to1 0 bit1to0 7 word8 0 1 0 3 0 0 0 3 byte 0 0 0 0 7 0 0 0
+BAD pat 0 off 0xcec6fe8 got aa3b0542d18b6286 want aa3b054ad18b6286 xor 0000000800000000 again aa3b0542d18b6286
+STAT passes 19 bad 11 readerr 11 writeerr 0 other 0 byteinv 0 bit0to1 0 bit1to0 11 word8 0 1 0 3 0 1 0 6 byte 0 0 0 0 11 0 0 0
+RESULT MiB 6800 passes 21 secs 42 bad 11 moved 7.18 GB/s
+BITS 35:11
+V dldo4 1950000
+V buck1 1100000
+V buck6 1100000
+SWEEP vdd_core 900000 uV
+DDR> train rate=3200 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=5 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 5 (min window 8) widths 6 6 8 8 8 8 7 7 6 1 0 0 0 0 0 0
+indep: fp2 rx vref B best 5 (min window 9) widths 7 8 8 8 8 9 8 7 6 0 0 0 0 0 0 0
+SWEEP 3200 fp2 prof 6 pll 203d5555 50dd6743 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@3 tx 7@21 eye 0 bad 0 cs0 lat 273483 trap 0 end 1 slow 0 cs1 lat 273475 trap 0 end 1 slow 0 bank 00000e1c 80cb0195 41651d44 PASS
+DDR> boot
+V dldo4 1950000
+V buck1 1100000
+V buck6 1100000
+BW 1 threads write 7.78 GB/s
+BW 1 threads read 5.48 GB/s
+BW 1 threads copy 3.58 GB/s
+BW 8 threads write 7.82 GB/s
+BW 8 threads read 7.57 GB/s
+BW 8 threads copy 4.02 GB/s
+LATENCY 4 MiB 195.8 ns
+LATENCY 64 MiB 257.0 ns
+LATENCY 1024 MiB 399.8 ns
+BAD pat 0 off 0x10a7a9a20 got d623bc28296c05a2 want d623bcd7296c05a2 xor 000000ff00000000 again d623bc28296c05a2
+BAD pat 0 off 0x10e532368 got 2b44444a9cdd748d want 2b4444b59cdd748d xor 000000ff00000000 again 2b44444a9cdd748d
+BAD pat 0 off 0x10ebe22e8 got fe2c3b1c90767b0b want fe2c3be390767b0b xor 000000ff00000000 again fe2c3b1c90767b0b
+BAD pat 0 off 0x143e755e8 got 8facfe144670fc43 want 8facfeeb4670fc43 xor 000000ff00000000 again 8facfe144670fc43
+BAD pat 0 off 0x5a158e0 got 90b847705f6df6c6 want 90b8478f5f6df6c6 xor 000000ff00000000 again 90b847705f6df6c6
+BAD pat 0 off 0xa53303c0 got 6e35e42a2fc8e540 want 6e35e4d52fc8e540 xor 000000ff00000000 again 6e35e42a2fc8e540
+BAD pat 0 off 0xda841668 got 9a9ba3077fb8d5b8 want 9a9ba3f87fb8d5b8 xor 000000ff00000000 again 9a9ba3077fb8d5b8
+BAD pat 0 off 0x10fa0a598 got 7711160e03570c98 want 771116f103570c98 xor 000000ff00000000 again 7711160e03570c98
+STAT passes 1 bad 66 readerr 66 writeerr 0 other 0 byteinv 66 bit0to1 0 bit1to0 0 word8 1 7 0 11 8 15 0 24 byte 0 0 0 0 66 0 0 0
+STAT passes 7 bad 96 readerr 96 writeerr 0 other 0 byteinv 96 bit0to1 0 bit1to0 0 word8 1 10 0 16 11 23 1 34 byte 0 0 0 0 96 0 0 0
+STAT passes 13 bad 122 readerr 122 writeerr 0 other 0 byteinv 122 bit0to1 0 bit1to0 0 word8 1 15 0 18 18 25 2 43 byte 0 0 0 0 122 0 0 0
+STAT passes 19 bad 157 readerr 157 writeerr 0 other 0 byteinv 157 bit0to1 0 bit1to0 0 word8 3 17 0 21 23 34 3 56 byte 0 0 0 0 157 0 0 0
+RESULT MiB 6800 passes 21 secs 42 bad 157 moved 7.18 GB/s
+BITS 32:157 33:157 34:157 35:157 36:157 37:157 38:157 39:157
+V dldo4 1950000
+V buck1 1100000
+V buck6 1100000
+SWEEP vdd_core 900000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+DDR> volt
+DDR> train rate=3200 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 4 (min window 8) widths 6 6 7 8 8 8 8 7 6 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 8) widths 6 7 7 8 8 8 8 7 6 0 0 0 0 0 0 0
+SWEEP 3200 fp2 prof 6 pll 203d5555 50dd6743 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@3 tx 7@22 eye 0 bad 0 cs0 lat 273475 trap 0 end 1 slow 0 cs1 lat 273490 trap 0 end 1 slow 0 bank 00000e1c 80cb0195 41651d44 PASS
+DDR> boot
+V dldo4 1950000
+V buck1 1100000
+V buck6 1100000
+BW 1 threads write 7.78 GB/s
+BW 1 threads read 5.48 GB/s
+BW 1 threads copy 3.57 GB/s
+BW 8 threads write 7.83 GB/s
+BW 8 threads read 7.53 GB/s
+BW 8 threads copy 4.03 GB/s
+LATENCY 4 MiB 195.7 ns
+LATENCY 64 MiB 257.1 ns
+LATENCY 1024 MiB 399.7 ns
+BAD pat 2 off 0xaf3dbd18 got ffffff3e3cb582e7 want ffffffc13cb582e7 xor 000000ff00000000 again ffffff3e3cb582e7
+STAT passes 3 bad 1 readerr 1 writeerr 0 other 0 byteinv 1 bit0to1 0 bit1to0 0 word8 0 0 0 1 0 0 0 0 byte 0 0 0 0 1 0 0 0
+RESULT MiB 6800 passes 21 secs 42 bad 1 moved 7.19 GB/s
+BITS 32:1 33:1 34:1 35:1 36:1 37:1 38:1 39:1
+V dldo4 1950000
+V buck1 1100000
+V buck6 1100000
+SWEEP vdd_core 900000 uV
+DDR> train rate=3200 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 cfg4=0x114 rxfix=4 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 4 (min window 8) widths 6 7 7 8 8 8 7 6 6 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 9) widths 6 7 7 8 9 9 7 6 6 5 0 0 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 0+32 now 16
+indep: fp2 cs0 rx b1 dmi was 18 window 0+32 now 16
+indep: fp2 cs0 rx b2 dmi was 17 window 0+32 now 16
+indep: fp2 cs0 rx b3 dmi was 17 window 0+32 now 16
+indep: fp2 cs0 tx b0 dmi was 33 window 29+10 now 34
+indep: fp2 cs0 tx b1 dmi was 34 window 31+10 now 36
+indep: fp2 cs0 tx b2 dmi was 33 window 29+8 now 33
+indep: fp2 cs0 tx b3 dmi was 35 window 31+10 now 36
+indep: fp2 cs1 rx b0 dmi was 18 window 0+32 now 16
+indep: fp2 cs1 rx b1 dmi was 17 window 0+32 now 16
+indep: fp2 cs1 rx b2 dmi was 17 window 0+32 now 16
+indep: fp2 cs1 rx b3 dmi was 17 window 0+32 now 16
+indep: fp2 cs1 tx b0 dmi was 32 window 28+10 now 33
+indep: fp2 cs1 tx b1 dmi was 34 window 31+10 now 36
+indep: fp2 cs1 tx b2 dmi was 32 window 29+8 now 33
+indep: fp2 cs1 tx b3 dmi was 35 window 31+10 now 36
+SWEEP 3200 fp2 prof 6 pll 203d5555 50dd6743 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@4 tx 7@21 eye 0 bad 0 cs0 lat 273483 trap 0 end 1 slow 0 cs1 lat 273490 trap 0 end 1 slow 0 bank 00000e1c 80cb0195 41651d44 PASS
+DDR> boot
+V dldo4 1950000
+V buck1 1100000
+V buck6 1100000
+BW 1 threads write 7.78 GB/s
+BW 1 threads read 5.48 GB/s
+BW 1 threads copy 3.62 GB/s
+BW 8 threads write 7.83 GB/s
+BW 8 threads read 7.58 GB/s
+BW 8 threads copy 4.09 GB/s
+LATENCY 4 MiB 196.8 ns
+LATENCY 64 MiB 258.2 ns
+LATENCY 1024 MiB 401.7 ns
+BAD pat 0 off 0x111b3ebd8 got 965b2d372fe46514 want 965b2d332fe46514 xor 0000000400000000 again 965b2d372fe46514
+BAD pat 0 off 0x119015b28 got ce0b32b66157cb64 want ce0b32b26157cb64 xor 0000000400000000 again ce0b32b66157cb64
+BAD pat 0 off 0xaf5a1968 got 6cc3b1fdf8a36194 want 6cc3b1f9f8a36194 xor 0000000400000000 again 6cc3b1fdf8a36194
+BAD pat 0 off 0x4ade25c0 got ee2d1bef87242e28 want ee2d1be787242e28 xor 0000000800000000 again ee2d1bef87242e28
+BAD pat 0 off 0x51c14db0 got 01933bfe2f3c0868 want 01933bf62f3c0868 xor 0000000800000000 again 01933bfe2f3c0868
+BAD pat 0 off 0x126ba0db0 got e3378ffc83ddcab4 want e3378ff883ddcab4 xor 0000000400000000 again e3378ffc83ddcab4
+BAD pat 0 off 0x55f6b480 got dafe7bbd101c5a0e want dafe7bb5101c5a0e xor 0000000800000000 again dafe7bbd101c5a0e
+BAD pat 0 off 0xc77596a0 got 3fed4d6f928cea17 want 3fed4d6b928cea17 xor 0000000400000000 again 3fed4d6f928cea17
+STAT passes 1 bad 11 readerr 11 writeerr 0 other 0 byteinv 0 bit0to1 11 bit1to0 0 word8 2 0 1 1 2 2 2 1 byte 0 0 0 0 11 0 0 0
+STAT passes 7 bad 14 readerr 14 writeerr 0 other 0 byteinv 0 bit0to1 14 bit1to0 0 word8 3 0 1 1 3 2 3 1 byte 0 0 0 0 14 0 0 0
+STAT passes 13 bad 19 readerr 19 writeerr 0 other 0 byteinv 0 bit0to1 19 bit1to0 0 word8 4 0 1 2 5 3 3 1 byte 0 0 0 0 19 0 0 0
+STAT passes 19 bad 24 readerr 24 writeerr 0 other 0 byteinv 0 bit0to1 24 bit1to0 0 word8 6 0 4 2 5 3 3 1 byte 0 0 0 0 24 0 0 0
+RESULT MiB 6800 passes 21 secs 42 bad 24 moved 7.17 GB/s
+BITS 34:14 35:10
+V dldo4 1950000
+V buck1 1100000
+V buck6 1100000
+SWEEP vdd_core 900000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+# 3200v
+SWEEP vdd_core 900000 uV
+DDR> train rate=3200 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1160 vdd1=1950 keep=1
+SWEEP vdd_core 1160000 uV
+indep: fp2 rx vref A best 4 (min window 8) widths 6 7 7 8 8 8 7 6 5 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 9) widths 6 7 7 8 9 8 8 7 6 3 0 0 0 0 0 0
+SWEEP 3200 fp2 prof 6 pll 203d5555 50dd6743 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@3 tx 7@21 eye 0 bad 0 cs0 lat 273483 trap 0 end 1 slow 0 cs1 lat 273483 trap 0 end 1 slow 0 bank 00000e1c 80cb0195 41651d44 PASS
+DDR> boot wdt
+V dldo4 1950000
+V buck1 1160000
+V buck6 1100000
+BW 1 threads write 7.78 GB/s
+BW 1 threads read 5.48 GB/s
+BW 1 threads copy 3.62 GB/s
+BW 8 threads write 7.83 GB/s
+BW 8 threads read 7.59 GB/s
+BW 8 threads copy 4.08 GB/s
+LATENCY 4 MiB 196.0 ns
+LATENCY 64 MiB 256.4 ns
+LATENCY 1024 MiB 398.0 ns
+BAD pat 0 off 0xa6a49870 got 1b0c3372ab1c389e want 1b0c338dab1c389e xor 000000ff00000000 again 1b0c3372ab1c389e
+STAT passes 1 bad 1 readerr 1 writeerr 0 other 0 byteinv 1 bit0to1 0 bit1to0 0 word8 0 0 0 0 0 0 1 0 byte 0 0 0 0 1 0 0 0
+BAD pat 2 off 0xdc8a9e08 got ffffff3e3ebbc1f7 want ffffffc13ebbc1f7 xor 000000ff00000000 again ffffff3e3ebbc1f7
+BAD pat 2 off 0xdd2ee18 got ffffff3d0d7371e7 want ffffffc20d7371e7 xor 000000ff00000000 again ffffff3d0d7371e7
+STAT passes 3 bad 3 readerr 3 writeerr 0 other 0 byteinv 3 bit0to1 0 bit1to0 0 word8 0 1 0 1 0 0 1 0 byte 0 0 0 0 3 0 0 0
+BAD pat 2 off 0xfc7f2518 got ffffff3e1ec73ae7 want ffffffc11ec73ae7 xor 000000ff00000000 again ffffff3e1ec73ae7
+BAD pat 2 off 0xc7d45318 got ffffff3e53720ce7 want ffffffc153720ce7 xor 000000ff00000000 again ffffff3e53720ce7
+STAT passes 9 bad 5 readerr 5 writeerr 0 other 0 byteinv 5 bit0to1 0 bit1to0 0 word8 0 1 0 3 0 0 1 0 byte 0 0 0 0 5 0 0 0
+BAD pat 2 off 0xd5404a18 got ffffff3e460615e7 want ffffffc1460615e7 xor 000000ff00000000 again ffffff3e460615e7
+BAD pat 2 off 0x11fe07218 got ffffff3ffb65ede7 want ffffffc0fb65ede7 xor 000000ff00000000 again ffffff3ffb65ede7
+STAT passes 15 bad 7 readerr 7 writeerr 0 other 0 byteinv 7 bit0to1 0 bit1to0 0 word8 0 1 0 5 0 0 1 0 byte 0 0 0 0 7 0 0 0
+BAD pat 2 off 0xfad93b18 got ffffff3e206d24e7 want ffffffc1206d24e7 xor 000000ff00000000 again ffffff3e206d24e7
+STAT passes 21 bad 8 readerr 8 writeerr 0 other 0 byteinv 8 bit0to1 0 bit1to0 0 word8 0 1 0 6 0 0 1 0 byte 0 0 0 0 8 0 0 0
+RESULT MiB 6800 passes 21 secs 42 bad 8 moved 7.19 GB/s
+BITS 32:8 33:8 34:8 35:8 36:8 37:8 38:8 39:8
+V dldo4 1950000
+V buck1 1160000
+V buck6 1100000
+SWEEP vdd_core 900000 uV
+DDR> train rate=3200 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1050 vdd1=1950
+SWEEP vdd_core 1050000 uV
+indep: fp2 rx vref A best 4 (min window 8) widths 6 7 7 8 8 8 8 7 6 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 9) widths 6 7 7 8 9 8 8 7 6 0 0 0 0 0 0 0
+SWEEP 3200 fp2 prof 6 pll 203d5555 50dd6743 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@3 tx 7@22 eye 0 bad 0 cs0 lat 273483 trap 0 end 1 slow 0 cs1 lat 273483 trap 0 end 1 slow 0 bank 00000e1c 80cb0195 41651d44 PASS
+DDR> boot
+V dldo4 1950000
+V buck1 1050000
+V buck6 1100000
+BW 1 threads write 7.78 GB/s
+BW 1 threads read 5.48 GB/s
+BW 1 threads copy 3.59 GB/s
+BW 8 threads write 7.83 GB/s
+BW 8 threads read 7.57 GB/s
+BW 8 threads copy 4.03 GB/s
+LATENCY 4 MiB 195.7 ns
+LATENCY 64 MiB 258.3 ns
+LATENCY 1024 MiB 400.0 ns
+BAD pat 0 off 0x71dc438 got e6d4bca4cd8edf2c want e6d4bc5bcd8edf2c xor 000000ff00000000 again e6d4bca4cd8edf2c
+BAD pat 0 off 0xdc0d97a8 got ae9fb999232c38ae want ae9fb966232c38ae xor 000000ff00000000 again ae9fb999232c38ae
+BAD pat 0 off 0xa70fca38 got f5f6076b574a489f want f5f60794574a489f xor 000000ff00000000 again f5f6076b574a489f
+BAD pat 0 off 0x1178bf2f8 got 53ad797ce37352eb want 53ad7983e37352eb xor 000000ff00000000 again 53ad7983e37352eb
+BAD pat 0 off 0x15c9fd878 got 8315eb09f722b829 want 8315ebf6f722b829 xor 000000ff00000000 again 8315eb09f722b829
+BAD pat 0 off 0xf7dfd908 got 38e0c96c8093ae2f want 38e0c9938093ae2f xor 000000ff00000000 again 38e0c96c8093ae2f
+BAD pat 0 off 0x12d3b5260 got 2bb4915d21537d9f want 2bb491a221537d9f xor 000000ff00000000 again 2bb4915d21537d9f
+BAD pat 0 off 0xc4663738 got a3c9071946c49298 want a3c907e646c49298 xor 000000ff00000000 again a3c907e646c49298
+STAT passes 1 bad 8 readerr 8 writeerr 0 other 0 byteinv 8 bit0to1 0 bit1to0 0 word8 0 1 0 0 1 1 0 5 byte 0 0 0 0 8 0 0 0
+STAT passes 3 bad 136 readerr 136 writeerr 0 other 0 byteinv 136 bit0to1 0 bit1to0 0 word8 4 22 0 67 14 16 0 13 byte 0 0 0 0 136 0 0 0
+STAT passes 7 bad 140 readerr 140 writeerr 0 other 0 byteinv 140 bit0to1 0 bit1to0 0 word8 4 23 0 67 14 17 0 15 byte 0 0 0 0 140 0 0 0
+STAT passes 9 bad 231 readerr 231 writeerr 0 other 0 byteinv 231 bit0to1 0 bit1to0 0 word8 7 35 0 108 22 27 0 32 byte 0 0 0 0 231 0 0 0
+STAT passes 13 bad 237 readerr 237 writeerr 0 other 0 byteinv 237 bit0to1 0 bit1to0 0 word8 7 36 0 109 23 29 0 33 byte 0 0 0 0 237 0 0 0
+STAT passes 15 bad 313 readerr 313 writeerr 0 other 0 byteinv 313 bit0to1 0 bit1to0 0 word8 9 48 0 150 29 37 0 40 byte 0 0 0 0 313 0 0 0
+STAT passes 19 bad 324 readerr 324 writeerr 0 other 0 byteinv 324 bit0to1 0 bit1to0 0 word8 9 49 0 153 30 38 1 44 byte 0 0 0 0 324 0 0 0
+STAT passes 21 bad 441 readerr 441 writeerr 0 other 0 byteinv 441 bit0to1 0 bit1to0 0 word8 14 69 1 212 34 50 1 60 byte 0 0 0 0 441 0 0 0
+RESULT MiB 6800 passes 21 secs 42 bad 441 moved 7.20 GB/s
+BITS 32:441 33:441 34:441 35:441 36:441 37:441 38:441 39:441
+V dldo4 1950000
+V buck1 1050000
+V buck6 1100000
+SWEEP vdd_core 900000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+DDR> volt
+DDR> train rate=2666 fp=2 vdd2=1100 vdd=1050 vdd1=1800
+SWEEP vdd_core 1050000 uV
+indep: fp2 rx vref A best 4 (min window 9) widths 6 7 7 8 9 9 9 9 9 8 8 7 6 0 0 0
+indep: fp2 rx vref B best 5 (min window 10) widths 7 7 8 8 9 10 10 9 8 8 7 7 6 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 13+7 now 16
+indep: fp2 cs0 rx b1 dmi was 18 window 14+8 now 18
+indep: fp2 cs0 rx b2 dmi was 18 window 13+9 now 17
+indep: fp2 cs0 rx b3 dmi was 17 window 13+9 now 17
+indep: fp2 cs0 tx b0 dmi was 31 window 27+10 now 32
+indep: fp2 cs0 tx b1 dmi was 33 window 29+11 now 34
+indep: fp2 cs0 tx b2 dmi was 32 window 30+8 now 34
+indep: fp2 cs0 tx b3 dmi was 36 window 31+10 now 36
+indep: fp2 cs1 rx b0 dmi was 17 window 14+7 now 17
+indep: fp2 cs1 rx b1 dmi was 18 window 13+9 now 17
+indep: fp2 cs1 rx b2 dmi was 17 window 13+9 now 17
+indep: fp2 cs1 rx b3 dmi was 17 window 13+9 now 17
+indep: fp2 cs1 tx b0 dmi was 31 window 28+10 now 33
+indep: fp2 cs1 tx b1 dmi was 33 window 29+11 now 34
+indep: fp2 cs1 tx b2 dmi was 33 window 30+9 now 34
+indep: fp2 cs1 tx b3 dmi was 35 window 31+11 now 36
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@6 tx 8@22 eye 0 bad 0 cs0 lat 278739 trap 0 end 1 slow 0 cs1 lat 278694 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> boot
+V dldo4 1800000
+V buck1 1050000
+V buck6 1100000
+BW 1 threads write 7.75 GB/s
+BW 1 threads read 5.44 GB/s
+BW 1 threads copy 3.28 GB/s
+BW 8 threads write 7.81 GB/s
+BW 8 threads read 7.54 GB/s
+BW 8 threads copy 3.65 GB/s
+LATENCY 4 MiB 204.0 ns
+LATENCY 64 MiB 264.8 ns
+LATENCY 1024 MiB 416.0 ns
+RESULT MiB 6800 passes 3 secs 6 bad 0 moved 6.83 GB/s
+V dldo4 1800000
+V buck1 1050000
+V buck6 1100000
+SWEEP vdd_core 900000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+DDR> volt
+DDR> train rate=2666 fp=2 vdd2=1100 vdd=1050 vdd1=1800
+SWEEP vdd_core 1050000 uV
+indep: fp2 rx vref A best 4 (min window 9) widths 6 7 7 8 9 9 9 9 9 8 8 7 6 0 0 0
+indep: fp2 rx vref B best 5 (min window 10) widths 7 7 8 8 9 10 10 9 9 8 7 6 6 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 13+7 now 16
+indep: fp2 cs0 rx b1 dmi was 18 window 13+9 now 17
+indep: fp2 cs0 rx b2 dmi was 18 window 13+9 now 17
+indep: fp2 cs0 rx b3 dmi was 17 window 13+9 now 17
+indep: fp2 cs0 tx b0 dmi was 31 window 27+10 now 32
+indep: fp2 cs0 tx b1 dmi was 33 window 29+11 now 34
+indep: fp2 cs0 tx b2 dmi was 32 window 30+8 now 34
+indep: fp2 cs0 tx b3 dmi was 36 window 31+10 now 36
+indep: fp2 cs1 rx b0 dmi was 17 window 14+7 now 17
+indep: fp2 cs1 rx b1 dmi was 18 window 13+9 now 17
+indep: fp2 cs1 rx b2 dmi was 17 window 13+9 now 17
+indep: fp2 cs1 rx b3 dmi was 17 window 13+9 now 17
+indep: fp2 cs1 tx b0 dmi was 31 window 28+10 now 33
+indep: fp2 cs1 tx b1 dmi was 33 window 29+11 now 34
+indep: fp2 cs1 tx b2 dmi was 33 window 30+9 now 34
+indep: fp2 cs1 tx b3 dmi was 35 window 30+11 now 35
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@6 tx 8@22 eye 0 bad 0 cs0 lat 278732 trap 0 end 1 slow 0 cs1 lat 278686 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> boot
+V dldo4 1800000
+V buck1 1050000
+V buck6 1100000
+BW 1 threads write 7.76 GB/s
+BW 1 threads read 5.46 GB/s
+BW 1 threads copy 3.33 GB/s
+BW 8 threads write 7.81 GB/s
+BW 8 threads read 7.57 GB/s
+BW 8 threads copy 3.75 GB/s
+LATENCY 4 MiB 203.5 ns
+LATENCY 64 MiB 264.4 ns
+LATENCY 1024 MiB 415.9 ns
+RESULT MiB 6800 passes 3 secs 6 bad 0 moved 6.77 GB/s
+BW 1 threads write 8.16 GB/s
+BW 1 threads read 5.47 GB/s
+BW 1 threads copy 3.36 GB/s
+BW 8 threads write 8.62 GB/s
+BW 8 threads read 9.26 GB/s
+BW 8 threads copy 3.71 GB/s
+LATENCY 4 MiB 198.3 ns
+LATENCY 64 MiB 244.7 ns
+LATENCY 1024 MiB 381.0 ns
+RESULT MiB 6800 passes 4 secs 7 bad 0 moved 7.78 GB/s
+BW 1 threads write 7.76 GB/s
+BW 1 threads read 5.45 GB/s
+BW 1 threads copy 3.29 GB/s
+BW 8 threads write 7.83 GB/s
+BW 8 threads read 7.55 GB/s
+BW 8 threads copy 3.67 GB/s
+LATENCY 4 MiB 203.2 ns
+LATENCY 64 MiB 262.2 ns
+LATENCY 1024 MiB 412.3 ns
+RESULT MiB 6800 passes 3 secs 6 bad 0 moved 6.78 GB/s
+BW 1 threads write 8.16 GB/s
+BW 1 threads read 5.46 GB/s
+BW 1 threads copy 3.37 GB/s
+BW 8 threads write 8.44 GB/s
+BW 8 threads read 9.34 GB/s
+BW 8 threads copy 3.70 GB/s
+LATENCY 4 MiB 198.1 ns
+LATENCY 64 MiB 243.7 ns
+LATENCY 1024 MiB 381.2 ns
+RESULT MiB 6800 passes 4 secs 7 bad 0 moved 7.69 GB/s
+V dldo4 1800000
+V buck1 1050000
+V buck6 1100000
+SWEEP vdd_core 900000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+DDR> volt
+DDR> train rate=3200 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 4 (min window 8) widths 6 7 7 8 8 8 8 7 6 3 0 0 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 9) widths 6 6 7 8 8 9 8 7 6 0 0 0 0 0 0 0
+SWEEP 3200 fp2 prof 6 pll 203d5555 50dd6743 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@3 tx 7@21 eye 0 bad 0 cs0 lat 273483 trap 0 end 1 slow 0 cs1 lat 273475 trap 0 end 1 slow 0 bank 00000e1c 80cb0195 41651d44 PASS
+DDR> boot
+V dldo4 1950000
+V buck1 1100000
+V buck6 1100000
+BW 1 threads write 7.78 GB/s
+BW 1 threads read 5.48 GB/s
+BW 1 threads copy 3.66 GB/s
+BW 8 threads write 7.82 GB/s
+BW 8 threads read 7.57 GB/s
+BW 8 threads copy 4.14 GB/s
+LATENCY 4 MiB 195.8 ns
+LATENCY 64 MiB 256.6 ns
+LATENCY 1024 MiB 398.7 ns
+BAD pat 2 off 0x17f4120 got ffffff3d19331edf want ffffffc219331edf xor 000000ff00000000 again ffffff3d19331edf
+BAD pat 2 off 0x10715f20 got ffffff3d0a4100df want ffffffc20a4100df xor 000000ff00000000 again ffffff3d0a4100df
+BAD pat 2 off 0x12663920 got ffffff3d084c26df want ffffffc2084c26df xor 000000ff00000000 again ffffff3d084c26df
+BAD pat 2 off 0x47ee2500 got ffffff3ed2c43aff want ffffffc1d2c43aff xor 000000ff00000000 again ffffff3ed2c43aff
+BAD pat 2 off 0x13e40720 got ffffff3d06ce58df want ffffffc206ce58df xor 000000ff00000000 again ffffff3d06ce58df
+BAD pat 2 off 0x1ee82720 got ffffff3efbca38df want ffffffc1fbca38df xor 000000ff00000000 again ffffff3efbca38df
+STAT passes 3 bad 6 readerr 6 writeerr 0 other 0 byteinv 6 bit0to1 0 bit1to0 0 word8 1 0 0 0 5 0 0 0 byte 0 0 0 0 6 0 0 0
+BAD pat 2 off 0x21409120 got ffffff3ef971cedf want ffffffc1f971cedf xor 000000ff00000000 again ffffff3ef971cedf
+BAD pat 2 off 0x2aec5120 got ffffff3eefc60edf want ffffffc1efc60edf xor 000000ff00000000 again ffffff3eefc60edf
+STAT passes 9 bad 8 readerr 8 writeerr 0 other 0 byteinv 8 bit0to1 0 bit1to0 0 word8 1 0 0 0 7 0 0 0 byte 0 0 0 0 8 0 0 0
+RESULT MiB 6800 passes 11 secs 22 bad 8 moved 7.21 GB/s
+BITS 32:8 33:8 34:8 35:8 36:8 37:8 38:8 39:8
+BW 1 threads write 8.18 GB/s
+BW 1 threads read 5.48 GB/s
+BW 1 threads copy 3.73 GB/s
+BW 8 threads write 10.01 GB/s
+BW 8 threads read 10.69 GB/s
+BW 8 threads copy 4.05 GB/s
+LATENCY 4 MiB 188.7 ns
+LATENCY 64 MiB 234.9 ns
+LATENCY 1024 MiB 364.1 ns
+BAD pat 0 off 0x102ce6610 got 887b6b2b9376b5fe want 887b6bd49376b5fe xor 000000ff00000000 again 887b6b2b9376b5fe
+STAT passes 1 bad 1 readerr 1 writeerr 0 other 0 byteinv 1 bit0to1 0 bit1to0 0 word8 0 0 1 0 0 0 0 0 byte 0 0 0 0 1 0 0 0
+BAD pat 2 off 0x396800 got ffffff3d1d6fc7ff want ffffffc21d6fc7ff xor 000000ff00000000 again ffffff3d1d6fc7ff
+BAD pat 2 off 0x11abeb120 got ffffff3e02ea7edf want ffffffc102ea7edf xor 000000ff00000000 again ffffff3e02ea7edf
+BAD pat 2 off 0xee761620 got ffffff3e2f3319df want ffffffc12f3319df xor 000000ff00000000 again ffffff3e2f3319df
+BAD pat 2 off 0xf016e020 got ffffff3e2d924fdf want ffffffc12d924fdf xor 000000ff00000000 again ffffff3e2d924fdf
+BAD pat 2 off 0x1a4ecdb00 got ffffff3f78bc54ff want ffffffc078bc54ff xor 000000ff00000000 again ffffff3f78bc54ff
+STAT passes 3 bad 6 readerr 6 writeerr 0 other 0 byteinv 6 bit0to1 0 bit1to0 0 word8 2 0 1 0 3 0 0 0 byte 0 0 0 0 6 0 0 0
+BAD pat 0 off 0xf0da6f40 got 24d689b4f8c429ef want 24d6894bf8c429ef xor 000000ff00000000 again 24d689b4f8c429ef
+STAT passes 7 bad 7 readerr 7 writeerr 0 other 0 byteinv 7 bit0to1 0 bit1to0 0 word8 3 0 1 0 3 0 0 0 byte 0 0 0 0 7 0 0 0
+BAD pat 2 off 0x1f21320 got ffffff3d1bb71cdf want ffffffc21bb71cdf xor 000000ff00000000 again ffffff3d1bb71cdf
+STAT passes 9 bad 9 readerr 9 writeerr 0 other 0 byteinv 9 bit0to1 0 bit1to0 0 word8 3 0 1 0 5 0 0 0 byte 0 0 0 0 9 0 0 0
+RESULT MiB 6800 passes 13 secs 22 bad 9 moved 8.62 GB/s
+BITS 32:9 33:9 34:9 35:9 36:9 37:9 38:9 39:9
+V dldo4 1950000
+V buck1 1100000
+V buck6 1100000
+SWEEP vdd_core 900000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+DDR> volt
+DDR> train rate=2666 fp=2 vdd2=1100 vdd=1050 vdd1=1800
+SWEEP vdd_core 1050000 uV
+indep: fp2 rx vref A best 4 (min window 9) widths 6 7 7 8 9 9 9 9 9 8 8 7 6 0 0 0
+indep: fp2 rx vref B best 4 (min window 9) widths 7 7 8 8 9 9 9 9 9 8 7 7 7 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 13+7 now 16
+indep: fp2 cs0 rx b1 dmi was 18 window 13+9 now 17
+indep: fp2 cs0 rx b2 dmi was 18 window 13+9 now 17
+indep: fp2 cs0 rx b3 dmi was 17 window 12+10 now 17
+indep: fp2 cs0 tx b0 dmi was 32 window 28+10 now 33
+indep: fp2 cs0 tx b1 dmi was 33 window 29+11 now 34
+indep: fp2 cs0 tx b2 dmi was 32 window 30+8 now 34
+indep: fp2 cs0 tx b3 dmi was 35 window 31+10 now 36
+indep: fp2 cs1 rx b0 dmi was 17 window 14+7 now 17
+indep: fp2 cs1 rx b1 dmi was 18 window 14+8 now 18
+indep: fp2 cs1 rx b2 dmi was 17 window 13+9 now 17
+indep: fp2 cs1 rx b3 dmi was 17 window 12+10 now 17
+indep: fp2 cs1 tx b0 dmi was 31 window 28+10 now 33
+indep: fp2 cs1 tx b1 dmi was 33 window 30+11 now 35
+indep: fp2 cs1 tx b2 dmi was 33 window 30+9 now 34
+indep: fp2 cs1 tx b3 dmi was 35 window 30+11 now 35
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@6 tx 8@23 eye 0 bad 0 cs0 lat 278701 trap 0 end 1 slow 0 cs1 lat 278701 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> boot
+V dldo4 1800000
+V buck1 1050000
+V buck6 1100000
+BW 1 threads write 8.16 GB/s
+BW 1 threads read 5.48 GB/s
+BW 1 threads copy 3.50 GB/s
+BW 8 threads write 8.40 GB/s
+BW 8 threads read 9.36 GB/s
+BW 8 threads copy 3.84 GB/s
+LATENCY 4 MiB 198.3 ns
+LATENCY 64 MiB 248.2 ns
+LATENCY 1024 MiB 389.4 ns
+RESULT MiB 6800 passes 23 secs 41 bad 0 moved 7.98 GB/s
+V dldo4 1800000
+V buck1 1050000
+V buck6 1100000
+SWEEP vdd_core 900000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 vdd1=1950 mem=1 dm=1 vdd=1160
+SWEEP vdd_core 1160000 uV
+indep: fp2 rx vref A best 4 (min window 10) widths 7 8 8 9 10 9 9 9 8 7 0 0 0 0 0 0
+indep: fp2 rx vref B best 3 (min window 9) widths 8 8 8 9 9 9 8 8 7 4 0 0 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 16 window 13+9 now 16
+indep: fp2 cs0 rx b1 dmi was 17 window 13+9 now 17
+indep: fp2 cs0 rx b2 dmi was 17 window 13+10 now 17
+indep: fp2 cs0 rx b3 dmi was 17 window 12+10 now 17
+indep: fp2 cs0 tx b0 dmi was 34 window 30+11 now 34
+indep: fp2 cs0 tx b1 dmi was 35 window 31+11 now 35
+indep: fp2 cs0 tx b2 dmi was 33 window 29+10 now 33
+indep: fp2 cs0 tx b3 dmi was 37 window 34+11 now 37
+indep: fp2 cs1 rx b0 dmi was 17 window 14+8 now 17
+indep: fp2 cs1 rx b1 dmi was 17 window 13+10 now 17
+indep: fp2 cs1 rx b2 dmi was 17 window 13+10 now 17
+indep: fp2 cs1 rx b3 dmi was 17 window 12+10 now 17
+indep: fp2 cs1 tx b0 dmi was 33 window 29+11 now 33
+indep: fp2 cs1 tx b1 dmi was 35 window 31+11 now 35
+indep: fp2 cs1 tx b2 dmi was 33 window 29+10 now 33
+indep: fp2 cs1 tx b3 dmi was 36 window 33+11 now 36
+SWEEP 3000 fp2 prof 6 pll 203c0000 50dd663f rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@3 tx 8@23 eye 0 bad 0 cs0 lat 278694 trap 0 end 1 slow 0 cs1 lat 278686 trap 0 end 1 slow 0 bank 00000e1c 80be017c 3d5f1b3f PASS
+SWEEP vdd_core 1100000 uV
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 vdd1=1950 mem=1 dm=1 vdd=1160
+SWEEP vdd_core 1160000 uV
+indep: fp2 rx vref A best 4 (min window 10) widths 7 8 8 9 10 9 9 8 7 1 0 0 0 0 0 0
+indep: fp2 rx vref B best 3 (min window 9) widths 8 8 8 9 9 9 8 8 7 0 0 0 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 16 window 13+9 now 16
+indep: fp2 cs0 rx b1 dmi was 17 window 13+10 now 17
+indep: fp2 cs0 rx b2 dmi was 17 window 13+10 now 17
+indep: fp2 cs0 rx b3 dmi was 17 window 12+10 now 17
+indep: fp2 cs0 tx b0 dmi was 34 window 30+10 now 34
+indep: fp2 cs0 tx b1 dmi was 35 window 31+10 now 35
+indep: fp2 cs0 tx b2 dmi was 33 window 30+8 now 33
+indep: fp2 cs0 tx b3 dmi was 36 window 33+10 now 36
+indep: fp2 cs1 rx b0 dmi was 17 window 14+8 now 17
+indep: fp2 cs1 rx b1 dmi was 17 window 13+9 now 17
+indep: fp2 cs1 rx b2 dmi was 17 window 13+10 now 17
+indep: fp2 cs1 rx b3 dmi was 17 window 12+10 now 17
+indep: fp2 cs1 tx b0 dmi was 33 window 29+11 now 33
+indep: fp2 cs1 tx b1 dmi was 35 window 31+10 now 35
+indep: fp2 cs1 tx b2 dmi was 34 window 30+9 now 34
+indep: fp2 cs1 tx b3 dmi was 36 window 33+11 now 36
+SWEEP 3000 fp2 prof 6 pll 203c0000 50dd663f rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@3 tx 8@23 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278686 trap 0 end 1 slow 0 bank 00000e1c 80be017c 3d5f1b3f PASS
+SWEEP vdd_core 1100000 uV
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 vdd1=1950 mem=1 dm=1 vdd=1050
+SWEEP vdd_core 1050000 uV
+indep: fp2 rx vref A best 4 (min window 10) widths 7 8 8 9 10 10 9 8 8 4 0 0 0 0 0 0
+indep: fp2 rx vref B best 3 (min window 9) widths 7 8 8 9 9 9 8 7 7 6 0 0 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 14+7 now 17
+indep: fp2 cs0 rx b1 dmi was 17 window 13+10 now 17
+indep: fp2 cs0 rx b2 dmi was 18 window 14+9 now 18
+indep: fp2 cs0 rx b3 dmi was 17 window 13+9 now 17
+indep: fp2 cs0 tx b0 dmi was 33 window 29+10 now 33
+indep: fp2 cs0 tx b1 dmi was 35 window 31+10 now 35
+indep: fp2 cs0 tx b2 dmi was 33 window 30+9 now 33
+indep: fp2 cs0 tx b3 dmi was 36 window 33+10 now 36
+indep: fp2 cs1 rx b0 dmi was 17 window 14+8 now 17
+indep: fp2 cs1 rx b1 dmi was 18 window 13+9 now 18
+indep: fp2 cs1 rx b2 dmi was 17 window 13+10 now 17
+indep: fp2 cs1 rx b3 dmi was 17 window 13+9 now 17
+indep: fp2 cs1 tx b0 dmi was 33 window 28+11 now 33
+indep: fp2 cs1 tx b1 dmi was 34 window 30+10 now 34
+indep: fp2 cs1 tx b2 dmi was 33 window 30+9 now 33
+indep: fp2 cs1 tx b3 dmi was 36 window 32+11 now 36
+SWEEP 3000 fp2 prof 6 pll 203c0000 50dd663f rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@4 tx 8@25 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278686 trap 0 end 1 slow 0 bank 00000e1c 80be017c 3d5f1b3f PASS
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 vdd1=1950 mem=1 dm=1 vdd=1050
+SWEEP vdd_core 1050000 uV
+indep: fp2 rx vref A best 4 (min window 10) widths 7 8 8 9 10 9 9 8 8 6 0 0 0 0 0 0
+indep: fp2 rx vref B best 2 (min window 9) widths 7 8 9 9 9 8 8 8 7 6 0 0 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 13+9 now 17
+indep: fp2 cs0 rx b1 dmi was 17 window 14+9 now 17
+indep: fp2 cs0 rx b2 dmi was 18 window 13+9 now 18
+indep: fp2 cs0 rx b3 dmi was 17 window 12+9 now 17
+indep: fp2 cs0 tx b0 dmi was 33 window 29+10 now 33
+indep: fp2 cs0 tx b1 dmi was 35 window 31+11 now 35
+indep: fp2 cs0 tx b2 dmi was 33 window 30+9 now 33
+indep: fp2 cs0 tx b3 dmi was 36 window 33+10 now 36
+indep: fp2 cs1 rx b0 dmi was 17 window 14+8 now 17
+indep: fp2 cs1 rx b1 dmi was 18 window 13+10 now 18
+indep: fp2 cs1 rx b2 dmi was 17 window 13+9 now 17
+indep: fp2 cs1 rx b3 dmi was 17 window 12+9 now 17
+indep: fp2 cs1 tx b0 dmi was 33 window 29+11 now 33
+indep: fp2 cs1 tx b1 dmi was 34 window 30+10 now 34
+indep: fp2 cs1 tx b2 dmi was 33 window 30+9 now 33
+indep: fp2 cs1 tx b3 dmi was 36 window 32+11 now 36
+SWEEP 3000 fp2 prof 6 pll 203c0000 50dd663f rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@4 tx 8@24 eye 0 bad 0 cs0 lat 282157 trap 0 end 1 slow 0 cs1 lat 280815 trap 0 end 1 slow 0 bank 00000e1c 80be017c 3d5f1b3f PASS
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+DDR> volt
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1160 vdd1=1950 keep=1
+SWEEP vdd_core 1160000 uV
+indep: fp2 rx vref A best 4 (min window 10) widths 7 8 8 9 10 9 9 9 8 7 0 0 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 9) widths 8 8 8 9 9 9 8 8 7 6 0 0 0 0 0 0
+SWEEP 3000 fp2 prof 6 pll 203c0000 50dd663f rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@3 tx 8@23 eye 0 bad 0 cs0 lat 282104 trap 0 end 1 slow 0 cs1 lat 281356 trap 0 end 1 slow 0 bank 00000e1c 80be017c 3d5f1b3f PASS
+DDR> boot wdt
+V dldo4 1950000
+V buck1 1160000
+V buck6 1100000
+BW 1 threads write 7.76 GB/s
+BW 1 threads read 5.43 GB/s
+BW 1 threads copy 3.45 GB/s
+BW 8 threads write 7.82 GB/s
+BW 8 threads read 7.54 GB/s
+BW 8 threads copy 3.90 GB/s
+LATENCY 4 MiB 205.1 ns
+LATENCY 64 MiB 264.9 ns
+LATENCY 1024 MiB 416.6 ns
+BAD pat 2 off 0x7953e108 got ffffff3e899e6ef7 want ffffffc1899e6ef7 xor 000000ff00000000 again ffffff3e899e6ef7
+STAT passes 21 bad 1 readerr 1 writeerr 0 other 0 byteinv 1 bit0to1 0 bit1to0 0 word8 0 1 0 0 0 0 0 0 byte 0 0 0 0 1 0 0 0
+RESULT MiB 6800 passes 21 secs 42 bad 1 moved 7.17 GB/s
+BITS 32:1 33:1 34:1 35:1 36:1 37:1 38:1 39:1
+BW 1 threads write 8.17 GB/s
+BW 1 threads read 5.45 GB/s
+BW 1 threads copy 3.56 GB/s
+BW 8 threads write 9.41 GB/s
+BW 8 threads read 9.95 GB/s
+BW 8 threads copy 3.91 GB/s
+LATENCY 4 MiB 198.9 ns
+LATENCY 64 MiB 242.6 ns
+LATENCY 1024 MiB 381.5 ns
+RESULT MiB 6800 passes 25 secs 42 bad 0 moved 8.52 GB/s
+V dldo4 1950000
+V buck1 1160000
+V buck6 1100000
+SWEEP vdd_core 900000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+DDR> volt
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1050 vdd1=1950
+SWEEP vdd_core 1050000 uV
+indep: fp2 rx vref A best 4 (min window 10) widths 7 8 8 9 10 9 9 8 7 6 0 0 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 9) widths 7 8 8 9 9 9 8 8 7 6 0 0 0 0 0 0
+SWEEP 3000 fp2 prof 6 pll 203c0000 50dd663f rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@4 tx 8@24 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278678 trap 0 end 1 slow 0 bank 00000e1c 80be017c 3d5f1b3f PASS
+DDR> boot
+V dldo4 1950000
+V buck1 1050000
+V buck6 1100000
+BW 1 threads write 7.76 GB/s
+BW 1 threads read 5.46 GB/s
+BW 1 threads copy 3.46 GB/s
+BW 8 threads write 7.82 GB/s
+BW 8 threads read 7.55 GB/s
+BW 8 threads copy 3.90 GB/s
+LATENCY 4 MiB 200.9 ns
+LATENCY 64 MiB 261.5 ns
+LATENCY 1024 MiB 410.0 ns
+RESULT MiB 6800 passes 21 secs 42 bad 0 moved 7.17 GB/s
+BW 1 threads write 8.17 GB/s
+BW 1 threads read 5.46 GB/s
+BW 1 threads copy 3.57 GB/s
+BW 8 threads write 9.41 GB/s
+BW 8 threads read 10.10 GB/s
+BW 8 threads copy 3.94 GB/s
+LATENCY 4 MiB 194.6 ns
+LATENCY 64 MiB 241.7 ns
+LATENCY 1024 MiB 376.3 ns
+RESULT MiB 6800 passes 25 secs 42 bad 0 moved 8.50 GB/s
+V dldo4 1950000
+V buck1 1050000
+V buck6 1100000
+SWEEP vdd_core 900000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+DDR> volt
+DDR> train rate=2666 fp=2 vdd2=1100 vdd=1100 vdd1=1800
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 5 (min window 9) widths 7 7 8 8 8 9 9 9 8 8 7 7 0 0 0 0
+indep: fp2 rx vref B best 5 (min window 10) widths 7 7 8 8 9 10 9 10 9 8 8 1 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 16 window 14+7 now 17
+indep: fp2 cs0 rx b1 dmi was 17 window 14+9 now 18
+indep: fp2 cs0 rx b2 dmi was 17 window 13+10 now 18
+indep: fp2 cs0 rx b3 dmi was 16 window 13+9 now 17
+indep: fp2 cs0 tx b0 dmi was 32 window 29+10 now 34
+indep: fp2 cs0 tx b1 dmi was 34 window 29+11 now 34
+indep: fp2 cs0 tx b2 dmi was 33 window 30+8 now 34
+indep: fp2 cs0 tx b3 dmi was 35 window 31+10 now 36
+indep: fp2 cs1 rx b0 dmi was 17 window 14+8 now 18
+indep: fp2 cs1 rx b1 dmi was 17 window 14+9 now 18
+indep: fp2 cs1 rx b2 dmi was 16 window 13+10 now 18
+indep: fp2 cs1 rx b3 dmi was 17 window 13+10 now 18
+indep: fp2 cs1 tx b0 dmi was 32 window 28+10 now 33
+indep: fp2 cs1 tx b1 dmi was 34 window 29+11 now 34
+indep: fp2 cs1 tx b2 dmi was 33 window 30+9 now 34
+indep: fp2 cs1 tx b3 dmi was 35 window 31+11 now 36
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@3 tx 9@32 eye 0 bad 0 cs0 lat 278717 trap 0 end 1 slow 0 cs1 lat 278686 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> boot
+V dldo4 1800000
+V buck1 1100000
+V buck6 1100000
+BW 1 threads write 8.16 GB/s
+BW 1 threads read 5.48 GB/s
+BW 1 threads copy 3.40 GB/s
+BW 8 threads write 8.40 GB/s
+BW 8 threads read 9.29 GB/s
+BW 8 threads copy 3.70 GB/s
+LATENCY 4 MiB 198.2 ns
+LATENCY 64 MiB 247.0 ns
+LATENCY 1024 MiB 389.8 ns
+RESULT MiB 6800 passes 12 secs 21 bad 0 moved 8.01 GB/s
+BW 1 threads write 8.17 GB/s
+BW 1 threads read 5.47 GB/s
+BW 1 threads copy 3.43 GB/s
+BW 8 threads write 8.45 GB/s
+BW 8 threads read 9.34 GB/s
+BW 8 threads copy 3.74 GB/s
+LATENCY 4 MiB 190.2 ns
+LATENCY 64 MiB 237.6 ns
+LATENCY 1024 MiB 371.5 ns
+RESULT MiB 6800 passes 12 secs 21 bad 0 moved 8.03 GB/s
+SWEEP vdd_core 900000 uV
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+DDR> volt
+DDR> train rate=2666 fp=2 vdd2=1100 vdd=1050 vdd1=1800
+SWEEP vdd_core 1050000 uV
+DDR> train rate=2666 fp=2 vdd2=1100 vdd=1050 vdd1=1800
+SWEEP vdd_core 1050000 uV
+DDR> train rate=2666 fp=2 vdd2=1100 vdd=1050 vdd1=1800
+SWEEP vdd_core 1050000 uV
+DDR> train rate=2666 fp=2 vdd2=1100 vdd=1050 vdd1=1800
+SWEEP vdd_core 1050000 uV
+DDR> train rate=2666 fp=2 vdd2=1100 vdd=1050 vdd1=1800
+SWEEP vdd_core 1050000 uV
+DDR> train rate=2666 fp=2 vdd2=1100 vdd=1050 vdd1=1800
+SWEEP vdd_core 1050000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+DDR> volt
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1050 vdd1=1950
+SWEEP vdd_core 1050000 uV
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1050 vdd1=1950
+SWEEP vdd_core 1050000 uV
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1050 vdd1=1950
+SWEEP vdd_core 1050000 uV
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1050 vdd1=1950
+SWEEP vdd_core 1050000 uV
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1050 vdd1=1950
+SWEEP vdd_core 1050000 uV
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1050 vdd1=1950
+SWEEP vdd_core 1050000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+DDR> volt
+DDR> train rate=2666 fp=2 vdd2=1100 vdd=1000 vdd1=1800
+SWEEP vdd_core 1000000 uV
+DDR> train rate=2666 fp=2 vdd2=1100 vdd=1000 vdd1=1800
+SWEEP vdd_core 1000000 uV
+DDR> train rate=2666 fp=2 vdd2=1100 vdd=1000 vdd1=1800
+SWEEP vdd_core 1000000 uV
+DDR> train rate=2666 fp=2 vdd2=1100 vdd=1000 vdd1=1800
+SWEEP vdd_core 1000000 uV
+DDR> train rate=2666 fp=2 vdd2=1100 vdd=1000 vdd1=1800
+SWEEP vdd_core 1000000 uV
+DDR> train rate=2666 fp=2 vdd2=1100 vdd=1000 vdd1=1800
+SWEEP vdd_core 1000000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+DDR> volt
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1000 vdd1=1950
+SWEEP vdd_core 1000000 uV
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1000 vdd1=1950
+SWEEP vdd_core 1000000 uV
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1000 vdd1=1950
+SWEEP vdd_core 1000000 uV
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1000 vdd1=1950
+SWEEP vdd_core 1000000 uV
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1000 vdd1=1950
+SWEEP vdd_core 1000000 uV
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1000 vdd1=1950
+SWEEP vdd_core 1000000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+DDR> volt
+DDR> train rate=2666 fp=2 vdd2=1100 vdd=950 vdd1=1800
+SWEEP vdd_core 950000 uV
+DDR> train rate=2666 fp=2 vdd2=1100 vdd=950 vdd1=1800
+SWEEP vdd_core 950000 uV
+DDR> train rate=2666 fp=2 vdd2=1100 vdd=950 vdd1=1800
+SWEEP vdd_core 950000 uV
+DDR> train rate=2666 fp=2 vdd2=1100 vdd=950 vdd1=1800
+SWEEP vdd_core 950000 uV
+DDR> train rate=2666 fp=2 vdd2=1100 vdd=950 vdd1=1800
+SWEEP vdd_core 950000 uV
+DDR> train rate=2666 fp=2 vdd2=1100 vdd=950 vdd1=1800
+SWEEP vdd_core 950000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+DDR> volt
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=950 vdd1=1950
+SWEEP vdd_core 950000 uV
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=950 vdd1=1950
+SWEEP vdd_core 950000 uV
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=950 vdd1=1950
+SWEEP vdd_core 950000 uV
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=950 vdd1=1950
+SWEEP vdd_core 950000 uV
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=950 vdd1=1950
+SWEEP vdd_core 950000 uV
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=950 vdd1=1950
+SWEEP vdd_core 950000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+DDR> volt
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+SWEEP vdd_core 900000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+DDR> volt
+DDR> train rate=2666 fp=2 mem=8 vdd2=1100
+indep: fp2 rx vref A best 5 (min window 9) widths 6 7 7 8 8 9 9 9 9 9 8 7 2 0 0 0
+indep: fp2 rx vref B best 5 (min window 9) widths 6 7 7 8 8 9 9 9 8 8 7 6 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 14+8 now 18
+indep: fp2 cs0 rx b1 dmi was 18 window 15+8 now 19
+indep: fp2 cs0 rx b2 dmi was 18 window 14+9 now 18
+indep: fp2 cs0 rx b3 dmi was 18 window 14+9 now 18
+indep: fp2 cs0 tx b0 dmi was 32 window 27+10 now 32
+indep: fp2 cs0 tx b1 dmi was 33 window 29+11 now 34
+indep: fp2 cs0 tx b2 dmi was 31 window 29+8 now 33
+indep: fp2 cs0 tx b3 dmi was 35 window 30+10 now 35
+indep: fp2 cs1 rx b0 dmi was 17 window 15+7 now 18
+indep: fp2 cs1 rx b1 dmi was 18 window 15+8 now 19
+indep: fp2 cs1 rx b2 dmi was 17 window 14+9 now 18
+indep: fp2 cs1 rx b3 dmi was 17 window 14+8 now 18
+indep: fp2 cs1 tx b0 dmi was 30 window 27+10 now 32
+indep: fp2 cs1 tx b1 dmi was 32 window 29+11 now 34
+indep: fp2 cs1 tx b2 dmi was 32 window 29+9 now 33
+indep: fp2 cs1 tx b3 dmi was 35 window 31+11 now 36
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@5 tx 8@23 eye 0 bad 0 cs0 lat 282112 trap 0 end 1 slow 0 cs1 lat 281768 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> stress 25
+STRESS passes 381 MB/s 1020 bad 0 byteinv 0 up 0 down 0 rank 0 0 word 0 0 0 0 0 0 0 0 bits END
+SWEEP vdd_core 900000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+DDR> volt
+DDR> train rate=2666 fp=2 vdd2=1100 vdd=1050 vdd1=1800
+SWEEP vdd_core 1050000 uV
+indep: fp2 rx vref A best 4 (min window 9) widths 6 7 7 8 9 9 9 9 9 8 7 7 6 0 0 0
+indep: fp2 rx vref B best 5 (min window 10) widths 7 7 8 8 9 10 10 9 9 8 7 6 6 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 13+7 now 16
+indep: fp2 cs0 rx b1 dmi was 18 window 14+8 now 18
+indep: fp2 cs0 rx b2 dmi was 18 window 13+9 now 17
+indep: fp2 cs0 rx b3 dmi was 17 window 12+10 now 17
+indep: fp2 cs0 tx b0 dmi was 31 window 28+10 now 33
+indep: fp2 cs0 tx b1 dmi was 34 window 29+11 now 34
+indep: fp2 cs0 tx b2 dmi was 33 window 30+8 now 34
+indep: fp2 cs0 tx b3 dmi was 35 window 31+10 now 36
+indep: fp2 cs1 rx b0 dmi was 17 window 14+7 now 17
+indep: fp2 cs1 rx b1 dmi was 18 window 13+9 now 17
+indep: fp2 cs1 rx b2 dmi was 17 window 13+9 now 17
+indep: fp2 cs1 rx b3 dmi was 17 window 13+9 now 17
+indep: fp2 cs1 tx b0 dmi was 32 window 28+10 now 33
+indep: fp2 cs1 tx b1 dmi was 34 window 29+11 now 34
+indep: fp2 cs1 tx b2 dmi was 32 window 29+9 now 33
+indep: fp2 cs1 tx b3 dmi was 35 window 31+11 now 36
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@6 tx 9@32 eye 0 bad 0 cs0 lat 278724 trap 0 end 1 slow 0 cs1 lat 278694 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> boot
+V dldo4 1800000
+V buck1 1050000
+V buck4 3300000
+V buck5 2100000
+V buck6 1100000
+BW 1 threads write 7.76 GB/s
+BW 1 threads read 5.47 GB/s
+BW 1 threads copy 3.33 GB/s
+BW 8 threads write 7.81 GB/s
+BW 8 threads read 7.56 GB/s
+BW 8 threads copy 3.75 GB/s
+LATENCY 4 MiB 203.6 ns
+LATENCY 64 MiB 263.0 ns
+LATENCY 1024 MiB 414.3 ns
+RESULT MiB 6800 passes 4 secs 8 bad 0 moved 6.99 GB/s
+BW 1 threads write 7.76 GB/s
+BW 1 threads read 5.45 GB/s
+BW 1 threads copy 3.25 GB/s
+BW 8 threads write 7.83 GB/s
+BW 8 threads read 7.58 GB/s
+BW 8 threads copy 3.67 GB/s
+LATENCY 4 MiB 203.8 ns
+LATENCY 64 MiB 263.6 ns
+LATENCY 1024 MiB 405.1 ns
+RESULT MiB 6800 passes 4 secs 8 bad 0 moved 7.05 GB/s
+BW 1 threads write 8.17 GB/s
+BW 1 threads read 5.49 GB/s
+BW 1 threads copy 3.48 GB/s
+BW 8 threads write 8.47 GB/s
+BW 8 threads read 9.19 GB/s
+BW 8 threads copy 3.81 GB/s
+LATENCY 4 MiB 198.4 ns
+LATENCY 64 MiB 245.7 ns
+LATENCY 1024 MiB 389.1 ns
+RESULT MiB 6800 passes 5 secs 9 bad 0 moved 7.94 GB/s
+BW 1 threads write 8.17 GB/s
+BW 1 threads read 5.49 GB/s
+BW 1 threads copy 3.40 GB/s
+BW 8 threads write 8.44 GB/s
+BW 8 threads read 9.25 GB/s
+BW 8 threads copy 3.71 GB/s
+LATENCY 4 MiB 197.9 ns
+LATENCY 64 MiB 245.7 ns
+LATENCY 1024 MiB 383.0 ns
+RESULT MiB 6800 passes 5 secs 9 bad 0 moved 7.83 GB/s
+V dldo4 1800000
+V buck1 1050000
+V buck4 3300000
+V buck5 2100000
+V buck6 1100000
+SWEEP vdd_core 900000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+DDR> volt
+DDR> train rate=2666 fp=2 vdd2=1100 vdd=1160 vdd1=1800 keep=1
+SWEEP vdd_core 1160000 uV
+indep: fp2 rx vref A best 4 (min window 9) widths 6 7 7 8 9 9 9 9 9 8 8 7 3 0 0 0
+indep: fp2 rx vref B best 6 (min window 10) widths 7 7 8 8 9 9 10 9 9 8 7 7 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 16 window 13+7 now 16
+indep: fp2 cs0 rx b1 dmi was 17 window 13+9 now 17
+indep: fp2 cs0 rx b2 dmi was 17 window 14+9 now 18
+indep: fp2 cs0 rx b3 dmi was 16 window 13+10 now 18
+indep: fp2 cs0 tx b0 dmi was 32 window 29+10 now 34
+indep: fp2 cs0 tx b1 dmi was 34 window 30+11 now 35
+indep: fp2 cs0 tx b2 dmi was 33 window 29+9 now 33
+indep: fp2 cs0 tx b3 dmi was 35 window 31+11 now 36
+indep: fp2 cs1 rx b0 dmi was 17 window 13+8 now 17
+indep: fp2 cs1 rx b1 dmi was 17 window 13+9 now 17
+indep: fp2 cs1 rx b2 dmi was 17 window 13+10 now 18
+indep: fp2 cs1 rx b3 dmi was 17 window 13+10 now 18
+indep: fp2 cs1 tx b0 dmi was 32 window 28+11 now 33
+indep: fp2 cs1 tx b1 dmi was 34 window 30+11 now 35
+indep: fp2 cs1 tx b2 dmi was 33 window 30+9 now 34
+indep: fp2 cs1 tx b3 dmi was 34 window 30+11 now 35
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@5 tx 9@31 eye 0 bad 0 cs0 lat 278694 trap 0 end 1 slow 0 cs1 lat 278686 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> boot wdt
+V dldo4 1800000
+V buck1 1160000
+V buck4 3300000
+V buck5 2100000
+V buck6 1100000
+BW 1 threads write 8.16 GB/s
+BW 1 threads read 5.47 GB/s
+BW 1 threads copy 3.50 GB/s
+BW 8 threads write 8.41 GB/s
+BW 8 threads read 9.32 GB/s
+BW 8 threads copy 3.83 GB/s
+LATENCY 4 MiB 198.0 ns
+LATENCY 64 MiB 246.0 ns
+LATENCY 1024 MiB 388.3 ns
+RESULT MiB 6800 passes 12 secs 21 bad 0 moved 8.05 GB/s
+BW 1 threads write 8.17 GB/s
+BW 1 threads read 5.49 GB/s
+BW 1 threads copy 3.44 GB/s
+BW 8 threads write 8.46 GB/s
+BW 8 threads read 9.27 GB/s
+BW 8 threads copy 3.76 GB/s
+LATENCY 4 MiB 190.1 ns
+LATENCY 64 MiB 239.6 ns
+LATENCY 1024 MiB 373.1 ns
+RESULT MiB 6800 passes 12 secs 21 bad 0 moved 8.01 GB/s
+BW 1 threads write 8.17 GB/s
+BW 1 threads read 5.48 GB/s
+BW 1 threads copy 3.43 GB/s
+BW 8 threads write 8.46 GB/s
+BW 8 threads read 9.20 GB/s
+BW 8 threads copy 3.73 GB/s
+LATENCY 4 MiB 193.0 ns
+LATENCY 64 MiB 238.6 ns
+LATENCY 1024 MiB 379.6 ns
+RESULT MiB 6800 passes 12 secs 21 bad 0 moved 8.04 GB/s
+V dldo4 1800000
+V buck1 1160000
+V buck4 3300000
+V buck5 2100000
+V buck6 1100000
+SWEEP vdd_core 900000 uV
+DDR> volt vdd=900 vdd2=1100 vdd1=1800
+SWEEP vdd_core 900000 uV
+DDR> volt
+DDR> train rate=2666 fp=2 vdd2=1100 vdd=1100 vdd1=1800
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 5 (min window 9) widths 7 7 8 8 8 9 9 9 8 8 7 6 0 0 0 0
+indep: fp2 rx vref B best 7 (min window 10) widths 7 7 8 8 9 9 9 10 9 9 8 7 6 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 14+7 now 17
+indep: fp2 cs0 rx b1 dmi was 18 window 14+9 now 18
+indep: fp2 cs0 rx b2 dmi was 18 window 14+9 now 18
+indep: fp2 cs0 rx b3 dmi was 17 window 14+10 now 19
+indep: fp2 cs0 tx b0 dmi was 32 window 29+10 now 34
+indep: fp2 cs0 tx b1 dmi was 34 window 29+11 now 34
+indep: fp2 cs0 tx b2 dmi was 33 window 30+8 now 34
+indep: fp2 cs0 tx b3 dmi was 35 window 31+11 now 36
+indep: fp2 cs1 rx b0 dmi was 17 window 14+8 now 18
+indep: fp2 cs1 rx b1 dmi was 18 window 14+9 now 18
+indep: fp2 cs1 rx b2 dmi was 17 window 14+10 now 19
+indep: fp2 cs1 rx b3 dmi was 17 window 14+10 now 19
+indep: fp2 cs1 tx b0 dmi was 32 window 28+10 now 33
+indep: fp2 cs1 tx b1 dmi was 34 window 29+11 now 34
+indep: fp2 cs1 tx b2 dmi was 33 window 30+9 now 34
+indep: fp2 cs1 tx b3 dmi was 35 window 31+11 now 36
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@5 tx 9@31 eye 0 bad 0 cs0 lat 278762 trap 0 end 1 slow 0 cs1 lat 278694 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> boot

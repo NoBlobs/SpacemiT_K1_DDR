@@ -1,0 +1,34 @@
+[ddrsh] prompt on /dev/ttyUSB0
+3/3  fp=2 rate=2700 cl=22 vdd2=1100   | PASS w10; PASS w10; PASS w10
+3/3  fp=2 rate=2700 cl=26 vdd2=1100   | PASS w10; PASS w10; PASS w10
+3/3  fp=2 rate=2700 cl=32 vdd2=1100   | PASS w10; PASS w10; PASS w10
+3/3  fp=2 rate=2700 cl=40 vdd2=1100   | PASS w10; PASS w10; PASS w10
+2/3  fp=2 rate=2800 cl=22 vdd2=1100   | phy 0x0 rx9 tx8 eye; PASS w10; PASS w9
+3/3  fp=2 rate=2800 cl=26 vdd2=1100   | PASS w9; PASS w9; PASS w9
+2/3  fp=2 rate=2800 cl=32 vdd2=1100   | PASS w9; PASS w9; phy 0x0 rx9 tx8 eye
+3/3  fp=2 rate=2800 cl=40 vdd2=1100   | PASS w9; PASS w9; PASS w9
+3/3  fp=2 rate=2900 cl=22 vdd2=1100   | PASS w9; PASS w9; PASS w9
+3/3  fp=2 rate=2900 cl=26 vdd2=1100   | PASS w9; PASS w9; PASS w9
+3/3  fp=2 rate=2900 cl=32 vdd2=1100   | PASS w9; PASS w9; PASS w9
+3/3  fp=2 rate=2900 cl=40 vdd2=1100   | PASS w9; PASS w9; PASS w9
+3/3  fp=2 rate=3000 cl=22 vdd2=1100   | PASS w8; PASS w8; PASS w8
+3/3  fp=2 rate=3000 cl=26 vdd2=1100   | PASS w8; PASS w8; PASS w8
+3/3  fp=2 rate=3000 cl=32 vdd2=1100   | PASS w8; PASS w8; PASS w8
+3/3  fp=2 rate=3000 cl=40 vdd2=1100   | PASS w8; PASS w8; PASS w8
+3/3  fp=2 rate=3100 cl=22 vdd2=1100   | PASS w8; PASS w8; PASS w8
+3/3  fp=2 rate=3100 cl=26 vdd2=1100   | PASS w8; PASS w8; PASS w8
+3/3  fp=2 rate=3100 cl=32 vdd2=1100   | PASS w8; PASS w8; PASS w8
+3/3  fp=2 rate=3100 cl=40 vdd2=1100   | PASS w8; PASS w8; PASS w8
+3/3  fp=2 rate=3200 cl=22 vdd2=1100   | PASS w8; PASS w8; PASS w8
+3/3  fp=2 rate=3200 cl=26 vdd2=1100   | PASS w8; PASS w8; PASS w8
+3/3  fp=2 rate=3200 cl=32 vdd2=1100   | PASS w8; PASS w8; PASS w8
+3/3  fp=2 rate=3200 cl=40 vdd2=1100   | PASS w8; PASS w8; PASS w8
+[ddrsh] plan done
+[ddrsh] prompt on /dev/ttyUSB0
+7/9  fp=2 mem=1 rate=2800 cl=22 vdd2=1100   | phy 0x0 rx9 tx8 eye; PASS w9; phy 0x0 rx9 tx8 eye; PASS w10; PASS w9; PASS w10; PASS w9; PASS w9; PASS w9
+7/9  fp=2 mem=1 rate=2800 cl=32 vdd2=1100   | phy 0x0 rx9 tx8 eye; PASS w9; PASS w9; PASS w9; PASS w9; phy 0x0 rx9 tx8 eye; PASS w9; PASS w9; PASS w9
+[ddrsh] plan done
+[ddrsh] prompt on /dev/ttyUSB0
+12/12  fp=2 mem=1 rxfix=4 rate=2800 cl=22 vdd2=1100   | PASS w9; PASS w10; PASS w10; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w10; PASS w9
+12/12  fp=2 mem=1 rxfix=4 rate=2800 cl=32 vdd2=1100   | PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9; PASS w9
+[ddrsh] plan done

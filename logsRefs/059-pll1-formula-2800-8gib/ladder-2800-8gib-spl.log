@@ -1,0 +1,207 @@
+fastboot_handle_command: 00023d40
+Starting download of 146752 bytes
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+usb_rx_bytes : len= 146752 pBuf= 0xc0800000
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+usb_rx_bytes : len= 4096 pBuf= 0xc0838720
+fastboot_handle_command: continue
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+j...
+
+<debug_uart>
+
+U-Boot SPL 2027.01-rc5 (Dec 27 2026 - 15:14:00 -0300)
+Fail to detect board:-2
+vdd_core, value:900000
+vdd_1v8, value:1800000
+TEST: image for 2800 MT/s, EEPROM rate 0
+k1-ddr: training requested at 2400 MT/s (fp2), eye centering enabled
+k1-ddr: pmu before: cc_ap 0x00019249 hw_slp 0xa0610c00 clksel 0x00073340 pll1 0x2a200000 0x50dd6432 mck 0x40001000
+k1-ddr: pll1 0x2a203b00 0x50dd6432
+TEST: 2400 fp0 rc 0 stage 0 cs 0 phy 0x0, rx vref 5 min 24, tx mr14 35 min 21
+k1-ddr: detected LPDDR4X 8192 MB (2 CS, x8)
+TEST: 2400 fp0 rc 0 stage 0 cs 0 phy 0x0, rx vref 5 min 24, tx mr14 34 min 21
+TEST: 2400 fp0 latency 374282 ps
+indep: fp0 rx vref A best 5 (min window 25) widths 22 23 23 24 24 25 25 25 24 23 23 22 22 19 17 16
+indep: fp0 rx vref B best 5 (min window 24) widths 21 22 22 23 23 24 24 24 24 23 23 22 21 18 17 16
+indep: fp0 tx mr14 best 32 (min window 22) widths 20 20 21 21 21 21 21 21 21 21 21 22 22 22 22 22
+indep: fp0 cs0 verify OK (0/3 patterns bad)
+indep: fp0 cs1 verify OK (0/3 patterns bad)
+indep: eye training done in 1276524 us, verify OK (0 rank-fails), MR14 check rc 0
+TEST: 2400 fp1 rc 0 stage 0 cs 0 phy 0x0, rx vref 3 min 26, tx mr14 34 min 24
+TEST: 2400 fp1 latency 407798 ps
+indep: fp1 rx vref A best 3 (min window 27) widths 25 26 26 27 27 27 27 26 26 25 24 24 23 20 19 18
+indep: fp1 rx vref B best 3 (min window 26) widths 24 25 25 26 26 26 26 26 25 25 24 24 23 20 19 17
+indep: fp1 tx mr14 best 30 (min window 25) widths 23 23 23 24 24 24 24 24 24 25 25 25 25 25 25 25
+indep: fp1 cs0 verify OK (0/3 patterns bad)
+indep: fp1 cs1 verify OK (0/3 patterns bad)
+indep: eye training done in 1262846 us, verify OK (0 rank-fails), MR14 check rc 0
+TEST: 2400 fp2 rc 0 stage 0 cs 0 phy 0x0, rx vref 6 min 10, tx mr14 31 min 10
+TEST: 2400 fp2 latency 292884 ps
+indep: fp2 rx vref A best 6 (min window 11) widths 7 8 8 9 10 10 11 11 10 10 9 9 8 0 0 0
+indep: fp2 rx vref B best 7 (min window 11) widths 7 8 8 8 9 10 10 11 10 10 9 8 7 0 0 0
+indep: fp2 tx mr14 best 25 (min window 11) widths 10 10 10 10 11 11 11 11 11 11 11 11 11 11 11 10
+indep: fp2 cs0 verify OK (0/3 patterns bad)
+indep: fp2 cs1 verify OK (0/3 patterns bad)
+indep: eye training done in 1311160 us, verify OK (0 rank-fails), MR14 check rc 0
+k1-ddr: training successful! running at 2400 MT/s (fp2)
+k1-ddr: timings: CL26 WL12 tRCD24 tRP24 tRAS56 tRC84 (clocks at 1200 MHz)
+TEST: asked 2400, got 2400, final latency 292907 ps
+k1-ddr: training requested at 2666 MT/s (fp2), eye centering enabled
+k1-ddr: pmu before: cc_ap 0x00000000 hw_slp 0x40200210 clksel 0x00033b40 pll1 0x2a203b00 0x50dd6432 mck 0x40001003
+k1-ddr: pll1 0x203c5555 0x50dd6538
+TEST: 2666 fp0 rc 0 stage 0 cs 0 phy 0x0, rx vref 5 min 21, tx mr14 27 min 17
+k1-ddr: detected LPDDR4X 8192 MB (2 CS, x8)
+TEST: 2666 fp0 rc 0 stage 0 cs 0 phy 0x0, rx vref 5 min 21, tx mr14 27 min 17
+TEST: 2666 fp0 latency 351585 ps
+indep: fp0 rx vref A best 5 (min window 22) widths 19 20 20 21 21 22 22 22 21 21 20 20 19 16 15 14
+indep: fp0 rx vref B best 6 (min window 22) widths 19 19 19 20 21 21 22 22 21 21 20 20 19 17 15 14
+indep: fp0 tx mr14 best 27 (min window 19) widths 17 18 18 18 18 18 19 18 19 19 19 19 19 19 19 19
+indep: fp0 cs0 verify OK (0/3 patterns bad)
+indep: fp0 cs1 verify OK (0/3 patterns bad)
+indep: eye training done in 1268303 us, verify OK (0 rank-fails), MR14 check rc 0
+TEST: 2666 fp1 rc 0 stage 0 cs 0 phy 0x0, rx vref 4 min 26, tx mr14 33 min 24
+TEST: 2666 fp1 latency 407966 ps
+indep: fp1 rx vref A best 3 (min window 27) widths 25 26 26 27 27 27 27 26 26 25 24 24 23 20 19 18
+indep: fp1 rx vref B best 3 (min window 26) widths 24 25 25 26 26 26 26 26 25 25 24 24 23 20 18 17
+indep: fp1 tx mr14 best 32 (min window 25) widths 23 23 23 23 24 24 24 24 24 24 24 25 25 25 25 25
+indep: fp1 cs0 verify OK (0/3 patterns bad)
+indep: fp1 cs1 verify OK (0/3 patterns bad)
+indep: eye training done in 1272301 us, verify OK (0 rank-fails), MR14 check rc 0
+TEST: 2666 fp2 rc 0 stage 0 cs 0 phy 0x0, rx vref 4 min 8, tx mr14 24 min 8
+TEST: 2666 fp2 latency 280830 ps
+indep: fp2 rx vref A best 5 (min window 9) widths 6 7 6 8 8 9 9 8 9 9 8 7 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 8) widths 5 6 7 7 8 8 8 8 8 8 7 6 0 0 0 0
+indep: fp2 tx mr14 best 28 (min window 10) widths 8 9 9 9 9 9 9 10 10 10 10 10 10 9 9 8
+indep: fp2 cs0 verify OK (0/3 patterns bad)
+indep: fp2 cs1 verify OK (0/3 patterns bad)
+indep: eye training done in 1284218 us, verify OK (0 rank-fails), MR14 check rc 0
+k1-ddr: training successful! running at 2666 MT/s (fp2)
+k1-ddr: timings: CL26 WL12 tRCD24 tRP24 tRAS56 tRC84 (clocks at 1333 MHz)
+TEST: asked 2666, got 2666, final latency 289077 ps
+k1-ddr: training requested at 2700 MT/s (fp2), eye centering enabled
+k1-ddr: pmu before: cc_ap 0x00000000 hw_slp 0x40200210 clksel 0x00033b40 pll1 0x203c5555 0x50dd6538 mck 0x40001003
+k1-ddr: pll1 0x20220000 0x50dd6538
+TEST: 2700 fp0 rc 0 stage 0 cs 0 phy 0x0, rx vref 5 min 21, tx mr14 28 min 17
+k1-ddr: detected LPDDR4X 8192 MB (2 CS, x8)
+TEST: 2700 fp0 rc 0 stage 0 cs 0 phy 0x0, rx vref 5 min 21, tx mr14 29 min 17
+TEST: 2700 fp0 latency 351585 ps
+indep: fp0 rx vref A best 6 (min window 22) widths 19 19 20 21 21 21 22 22 21 21 20 20 19 16 14 14
+indep: fp0 rx vref B best 7 (min window 22) widths 18 19 19 20 20 21 21 22 21 21 20 19 19 16 15 13
+indep: fp0 tx mr14 best 29 (min window 19) widths 17 17 18 18 18 18 18 18 19 18 19 19 19 19 19 19
+indep: fp0 cs0 verify OK (0/3 patterns bad)
+indep: fp0 cs1 verify OK (0/3 patterns bad)
+indep: eye training done in 1264925 us, verify OK (0 rank-fails), MR14 check rc 0
+TEST: 2700 fp1 rc 0 stage 0 cs 0 phy 0x0, rx vref 3 min 26, tx mr14 33 min 24
+TEST: 2700 fp1 latency 407691 ps
+indep: fp1 rx vref A best 3 (min window 27) widths 25 26 26 27 27 27 27 26 26 25 25 24 23 20 19 18
+indep: fp1 rx vref B best 3 (min window 26) widths 24 25 25 26 26 26 26 26 25 25 24 24 23 20 18 18
+indep: fp1 tx mr14 best 29 (min window 25) widths 23 23 23 24 24 24 24 24 25 25 25 25 25 25 25 25
+indep: fp1 cs0 verify OK (0/3 patterns bad)
+indep: fp1 cs1 verify OK (0/3 patterns bad)
+indep: eye training done in 1268971 us, verify OK (0 rank-fails), MR14 check rc 0
+TEST: 2700 fp2 rc 0 stage 0 cs 0 phy 0x0, rx vref 6 min 9, tx mr14 24 min 8
+TEST: 2700 fp2 latency 278671 ps
+indep: fp2 rx vref A best 6 (min window 9) widths 6 7 7 8 8 8 9 9 9 8 8 7 5 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 7 6 7 8 8 9 8 8 8 6 6 2 0 0 0
+indep: fp2 tx mr14 best 29 (min window 10) widths 8 9 8 9 9 9 9 9 10 10 10 10 10 9 9 8
+indep: fp2 cs0 verify OK (0/3 patterns bad)
+indep: fp2 cs1 verify OK (0/3 patterns bad)
+indep: eye training done in 1283579 us, verify OK (0 rank-fails), MR14 check rc 0
+k1-ddr: training successful! running at 2700 MT/s (fp2)
+k1-ddr: timings: CL26 WL12 tRCD24 tRP24 tRAS56 tRC84 (clocks at 1350 MHz)
+TEST: asked 2700, got 2700, final latency 278671 ps
+k1-ddr: training requested at 2733 MT/s (fp2), eye centering enabled
+k1-ddr: pmu before: cc_ap 0x00000000 hw_slp 0x40200210 clksel 0x00033b40 pll1 0x20220000 0x50dd6538 mck 0x40001003
+k1-ddr: pll1 0x203f8000 0x50dd6539
+TEST: 2733 fp0 rc 0 stage 0 cs 0 phy 0x0, rx vref 6 min 21, tx mr14 32 min 17
+k1-ddr: detected LPDDR4X 8192 MB (2 CS, x8)
+TEST: 2733 fp0 rc 0 stage 0 cs 0 phy 0x0, rx vref 3 min 20, tx mr14 31 min 17
+TEST: 2733 fp0 latency 347717 ps
+indep: fp0 rx vref A best 4 (min window 21) widths 19 19 20 20 21 21 21 21 21 20 20 19 18 15 14 13
+indep: fp0 rx vref B best 5 (min window 21) widths 18 18 18 20 20 21 21 21 21 21 20 19 19 15 15 13
+indep: fp0 tx mr14 best 23 (min window 18) widths 17 17 18 18 18 18 18 18 18 18 18 18 18 18 18 18
+indep: fp0 cs0 verify OK (0/3 patterns bad)
+indep: fp0 cs1 verify OK (0/3 patterns bad)
+indep: eye training done in 1262297 us, verify OK (0 rank-fails), MR14 check rc 0
+TEST: 2733 fp1 rc 0 stage 0 cs 0 phy 0x0, rx vref 3 min 26, tx mr14 33 min 24
+TEST: 2733 fp1 latency 408096 ps
+indep: fp1 rx vref A best 3 (min window 27) widths 25 26 26 27 27 27 27 26 25 25 25 24 23 20 19 18
+indep: fp1 rx vref B best 2 (min window 26) widths 25 25 26 26 26 26 26 26 25 25 24 24 23 20 19 18
+indep: fp1 tx mr14 best 31 (min window 25) widths 23 23 23 24 24 24 24 24 24 24 25 25 25 25 25 25
+indep: fp1 cs0 verify OK (0/3 patterns bad)
+indep: fp1 cs1 verify OK (0/3 patterns bad)
+indep: eye training done in 1261483 us, verify OK (0 rank-fails), MR14 check rc 0
+TEST: 2733 fp2 rc 0 stage 0 cs 0 phy 0x0, rx vref 5 min 8, tx mr14 26 min 8
+TEST: 2733 fp2 latency 278671 ps
+indep: fp2 rx vref A best 4 (min window 9) widths 6 7 7 8 9 9 9 9 8 8 7 7 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 5 6 6 7 8 8 9 8 8 7 6 6 0 0 0 0
+indep: fp2 tx mr14 best 30 (min window 10) widths 8 8 9 9 9 9 9 9 9 10 9 9 9 9 8 8
+indep: fp2 cs0 verify OK (0/3 patterns bad)
+indep: fp2 cs1 verify OK (0/3 patterns bad)
+indep: eye training done in 1291774 us, verify OK (0 rank-fails), MR14 check rc 0
+k1-ddr: training successful! running at 2733 MT/s (fp2)
+k1-ddr: timings: CL26 WL12 tRCD24 tRP24 tRAS56 tRC84 (clocks at 1366 MHz)
+TEST: asked 2733, got 2733, final latency 278663 ps
+k1-ddr: training requested at 2800 MT/s (fp2), eye centering enabled
+k1-ddr: pmu before: cc_ap 0x00000000 hw_slp 0x40200210 clksel 0x00033b40 pll1 0x203f8000 0x50dd6539 mck 0x40001003
+k1-ddr: pll1 0x2022aaab 0x50dd663a
+TEST: 2800 fp0 rc 0 stage 0 cs 0 phy 0x0, rx vref 4 min 20, tx mr14 30 min 16
+k1-ddr: detected LPDDR4X 8192 MB (2 CS, x8)
+TEST: 2800 fp0 rc 0 stage 0 cs 0 phy 0x0, rx vref 5 min 20, tx mr14 36 min 17
+TEST: 2800 fp0 latency 341171 ps
+indep: fp0 rx vref A best 6 (min window 21) widths 18 18 19 19 20 20 21 20 20 19 19 18 17 15 14 13
+indep: fp0 rx vref B best 6 (min window 20) widths 17 18 18 19 19 19 20 20 20 20 19 18 18 15 14 13
+indep: fp0 tx mr14 best 28 (min window 18) widths 17 17 17 17 17 17 17 18 18 18 18 18 18 18 18 18
+indep: fp0 cs0 verify OK (0/3 patterns bad)
+indep: fp0 cs1 verify OK (0/3 patterns bad)
+indep: eye training done in 1281465 us, verify OK (0 rank-fails), MR14 check rc 0
+TEST: 2800 fp1 rc 0 stage 0 cs 0 phy 0x0, rx vref 3 min 26, tx mr14 33 min 24
+TEST: 2800 fp1 latency 407524 ps
+indep: fp1 rx vref A best 3 (min window 27) widths 25 26 26 27 27 27 27 26 26 25 25 24 23 20 19 18
+indep: fp1 rx vref B best 2 (min window 26) widths 24 25 26 26 26 26 26 26 25 25 24 24 23 20 19 18
+indep: fp1 tx mr14 best 31 (min window 25) widths 23 23 23 24 24 24 24 24 24 24 25 25 25 25 25 25
+indep: fp1 cs0 verify OK (0/3 patterns bad)
+indep: fp1 cs1 verify OK (0/3 patterns bad)
+indep: eye training done in 1269923 us, verify OK (0 rank-fails), MR14 check rc 0
+TEST: 2800 fp2 rc 0 stage 0 cs 0 phy 0x0, rx vref 5 min 8, tx mr14 29 min 8
+TEST: 2800 fp2 latency 273712 ps
+indep: fp2 rx vref A best 5 (min window 9) widths 6 6 7 7 8 9 9 9 8 8 7 7 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 5 6 6 7 8 8 9 8 8 7 6 5 0 0 0 0
+indep: fp2 tx mr14 best 27 (min window 9) widths 8 8 8 8 8 8 9 9 9 9 9 9 9 9 9 8
+indep: fp2 cs0 verify OK (0/3 patterns bad)
+indep: fp2 cs1 verify OK (0/3 patterns bad)
+indep: eye training done in 1284911 us, verify OK (0 rank-fails), MR14 check rc 0
+k1-ddr: training successful! running at 2800 MT/s (fp2)
+k1-ddr: timings: CL26 WL12 tRCD24 tRP24 tRAS56 tRC84 (clocks at 1400 MHz)
+TEST: asked 2800, got 2800, final latency 273521 ps
+DDR is ready
+No SPI controller (-19)
+Trying to boot from UART
+CCCCLoaded 1147647 bytes
+
+<debug_uart>
+
+
+U-Boot 2027.01-rc5-00011-gc1c51ea21d33 (Dec 27 2026 - 08:13:25 -0300)
+
+DRAM:  8 GiB
+Core:  358 devices, 28 uclasses, devicetree: board
+MMC:   mmc@d4280000: 1, mmc@d4281000: 0
+Loading Environment from nowhere...Loading Environment from nowhere... OK
+HDMI: no display connected
+HDMI: no display connected
+HDMI: no display connected
+HDMI: no display connected
+In:    serial
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+Net:   No ethernet found.
+[?25h
+[2KHit any key to stop autoboot: 2[2KHit any key to stop autoboot: 0
+=> version
+U-Boot 2027.01-rc5-00011-gc1c51ea21d33 (Dec 27 2026 - 08:13:25 -0300)
+
+riscv64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0
+GNU ld (GNU Binutils for Debian) 2.44
+=> 

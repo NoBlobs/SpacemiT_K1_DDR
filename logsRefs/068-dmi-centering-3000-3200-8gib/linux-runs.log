@@ -1,0 +1,228 @@
+# run-lin-d3200-c40-dm2-a.out
+[    8] training PASS window 9
+[   17] U-Boot
+[   36] watchdog 150 s, starting Linux
+[   46] Linux shell
+[   46] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   54] {'aldo1': '3300000', 'aldo2': '500000', 'aldo3': '500000', 'aldo4': '500000', 'dldo1': '1200000', 'dldo2': '500000', 'dldo3': '500000', 'dldo4': '1950000', 'dldo5': '500000', 'dldo6': '1800000', 'dldo7': '500000', 'buck1': '1100000', 'buck2': '900000', 'buck3': '1800000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   54] CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[   54] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  116] ['copied, 2.18801 s, 144 MB/s'] ['1 threads write 8.18', '1 threads read 5.49', '1 threads copy 3.65', '8 threads write 9.86', '8 threads read 10.65', '8 threads copy 4.02'] ['4 MiB 193.8', '64 MiB 241.1', '1024 MiB 380.8'] [('MiB 6800 passes 25 secs 40 bad 0 moved 8.87 GB/s', '')]
+[  116] after: [('aldo1', '3300000'), ('aldo2', '500000'), ('aldo3', '500000'), ('aldo4', '500000'), ('dldo1', '1200000'), ('dldo2', '500000'), ('dldo3', '500000'), ('dldo4', '1950000'), ('dldo5', '500000'), ('dldo6', '1800000'), ('dldo7', '500000'), ('buck1', '1100000'), ('buck2', '900000'), ('buck3', '1800000'), ('buck4', '3300000'), ('buck5', '2100000'), ('buck6', '1100000')]
+[  119] FDL again
+[  119] OK
+# run-lin-d3200-c40-dm0-a.out
+[    8] training PASS window 9
+[   16] U-Boot
+[   35] watchdog 150 s, starting Linux
+[   45] Linux shell
+[   45] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   54] {'aldo1': '3300000', 'aldo2': '500000', 'aldo3': '500000', 'aldo4': '500000', 'dldo1': '1200000', 'dldo2': '500000', 'dldo3': '500000', 'dldo4': '1950000', 'dldo5': '500000', 'dldo6': '1800000', 'dldo7': '500000', 'buck1': '1100000', 'buck2': '900000', 'buck3': '1800000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   54] CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[   54] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  116] ['copied, 2.20568 s, 143 MB/s'] ['1 threads write 8.17', '1 threads read 5.47', '1 threads copy 3.71', '8 threads write 9.85', '8 threads read 10.63', '8 threads copy 4.07'] ['4 MiB 193.7', '64 MiB 243.3', '1024 MiB 380.6'] [('MiB 6800 passes 25 secs 40 bad 0 moved 8.85 GB/s', '')]
+[  116] after: [('aldo1', '3300000'), ('aldo2', '500000'), ('aldo3', '500000'), ('aldo4', '500000'), ('dldo1', '1200000'), ('dldo2', '500000'), ('dldo3', '500000'), ('dldo4', '1950000'), ('dldo5', '500000'), ('dldo6', '1800000'), ('dldo7', '500000'), ('buck1', '1100000'), ('buck2', '900000'), ('buck3', '1800000'), ('buck4', '3300000'), ('buck5', '2100000'), ('buck6', '1100000')]
+[  119] FDL again
+[  119] OK
+# run-lin-d3000-c40-dm2-a.out
+[    8] training PASS window 10
+[   17] U-Boot
+[   36] watchdog 150 s, starting Linux
+[   46] Linux shell
+[   46] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   55] {'aldo1': '3300000', 'aldo2': '500000', 'aldo3': '500000', 'aldo4': '500000', 'dldo1': '1200000', 'dldo2': '500000', 'dldo3': '500000', 'dldo4': '1950000', 'dldo5': '500000', 'dldo6': '1800000', 'dldo7': '500000', 'buck1': '1100000', 'buck2': '900000', 'buck3': '1800000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   55] CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[   55] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  119] ['copied, 2.19382 s, 143 MB/s'] ['1 threads write 8.16', '1 threads read 5.47', '1 threads copy 3.50', '8 threads write 9.28', '8 threads read 10.03', '8 threads copy 3.84'] ['4 MiB 200.0', '64 MiB 249.5', '1024 MiB 392.9'] [('MiB 6800 passes 25 secs 42 bad 0 moved 8.45 GB/s', '')]
+[  119] after: [('aldo1', '3300000'), ('aldo2', '500000'), ('aldo3', '500000'), ('aldo4', '500000'), ('dldo1', '1200000'), ('dldo2', '500000'), ('dldo3', '500000'), ('dldo4', '1950000'), ('dldo5', '500000'), ('dldo6', '1800000'), ('dldo7', '500000'), ('buck1', '1100000'), ('buck2', '900000'), ('buck3', '1800000'), ('buck4', '3300000'), ('buck5', '2100000'), ('buck6', '1100000')]
+[  122] FDL again
+[  122] OK
+# run-lin-d3000-c40-dm0-a.out
+[    8] training PASS window 10
+[   16] U-Boot
+[   36] watchdog 150 s, starting Linux
+[   45] Linux shell
+[   46] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   54] {'aldo1': '3300000', 'aldo2': '500000', 'aldo3': '500000', 'aldo4': '500000', 'dldo1': '1200000', 'dldo2': '500000', 'dldo3': '500000', 'dldo4': '1950000', 'dldo5': '500000', 'dldo6': '1800000', 'dldo7': '500000', 'buck1': '1100000', 'buck2': '900000', 'buck3': '1800000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   54] CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[   54] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  118] ['copied, 2.18968 s, 144 MB/s'] ['1 threads write 8.16', '1 threads read 5.46', '1 threads copy 3.48', '8 threads write 9.33', '8 threads read 10.12', '8 threads copy 3.85'] ['4 MiB 203.9', '64 MiB 252.5', '1024 MiB 400.7'] [('', 'STAT passes 1 bad 1 readerr 1 writeerr 0 other 0 byteinv 1 bit0to1 0 bit1to0 0 word8 0 0 0 0 0 1 0 0 byte 0 0 0 0 1 0 0 0'), ('MiB 6800 passes 25 secs 42 bad 1 moved 8.50 GB/s', '')]
+[  119] after: [('aldo1', '3300000'), ('aldo2', '500000'), ('aldo3', '500000'), ('aldo4', '500000'), ('dldo1', '1200000'), ('dldo2', '500000'), ('dldo3', '500000'), ('dldo4', '1950000'), ('dldo5', '500000'), ('dldo6', '1800000'), ('dldo7', '500000'), ('buck1', '1100000'), ('buck2', '900000'), ('buck3', '1800000'), ('buck4', '3300000'), ('buck5', '2100000'), ('buck6', '1100000')]
+[  122] FDL again
+[  122] MEMORY ERRORS or hang
+[?2004l
+[?2004h[root@archlinux tmp]# [?2004l
+WDT 1 s
+[?2004h[root@archlinux tmp]# sys: 0x1000
+bm:2
+ROM: usb download handler
+usb2d_initialize : enter 
+Controller Run
+usb rst int
+SETUP: 0x80 0x6 0x100 
+usb rst int
+SETUP: 0x0 0x5 0x3b 
+SETUP: 0x80 0x6 0x100 
+SETUP: 0x80 0x6 0x200 
+SETUP: 0x80 0x6 0x200 
+SETUP: 0x80 0x6 0x300 
+SETUP: 0x80 0x6 0x302 
+SETUP: 0x80 0x6 0x301 
+SETUP: 0x80 0x6 0x30a 
+SETUP: 0x0 0x9 0x1 
+usb_rx_bytes : len= 4096 pBuf= 0xc0838720
+SETUP: 0x80 0x6 0x302 
+SETUP: 0x80 0x6 0x304 
+
+# run-lin-d3200-c40-dm2-b.out
+[    8] training PASS window 9
+[   17] U-Boot
+[   36] watchdog 150 s, starting Linux
+[   46] Linux shell
+[   46] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   54] {'aldo1': '3300000', 'aldo2': '500000', 'aldo3': '500000', 'aldo4': '500000', 'dldo1': '1200000', 'dldo2': '500000', 'dldo3': '500000', 'dldo4': '1950000', 'dldo5': '500000', 'dldo6': '1800000', 'dldo7': '500000', 'buck1': '1100000', 'buck2': '900000', 'buck3': '1800000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   54] CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[   54] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  116] ['copied, 2.18939 s, 144 MB/s'] ['1 threads write 8.16', '1 threads read 5.47', '1 threads copy 3.67', '8 threads write 9.78', '8 threads read 10.66', '8 threads copy 4.09'] ['4 MiB 194.5', '64 MiB 241.0', '1024 MiB 380.8'] [('MiB 6800 passes 25 secs 40 bad 0 moved 8.81 GB/s', '')]
+[  117] after: [('aldo1', '3300000'), ('aldo2', '500000'), ('aldo3', '500000'), ('aldo4', '500000'), ('dldo1', '1200000'), ('dldo2', '500000'), ('dldo3', '500000'), ('dldo4', '1950000'), ('dldo5', '500000'), ('dldo6', '1800000'), ('dldo7', '500000'), ('buck1', '1100000'), ('buck2', '900000'), ('buck3', '1800000'), ('buck4', '3300000'), ('buck5', '2100000'), ('buck6', '1100000')]
+[  120] FDL again
+[  120] OK
+# run-lin-d3200-c40-dm0-b.out
+[    8] training PASS window 9
+[   16] U-Boot
+[   35] watchdog 150 s, starting Linux
+[   45] Linux shell
+[   45] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   54] {'aldo1': '3300000', 'aldo2': '500000', 'aldo3': '500000', 'aldo4': '500000', 'dldo1': '1200000', 'dldo2': '500000', 'dldo3': '500000', 'dldo4': '1950000', 'dldo5': '500000', 'dldo6': '1800000', 'dldo7': '500000', 'buck1': '1100000', 'buck2': '900000', 'buck3': '1800000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   54] CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[   54] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  116] ['copied, 2.20086 s, 143 MB/s'] ['1 threads write 8.18', '1 threads read 5.46', '1 threads copy 3.65', '8 threads write 9.90', '8 threads read 10.61', '8 threads copy 3.99'] ['4 MiB 193.9', '64 MiB 243.3', '1024 MiB 382.6'] [('', 'STAT passes 1 bad 1 readerr 1 writeerr 0 other 0 byteinv 1 bit0to1 0 bit1to0 0 word8 0 0 0 0 0 0 0 1 byte 0 0 0 0 1 0 0 0'), ('', 'STAT passes 3 bad 2 readerr 2 writeerr 0 other 0 byteinv 2 bit0to1 0 bit1to0 0 word8 0 1 0 0 0 0 0 1 byte 0 0 0 0 2 0 0 0'), ('', 'STAT passes 9 bad 3 readerr 3 writeerr 0 other 0 byteinv 3 bit0to1 0 bit1to0 0 word8 0 1 0 0 0 0 0 2 byte 0 0 0 0 3 0 0 0'), ('', 'STAT passes 15 bad 5 readerr 5 writeerr 0 other 0 byteinv 5 bit0to1 0 bit1to0 0 word8 0 1 0 0 0 0 0 4 byte 0 0 0 0 5 0 0 0'), ('', 'STAT passes 21 bad 6 readerr 6 writeerr 0 other 0 byteinv 6 bit0to1 0 bit1to0 0 word8 0 1 0 1 0 0 0 4 byte 0 0 0 0 6 0 0 0'), ('MiB 6800 passes 25 secs 40 bad 6 moved 8.83 GB/s', '')]
+[  116] after: [('aldo1', '3300000'), ('aldo2', '500000'), ('aldo3', '500000'), ('aldo4', '500000'), ('dldo1', '1200000'), ('dldo2', '500000'), ('dldo3', '500000'), ('dldo4', '1950000'), ('dldo5', '500000'), ('dldo6', '1800000'), ('dldo7', '500000'), ('buck1', '1100000'), ('buck2', '900000'), ('buck3', '1800000'), ('buck4', '3300000'), ('buck5', '2100000'), ('buck6', '1100000')]
+[  119] FDL again
+[  119] MEMORY ERRORS or hang
+[?2004l
+[?2004h[root@archlinux tmp]# [?2004l
+WDT 1 s
+[?2004h[root@archlinux tmp]# sys: 0x1000
+bm:2
+ROM: usb download handler
+usb2d_initialize : enter 
+Controller Run
+usb rst int
+SETUP: 0x80 0x6 0x100 
+usb rst int
+SETUP: 0x0 0x5 0x3d 
+SETUP: 0x80 0x6 0x100 
+SETUP: 0x80 0x6 0x200 
+SETUP: 0x80 0x6 0x200 
+SETUP: 0x80 0x6 0x300 
+SETUP: 0x80 0x6 0x302 
+SETUP: 0x80 0x6 0x301 
+SETUP: 0x80 0x6 0x30a 
+SETUP: 0x0 0x9 0x1 
+usb_rx_bytes : len= 4096 pBuf= 0xc0838720
+SETUP: 0x80 0x6 0x302 
+SETUP: 0x80 0x6 0x304 
+
+# run-lin-d3000-c40-dm2-b.out
+[    8] training PASS window 10
+[   17] U-Boot
+[   36] watchdog 150 s, starting Linux
+[   46] Linux shell
+[   46] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   55] {'aldo1': '3300000', 'aldo2': '500000', 'aldo3': '500000', 'aldo4': '500000', 'dldo1': '1200000', 'dldo2': '500000', 'dldo3': '500000', 'dldo4': '1950000', 'dldo5': '500000', 'dldo6': '1800000', 'dldo7': '500000', 'buck1': '1100000', 'buck2': '900000', 'buck3': '1800000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   55] CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[   55] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  119] ['copied, 2.22596 s, 141 MB/s'] ['1 threads write 8.16', '1 threads read 5.46', '1 threads copy 3.49', '8 threads write 9.30', '8 threads read 10.08', '8 threads copy 3.92'] ['4 MiB 203.8', '64 MiB 254.4', '1024 MiB 399.2'] [('MiB 6800 passes 25 secs 42 bad 0 moved 8.48 GB/s', '')]
+[  119] after: [('aldo1', '3300000'), ('aldo2', '500000'), ('aldo3', '500000'), ('aldo4', '500000'), ('dldo1', '1200000'), ('dldo2', '500000'), ('dldo3', '500000'), ('dldo4', '1950000'), ('dldo5', '500000'), ('dldo6', '1800000'), ('dldo7', '500000'), ('buck1', '1100000'), ('buck2', '900000'), ('buck3', '1800000'), ('buck4', '3300000'), ('buck5', '2100000'), ('buck6', '1100000')]
+[  122] FDL again
+[  122] OK
+# run-lin-d3000-c40-dm0-b.out
+[    8] training PASS window 10
+[   16] U-Boot
+[   36] watchdog 150 s, starting Linux
+[   45] Linux shell
+[   46] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   54] {'aldo1': '3300000', 'aldo2': '500000', 'aldo3': '500000', 'aldo4': '500000', 'dldo1': '1200000', 'dldo2': '500000', 'dldo3': '500000', 'dldo4': '1950000', 'dldo5': '500000', 'dldo6': '1800000', 'dldo7': '500000', 'buck1': '1100000', 'buck2': '900000', 'buck3': '1800000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   54] CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[   54] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  118] ['copied, 2.18317 s, 144 MB/s'] ['1 threads write 8.16', '1 threads read 5.46', '1 threads copy 3.49', '8 threads write 9.29', '8 threads read 10.16', '8 threads copy 3.91'] ['4 MiB 204.0', '64 MiB 253.2', '1024 MiB 400.5'] [('', 'STAT passes 1 bad 101 readerr 101 writeerr 0 other 0 byteinv 101 bit0to1 0 bit1to0 0 word8 0 1 0 53 0 5 0 42 byte 0 0 0 0 101 0 0 0'), ('', 'STAT passes 3 bad 242 readerr 242 writeerr 0 other 0 byteinv 242 bit0to1 0 bit1to0 0 word8 0 12 0 103 0 7 0 120 byte 0 0 0 0 242 0 0 0'), ('', 'STAT passes 7 bad 307 readerr 307 writeerr 0 other 0 byteinv 307 bit0to1 0 bit1to0 0 word8 0 15 0 140 0 12 0 140 byte 0 0 0 0 307 0 0 0'), ('', 'STAT passes 9 bad 426 readerr 426 writeerr 0 other 0 byteinv 426 bit0to1 0 bit1to0 0 word8 0 21 0 179 0 13 0 213 byte 0 0 0 0 426 0 0 0'), ('', 'STAT passes 13 bad 502 readerr 502 writeerr 0 other 0 byteinv 502 bit0to1 0 bit1to0 0 word8 0 22 0 218 0 21 0 241 byte 0 0 0 0 502 0 0 0'), ('', 'STAT passes 15 bad 621 readerr 621 writeerr 0 other 0 byteinv 621 bit0to1 0 bit1to0 0 word8 0 30 0 262 0 24 0 305 byte 0 0 0 0 621 0 0 0'), ('', 'STAT passes 19 bad 687 readerr 687 writeerr 0 other 0 byteinv 687 bit0to1 0 bit1to0 0 word8 0 35 0 291 0 31 0 330 byte 0 0 0 0 687 0 0 0'), ('', 'STAT passes 21 bad 772 readerr 772 writeerr 0 other 0 byteinv 772 bit0to1 0 bit1to0 0 word8 0 41 0 320 0 31 0 380 byte 0 0 0 0 772 0 0 0'), ('', 'STAT passes 25 bad 845 readerr 845 writeerr 0 other 0 byteinv 845 bit0to1 0 bit1to0 0 word8 0 45 0 359 0 39 0 402 byte 0 0 0 0 845 0 0 0'), ('MiB 6800 passes 25 secs 42 bad 845 moved 8.49 GB/s', '')]
+[  118] after: [('aldo1', '3300000'), ('aldo2', '500000'), ('aldo3', '500000'), ('aldo4', '500000'), ('dldo1', '1200000'), ('dldo2', '500000'), ('dldo3', '500000'), ('dldo4', '1950000'), ('dldo5', '500000'), ('dldo6', '1800000'), ('dldo7', '500000'), ('buck1', '1100000'), ('buck2', '900000'), ('buck3', '1800000'), ('buck4', '3300000'), ('buck5', '2100000'), ('buck6', '1100000')]
+[  121] FDL again
+[  121] MEMORY ERRORS or hang
+[?2004l
+[?2004h[root@archlinux tmp]# [?2004l
+WDT 1 s
+[?2004h[root@archlinux tmp]# sys: 0x1000
+bm:2
+ROM: usb download handler
+usb2d_initialize : enter 
+Controller Run
+usb rst int
+SETUP: 0x80 0x6 0x100 
+usb rst int
+SETUP: 0x0 0x5 0x3f 
+SETUP: 0x80 0x6 0x100 
+SETUP: 0x80 0x6 0x200 
+SETUP: 0x80 0x6 0x200 
+SETUP: 0x80 0x6 0x300 
+SETUP: 0x80 0x6 0x302 
+SETUP: 0x80 0x6 0x301 
+SETUP: 0x80 0x6 0x30a 
+SETUP: 0x0 0x9 0x1 
+usb_rx_bytes : len= 4096 pBuf= 0xc0838720
+SETUP: 0x80 0x6 0x302 
+SETUP: 0x80 0x6 0x304 
+
+# run-lin-d3200-c32-dm2-a.out
+[    8] training PASS window 9
+[   17] U-Boot
+[   36] watchdog 150 s, starting Linux
+[   46] Linux shell
+[   46] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   54] {'aldo1': '3300000', 'aldo2': '500000', 'aldo3': '500000', 'aldo4': '500000', 'dldo1': '1200000', 'dldo2': '500000', 'dldo3': '500000', 'dldo4': '1950000', 'dldo5': '500000', 'dldo6': '1800000', 'dldo7': '500000', 'buck1': '1100000', 'buck2': '900000', 'buck3': '1800000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   54] CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[   54] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  116] ['copied, 2.19992 s, 143 MB/s'] ['1 threads write 8.17', '1 threads read 5.47', '1 threads copy 3.83', '8 threads write 9.93', '8 threads read 10.44', '8 threads copy 4.21'] ['4 MiB 192.5', '64 MiB 239.8', '1024 MiB 378.6'] [('MiB 6800 passes 25 secs 40 bad 0 moved 8.86 GB/s', '')]
+[  116] after: [('aldo1', '3300000'), ('aldo2', '500000'), ('aldo3', '500000'), ('aldo4', '500000'), ('dldo1', '1200000'), ('dldo2', '500000'), ('dldo3', '500000'), ('dldo4', '1950000'), ('dldo5', '500000'), ('dldo6', '1800000'), ('dldo7', '500000'), ('buck1', '1100000'), ('buck2', '900000'), ('buck3', '1800000'), ('buck4', '3300000'), ('buck5', '2100000'), ('buck6', '1100000')]
+[  119] FDL again
+[  119] OK
+# run-lin-d3000-c32-dm2-a.out
+[    8] training PASS window 10
+[   17] U-Boot
+[   36] watchdog 150 s, starting Linux
+[   46] Linux shell
+[   46] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   54] {'aldo1': '3300000', 'aldo2': '500000', 'aldo3': '500000', 'aldo4': '500000', 'dldo1': '1200000', 'dldo2': '500000', 'dldo3': '500000', 'dldo4': '1950000', 'dldo5': '500000', 'dldo6': '1800000', 'dldo7': '500000', 'buck1': '1100000', 'buck2': '900000', 'buck3': '1800000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   54] CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[   54] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  118] ['copied, 2.09677 s, 150 MB/s'] ['1 threads write 8.17', '1 threads read 5.50', '1 threads copy 3.61', '8 threads write 9.42', '8 threads read 10.17', '8 threads copy 4.02'] ['4 MiB 198.5', '64 MiB 246.7', '1024 MiB 390.5'] [('MiB 6800 passes 25 secs 42 bad 0 moved 8.48 GB/s', '')]
+[  118] after: [('aldo1', '3300000'), ('aldo2', '500000'), ('aldo3', '500000'), ('aldo4', '500000'), ('dldo1', '1200000'), ('dldo2', '500000'), ('dldo3', '500000'), ('dldo4', '1950000'), ('dldo5', '500000'), ('dldo6', '1800000'), ('dldo7', '500000'), ('buck1', '1100000'), ('buck2', '900000'), ('buck3', '1800000'), ('buck4', '3300000'), ('buck5', '2100000'), ('buck6', '1100000')]
+[  121] FDL again
+[  121] OK
+# run-lin-d3200-c32-dm2-b.out
+[    8] training PASS window 9
+[   16] U-Boot
+[   36] watchdog 150 s, starting Linux
+[   45] Linux shell
+[   46] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   54] {'aldo1': '3300000', 'aldo2': '500000', 'aldo3': '500000', 'aldo4': '500000', 'dldo1': '1200000', 'dldo2': '500000', 'dldo3': '500000', 'dldo4': '1950000', 'dldo5': '500000', 'dldo6': '1800000', 'dldo7': '500000', 'buck1': '1100000', 'buck2': '900000', 'buck3': '1800000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   54] CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[   54] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  115] ['copied, 1.99372 s, 158 MB/s'] ['1 threads write 8.16', '1 threads read 5.47', '1 threads copy 3.80', '8 threads write 9.92', '8 threads read 10.65', '8 threads copy 4.09'] ['4 MiB 189.0', '64 MiB 238.3', '1024 MiB 371.9'] [('MiB 6800 passes 25 secs 40 bad 0 moved 8.87 GB/s', '')]
+[  116] after: [('aldo1', '3300000'), ('aldo2', '500000'), ('aldo3', '500000'), ('aldo4', '500000'), ('dldo1', '1200000'), ('dldo2', '500000'), ('dldo3', '500000'), ('dldo4', '1950000'), ('dldo5', '500000'), ('dldo6', '1800000'), ('dldo7', '500000'), ('buck1', '1100000'), ('buck2', '900000'), ('buck3', '1800000'), ('buck4', '3300000'), ('buck5', '2100000'), ('buck6', '1100000')]
+[  119] FDL again
+[  119] OK
+# run-lin-d3000-c32-dm2-b.out
+[    8] training PASS window 10
+[   17] U-Boot
+[   36] watchdog 150 s, starting Linux
+[   46] Linux shell
+[   46] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   54] {'aldo1': '3300000', 'aldo2': '500000', 'aldo3': '500000', 'aldo4': '500000', 'dldo1': '1200000', 'dldo2': '500000', 'dldo3': '500000', 'dldo4': '1950000', 'dldo5': '500000', 'dldo6': '1800000', 'dldo7': '500000', 'buck1': '1100000', 'buck2': '900000', 'buck3': '1800000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   54] CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[   54] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  118] ['copied, 2.18596 s, 144 MB/s'] ['1 threads write 8.16', '1 threads read 5.49', '1 threads copy 3.61', '8 threads write 9.38', '8 threads read 10.31', '8 threads copy 3.97'] ['4 MiB 194.5', '64 MiB 243.5', '1024 MiB 382.0'] [('MiB 6800 passes 25 secs 42 bad 0 moved 8.47 GB/s', '')]
+[  118] after: [('aldo1', '3300000'), ('aldo2', '500000'), ('aldo3', '500000'), ('aldo4', '500000'), ('dldo1', '1200000'), ('dldo2', '500000'), ('dldo3', '500000'), ('dldo4', '1950000'), ('dldo5', '500000'), ('dldo6', '1800000'), ('dldo7', '500000'), ('buck1', '1100000'), ('buck2', '900000'), ('buck3', '1800000'), ('buck4', '3300000'), ('buck5', '2100000'), ('buck6', '1100000')]
+[  121] FDL again
+[  121] OK

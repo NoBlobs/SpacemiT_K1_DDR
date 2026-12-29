@@ -37,13 +37,13 @@ const char *k1_ddr_step_name(enum k1_ddr_step step)
 	return "?";
 }
 
-uint32_t k1_ddr_final_fp(enum k1_ddr_type type, uint32_t data_rate)
+uint32_t k1_ddr_final_fp(uint32_t data_rate)
 {
 	switch (data_rate) {
 	case 1066:
 		return 1;
 	case 2133:
-		return type == K1_DDR_LPDDR4 ? 3 : 0;
+		return 3;
 	case 2400:
 	case 2666:
 		return 2;
@@ -54,14 +54,13 @@ uint32_t k1_ddr_final_fp(enum k1_ddr_type type, uint32_t data_rate)
 	}
 }
 
-uint32_t k1_ddr_dfc_plan(enum k1_ddr_type type, uint8_t fps[3])
+uint32_t k1_ddr_dfc_plan(uint32_t final_fp, uint8_t fps[2])
 {
 	uint32_t n = 0;
 
 	fps[n++] = 1;
-	if (type == K1_DDR_LPDDR4)
-		fps[n++] = 3;
-	fps[n++] = 2;
+	if (final_fp > 1)
+		fps[n++] = (uint8_t)final_fp;
 	return n;
 }
 
@@ -70,10 +69,12 @@ uint32_t k1_ddr_fallback_rate(uint32_t data_rate)
 	switch (data_rate) {
 	case 2666:
 		return 2400;
+	case 2400:
+		return 2133;
 	case 2133:
+		return 1333;
 	case 1333:
 		return 1200;
-	case 2400:
 	case 1200:
 		return 1066;
 	default:
@@ -170,7 +171,7 @@ int k1_ddr_boot(const struct k1_ddr_boot_cfg *cfg,
 	struct k1_boot b = { .cfg = cfg, .env = env, .rep = rep };
 	enum k1_ddr_step step = K1_STEP_NONE;
 	struct k1_ddr_geom g;
-	uint8_t fps[3];
+	uint8_t fps[2];
 	uint32_t n;
 	int rc;
 
@@ -183,7 +184,7 @@ int k1_ddr_boot(const struct k1_ddr_boot_cfg *cfg,
 	b.t0 = k1_now(env);
 
 	b.hw = k1_ddr_hw_init(cfg, env);
-	rep->final_pp = (uint8_t)k1_ddr_final_fp(cfg->type, cfg->data_rate);
+	rep->final_pp = (uint8_t)k1_ddr_final_fp(cfg->data_rate);
 	k1_log(env, "k1-ddr: %s, cs_num %u, %u MT/s, final fp%u\n",
 	       cfg->type == K1_DDR_LPDDR4 ? "LPDDR4" : "LPDDR4X",
 	       cfg->cs_num, cfg->data_rate, rep->final_pp);
@@ -235,7 +236,7 @@ int k1_ddr_boot(const struct k1_ddr_boot_cfg *cfg,
 #endif
 
 	rc = k1_boot_pass(&b, 0);
-	n = k1_ddr_dfc_plan(cfg->type, fps);
+	n = k1_ddr_dfc_plan(rep->final_pp, fps);
 	for (uint32_t i = 0; !rc && i < n; i++) {
 		rc = k1_boot_dfc(&b, fps[i]);
 		if (rc)

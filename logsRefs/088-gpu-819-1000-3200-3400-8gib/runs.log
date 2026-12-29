@@ -1,0 +1,586 @@
+# gpuset.sh A
+== 3200 core 1050 VDD1 1900 20:39:16
+[   10] training PASS window 9
+-- GPU 819200000 (254 s)
+ALL-TESTS RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+== 62 pass, 0 fail, 0 timeout, 0 lost, 0 error, 2 skip
+REPEAT xfer 50 of 50
+REPEAT image-copy 50 of 50
+RESULT MiB 6000 passes 18 secs 25 bad 0 moved 8.98 GB/s
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+SHARED gpu read    cpu idle    | GPU    6.051 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    6.051 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.163 GB/s    busy  91 % | CPU    8.328 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.628 GB/s    busy  99 % | CPU    6.706 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    6.023 GB/s    busy  96 % | CPU  252.709 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.271 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.269 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.377 GB/s    busy  96 % | CPU    5.297 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.638 GB/s    busy  99 % | CPU    4.530 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.143 GB/s    busy  99 % | CPU  311.252 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  750.371 ns      busy  80 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  750.623 ns      busy  80 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU 1012.764 ns      busy  73 % | CPU   10.563 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  878.697 ns      busy  78 % | CPU    8.821 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   10.713 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU   10.036 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  236.381 ns | errors 0
+SHARED gpu read    cpu idle    | GPU    6.051 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    6.052 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.168 GB/s    busy  91 % | CPU    8.331 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.584 GB/s    busy  99 % | CPU    6.725 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    6.022 GB/s    busy  97 % | CPU  253.052 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.264 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.263 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.386 GB/s    busy  96 % | CPU    5.327 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.629 GB/s    busy  99 % | CPU    4.528 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.152 GB/s    busy  99 % | CPU  311.204 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  750.374 ns      busy  80 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  750.572 ns      busy  80 % | CPU    1.862 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU 1012.019 ns      busy  73 % | CPU   10.576 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  879.600 ns      busy  78 % | CPU    8.804 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   10.699 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU   10.029 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  236.277 ns | errors 0
+PASS    bench-shared      85782.5 ms  
+SHARED RC 0
+[    1.391357] spacemit-p1-rtc spacemit-p1-rtc.2.auto: hctosys: unable to read the hardware clock
+gpu_clk 819200000
+dldo4 1900000
+buck1 1050000
+1600000
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  344] OK
+== 3400 core 1050 VDD1 1950 20:45:02
+[   10] training PASS window 8
+-- GPU 819200000 (253 s)
+ALL-TESTS RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+== 62 pass, 0 fail, 0 timeout, 0 lost, 0 error, 2 skip
+REPEAT xfer 50 of 50
+REPEAT image-copy 50 of 50
+RESULT MiB 6000 passes 19 secs 27 bad 0 moved 8.97 GB/s
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+SHARED gpu read    cpu idle    | GPU    6.078 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    6.080 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.315 GB/s    busy  91 % | CPU    8.673 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.682 GB/s    busy  99 % | CPU    7.041 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    6.040 GB/s    busy  97 % | CPU  244.448 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.280 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.262 GB/s    busy  99 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.453 GB/s    busy  96 % | CPU    5.520 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.697 GB/s    busy  99 % | CPU    4.748 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.176 GB/s    busy  99 % | CPU  296.653 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  744.926 ns      busy  80 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  745.172 ns      busy  80 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  964.491 ns      busy  74 % | CPU   10.899 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  869.206 ns      busy  78 % | CPU    9.275 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   11.026 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU   10.579 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  230.821 ns | errors 0
+SHARED gpu read    cpu idle    | GPU    6.080 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    6.079 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.317 GB/s    busy  91 % | CPU    8.660 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.687 GB/s    busy  99 % | CPU    7.049 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    6.039 GB/s    busy  97 % | CPU  244.401 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.261 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.266 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.427 GB/s    busy  96 % | CPU    5.472 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.699 GB/s    busy  99 % | CPU    4.747 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.177 GB/s    busy  99 % | CPU  296.978 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  744.794 ns      busy  80 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  745.209 ns      busy  80 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  963.583 ns      busy  74 % | CPU   10.916 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  869.064 ns      busy  78 % | CPU    9.280 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   11.012 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU   10.627 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  230.931 ns | errors 0
+PASS    bench-shared      86293.4 ms  
+SHARED RC 0
+[    1.389559] spacemit-p1-rtc spacemit-p1-rtc.2.auto: hctosys: unable to read the hardware clock
+gpu_clk 819200000
+dldo4 1950000
+buck1 1050000
+1600000
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  345] OK
+== 3200 core 1100 VDD1 1900 20:50:48
+[   10] training PASS window 8
+-- GPU 1000000000 (253 s)
+ALL-TESTS RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+== 62 pass, 0 fail, 0 timeout, 0 lost, 0 error, 2 skip
+REPEAT xfer 50 of 50
+REPEAT image-copy 50 of 50
+RESULT MiB 6000 passes 18 secs 25 bad 0 moved 9.00 GB/s
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+SHARED gpu read    cpu idle    | GPU    7.222 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    7.219 GB/s    busy  96 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.248 GB/s    busy  91 % | CPU    8.259 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.571 GB/s    busy  99 % | CPU    6.721 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    7.140 GB/s    busy  96 % | CPU  257.062 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.644 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.653 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.559 GB/s    busy  96 % | CPU    5.584 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.825 GB/s    busy  99 % | CPU    4.622 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.441 GB/s    busy  98 % | CPU  317.531 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  664.427 ns      busy  78 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  664.637 ns      busy  78 % | CPU    1.862 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  908.175 ns      busy  71 % | CPU   10.530 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  781.407 ns      busy  76 % | CPU    8.729 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   10.654 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU   10.043 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  238.635 ns | errors 0
+SHARED gpu read    cpu idle    | GPU    7.219 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    7.224 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.257 GB/s    busy  91 % | CPU    8.250 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.564 GB/s    busy  99 % | CPU    6.710 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    7.139 GB/s    busy  96 % | CPU  257.049 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.649 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.653 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.553 GB/s    busy  95 % | CPU    5.625 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.807 GB/s    busy  99 % | CPU    4.607 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.435 GB/s    busy  98 % | CPU  317.455 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  664.423 ns      busy  78 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  664.687 ns      busy  78 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  909.388 ns      busy  71 % | CPU   10.545 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  781.135 ns      busy  75 % | CPU    8.725 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   10.662 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU   10.002 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  238.702 ns | errors 0
+PASS    bench-shared      86283.4 ms  
+SHARED RC 0
+[    1.382228] spacemit-p1-rtc spacemit-p1-rtc.2.auto: hctosys: unable to read the hardware clock
+[    1.482601] i2c-k1 d4012000.i2c: msg completion timeout
+[    1.482674] i2c-k1 d4012000.i2c: i2c transfer failed, ret -110 err 0x0
+gpu_clk 1000000000
+-- GPU 819200000 (259 s)
+ALL-TESTS RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+== 62 pass, 0 fail, 0 timeout, 0 lost, 0 error, 2 skip
+REPEAT xfer 50 of 50
+REPEAT image-copy 50 of 50
+RESULT MiB 6000 passes 18 secs 25 bad 0 moved 9.03 GB/s
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+SHARED gpu read    cpu idle    | GPU    6.047 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    6.047 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    2.960 GB/s    busy  92 % | CPU    8.390 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.499 GB/s    busy  99 % | CPU    6.622 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    5.964 GB/s    busy  96 % | CPU  256.690 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.328 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.332 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.461 GB/s    busy  96 % | CPU    5.788 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.643 GB/s    busy  99 % | CPU    4.444 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.175 GB/s    busy  99 % | CPU  352.975 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  754.126 ns      busy  80 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  754.510 ns      busy  80 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU 1020.309 ns      busy  73 % | CPU   10.657 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  876.884 ns      busy  77 % | CPU    8.819 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   10.839 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU    9.988 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  241.178 ns | errors 0
+SHARED gpu read    cpu idle    | GPU    6.049 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    6.047 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    2.955 GB/s    busy  92 % | CPU    8.400 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.497 GB/s    busy  99 % | CPU    6.636 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    5.961 GB/s    busy  96 % | CPU  256.932 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.331 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.330 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.456 GB/s    busy  96 % | CPU    5.775 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.656 GB/s    busy  99 % | CPU    4.462 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.175 GB/s    busy  99 % | CPU  353.008 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  754.252 ns      busy  80 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  754.518 ns      busy  80 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU 1021.233 ns      busy  73 % | CPU   10.674 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  877.323 ns      busy  77 % | CPU    8.809 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   10.839 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU    9.977 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  241.286 ns | errors 0
+PASS    bench-shared      87226.1 ms  
+SHARED RC 0
+[    1.382228] spacemit-p1-rtc spacemit-p1-rtc.2.auto: hctosys: unable to read the hardware clock
+[    1.482601] i2c-k1 d4012000.i2c: msg completion timeout
+[    1.482674] i2c-k1 d4012000.i2c: i2c transfer failed, ret -110 err 0x0
+gpu_clk 819200000
+dldo4 1900000
+buck1 1100000
+1600000
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  608] OK
+== 3400 core 1100 VDD1 1950 21:00:57
+[   10] training PASS window 8
+-- GPU 1000000000 (248 s)
+ALL-TESTS RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+== 62 pass, 0 fail, 0 timeout, 0 lost, 0 error, 2 skip
+REPEAT xfer 50 of 50
+REPEAT image-copy 50 of 50
+RESULT MiB 6000 passes 19 secs 26 bad 0 moved 9.07 GB/s
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+SHARED gpu read    cpu idle    | GPU    7.323 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    7.324 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.406 GB/s    busy  91 % | CPU    8.598 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.673 GB/s    busy  99 % | CPU    7.029 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    7.248 GB/s    busy  96 % | CPU  245.443 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.718 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.712 GB/s    busy  99 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.613 GB/s    busy  96 % | CPU    5.784 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.882 GB/s    busy  99 % | CPU    4.804 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.507 GB/s    busy  98 % | CPU  304.003 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  649.498 ns      busy  78 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  649.817 ns      busy  78 % | CPU    1.862 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  864.316 ns      busy  72 % | CPU   10.936 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  760.205 ns      busy  76 % | CPU    9.216 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   11.044 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU   10.685 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  230.925 ns | errors 0
+SHARED gpu read    cpu idle    | GPU    7.322 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    7.323 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.393 GB/s    busy  90 % | CPU    8.629 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.663 GB/s    busy  99 % | CPU    7.036 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    7.250 GB/s    busy  96 % | CPU  245.464 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.717 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.712 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.600 GB/s    busy  96 % | CPU    5.759 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.899 GB/s    busy  99 % | CPU    4.826 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.506 GB/s    busy  98 % | CPU  304.220 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  649.616 ns      busy  78 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  649.829 ns      busy  78 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  862.108 ns      busy  71 % | CPU   10.929 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  761.368 ns      busy  76 % | CPU    9.199 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   11.050 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU   10.650 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  230.874 ns | errors 0
+PASS    bench-shared      85797.8 ms  
+SHARED RC 0
+[    1.389844] spacemit-p1-rtc spacemit-p1-rtc.2.auto: hctosys: unable to read the hardware clock
+gpu_clk 1000000000
+-- GPU 819200000 (253 s)
+ALL-TESTS RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+== 62 pass, 0 fail, 0 timeout, 0 lost, 0 error, 2 skip
+REPEAT xfer 50 of 50
+REPEAT image-copy 50 of 50
+RESULT MiB 6000 passes 19 secs 26 bad 0 moved 9.03 GB/s
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+SHARED gpu read    cpu idle    | GPU    6.096 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    6.097 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.072 GB/s    busy  92 % | CPU    8.841 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.555 GB/s    busy  99 % | CPU    6.926 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    6.005 GB/s    busy  97 % | CPU  247.445 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.294 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.297 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.462 GB/s    busy  96 % | CPU    5.883 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.652 GB/s    busy  99 % | CPU    4.630 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.150 GB/s    busy  99 % | CPU  342.326 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  744.765 ns      busy  81 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  745.009 ns      busy  80 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  996.611 ns      busy  74 % | CPU   11.190 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  873.211 ns      busy  78 % | CPU    9.225 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   11.379 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU   10.566 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  233.143 ns | errors 0
+SHARED gpu read    cpu idle    | GPU    6.099 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    6.097 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.075 GB/s    busy  92 % | CPU    8.832 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.551 GB/s    busy  99 % | CPU    6.920 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    6.007 GB/s    busy  97 % | CPU  247.172 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.303 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.303 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.477 GB/s    busy  96 % | CPU    5.891 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.652 GB/s    busy  99 % | CPU    4.613 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.157 GB/s    busy  99 % | CPU  342.082 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  744.679 ns      busy  81 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  745.027 ns      busy  80 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  998.147 ns      busy  74 % | CPU   11.196 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  873.275 ns      busy  78 % | CPU    9.235 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   11.392 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU   10.564 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  233.136 ns | errors 0
+PASS    bench-shared      85868.8 ms  
+SHARED RC 0
+[    1.389844] spacemit-p1-rtc spacemit-p1-rtc.2.auto: hctosys: unable to read the hardware clock
+gpu_clk 819200000
+dldo4 1950000
+buck1 1100000
+1600000
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  597] OK
+vdd2 1100000 uV
+vdd1 1800000 uV
+
+ALL DONE 21:10:56
+
+# gpuset.sh B
+== 3200 core 1050 VDD1 1900 21:11:10
+[   10] training PASS window 9
+-- GPU 819200000 (259 s)
+ALL-TESTS RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+== 62 pass, 0 fail, 0 timeout, 0 lost, 0 error, 2 skip
+REPEAT xfer 50 of 50
+REPEAT image-copy 50 of 50
+RESULT MiB 6000 passes 18 secs 25 bad 0 moved 9.01 GB/s
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+SHARED gpu read    cpu idle    | GPU    6.047 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    6.045 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.176 GB/s    busy  91 % | CPU    8.298 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.656 GB/s    busy  99 % | CPU    6.721 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    6.014 GB/s    busy  96 % | CPU  255.657 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.436 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.430 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.490 GB/s    busy  96 % | CPU    5.640 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.781 GB/s    busy  99 % | CPU    4.639 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.286 GB/s    busy  99 % | CPU  312.735 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  754.703 ns      busy  80 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  755.012 ns      busy  80 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU 1017.000 ns      busy  74 % | CPU   10.519 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  885.169 ns      busy  77 % | CPU    8.738 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   10.659 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU    9.967 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  240.187 ns | errors 0
+SHARED gpu read    cpu idle    | GPU    6.047 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    6.045 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.172 GB/s    busy  91 % | CPU    8.307 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.631 GB/s    busy  99 % | CPU    6.727 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    6.015 GB/s    busy  96 % | CPU  255.726 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.420 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.420 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.497 GB/s    busy  96 % | CPU    5.655 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.776 GB/s    busy  99 % | CPU    4.640 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.290 GB/s    busy  99 % | CPU  312.394 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  754.665 ns      busy  80 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  754.973 ns      busy  80 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU 1016.037 ns      busy  74 % | CPU   10.519 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  885.637 ns      busy  78 % | CPU    8.741 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   10.647 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU    9.975 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  240.185 ns | errors 0
+PASS    bench-shared      86663.2 ms  
+SHARED RC 0
+[    1.384034] spacemit-p1-rtc spacemit-p1-rtc.2.auto: hctosys: unable to read the hardware clock
+gpu_clk 819200000
+dldo4 1900000
+buck1 1050000
+1600000
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  350] OK
+== 3400 core 1050 VDD1 1950 21:17:01
+[   10] training PASS window 8
+-- GPU 819200000 (253 s)
+ALL-TESTS RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+== 62 pass, 0 fail, 0 timeout, 0 lost, 0 error, 2 skip
+REPEAT xfer 50 of 50
+REPEAT image-copy 50 of 50
+RESULT MiB 6000 passes 19 secs 26 bad 0 moved 9.03 GB/s
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+SHARED gpu read    cpu idle    | GPU    6.078 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    6.080 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.319 GB/s    busy  91 % | CPU    8.661 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.717 GB/s    busy  99 % | CPU    7.038 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    6.040 GB/s    busy  97 % | CPU  244.930 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.355 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.355 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.481 GB/s    busy  96 % | CPU    5.620 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.767 GB/s    busy  99 % | CPU    4.745 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.246 GB/s    busy  99 % | CPU  298.127 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  744.274 ns      busy  80 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  744.482 ns      busy  80 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  968.341 ns      busy  74 % | CPU   10.885 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  870.595 ns      busy  78 % | CPU    9.239 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   11.018 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU   10.590 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  231.302 ns | errors 0
+SHARED gpu read    cpu idle    | GPU    6.078 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    6.079 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.318 GB/s    busy  91 % | CPU    8.669 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.698 GB/s    busy  99 % | CPU    7.052 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    6.039 GB/s    busy  96 % | CPU  245.089 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.352 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.357 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.469 GB/s    busy  96 % | CPU    5.591 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.764 GB/s    busy  99 % | CPU    4.743 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.253 GB/s    busy  99 % | CPU  297.587 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  744.188 ns      busy  80 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  744.422 ns      busy  80 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  967.769 ns      busy  74 % | CPU   10.896 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  870.768 ns      busy  78 % | CPU    9.227 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   11.020 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU   10.570 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  231.403 ns | errors 0
+PASS    bench-shared      86008.3 ms  
+SHARED RC 0
+[    1.380290] spacemit-p1-rtc spacemit-p1-rtc.2.auto: hctosys: unable to read the hardware clock
+gpu_clk 819200000
+dldo4 1950000
+buck1 1050000
+1600000
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  345] OK
+vdd2 1100000 uV
+vdd1 1800000 uV
+
+ALL DONE 21:22:48
+
+# gpuset.sh C
+== 2666 core 1100 VDD1 1800 22:29:02
+[    6] training PASS window 10
+-- GPU 1000000000 (259 s)
+ALL-TESTS RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+== 62 pass, 0 fail, 0 timeout, 0 lost, 0 error, 2 skip
+REPEAT xfer 50 of 50
+REPEAT image-copy 50 of 50
+RESULT MiB 6000 passes 16 secs 25 bad 0 moved 7.93 GB/s
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+SHARED gpu read    cpu idle    | GPU    6.995 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    7.000 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    2.689 GB/s    busy  91 % | CPU    7.112 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.359 GB/s    busy  99 % | CPU    6.093 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    6.891 GB/s    busy  96 % | CPU  281.298 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.514 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.530 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.419 GB/s    busy  95 % | CPU    5.092 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.631 GB/s    busy  99 % | CPU    4.027 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.292 GB/s    busy  99 % | CPU  335.350 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  670.625 ns      busy  78 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  670.864 ns      busy  78 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU 1085.431 ns      busy  70 % | CPU    9.268 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  803.216 ns      busy  75 % | CPU    7.489 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU    9.367 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU    8.399 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  245.241 ns | errors 0
+SHARED gpu read    cpu idle    | GPU    6.996 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    6.999 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    2.689 GB/s    busy  91 % | CPU    7.107 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.355 GB/s    busy  99 % | CPU    6.097 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    6.892 GB/s    busy  96 % | CPU  281.226 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.522 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.504 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.431 GB/s    busy  95 % | CPU    5.102 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.660 GB/s    busy  99 % | CPU    4.051 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.289 GB/s    busy  99 % | CPU  335.065 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  670.547 ns      busy  78 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  670.887 ns      busy  78 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU 1084.263 ns      busy  70 % | CPU    9.259 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  802.635 ns      busy  75 % | CPU    7.497 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU    9.339 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU    8.408 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  245.246 ns | errors 0
+PASS    bench-shared      87593.1 ms  
+SHARED RC 0
+[    1.385787] spacemit-p1-rtc spacemit-p1-rtc.2.auto: hctosys: unable to read the hardware clock
+gpu_clk 1000000000
+-- GPU 819200000 (264 s)
+ALL-TESTS RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+== 62 pass, 0 fail, 0 timeout, 0 lost, 0 error, 2 skip
+REPEAT xfer 50 of 50
+REPEAT image-copy 50 of 50
+RESULT MiB 6000 passes 16 secs 25 bad 0 moved 7.91 GB/s
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+SHARED gpu read    cpu idle    | GPU    6.028 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    6.018 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    2.446 GB/s    busy  92 % | CPU    7.095 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.320 GB/s    busy  99 % | CPU    6.074 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    5.878 GB/s    busy  96 % | CPU  266.903 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.231 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.227 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.307 GB/s    busy  96 % | CPU    5.062 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.458 GB/s    busy  99 % | CPU    4.030 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.042 GB/s    busy  99 % | CPU  373.377 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  769.300 ns      busy  80 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  769.596 ns      busy  80 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU 1157.144 ns      busy  72 % | CPU    9.081 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  916.722 ns      busy  77 % | CPU    7.559 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU    9.230 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU    8.389 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  247.491 ns | errors 0
+SHARED gpu read    cpu idle    | GPU    6.026 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    6.028 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    2.449 GB/s    busy  92 % | CPU    7.088 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.329 GB/s    busy  99 % | CPU    6.084 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    5.877 GB/s    busy  96 % | CPU  267.024 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.221 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.237 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.315 GB/s    busy  96 % | CPU    5.066 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.466 GB/s    busy  99 % | CPU    4.035 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.047 GB/s    busy  99 % | CPU  372.756 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  769.327 ns      busy  80 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  769.685 ns      busy  80 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU 1163.210 ns      busy  72 % | CPU    9.089 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  919.076 ns      busy  77 % | CPU    7.540 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU    9.234 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU    8.384 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  247.677 ns | errors 0
+PASS    bench-shared      87520.8 ms  
+SHARED RC 0
+[    1.385787] spacemit-p1-rtc spacemit-p1-rtc.2.auto: hctosys: unable to read the hardware clock
+gpu_clk 819200000
+dldo4 1800000
+buck1 1100000
+1600000
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  614] OK
+== 2666 core 1050 VDD1 1800 22:39:18
+[    6] training PASS window 10
+-- GPU 819200000 (264 s)
+ALL-TESTS RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+== 62 pass, 0 fail, 0 timeout, 0 lost, 0 error, 2 skip
+REPEAT xfer 50 of 50
+REPEAT image-copy 50 of 50
+RESULT MiB 6000 passes 16 secs 25 bad 0 moved 7.95 GB/s
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+SHARED gpu read    cpu idle    | GPU    6.027 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    6.027 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    2.632 GB/s    busy  91 % | CPU    7.139 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.422 GB/s    busy  99 % | CPU    6.075 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    5.965 GB/s    busy  96 % | CPU  271.454 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.307 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.312 GB/s    busy  99 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.349 GB/s    busy  96 % | CPU    5.062 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.597 GB/s    busy  99 % | CPU    4.014 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.142 GB/s    busy  99 % | CPU  334.703 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  765.367 ns      busy  80 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  765.544 ns      busy  80 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU 1175.599 ns      busy  71 % | CPU    9.245 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  906.794 ns      busy  77 % | CPU    7.584 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU    9.338 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU    8.397 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  246.990 ns | errors 0
+SHARED gpu read    cpu idle    | GPU    6.027 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    6.024 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    2.629 GB/s    busy  92 % | CPU    7.147 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.413 GB/s    busy  99 % | CPU    6.083 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    5.965 GB/s    busy  96 % | CPU  271.483 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.310 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.310 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.346 GB/s    busy  96 % | CPU    5.066 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.598 GB/s    busy  99 % | CPU    4.025 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.137 GB/s    busy  99 % | CPU  335.075 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  765.321 ns      busy  80 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  765.637 ns      busy  80 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU 1172.792 ns      busy  71 % | CPU    9.241 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  909.041 ns      busy  77 % | CPU    7.561 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU    9.340 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU    8.394 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  246.929 ns | errors 0
+PASS    bench-shared      87347.5 ms  
+SHARED RC 0
+[    1.393201] spacemit-p1-rtc spacemit-p1-rtc.2.auto: hctosys: unable to read the hardware clock
+[    2.501856] spacemit-k1-pcie ca400000.pcie: Link failed to come up. LTSSM: DETECT_WAIT
+[    2.501906] spacemit-k1-pcie ca400000.pcie: error -ETIMEDOUT: failed to initialize host
+[    2.501914] spacemit-k1-pcie ca400000.pcie: probe with driver spacemit-k1-pcie failed with error -110
+gpu_clk 819200000
+dldo4 1800000
+buck1 1050000
+1600000
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  351] OK
+vdd2 1100000 uV
+vdd1 1800000 uV
+
+ALL DONE 22:45:11

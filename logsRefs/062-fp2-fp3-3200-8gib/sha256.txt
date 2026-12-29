@@ -1,0 +1,1 @@
+047684b56887efe2df4237ae31766df569c7c6fbd7b5747a6890656e759d2962  FSBL.bin, U-Boot driver with test-only changes (fp2-fp3-2666-3200.log)

@@ -555,6 +555,8 @@ int main(int argc, char **argv)
 		{ "independent eye, 2 CS, fp2", test_indep_eye_2cs },
 		{ "independent eye linear fallback from a bad seed", test_indep_eye_seed_outside },
 		{ "independent eye verify FAIL is EIO", test_indep_eye_verify_fail },
+		{ "independent eye: repeated data is no window", test_indep_eye_stale_vref },
+		{ "independent eye: RX search writes what it checks", test_indep_eye_mr14_moves },
 	};
 
 	g_log = argc > 1 && !strcmp(argv[1], "-v");

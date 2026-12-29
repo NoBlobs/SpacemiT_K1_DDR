@@ -179,10 +179,28 @@ void model_seed_indep_eye(uint32_t fp)
 	}
 }
 
+/* no read strobe at this Vref: the last good burst comes back (log 084) */
+static bool eye_stale(uint32_t fp)
+{
+	const uint32_t s = slice_off(fp);
+	const uint32_t rx0 = (*phy(s + K1_SLICE_VREF0) >> 16) & 0xf;
+	const uint32_t rx1 = (*phy(s + K1_SLICE_VREF1) >> 16) & 0xf;
+
+	return g_model.eye_stale_step && (rx0 >= g_model.eye_stale_step ||
+					  rx1 >= g_model.eye_stale_step);
+}
+
+uint32_t k1_mock_eye_read(uint32_t fp, const volatile uint32_t *p, uint32_t i)
+{
+	return p[eye_stale(fp) ? i % 16 : i];
+}
+
 bool k1_mock_eye_fail(uint32_t fp)
 {
 	if (g_model.eye_force_fail)
 		return true;
+	if (eye_stale(fp))
+		return false;	/* the repeated data decides */
 
 	const uint32_t s = slice_off(fp);
 	const uint32_t rx0 = (*phy(s + K1_SLICE_VREF0) >> 16) & 0xf;
@@ -1021,6 +1039,9 @@ static void write_user0(uint32_t v)
 
 static void write_ca(uint32_t v)
 {
+	if ((v & 0xf0ff'00ff) == (K1_CA_MR_WRITE | 14) && g_model.eye_mr14_moves)
+		for (uint32_t i = 0; i < sizeof(k1_mock_rank) / 4; i++)
+			k1_mock_rank[i / 2048][i % 2048] += 0x5a5a'5a5b;
 	if ((v & 0xf0ff'00ff) == (K1_CA_MR_WRITE | 14) && g_model.in_sr) {
 		const uint32_t sel = (v >> K1_CS_SEL_SHIFT) & 0xf;
 

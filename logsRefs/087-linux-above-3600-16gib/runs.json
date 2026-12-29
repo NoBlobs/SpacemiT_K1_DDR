@@ -1,0 +1,1138 @@
+[
+ {
+  "name": "b16-3700-1160-1950-o1",
+  "vdd": "1160",
+  "vdd1": "1950",
+  "train": "rate=3700 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4",
+  "trainings": [
+   "PASS"
+  ],
+  "win": "8",
+  "clk": [
+   [
+    "cpu_c1_core_clk",
+    "1600000000"
+   ],
+   [
+    "cpu_c1_ace_clk",
+    "800000000"
+   ],
+   [
+    "cpu_c0_core_clk",
+    "1600000000"
+   ],
+   [
+    "cpu_c0_ace_clk",
+    "800000000"
+   ],
+   [
+    "cci550_clk",
+    "245760000"
+   ],
+   [
+    "pmua_aclk",
+    "245760000"
+   ]
+  ],
+  "volts": {
+   "aldo1": "3300000",
+   "aldo2": "500000",
+   "aldo3": "500000",
+   "aldo4": "500000",
+   "dldo1": "1200000",
+   "dldo2": "500000",
+   "dldo3": "500000",
+   "dldo4": "1950000",
+   "dldo5": "500000",
+   "dldo6": "1800000",
+   "dldo7": "500000",
+   "buck1": "1160000",
+   "buck2": "900000",
+   "buck3": "1800000",
+   "buck4": "3300000",
+   "buck5": "2100000",
+   "buck6": "1100000"
+  },
+  "cpu": [
+   "1600000"
+  ],
+  "cci": [
+   [
+    "2",
+    "CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76",
+    "hang"
+   ]
+  ],
+  "end": "MEMORY ERRORS or hang"
+ },
+ {
+  "name": "b16-3800-1160-1950-o1",
+  "vdd": "1160",
+  "vdd1": "1950",
+  "train": "rate=3800 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4",
+  "trainings": [
+   "PASS"
+  ],
+  "win": "7",
+  "end": "Linux did not come up: None"
+ },
+ {
+  "name": "b16-3866-1160-1950-o1",
+  "vdd": "1160",
+  "vdd1": "1950",
+  "train": "rate=3866 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4",
+  "trainings": [
+   "PASS"
+  ],
+  "win": "7",
+  "end": "HANG between the training and U-Boot"
+ },
+ {
+  "name": "b16-3900-1160-1950-o1",
+  "vdd": "1160",
+  "vdd1": "1950",
+  "train": "rate=3900 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4",
+  "trainings": [
+   "PASS"
+  ],
+  "win": "7",
+  "end": "HANG between the training and U-Boot"
+ },
+ {
+  "name": "b16-3933-1160-1950-o1",
+  "vdd": "1160",
+  "vdd1": "1950",
+  "train": "rate=3933 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4",
+  "trainings": [
+   "PASS"
+  ],
+  "win": "7",
+  "end": "HANG between the training and U-Boot"
+ },
+ {
+  "name": "b16-3966-1160-1950-o1",
+  "vdd": "1160",
+  "vdd1": "1950",
+  "train": "rate=3966 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4",
+  "trainings": [
+   "PASS"
+  ],
+  "win": "7",
+  "end": "HANG between the training and U-Boot"
+ },
+ {
+  "name": "b16-3633-1160-1950-o1",
+  "vdd": "1160",
+  "vdd1": "1950",
+  "train": "rate=3633 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4",
+  "trainings": [
+   "PASS"
+  ],
+  "win": "8",
+  "clk": [
+   [
+    "cpu_c1_core_clk",
+    "1600000000"
+   ],
+   [
+    "cpu_c1_ace_clk",
+    "800000000"
+   ],
+   [
+    "cpu_c0_core_clk",
+    "1600000000"
+   ],
+   [
+    "cpu_c0_ace_clk",
+    "800000000"
+   ],
+   [
+    "cci550_clk",
+    "245760000"
+   ],
+   [
+    "pmua_aclk",
+    "245760000"
+   ]
+  ],
+  "volts": {
+   "aldo1": "3300000",
+   "aldo2": "500000",
+   "aldo3": "500000",
+   "aldo4": "500000",
+   "dldo1": "1200000",
+   "dldo2": "500000",
+   "dldo3": "500000",
+   "dldo4": "1950000",
+   "dldo5": "500000",
+   "dldo6": "1800000",
+   "dldo7": "500000",
+   "buck1": "1160000",
+   "buck2": "900000",
+   "buck3": "1800000",
+   "buck4": "3300000",
+   "buck5": "2100000",
+   "buck6": "1100000"
+  },
+  "cpu": [
+   "1600000"
+  ],
+  "cci": [
+   [
+    "2",
+    "CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76",
+    [
+     [
+      "copied, 1.92459 s, 163 MB/s"
+     ],
+     [
+      "1 threads write 10.58",
+      "1 threads read 5.49",
+      "1 threads copy 4.11",
+      "8 threads write 11.18",
+      "8 threads read 9.59",
+      "8 threads copy 4.40"
+     ],
+     [
+      "4 MiB 179.9",
+      "64 MiB 226.0",
+      "1024 MiB 358.1"
+     ],
+     [
+      [
+       "MiB 13600 passes 13 secs 40 bad 0 moved 9.20 GB/s",
+       ""
+      ]
+     ]
+    ]
+   ]
+  ],
+  "end": "OK"
+ },
+ {
+  "name": "b16-3633-1160-1950-o2",
+  "vdd": "1160",
+  "vdd1": "1950",
+  "train": "rate=3633 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4",
+  "trainings": [
+   "PASS"
+  ],
+  "win": "8",
+  "clk": [
+   [
+    "cpu_c1_core_clk",
+    "1600000000"
+   ],
+   [
+    "cpu_c1_ace_clk",
+    "800000000"
+   ],
+   [
+    "cpu_c0_core_clk",
+    "1600000000"
+   ],
+   [
+    "cpu_c0_ace_clk",
+    "800000000"
+   ],
+   [
+    "cci550_clk",
+    "245760000"
+   ],
+   [
+    "pmua_aclk",
+    "245760000"
+   ]
+  ],
+  "volts": {
+   "aldo1": "3300000",
+   "aldo2": "500000",
+   "aldo3": "500000",
+   "aldo4": "500000",
+   "dldo1": "1200000",
+   "dldo2": "500000",
+   "dldo3": "500000",
+   "dldo4": "1950000",
+   "dldo5": "500000",
+   "dldo6": "1800000",
+   "dldo7": "500000",
+   "buck1": "1160000",
+   "buck2": "900000",
+   "buck3": "1800000",
+   "buck4": "3300000",
+   "buck5": "2100000",
+   "buck6": "1100000"
+  },
+  "cpu": [
+   "1600000"
+  ],
+  "cci": [
+   [
+    "2",
+    "CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76",
+    [
+     [
+      "copied, 2.04726 s, 154 MB/s"
+     ],
+     [
+      "1 threads write 10.59",
+      "1 threads read 5.50",
+      "1 threads copy 4.02",
+      "8 threads write 11.28",
+      "8 threads read 10.26",
+      "8 threads copy 4.29"
+     ],
+     [
+      "4 MiB 180.3",
+      "64 MiB 226.0",
+      "1024 MiB 355.7"
+     ],
+     [
+      [
+       "MiB 13600 passes 13 secs 40 bad 0 moved 9.16 GB/s",
+       ""
+      ]
+     ]
+    ]
+   ]
+  ],
+  "end": "OK"
+ },
+ {
+  "name": "b16-3666-1160-1950-o1",
+  "vdd": "1160",
+  "vdd1": "1950",
+  "train": "rate=3666 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4",
+  "trainings": [
+   "PASS"
+  ],
+  "win": "7",
+  "clk": [
+   [
+    "cpu_c1_core_clk",
+    "1600000000"
+   ],
+   [
+    "cpu_c1_ace_clk",
+    "800000000"
+   ],
+   [
+    "cpu_c0_core_clk",
+    "1600000000"
+   ],
+   [
+    "cpu_c0_ace_clk",
+    "800000000"
+   ],
+   [
+    "cci550_clk",
+    "245760000"
+   ],
+   [
+    "pmua_aclk",
+    "245760000"
+   ]
+  ],
+  "volts": {
+   "aldo1": "3300000",
+   "aldo2": "500000",
+   "aldo3": "500000",
+   "aldo4": "500000",
+   "dldo1": "1200000",
+   "dldo2": "500000",
+   "dldo3": "500000",
+   "dldo4": "1950000",
+   "dldo5": "500000",
+   "dldo6": "1800000",
+   "dldo7": "500000",
+   "buck1": "1160000",
+   "buck2": "900000",
+   "buck3": "1800000",
+   "buck4": "3300000",
+   "buck5": "2100000",
+   "buck6": "1100000"
+  },
+  "cpu": [
+   "1600000"
+  ],
+  "cci": [
+   [
+    "2",
+    "CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76",
+    [
+     [
+      "copied, 2.06659 s, 152 MB/s"
+     ],
+     [
+      "1 threads write 10.76",
+      "1 threads read 5.50",
+      "1 threads copy 4.16",
+      "8 threads write 11.39",
+      "8 threads read 9.36",
+      "8 threads copy 4.38"
+     ],
+     [
+      "4 MiB 178.9",
+      "64 MiB 225.6",
+      "1024 MiB 354.5"
+     ],
+     [
+      [
+       "",
+       "STAT passes 12 bad 2 readerr 2 writeerr 0 other 0 byteinv 0 bit0to1 2 bit1to0 2 word8 1 1 0 0 0 0 0 0 byte 0 2 2 0 0 0 0 0"
+      ],
+      [
+       "MiB 13600 passes 13 secs 40 bad 2 moved 9.21 GB/s",
+       ""
+      ]
+     ]
+    ]
+   ]
+  ],
+  "end": "MEMORY ERRORS or hang"
+ },
+ {
+  "name": "b16-3666-1160-1950-o2",
+  "vdd": "1160",
+  "vdd1": "1950",
+  "train": "rate=3666 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4",
+  "trainings": [
+   "PASS"
+  ],
+  "win": "8",
+  "clk": [
+   [
+    "cpu_c1_core_clk",
+    "1600000000"
+   ],
+   [
+    "cpu_c1_ace_clk",
+    "800000000"
+   ],
+   [
+    "cpu_c0_core_clk",
+    "1600000000"
+   ],
+   [
+    "cpu_c0_ace_clk",
+    "800000000"
+   ],
+   [
+    "cci550_clk",
+    "245760000"
+   ],
+   [
+    "pmua_aclk",
+    "245760000"
+   ]
+  ],
+  "volts": {
+   "aldo1": "3300000",
+   "aldo2": "500000",
+   "aldo3": "500000",
+   "aldo4": "500000",
+   "dldo1": "1200000",
+   "dldo2": "500000",
+   "dldo3": "500000",
+   "dldo4": "1950000",
+   "dldo5": "500000",
+   "dldo6": "1800000",
+   "dldo7": "500000",
+   "buck1": "1160000",
+   "buck2": "900000",
+   "buck3": "1800000",
+   "buck4": "3300000",
+   "buck5": "2100000",
+   "buck6": "1100000"
+  },
+  "cpu": [
+   "1600000"
+  ],
+  "cci": [
+   [
+    "2",
+    "CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76",
+    [
+     [
+      "copied, 2.02529 s, 155 MB/s"
+     ],
+     [
+      "1 threads write 10.74",
+      "1 threads read 5.50",
+      "1 threads copy 4.05",
+      "8 threads write 11.36",
+      "8 threads read 10.57",
+      "8 threads copy 4.28"
+     ],
+     [
+      "4 MiB 182.0",
+      "64 MiB 229.8",
+      "1024 MiB 362.0"
+     ],
+     [
+      [
+       "",
+       "STAT passes 9 bad 5 readerr 5 writeerr 0 other 0 byteinv 0 bit0to1 0 bit1to0 5 word8 3 0 0 0 2 0 0 0 byte 5 0 0 0 0 0 0 0"
+      ],
+      [
+       "",
+       "STAT passes 12 bad 8 readerr 8 writeerr 0 other 0 byteinv 0 bit0to1 3 bit1to0 8 word8 4 1 0 0 3 0 0 0 byte 5 1 0 0 0 2 2 0"
+      ],
+      [
+       "MiB 13600 passes 13 secs 40 bad 8 moved 9.21 GB/s",
+       ""
+      ]
+     ]
+    ]
+   ]
+  ],
+  "end": "MEMORY ERRORS or hang"
+ },
+ {
+  "name": "b16-3700-1160-1950-o2",
+  "vdd": "1160",
+  "vdd1": "1950",
+  "train": "rate=3700 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4",
+  "trainings": [
+   "PASS"
+  ],
+  "win": "7",
+  "clk": [
+   [
+    "cpu_c1_core_clk",
+    "1600000000"
+   ],
+   [
+    "cpu_c1_ace_clk",
+    "800000000"
+   ],
+   [
+    "cpu_c0_core_clk",
+    "1600000000"
+   ],
+   [
+    "cpu_c0_ace_clk",
+    "800000000"
+   ],
+   [
+    "cci550_clk",
+    "245760000"
+   ],
+   [
+    "pmua_aclk",
+    "245760000"
+   ]
+  ],
+  "volts": {
+   "aldo1": "3300000",
+   "aldo2": "500000",
+   "aldo3": "500000",
+   "aldo4": "500000",
+   "dldo1": "1200000",
+   "dldo2": "500000",
+   "dldo3": "500000",
+   "dldo4": "1950000",
+   "dldo5": "500000",
+   "dldo6": "1800000",
+   "dldo7": "500000",
+   "buck1": "1160000",
+   "buck2": "900000",
+   "buck3": "1800000",
+   "buck4": "3300000",
+   "buck5": "2100000",
+   "buck6": "1100000"
+  },
+  "cpu": [
+   "1600000"
+  ],
+  "cci": [
+   [
+    "2",
+    "CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76",
+    "hang"
+   ]
+  ],
+  "end": "MEMORY ERRORS or hang"
+ },
+ {
+  "name": "b16-3700-1160-1950-t261",
+  "vdd": "1160",
+  "vdd1": "1950",
+  "train": "rate=3700 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4 txfix=26",
+  "trainings": [
+   "PASS"
+  ],
+  "win": "7",
+  "clk": [
+   [
+    "cpu_c1_core_clk",
+    "1600000000"
+   ],
+   [
+    "cpu_c1_ace_clk",
+    "800000000"
+   ],
+   [
+    "cpu_c0_core_clk",
+    "1600000000"
+   ],
+   [
+    "cpu_c0_ace_clk",
+    "800000000"
+   ],
+   [
+    "cci550_clk",
+    "245760000"
+   ],
+   [
+    "pmua_aclk",
+    "245760000"
+   ]
+  ],
+  "volts": {
+   "aldo1": "3300000",
+   "aldo2": "500000",
+   "aldo3": "500000",
+   "aldo4": "500000",
+   "dldo1": "1200000",
+   "dldo2": "500000",
+   "dldo3": "500000",
+   "dldo4": "1950000",
+   "dldo5": "500000",
+   "dldo6": "1800000",
+   "dldo7": "500000",
+   "buck1": "1160000",
+   "buck2": "900000",
+   "buck3": "1800000",
+   "buck4": "3300000",
+   "buck5": "2100000",
+   "buck6": "1100000"
+  },
+  "cpu": [
+   "1600000"
+  ],
+  "cci": [
+   [
+    "2",
+    "CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76",
+    [
+     [
+      "copied, 2.04527 s, 154 MB/s"
+     ],
+     [
+      "1 threads write 10.87",
+      "1 threads read 5.50",
+      "1 threads copy 4.08",
+      "8 threads write 11.45",
+      "8 threads read 9.14",
+      "8 threads copy 4.40"
+     ],
+     [
+      "4 MiB 178.0",
+      "64 MiB 224.6",
+      "1024 MiB 353.8"
+     ],
+     [
+      [
+       "",
+       "STAT passes 3 bad 22 readerr 22 writeerr 0 other 0 byteinv 0 bit0to1 10 bit1to0 12 word8 3 2 2 2 4 3 3 3 byte 22 0 0 0 0 0 0 0"
+      ],
+      [
+       "",
+       "STAT passes 6 bad 58 readerr 58 writeerr 0 other 0 byteinv 0 bit0to1 46 bit1to0 48 word8 8 7 7 7 8 7 7 7 byte 26 4 0 12 4 4 0 8"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "end": "MEMORY ERRORS or hang"
+ },
+ {
+  "name": "b16-3700-1160-1950-t262",
+  "vdd": "1160",
+  "vdd1": "1950",
+  "train": "rate=3700 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4 txfix=26",
+  "trainings": [
+   "PASS"
+  ],
+  "win": "7",
+  "clk": [
+   [
+    "cpu_c1_core_clk",
+    "1600000000"
+   ],
+   [
+    "cpu_c1_ace_clk",
+    "800000000"
+   ],
+   [
+    "cpu_c0_core_clk",
+    "1600000000"
+   ],
+   [
+    "cpu_c0_ace_clk",
+    "800000000"
+   ],
+   [
+    "cci550_clk",
+    "245760000"
+   ],
+   [
+    "pmua_aclk",
+    "245760000"
+   ]
+  ],
+  "volts": {
+   "aldo1": "3300000",
+   "aldo2": "500000",
+   "aldo3": "500000",
+   "aldo4": "500000",
+   "dldo1": "1200000",
+   "dldo2": "500000",
+   "dldo3": "500000",
+   "dldo4": "1950000",
+   "dldo5": "500000",
+   "dldo6": "1800000",
+   "dldo7": "500000",
+   "buck1": "1160000",
+   "buck2": "900000",
+   "buck3": "1800000",
+   "buck4": "3300000",
+   "buck5": "2100000",
+   "buck6": "1100000"
+  },
+  "cpu": [
+   "1600000"
+  ],
+  "cci": [
+   [
+    "2",
+    "CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76",
+    [
+     [
+      "copied, 2.0655 s, 152 MB/s"
+     ],
+     [
+      "1 threads write 10.86",
+      "1 threads read 5.49",
+      "1 threads copy 4.06",
+      "8 threads write 11.43",
+      "8 threads read 9.60",
+      "8 threads copy 4.31"
+     ],
+     [
+      "4 MiB 177.8",
+      "64 MiB 222.9",
+      "1024 MiB 352.1"
+     ],
+     [
+      [
+       "",
+       "STAT passes 3 bad 28 readerr 28 writeerr 0 other 0 byteinv 0 bit0to1 28 bit1to0 28 word8 0 0 9 7 6 6 0 0 byte 28 0 0 0 0 0 0 0"
+      ]
+     ]
+    ]
+   ]
+  ],
+  "end": "MEMORY ERRORS or hang"
+ },
+ {
+  "name": "b16-3666-1160-1950-t261",
+  "vdd": "1160",
+  "vdd1": "1950",
+  "train": "rate=3666 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4 txfix=26",
+  "trainings": [
+   "PASS"
+  ],
+  "win": "8",
+  "clk": [
+   [
+    "cpu_c1_core_clk",
+    "1600000000"
+   ],
+   [
+    "cpu_c1_ace_clk",
+    "800000000"
+   ],
+   [
+    "cpu_c0_core_clk",
+    "1600000000"
+   ],
+   [
+    "cpu_c0_ace_clk",
+    "800000000"
+   ],
+   [
+    "cci550_clk",
+    "245760000"
+   ],
+   [
+    "pmua_aclk",
+    "245760000"
+   ]
+  ],
+  "volts": {
+   "aldo1": "3300000",
+   "aldo2": "500000",
+   "aldo3": "500000",
+   "aldo4": "500000",
+   "dldo1": "1200000",
+   "dldo2": "500000",
+   "dldo3": "500000",
+   "dldo4": "1950000",
+   "dldo5": "500000",
+   "dldo6": "1800000",
+   "dldo7": "500000",
+   "buck1": "1160000",
+   "buck2": "900000",
+   "buck3": "1800000",
+   "buck4": "3300000",
+   "buck5": "2100000",
+   "buck6": "1100000"
+  },
+  "cpu": [
+   "1600000"
+  ],
+  "cci": [
+   [
+    "2",
+    "CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76",
+    [
+     [
+      "copied, 2.072 s, 152 MB/s"
+     ],
+     [
+      "1 threads write 10.76",
+      "1 threads read 5.50",
+      "1 threads copy 4.05",
+      "8 threads write 11.34",
+      "8 threads read 8.88",
+      "8 threads copy 4.37"
+     ],
+     [
+      "4 MiB 179.0",
+      "64 MiB 223.9",
+      "1024 MiB 354.0"
+     ],
+     [
+      [
+       "MiB 13600 passes 13 secs 41 bad 0 moved 9.14 GB/s",
+       ""
+      ]
+     ]
+    ]
+   ]
+  ],
+  "end": "OK"
+ },
+ {
+  "name": "b16-3633-1160-1800-o21",
+  "vdd": "1160",
+  "vdd1": "1800",
+  "train": "rate=3633 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4",
+  "trainings": [
+   "PASS"
+  ],
+  "win": "6",
+  "clk": [
+   [
+    "cpu_c1_core_clk",
+    "1600000000"
+   ],
+   [
+    "cpu_c1_ace_clk",
+    "800000000"
+   ],
+   [
+    "cpu_c0_core_clk",
+    "1600000000"
+   ],
+   [
+    "cpu_c0_ace_clk",
+    "800000000"
+   ],
+   [
+    "cci550_clk",
+    "245760000"
+   ],
+   [
+    "pmua_aclk",
+    "245760000"
+   ]
+  ],
+  "volts": {
+   "aldo1": "3300000",
+   "aldo2": "500000",
+   "aldo3": "500000",
+   "aldo4": "500000",
+   "dldo1": "1200000",
+   "dldo2": "500000",
+   "dldo3": "500000",
+   "dldo4": "1800000",
+   "dldo5": "500000",
+   "dldo6": "1800000",
+   "dldo7": "500000",
+   "buck1": "1160000",
+   "buck2": "900000",
+   "buck3": "1800000",
+   "buck4": "3300000",
+   "buck5": "2100000",
+   "buck6": "1100000"
+  },
+  "cpu": [
+   "1600000"
+  ],
+  "cci": [
+   [
+    "2",
+    "CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76",
+    [
+     [
+      "copied, 2.08079 s, 151 MB/s"
+     ],
+     [
+      "1 threads write 10.58",
+      "1 threads read 5.50",
+      "1 threads copy 3.95",
+      "8 threads write 11.26",
+      "8 threads read 9.38",
+      "8 threads copy 4.19"
+     ],
+     [
+      "4 MiB 180.1",
+      "64 MiB 225.5",
+      "1024 MiB 356.5"
+     ],
+     [
+      [
+       "MiB 13600 passes 13 secs 41 bad 0 moved 9.11 GB/s",
+       ""
+      ]
+     ]
+    ]
+   ]
+  ],
+  "end": "OK"
+ },
+ {
+  "name": "b16-3633-1160-1800-o22",
+  "vdd": "1160",
+  "vdd1": "1800",
+  "train": "rate=3633 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4",
+  "trainings": [
+   "PASS"
+  ],
+  "win": "7",
+  "clk": [
+   [
+    "cpu_c1_core_clk",
+    "1600000000"
+   ],
+   [
+    "cpu_c1_ace_clk",
+    "800000000"
+   ],
+   [
+    "cpu_c0_core_clk",
+    "1600000000"
+   ],
+   [
+    "cpu_c0_ace_clk",
+    "800000000"
+   ],
+   [
+    "cci550_clk",
+    "245760000"
+   ],
+   [
+    "pmua_aclk",
+    "245760000"
+   ]
+  ],
+  "volts": {
+   "aldo1": "3300000",
+   "aldo2": "500000",
+   "aldo3": "500000",
+   "aldo4": "500000",
+   "dldo1": "1200000",
+   "dldo2": "500000",
+   "dldo3": "500000",
+   "dldo4": "1800000",
+   "dldo5": "500000",
+   "dldo6": "1800000",
+   "dldo7": "500000",
+   "buck1": "1160000",
+   "buck2": "900000",
+   "buck3": "1800000",
+   "buck4": "3300000",
+   "buck5": "2100000",
+   "buck6": "1100000"
+  },
+  "cpu": [
+   "1600000"
+  ],
+  "cci": [
+   [
+    "2",
+    "CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76",
+    [
+     [
+      "copied, 2.08765 s, 151 MB/s"
+     ],
+     [
+      "1 threads write 10.58",
+      "1 threads read 5.49",
+      "1 threads copy 4.14",
+      "8 threads write 11.27",
+      "8 threads read 10.25",
+      "8 threads copy 4.30"
+     ],
+     [
+      "4 MiB 180.0",
+      "64 MiB 226.1",
+      "1024 MiB 356.0"
+     ],
+     [
+      [
+       "MiB 13600 passes 13 secs 40 bad 0 moved 9.20 GB/s",
+       ""
+      ]
+     ]
+    ]
+   ]
+  ],
+  "end": "OK"
+ },
+ {
+  "name": "b16-3633-1100-1950-o21",
+  "vdd": "1100",
+  "vdd1": "1950",
+  "train": "rate=3633 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4",
+  "trainings": [
+   "PASS"
+  ],
+  "win": "8",
+  "clk": [
+   [
+    "cpu_c1_core_clk",
+    "1600000000"
+   ],
+   [
+    "cpu_c1_ace_clk",
+    "800000000"
+   ],
+   [
+    "cpu_c0_core_clk",
+    "1600000000"
+   ],
+   [
+    "cpu_c0_ace_clk",
+    "800000000"
+   ],
+   [
+    "cci550_clk",
+    "245760000"
+   ],
+   [
+    "pmua_aclk",
+    "245760000"
+   ]
+  ],
+  "volts": {
+   "aldo1": "3300000",
+   "aldo2": "500000",
+   "aldo3": "500000",
+   "aldo4": "500000",
+   "dldo1": "1200000",
+   "dldo2": "500000",
+   "dldo3": "500000",
+   "dldo4": "1950000",
+   "dldo5": "500000",
+   "dldo6": "1800000",
+   "dldo7": "500000",
+   "buck1": "1100000",
+   "buck2": "900000",
+   "buck3": "1800000",
+   "buck4": "3300000",
+   "buck5": "2100000",
+   "buck6": "1100000"
+  },
+  "cpu": [
+   "1600000"
+  ],
+  "cci": [
+   [
+    "2",
+    "CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76",
+    "hang"
+   ]
+  ],
+  "end": "MEMORY ERRORS or hang"
+ },
+ {
+  "name": "b16-3633-1100-1950-o22",
+  "vdd": "1100",
+  "vdd1": "1950",
+  "train": "rate=3633 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4",
+  "trainings": [
+   "PASS"
+  ],
+  "win": "8",
+  "clk": [
+   [
+    "cpu_c1_core_clk",
+    "1600000000"
+   ],
+   [
+    "cpu_c1_ace_clk",
+    "800000000"
+   ],
+   [
+    "cpu_c0_core_clk",
+    "1600000000"
+   ],
+   [
+    "cpu_c0_ace_clk",
+    "800000000"
+   ],
+   [
+    "cci550_clk",
+    "245760000"
+   ],
+   [
+    "pmua_aclk",
+    "245760000"
+   ]
+  ],
+  "volts": {
+   "aldo1": "3300000",
+   "aldo2": "500000",
+   "aldo3": "500000",
+   "aldo4": "500000",
+   "dldo1": "1200000",
+   "dldo2": "500000",
+   "dldo3": "500000",
+   "dldo4": "1950000",
+   "dldo5": "500000",
+   "dldo6": "1800000",
+   "dldo7": "500000",
+   "buck1": "1100000",
+   "buck2": "900000",
+   "buck3": "1800000",
+   "buck4": "3300000",
+   "buck5": "2100000",
+   "buck6": "1100000"
+  },
+  "cpu": [
+   "1600000"
+  ],
+  "cci": [
+   [
+    "2",
+    "CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76",
+    "hang"
+   ]
+  ],
+  "end": "MEMORY ERRORS or hang"
+ }
+]

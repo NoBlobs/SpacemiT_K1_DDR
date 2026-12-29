@@ -77,6 +77,8 @@ struct model {
 	bool win_alias;			/* the window is the MC: ddr+0x70 feeds the engine too */
 	bool dfc_no_mr14;		/* the DFC engine leaves MR14 alone */
 	bool eye_force_fail;		/* independent pattern always mismatches */
+	uint32_t eye_stale_step;	/* RX Vref step from which reads repeat one burst, 0 = never */
+	bool eye_mr14_moves;		/* 16 GiB: a MR14 write moves the DRAM data */
 	/* training state */
 	bool in_sr;
 	bool hung;
@@ -150,5 +152,7 @@ uint8_t model_default_tx_margin(const struct model *m, uint32_t step,
 /* Independent eye: PI seeds inside a delay window that widens at the Vref peak. */
 void model_seed_indep_eye(uint32_t fp);
 bool k1_mock_eye_fail(uint32_t fp);
+uint32_t k1_mock_eye_read(uint32_t fp, const volatile uint32_t *p, uint32_t i);
+extern uint32_t k1_mock_rank[2][2048];
 
 #endif /* K1_TEST_MODEL_H */

@@ -64,7 +64,7 @@ Standard RISC-V LP64 calling convention, entered at **offset 0** of the image
      - PLL1 VCO for 2400
    * - 2666
      - 2
-     - PLL1 VCO for 2666, same fp2 bank; SoC maximum
+     - PLL1 VCO for 2666, same fp2 bank; highest supported rate
    * - 1066
      - 1
      -
@@ -75,8 +75,9 @@ Standard RISC-V LP64 calling convention, entered at **offset 0** of the image
      - 0
      - PLL1 VCO for 2666; fp0 is ≈1333 MT/s (same MC bank as 1200)
    * - 2133
-     - 0 (LPDDR4X)
-     - no fp3 on LPDDR4X; the final DFC goes back to fp0
+     - 3
+     - PLL2; LPDDR4X too, although the specification says otherwise
+       (``logsRefs/058``)
    * - anything else
      - 0
      - treated as 1200; never rounded up to 2666

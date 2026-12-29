@@ -19,6 +19,9 @@ K1 SPL; it brings up the LPDDR4X memory from a cold controller (PLLs, controller
 and PHY programming, JEDEC power-up, training of every frequency point and the
 final frequency change) with no vendor blob.
 
+The same code also exists as a native driver of the U-Boot SPL, which needs no
+``ddr_fw.bin`` at all: :doc:`uboot-driver/index`.
+
 .. toctree::
    :maxdepth: 2
    :caption: Contents
@@ -26,6 +29,8 @@ final frequency change) with no vendor blob.
    hardware/index
    uboot-spl/index
    firmware/index
+   uboot-driver/index
+   overclocking/index
 
 Current status
 ==============
@@ -51,7 +56,7 @@ LPDDR4X                          1333, 2400 and 2666 MT/s; Linux boot and
                                  verified) is ``[measured]`` on the 2-rank 8 GiB
                                  package (``logsRefs/045-close-open-points-8gib/readme.md``)
 LPDDR4 (non-X)                   ``[open]`` **enabled, untested on silicon**;
-                                 IO table, WDQS words, PHY LDO and fp3 plan
+                                 IO table, WDQS words and PHY LDO setting
                                  are enabled in ``k1_ddr_boot()`` (buildable
                                  via ``-DK1_DDR_TYPE_LPDDR4``,
                                  :dc:`configurations`); MR14 sweep range and

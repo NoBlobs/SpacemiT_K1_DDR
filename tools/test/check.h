@@ -85,5 +85,7 @@ void test_cs1_cpu_buf(void);
 void test_indep_eye_2cs(void);
 void test_indep_eye_seed_outside(void);
 void test_indep_eye_verify_fail(void);
+void test_indep_eye_stale_vref(void);
+void test_indep_eye_mr14_moves(void);
 
 #endif /* K1_TEST_CHECK_H */

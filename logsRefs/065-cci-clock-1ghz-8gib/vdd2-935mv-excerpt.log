@@ -1,0 +1,80 @@
+BW 8 threads write 9.48 GB/s
+BW 8 threads read 10.29 GB/s
+BW 8 threads copy 3.96 GB/s
+LATENCY 4 MiB 186.9 ns
+LATENCY 64 MiB 235.5 ns
+LATENCY 1024 MiB 365.0 ns
+314572800 bytes (315 MB, 300 MiB) copied, 1.99504 s, 158 MB/s
+BAD pat 2 off 0xa33a2a18 got ffffff3e61fae5e7 want ffffffc161fae5e7 xor 000000ff00000000 again ffffff3e61fae5e7
+BAD pat 2 off 0x396ac438 got ffffff3ecbca4bc7 want ffffffc1cbca4bc7 xor 000000ff00000000 again ffffff3ecbca4bc7
+BAD pat 2 off 0x398f1238 got ffffff3ecba5fdc7 want ffffffc1cba5fdc7 xor 000000ff00000000 again ffffff3ecba5fdc7
+BAD pat 2 off 0xd909f038 got ffffff3e2c2b1fc7 want ffffffc12c2b1fc7 xor 000000ff00000000 again ffffff3e2c2b1fc7
+STAT passes 3 bad 4 readerr 4 writeerr 0 other 0 byteinv 4 bit0to1 0 bit1to0 0 word8 0 0 0 1 0 0 0 3 byte 0 0 0 0 4 0 0 0
+t 12 passes 7 bad 4
+BAD pat 2 off 0x9e75e438 got ffffff3e66bf2bc7 want ffffffc166bf2bc7 xor 000000ff00000000 again ffffff3e66bf2bc7
+STAT passes 9 bad 5 readerr 5 writeerr 0 other 0 byteinv 5 bit0to1 0 bit1to0 0 word8 0 0 0 1 0 0 0 4 byte 0 0 0 0 5 0 0 0
+RESULT MiB 6800 passes 13 secs 22 bad 5 moved 8.35 GB/s
+BITS 32:5 33:5 34:5 35:5 36:5 37:5 38:5 39:5
+LAT 267.7 ns 
+RC=1=
+[root@archlinux tmp]# 
+ALIVE1798426154
+RC=0=
+[root@archlinux tmp]# 
+PLL2 before 0050dd66 00000004 bfe00000 lock 1
+CCI reg 00000013 source MHz 1000.00 aclk reg 00000000 MHz 245.76
+RC=0=
+[root@archlinux tmp]# 
+WDT 75 s
+RC=0=
+[root@archlinux tmp]# 
+BW 1 threads write 8.17 GB/s
+BW 1 threads read 5.49 GB/s
+BW 1 threads copy 3.63 GB/s
+BW 8 threads write 9.49 GB/s
+BW 8 threads read 10.17 GB/s
+BW 8 threads copy 3.98 GB/s
+LATENCY 4 MiB 186.8 ns
+LATENCY 64 MiB 232.9 ns
+LATENCY 1024 MiB 372.1 ns
+314572800 bytes (315 MB, 300 MiB) copied, 1.9973 s, 157 MB/s
+BAD pat 2 off 0x11edd9a38 got ffffff3e098aa5c7 want ffffffc1098aa5c7 xor 000000ff00000000 again ffffff3e098aa5c7
+STAT passes 3 bad 1 readerr 1 writeerr 0 other 0 byteinv 1 bit0to1 0 bit1to0 0 word8 0 0 0 0 0 0 0 1 byte 0 0 0 0 1 0 0 0
+BAD pat 0 off 0x1527a0e98 got 0ece51c6d65b21ff want 0ece5139d65b21ff xor 000000ff00000000 again 0ece5139d65b21ff
+BAD pat 0 off 0x169f75138 got 870bb1663ba9a77c want 870bb1993ba9a77c xor 000000ff00000000 again 870bb1663ba9a77c
+STAT passes 7 bad 3 readerr 3 writeerr 0 other 0 byteinv 3 bit0to1 0 bit1to0 0 word8 0 0 0 1 0 0 0 2 byte 0 0 0 0 3 0 0 0
+t 12 passes 7 bad 3
+RESULT MiB 6800 passes 13 secs 22 bad 3 moved 8.38 GB/s
+BITS 32:3 33:3 34:3 35:3 36:3 37:3 38:3 39:3
+LAT 270.5 ns 
+RC=1=
+[root@archlinux tmp]# 
+ALIVE1798426207
+RC=0=
+[root@archlinux tmp]# 
+sys: 0x1000
+bm:2
+ROM: usb download handler
+ufastboot_handle_command: 00026e00
+Starting download of 159232 bytes
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+usb_rx_bytes : len= 159232 pBuf= 0xc0800000
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+usb_rx_bytes : len= 4096 pBuf= 0xc0838720
+fastboot_handle_command: continue
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+j...
+
+<debug_uart>
+
+U-Boot SPL 2027.01-rc5 (Dec 27 2026 - 23:30:27 -0300)
+Fail to detect board:-2
+vdd_core, value:1100000
+vdd_1v8, value:1800000
+testing_driver: cs_num 2, rate 0, type LPDDR4X
+SWEEP vdd_core 900000 uV
+ERR vdd2 reads 935000 uV, range 1060000 to 1170000
+ERR voltage not set
+testing_driver: press a key
+DDR> 
+DDR> volt vdd=900 vdd2=1100 vdd1=1800

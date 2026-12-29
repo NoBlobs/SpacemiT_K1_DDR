@@ -212,16 +212,17 @@ sizes from ``-fstack-usage`` (largest first):
 
 GCC's call-graph output does not follow the indirect calls (the logging sink,
 the stage table and the ``on_pass`` observer). Adding them by hand, the deepest
-chain is a log line from inside a training stage during a cold boot:
+chain is a log line of the independent eye during a cold boot:
 
 .. code-block:: text
 
-   k1_blob_ddr_init 352 -> k1_ddr_boot 304 -> k1_boot_pass 464 ->
-   k1_ddrt_train_pass 208 -> k1_stage_tx 176 -> k1_fail 48 -> k1_log 80 ->
-   blob_vlog 224 -> k1_vsnprintf 144 -> k1_put_field 64      ~ 2.1 KiB
+   k1_blob_ddr_init 352 -> k1_ddr_boot_fallback 176 -> k1_ddr_boot 304 ->
+   k1_boot_pass 464 -> boot_on_pass 96 -> k1_ddr_eye_measure 368 ->
+   k1_eye_train_byte 240 -> k1_log 80 -> blob_vlog 224 ->
+   k1_vsnprintf 144 -> k1_put_field 64                       ~ 2.5 KiB
 
 The re-train entry peaks at about 1.9 KiB. Keep the SPL stack comfortably above
-2 KiB of free space when calling the image; adding fields to
+3 KiB of free space when calling the image; adding fields to
 ``struct k1_ddrt_result`` grows the two largest frames directly.
 
 To reproduce the measurement, build a copy with

@@ -1,0 +1,57 @@
+== boot 1
+[    8] training PASS window 9
+[   16] U-Boot
+[   35] watchdog 150 s, starting Linux
+[   45] Linux shell
+[   46] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   54] {'aldo1': '3300000', 'aldo2': '500000', 'aldo3': '500000', 'aldo4': '500000', 'dldo1': '1200000', 'dldo2': '500000', 'dldo3': '500000', 'dldo4': '1900000', 'dldo5': '500000', 'dldo6': '1800000', 'dldo7': '500000', 'buck1': '1050000', 'buck2': '900000', 'buck3': '1800000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   54] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  599] terminal again
+[  599] OK
+BUILD 1 rc 0 secs 200.1 files 821 differ 0 sum 89ba4d274e04170c compiler-errors 0 kernel 0
+BUILD 2 rc 0 secs 199.7 files 821 differ 0 sum 89ba4d274e04170c compiler-errors 0 kernel 0
+END
+RESULT MiB 6000 passes 19 secs 27 bad 0 moved 8.90 GB/s
+dldo4 1900000
+buck1 1050000
+buck6 1100000
+1600000
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+== boot 2
+[    8] training PASS window 9
+[   16] U-Boot
+[   36] watchdog 150 s, starting Linux
+[   46] Linux shell
+[   46] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   54] {'aldo1': '3300000', 'aldo2': '500000', 'aldo3': '500000', 'aldo4': '500000', 'dldo1': '1200000', 'dldo2': '500000', 'dldo3': '500000', 'dldo4': '1900000', 'dldo5': '500000', 'dldo6': '1800000', 'dldo7': '500000', 'buck1': '1050000', 'buck2': '900000', 'buck3': '1800000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   54] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  600] terminal again
+[  600] OK
+BUILD 1 rc 0 secs 200.4 files 821 differ 0 sum 89ba4d274e04170c compiler-errors 0 kernel 0
+BUILD 2 rc 0 secs 199.4 files 821 differ 0 sum 89ba4d274e04170c compiler-errors 0 kernel 0
+END
+RESULT MiB 6000 passes 19 secs 27 bad 0 moved 8.88 GB/s
+dldo4 1900000
+buck1 1050000
+buck6 1100000
+1600000
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+== boot 3
+[    8] training PASS window 9
+[   17] U-Boot
+[   36] watchdog 150 s, starting Linux
+[   46] Linux shell
+[   46] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   54] {'aldo1': '3300000', 'aldo2': '500000', 'aldo3': '500000', 'aldo4': '500000', 'dldo1': '1200000', 'dldo2': '500000', 'dldo3': '500000', 'dldo4': '1900000', 'dldo5': '500000', 'dldo6': '1800000', 'dldo7': '500000', 'buck1': '1050000', 'buck2': '900000', 'buck3': '1800000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   54] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  599] terminal again
+[  599] OK
+BUILD 1 rc 0 secs 203.1 files 821 differ 0 sum 89ba4d274e04170c compiler-errors 0 kernel 0
+BUILD 2 rc 0 secs 201.7 files 821 differ 0 sum 89ba4d274e04170c compiler-errors 0 kernel 0
+END
+RESULT MiB 6000 passes 19 secs 27 bad 0 moved 8.84 GB/s
+dldo4 1900000
+buck1 1050000
+buck6 1100000
+1600000
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76

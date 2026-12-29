@@ -1,0 +1,69 @@
+fastboot_handle_command: 00023b40
+Starting download of 146240 bytes
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+usb_rx_bytes : len= 146240 pBuf= 0xc0800000
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+usb_rx_bytes : len= 4096 pBuf= 0xc0838720
+fastboot_handle_command: continue
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+j...
+
+<debug_uart>
+
+U-Boot SPL 2027.01-rc5 (Dec 27 2026 - 12:48:59 -0300)
+Fail to detect board:-2
+vdd_core, value:900000
+vdd_1v8, value:1800000
+k1-ddr: training requested at 2133 MT/s (fp3), eye centering enabled
+TEST: try 0 fp0 rc 0 stage 0 cs 0 phy 0x0 pi 0x80008067, rx vref 6 min 25, tx mr14 21 min 0
+TEST:   gate 16f70 16f6e 17372 16f70 / 17271 16e6d 17273 16e6f, 13e4 0x0a000402 300 0x0000080e 3b4 0x08000800
+k1-ddr: detected LPDDR4X 16384 MB (2 CS, x8)
+TEST: try 0 fp0 rc 0 stage 0 cs 0 phy 0x0 pi 0x80008067, rx vref 5 min 24, tx mr14 22 min 1
+TEST:   gate 1201f 11e1d 12021 11e1d / 12122 11f1e 12122 11d1e, 13e4 0x0c000402 300 0x0000080e 3b4 0x08000a00
+TEST: try 0 fp1 rc 0 stage 0 cs 0 phy 0x0 pi 0x80008067, rx vref 4 min 27, tx mr14 29 min 8
+TEST:   gate 11f20 11d1e 12122 11d1e / 12122 11f1e 12122 11d1e, 13e4 0x0c000402 300 0x0000080e 3b4 0x08000a00
+TEST: try 0 fp3 rc -5 stage 8 cs 0 phy 0xc pi 0x80008067, rx vref 0 min 0, tx mr14 25 min 0
+TEST:   gate 10000 10000 10000 10000 / 10000 10000 10000 10000, 13e4 0x19000a02 300 0x00000c18 3b4 0x08001400
+TEST: try 1 fp0 rc 0 stage 0 cs 0 phy 0x0 pi 0x80008067, rx vref 4 min 24, tx mr14 21 min 0
+TEST:   gate 1706f 16e6d 17273 16e6f / 17170 16d6e 17172 16f6e, 13e4 0x0a000402 300 0x0000080e 3b4 0x08000800
+TEST: try 1 fp0 rc 0 stage 0 cs 0 phy 0x0 pi 0x80008067, rx vref 5 min 24, tx mr14 21 min 0
+TEST:   gate 11f20 11d1e 12122 11d1e / 12122 11f1e 12122 11d1e, 13e4 0x0c000402 300 0x0000080e 3b4 0x08000a00
+TEST: try 1 fp1 rc 0 stage 0 cs 0 phy 0x0 pi 0x80008067, rx vref 3 min 27, tx mr14 29 min 8
+TEST:   gate 11f20 11d1e 12122 11d1e / 12122 11d1e 12122 11d1e, 13e4 0x0c000402 300 0x0000080e 3b4 0x08000a00
+TEST: try 1 fp3 rc 0 stage 0 cs 0 phy 0x0 pi 0x80008067, rx vref 4 min 12, tx mr14 32 min 11
+TEST:   gate 12122 11f20 12324 11f20 / 12324 11f22 12324 11f20, 13e4 0x15000802 300 0x00000c18 3b4 0x08001400
+TEST: try 1 fp2 rc 0 stage 0 cs 0 phy 0x0 pi 0x80008067, rx vref 5 min 11, tx mr14 30 min 9
+TEST:   gate 12122 11f20 12324 11f20 / 12324 11f20 12324 11f20, 13e4 0x15000802 300 0x00000c18 3b4 0x08001000
+k1-ddr: training successful! running at 2133 MT/s (fp3)
+TEST: PMU clksel 0x00033b00, CTL_FREQ 0xf0800400
+k1-ddr: timings: CL26 WL12 tRCD20 tRP20 tRAS45 tRC68 (clocks at 1066 MHz)
+DDR is ready
+No SPI controller (-19)
+Trying to boot from UART
+CCCCLoaded 1147647 bytes
+
+<debug_uart>
+
+
+U-Boot 2027.01-rc5-00011-gc1c51ea21d33 (Dec 27 2026 - 08:13:25 -0300)
+
+DRAM:  16 GiB
+Core:  358 devices, 28 uclasses, devicetree: board
+MMC:   mmc@d4280000: 1, mmc@d4281000: 0
+Loading Environment from nowhere...Loading Environment from nowhere... OK
+HDMI: no display connected
+HDMI: no display connected
+HDMI: no display connected
+HDMI: no display connected
+In:    serial
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+Net:   No ethernet found.
+[?25h
+[2KHit any key to stop autoboot: 2[2KHit any key to stop autoboot: 0
+=> version
+U-Boot 2027.01-rc5-00011-gc1c51ea21d33 (Dec 27 2026 - 08:13:25 -0300)
+
+riscv64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0
+GNU ld (GNU Binutils for Debian) 2.44
+=> 

@@ -1,0 +1,148 @@
+== 2400 11:37:59
+[    4] training PASS window 11
+sent gpuload.sh
+sent vkenv.sh
+sent novideo.so
+sent cube.sh
+sent tgv
+gpu_clk 1000000000 pll2_d3
+-- GPU 1000000000
+CUBE 500x500 , mode 1, format 37 FNV 762d81f62d3c5228 1500 frames, 272.5 FPS, 3.670 ms/frame  RC 0
+CUBE 1920x1080 , mode 1, format 37 FNV bba94580ca61c6e3 600 frames, 129.6 FPS, 7.717 ms/frame  RC 0
+CUBE 3840x2160 , mode 1, format 37 FNV eee4d2191b09888d 250 frames, 44.7 FPS, 22.352 ms/frame  RC 0
+CUBE 500x500 , mode 1, format 37 FNV 762d81f62d3c5228 1500 frames, 272.3 FPS, 3.672 ms/frame  RC 0
+CUBE 1920x1080 , mode 1, format 37 FNV bba94580ca61c6e3 600 frames, 129.7 FPS, 7.712 ms/frame  RC 0
+CUBE 3840x2160 , mode 1, format 37 FNV eee4d2191b09888d 250 frames, 44.7 FPS, 22.364 ms/frame  RC 0
+CUBE 500x500 , mode 1, format 37 FNV 762d81f62d3c5228 1500 frames, 273.7 FPS, 3.654 ms/frame  RC 0
+CUBE 1920x1080 , mode 1, format 37 FNV bba94580ca61c6e3 600 frames, 130.2 FPS, 7.678 ms/frame  RC 0
+CUBE 3840x2160 , mode 1, format 37 FNV eee4d2191b09888d 250 frames, 44.8 FPS, 22.340 ms/frame  RC 0
+PASS    bench-throughput   13942.4 ms  500 dispatches, 250 renders, 500 copies per sample, all of them accounted for
+                                                   min      median         p95
+        dispatch, each after the last           363.46      363.83      365.06 us/job (10)
+        render, each on top of the last        1148.93     1150.02     1151.78 us/job (10)
+        copy, independent                       402.13      402.63      403.17 us/job (10)
+RC 0
+[    0.000000] Kernel command line: root=UUID=x rootwait rootfstype=ext4 ro rootflags=noload fsck.mode=skip fastboot clk_ignore_unused pd_ignore_unused swiotlb=65536 console=ttyS0,115200 earlycon=sbi modprobe.blacklist=powervr initcall_blacklist=pcie_portdrv_init init=/bin/bash
+gpu_clk 1000000000
+gpu_clk 819200000 pll1_d3_819p2
+-- GPU 819200000
+CUBE 500x500 , mode 1, format 37 FNV 762d81f62d3c5228 1500 frames, 253.9 FPS, 3.938 ms/frame  RC 0
+CUBE 1920x1080 , mode 1, format 37 FNV bba94580ca61c6e3 600 frames, 115.6 FPS, 8.647 ms/frame  RC 0
+CUBE 3840x2160 , mode 1, format 37 FNV eee4d2191b09888d 250 frames, 38.6 FPS, 25.915 ms/frame  RC 0
+CUBE 500x500 , mode 1, format 37 FNV 762d81f62d3c5228 1500 frames, 255.4 FPS, 3.915 ms/frame  RC 0
+CUBE 1920x1080 , mode 1, format 37 FNV bba94580ca61c6e3 600 frames, 115.8 FPS, 8.634 ms/frame  RC 0
+CUBE 3840x2160 , mode 1, format 37 FNV eee4d2191b09888d 250 frames, 38.6 FPS, 25.903 ms/frame  RC 0
+CUBE 500x500 , mode 1, format 37 FNV 762d81f62d3c5228 1500 frames, 253.5 FPS, 3.944 ms/frame  RC 0
+CUBE 1920x1080 , mode 1, format 37 FNV bba94580ca61c6e3 600 frames, 115.5 FPS, 8.656 ms/frame  RC 0
+CUBE 3840x2160 , mode 1, format 37 FNV eee4d2191b09888d 250 frames, 38.6 FPS, 25.896 ms/frame  RC 0
+PASS    bench-throughput   14602.9 ms  500 dispatches, 250 renders, 500 copies per sample, all of them accounted for
+                                                   min      median         p95
+        dispatch, each after the last           391.18      392.49      396.39 us/job (10)
+        render, each on top of the last        1233.75     1234.58     1235.49 us/job (10)
+        copy, independent                       424.26      425.14      426.88 us/job (10)
+RC 0
+[    0.000000] Kernel command line: root=UUID=x rootwait rootfstype=ext4 ro rootflags=noload fsck.mode=skip fastboot clk_ignore_unused pd_ignore_unused swiotlb=65536 console=ttyS0,115200 earlycon=sbi modprobe.blacklist=powervr initcall_blacklist=pcie_portdrv_init init=/bin/bash
+gpu_clk 819200000
+dldo4 1800000
+buck1 1100000
+1600000
+[  265] OK
+== 2666 11:42:28
+[    4] training PASS window 10
+sent gpuload.sh
+sent vkenv.sh
+sent novideo.so
+sent cube.sh
+sent tgv
+gpu_clk 1000000000 pll2_d3
+-- GPU 1000000000
+CUBE 500x500 , mode 1, format 37 FNV 762d81f62d3c5228 1500 frames, 286.9 FPS, 3.486 ms/frame  RC 0
+CUBE 1920x1080 , mode 1, format 37 FNV bba94580ca61c6e3 600 frames, 133.6 FPS, 7.487 ms/frame  RC 0
+CUBE 3840x2160 , mode 1, format 37 FNV eee4d2191b09888d 250 frames, 46.0 FPS, 21.738 ms/frame  RC 0
+CUBE 500x500 , mode 1, format 37 FNV 762d81f62d3c5228 1500 frames, 285.3 FPS, 3.505 ms/frame  RC 0
+CUBE 1920x1080 , mode 1, format 37 FNV bba94580ca61c6e3 600 frames, 134.4 FPS, 7.443 ms/frame  RC 0
+CUBE 3840x2160 , mode 1, format 37 FNV eee4d2191b09888d 250 frames, 46.0 FPS, 21.731 ms/frame  RC 0
+CUBE 500x500 , mode 1, format 37 FNV 762d81f62d3c5228 1500 frames, 287.6 FPS, 3.477 ms/frame  RC 0
+CUBE 1920x1080 , mode 1, format 37 FNV bba94580ca61c6e3 600 frames, 134.9 FPS, 7.415 ms/frame  RC 0
+CUBE 3840x2160 , mode 1, format 37 FNV eee4d2191b09888d 250 frames, 46.0 FPS, 21.716 ms/frame  RC 0
+PASS    bench-throughput   13381.3 ms  500 dispatches, 250 renders, 500 copies per sample, all of them accounted for
+                                                   min      median         p95
+        dispatch, each after the last           348.19      349.28      350.16 us/job (10)
+        render, each on top of the last        1083.83     1084.85     1087.67 us/job (10)
+        copy, independent                       384.35      384.67      385.83 us/job (10)
+RC 0
+[    0.000000] Kernel command line: root=UUID=x rootwait rootfstype=ext4 ro rootflags=noload fsck.mode=skip fastboot clk_ignore_unused pd_ignore_unused swiotlb=65536 console=ttyS0,115200 earlycon=sbi modprobe.blacklist=powervr initcall_blacklist=pcie_portdrv_init init=/bin/bash
+gpu_clk 1000000000
+gpu_clk 819200000 pll1_d3_819p2
+-- GPU 819200000
+CUBE 500x500 , mode 1, format 37 FNV 762d81f62d3c5228 1500 frames, 263.7 FPS, 3.793 ms/frame  RC 0
+CUBE 1920x1080 , mode 1, format 37 FNV bba94580ca61c6e3 600 frames, 118.4 FPS, 8.448 ms/frame  RC 0
+CUBE 3840x2160 , mode 1, format 37 FNV eee4d2191b09888d 250 frames, 39.2 FPS, 25.527 ms/frame  RC 0
+CUBE 500x500 , mode 1, format 37 FNV 762d81f62d3c5228 1500 frames, 263.7 FPS, 3.792 ms/frame  RC 0
+CUBE 1920x1080 , mode 1, format 37 FNV bba94580ca61c6e3 600 frames, 118.3 FPS, 8.450 ms/frame  RC 0
+CUBE 3840x2160 , mode 1, format 37 FNV eee4d2191b09888d 250 frames, 39.1 FPS, 25.607 ms/frame  RC 0
+CUBE 500x500 , mode 1, format 37 FNV 762d81f62d3c5228 1500 frames, 260.4 FPS, 3.840 ms/frame  RC 0
+CUBE 1920x1080 , mode 1, format 37 FNV bba94580ca61c6e3 600 frames, 118.2 FPS, 8.461 ms/frame  RC 0
+CUBE 3840x2160 , mode 1, format 37 FNV eee4d2191b09888d 250 frames, 39.1 FPS, 25.565 ms/frame  RC 0
+PASS    bench-throughput   14026.6 ms  500 dispatches, 250 renders, 500 copies per sample, all of them accounted for
+                                                   min      median         p95
+        dispatch, each after the last           374.09      375.05      378.73 us/job (10)
+        render, each on top of the last        1162.47     1163.01     1163.78 us/job (10)
+        copy, independent                       410.23      411.01      413.76 us/job (10)
+RC 0
+[    0.000000] Kernel command line: root=UUID=x rootwait rootfstype=ext4 ro rootflags=noload fsck.mode=skip fastboot clk_ignore_unused pd_ignore_unused swiotlb=65536 console=ttyS0,115200 earlycon=sbi modprobe.blacklist=powervr initcall_blacklist=pcie_portdrv_init init=/bin/bash
+gpu_clk 819200000
+dldo4 1800000
+buck1 1100000
+1600000
+[  258] OK
+== 3200 11:46:51
+[    8] training PASS window 9
+sent gpuload.sh
+sent vkenv.sh
+sent novideo.so
+sent cube.sh
+sent tgv
+gpu_clk 1000000000 pll2_d3
+-- GPU 1000000000
+CUBE 500x500 , mode 1, format 37 FNV 762d81f62d3c5228 1500 frames, 296.3 FPS, 3.375 ms/frame  RC 0
+CUBE 1920x1080 , mode 1, format 37 FNV bba94580ca61c6e3 600 frames, 136.6 FPS, 7.320 ms/frame  RC 0
+CUBE 3840x2160 , mode 1, format 37 FNV eee4d2191b09888d 250 frames, 46.0 FPS, 21.754 ms/frame  RC 0
+CUBE 500x500 , mode 1, format 37 FNV 762d81f62d3c5228 1500 frames, 294.2 FPS, 3.399 ms/frame  RC 0
+CUBE 1920x1080 , mode 1, format 37 FNV bba94580ca61c6e3 600 frames, 135.5 FPS, 7.380 ms/frame  RC 0
+CUBE 3840x2160 , mode 1, format 37 FNV eee4d2191b09888d 250 frames, 46.1 FPS, 21.706 ms/frame  RC 0
+CUBE 500x500 , mode 1, format 37 FNV 762d81f62d3c5228 1500 frames, 296.2 FPS, 3.376 ms/frame  RC 0
+CUBE 1920x1080 , mode 1, format 37 FNV bba94580ca61c6e3 600 frames, 136.3 FPS, 7.338 ms/frame  RC 0
+CUBE 3840x2160 , mode 1, format 37 FNV eee4d2191b09888d 250 frames, 45.9 FPS, 21.785 ms/frame  RC 0
+PASS    bench-throughput   12841.9 ms  500 dispatches, 250 renders, 500 copies per sample, all of them accounted for
+                                                   min      median         p95
+        dispatch, each after the last           329.16      331.48      335.87 us/job (10)
+        render, each on top of the last        1021.98     1022.70     1026.94 us/job (10)
+        copy, independent                       362.32      362.91      364.07 us/job (10)
+RC 0
+[    0.000000] Kernel command line: root=UUID=x rootwait rootfstype=ext4 ro rootflags=noload fsck.mode=skip fastboot clk_ignore_unused pd_ignore_unused swiotlb=65536 console=ttyS0,115200 earlycon=sbi modprobe.blacklist=powervr initcall_blacklist=pcie_portdrv_init init=/bin/bash
+gpu_clk 1000000000
+gpu_clk 819200000 pll1_d3_819p2
+-- GPU 819200000
+CUBE 500x500 , mode 1, format 37 FNV 762d81f62d3c5228 1500 frames, 272.3 FPS, 3.672 ms/frame  RC 0
+CUBE 1920x1080 , mode 1, format 37 FNV bba94580ca61c6e3 600 frames, 119.7 FPS, 8.354 ms/frame  RC 0
+CUBE 3840x2160 , mode 1, format 37 FNV eee4d2191b09888d 250 frames, 39.2 FPS, 25.480 ms/frame  RC 0
+CUBE 500x500 , mode 1, format 37 FNV 762d81f62d3c5228 1500 frames, 269.9 FPS, 3.705 ms/frame  RC 0
+CUBE 1920x1080 , mode 1, format 37 FNV bba94580ca61c6e3 600 frames, 119.1 FPS, 8.399 ms/frame  RC 0
+CUBE 3840x2160 , mode 1, format 37 FNV eee4d2191b09888d 250 frames, 39.3 FPS, 25.472 ms/frame  RC 0
+CUBE 500x500 , mode 1, format 37 FNV 762d81f62d3c5228 1500 frames, 272.2 FPS, 3.674 ms/frame  RC 0
+CUBE 1920x1080 , mode 1, format 37 FNV bba94580ca61c6e3 600 frames, 120.0 FPS, 8.334 ms/frame  RC 0
+CUBE 3840x2160 , mode 1, format 37 FNV eee4d2191b09888d 250 frames, 39.3 FPS, 25.460 ms/frame  RC 0
+PASS    bench-throughput   13514.6 ms  500 dispatches, 250 renders, 500 copies per sample, all of them accounted for
+                                                   min      median         p95
+        dispatch, each after the last           358.73      359.53      362.26 us/job (10)
+        render, each on top of the last        1103.16     1104.06     1104.40 us/job (10)
+        copy, independent                       393.93      394.49      397.39 us/job (10)
+RC 0
+[    0.000000] Kernel command line: root=UUID=x rootwait rootfstype=ext4 ro rootflags=noload fsck.mode=skip fastboot clk_ignore_unused pd_ignore_unused swiotlb=65536 console=ttyS0,115200 earlycon=sbi modprobe.blacklist=powervr initcall_blacklist=pcie_portdrv_init init=/bin/bash
+gpu_clk 819200000
+dldo4 1900000
+buck1 1100000
+1600000
+[  257] OK
+ALL DONE 11:51:13

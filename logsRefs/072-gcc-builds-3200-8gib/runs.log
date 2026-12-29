@@ -1,0 +1,32 @@
+== 3200-1100-1900
+[    8] training PASS window 8
+[   17] U-Boot
+[   36] watchdog 150 s, starting Linux
+[   46] Linux shell
+[   46] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   54] {'aldo1': '3300000', 'aldo2': '500000', 'aldo3': '500000', 'aldo4': '500000', 'dldo1': '1200000', 'dldo2': '500000', 'dldo3': '500000', 'dldo4': '1900000', 'dldo5': '500000', 'dldo6': '1800000', 'dldo7': '500000', 'buck1': '1100000', 'buck2': '900000', 'buck3': '1800000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   54] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[ 2071] terminal again
+[ 2071] OK
+BUILD 1 rc 0 secs 202.2 files 821 differ 0 sum 89ba4d274e04170c compiler-errors 0 kernel 0
+BUILD 2 rc 0 secs 202.4 files 821 differ 0 sum 89ba4d274e04170c compiler-errors 0 kernel 0
+BUILD 3 rc 0 secs 202.0 files 821 differ 0 sum 89ba4d274e04170c compiler-errors 0 kernel 0
+BUILD 4 rc 0 secs 201.8 files 821 differ 0 sum 89ba4d274e04170c compiler-errors 0 kernel 0
+BUILD 5 rc 0 secs 202.3 files 821 differ 0 sum 89ba4d274e04170c compiler-errors 0 kernel 0
+BUILD 6 rc 0 secs 202.0 files 821 differ 0 sum 89ba4d274e04170c compiler-errors 0 kernel 0
+BUILD 7 rc 0 secs 202.4 files 821 differ 0 sum 89ba4d274e04170c compiler-errors 0 kernel 0
+BUILD 8 rc 0 secs 201.2 files 821 differ 0 sum 89ba4d274e04170c compiler-errors 0 kernel 0
+END
+== 2666-1100-1800
+[    4] training PASS window 10
+[   12] U-Boot
+[   32] watchdog 150 s, starting Linux
+[   42] Linux shell
+[   42] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   50] {'aldo1': '3300000', 'aldo2': '500000', 'aldo3': '500000', 'aldo4': '500000', 'dldo1': '1200000', 'dldo2': '500000', 'dldo3': '500000', 'dldo4': '1800000', 'dldo5': '500000', 'dldo6': '1800000', 'dldo7': '500000', 'buck1': '1100000', 'buck2': '900000', 'buck3': '1800000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   50] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  570] terminal again
+[  570] OK
+BUILD 1 rc 0 secs 205.3 files 821 differ 0 sum 89ba4d274e04170c compiler-errors 0 kernel 0
+BUILD 2 rc 0 secs 205.0 files 821 differ 0 sum 89ba4d274e04170c compiler-errors 0 kernel 0
+END

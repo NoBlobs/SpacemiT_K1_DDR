@@ -1,0 +1,19 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Thalles Campagnani
+// Each invocation reads 1 KiB and leaves only a sum of it: one wrong bit changes the
+// sum. It is chained to the sum of the dispatch before, so a lost dispatch shows too.
+#version 450
+layout(local_size_x = 32) in;
+layout(std430, set = 0, binding = 0) readonly buffer A { uvec4 a[]; };
+layout(std430, set = 0, binding = 1) buffer S { uint s[]; };
+
+void main()
+{
+	uint id = gl_GlobalInvocationID.x;
+	uint p = id * 64u;
+	uvec4 t = uvec4(0u);
+
+	for (uint i = 0u; i < 64u; i += 4u)
+		t += a[p + i] + a[p + i + 1u] + a[p + i + 2u] + a[p + i + 3u];
+	s[id] = s[id] * 16777619u + t.x + 3u * t.y + 5u * t.z + 7u * t.w;
+}

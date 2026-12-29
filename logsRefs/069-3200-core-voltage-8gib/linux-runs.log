@@ -1,0 +1,160 @@
+# v3200-1050-a
+[    8] training PASS window 9
+[   16] U-Boot
+[   36] watchdog 150 s, starting Linux
+[   46] Linux shell
+[   46] clocks [('cpu_c1_core_clk', '1600000000'), ('cpu_c1_ace_clk', '800000000'), ('cpu_c0_core_clk', '1600000000'), ('cpu_c0_ace_clk', '800000000'), ('cci550_clk', '245760000'), ('pmua_aclk', '245760000')]
+[   54] {'aldo1': '3300000', 'aldo2': '500000', 'aldo3': '500000', 'aldo4': '500000', 'dldo1': '1200000', 'dldo2': '500000', 'dldo3': '500000', 'dldo4': '1950000', 'dldo5': '500000', 'dldo6': '1800000', 'dldo7': '500000', 'buck1': '1050000', 'buck2': '900000', 'buck3': '1800000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1600000'] ['/dev/mmcblk0p6 / ext4 ro']
+[   54] CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[   54] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  116] ['copied, 2.16508 s, 145 MB/s'] ['1 threads write 8.17', '1 threads read 5.48', '1 threads copy 3.79', '8 threads write 9.93', '8 threads read 10.70', '8 threads copy 4.09'] ['4 MiB 189.0', '64 MiB 235.5', '1024 MiB 372.1'] [('MiB 6800 passes 25 secs 40 bad 0 moved 8.85 GB/s', '')]
+[  116] after: [('aldo1', '3300000'), ('aldo2', '500000'), ('aldo3', '500000'), ('aldo4', '500000'), ('dldo1', '1200000'), ('dldo2', '500000'), ('dldo3', '500000'), ('dldo4', '1950000'), ('dldo5', '500000'), ('dldo6', '1800000'), ('dldo7', '500000'), ('buck1', '1050000'), ('buck2', '900000'), ('buck3', '1800000'), ('buck4', '3300000'), ('buck5', '2100000'), ('buck6', '1100000')]
+[  119] FDL again
+[  119] OK
+# v3200-1000-a
+[    8] training PASS window 9
+[   17] U-Boot
+[   36] watchdog 150 s, starting Linux
+[   46] Linux shell
+[   46] clocks [('cci550_clk', '245760000'), ('pmua_aclk', '245760000'), ('cpu_c1_core_clk', '1228800000'), ('cpu_c1_ace_clk', '614400000'), ('cpu_c0_core_clk', '1228800000'), ('cpu_c0_ace_clk', '614400000')]
+[   56] {'aldo1': '3300000', 'aldo2': '500000', 'aldo3': '500000', 'aldo4': '500000', 'dldo1': '1200000', 'dldo2': '500000', 'dldo3': '500000', 'dldo4': '1950000', 'dldo5': '500000', 'dldo6': '1800000', 'dldo7': '500000', 'buck1': '1000000', 'buck2': '900000', 'buck3': '1800000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1228800'] ['/dev/mmcblk0p6 / ext4 ro']
+[   56] CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[   56] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  121] ['copied, 2.23245 s, 141 MB/s'] ['1 threads write 8.16', '1 threads read 4.24', '1 threads copy 3.65', '8 threads write 9.87', '8 threads read 10.09', '8 threads copy 4.16'] ['4 MiB 202.5', '64 MiB 260.1', '1024 MiB 402.3'] [('', 'STAT passes 7 bad 1 readerr 1 writeerr 0 other 0 byteinv 0 bit0to1 0 bit1to0 1 word8 0 0 0 0 0 0 0 1 byte 0 0 0 0 1 0 0 0'), ('MiB 6800 passes 23 secs 41 bad 1 moved 7.93 GB/s', '')]
+[  122] after: [('aldo1', '3300000'), ('aldo2', '500000'), ('aldo3', '500000'), ('aldo4', '500000'), ('dldo1', '1200000'), ('dldo2', '500000'), ('dldo3', '500000'), ('dldo4', '1950000'), ('dldo5', '500000'), ('dldo6', '1800000'), ('dldo7', '500000'), ('buck1', '1000000'), ('buck2', '900000'), ('buck3', '1800000'), ('buck4', '3300000'), ('buck5', '2100000'), ('buck6', '1100000')]
+[  125] FDL again
+[  125] MEMORY ERRORS or hang
+[?2004l
+[?2004h[root@archlinux tmp]# [?2004l
+WDT 1 s
+[?2004h[root@archlinux tmp]# sys: 0x1000
+bm:2
+ROM: usb download handler
+usb2d_initialize : enter 
+Controller Run
+usb rst int
+SETUP: 0x80 0x6 0x100 
+usb rst int
+SETUP: 0x0 0x5 0xb 
+SETUP: 0x80 0x6 0x100 
+SETUP: 0x80 0x6 0x200 
+SETUP: 0x80 0x6 0x200 
+SETUP: 0x80 0x6 0x300 
+SETUP: 0x80 0x6 0x302 
+SETUP: 0x80 0x6 0x301 
+SETUP: 0x80 0x6 0x30a 
+SETUP: 0x0 0x9 0x1 
+usb_rx_bytes : len= 4096 pBuf= 0xc0838720
+SETUP: 0x80 0x6 0x302 
+SETUP: 0x80 0x6 0x304 
+
+# v3200-950-a
+[    8] training PASS window 9
+[   16] U-Boot
+[   35] watchdog 150 s, starting Linux
+[   46] Linux shell
+[   46] clocks [('cci550_clk', '245760000'), ('pmua_aclk', '245760000'), ('cpu_c1_core_clk', '1228800000'), ('cpu_c1_ace_clk', '614400000'), ('cpu_c0_core_clk', '1228800000'), ('cpu_c0_ace_clk', '614400000')]
+[   55] {'aldo1': '3300000', 'aldo2': '500000', 'aldo3': '500000', 'aldo4': '500000', 'dldo1': '1200000', 'dldo2': '500000', 'dldo3': '500000', 'dldo4': '1950000', 'dldo5': '500000', 'dldo6': '1800000', 'dldo7': '500000', 'buck1': '950000', 'buck2': '900000', 'buck3': '1800000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1228800'] ['/dev/mmcblk0p6 / ext4 ro']
+[   55] CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[   55] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  121] ['copied, 2.22243 s, 142 MB/s'] ['1 threads write 8.15', '1 threads read 4.25', '1 threads copy 3.69', '8 threads write 10.33', '8 threads read 10.27', '8 threads copy 4.20'] ['4 MiB 199.1', '64 MiB 256.5', '1024 MiB 397.6'] [('MiB 6800 passes 23 secs 41 bad 0 moved 8.00 GB/s', '')]
+[  141] after: []
+[  275] FDL again
+[  275] OK
+# v3200-900-a
+[    8] training PASS window 9
+[   49] no U-Boot
+[   54] HANG between the training and U-Boot
+boot
+testing_driver: leaving, vdd 900000 uV
+DDR is ready
+No SPI controller (-19)
+Trying to boot from UART
+Cspl: ymodem err - Cancelled
+Error: -1
+SPL: Unsupported Boot Device!
+Trying to boot from MMC1
+
+# v3200-1000-b
+[    8] training PASS window 9
+[   17] U-Boot
+[   36] watchdog 150 s, starting Linux
+[   46] Linux shell
+[   46] clocks [('cci550_clk', '245760000'), ('pmua_aclk', '245760000'), ('cpu_c1_core_clk', '1228800000'), ('cpu_c1_ace_clk', '614400000'), ('cpu_c0_core_clk', '1228800000'), ('cpu_c0_ace_clk', '614400000')]
+[   55] {'aldo1': '3300000', 'aldo2': '500000', 'aldo3': '500000', 'aldo4': '500000', 'dldo1': '1200000', 'dldo2': '500000', 'dldo3': '500000', 'dldo4': '1950000', 'dldo5': '500000', 'dldo6': '1800000', 'dldo7': '500000', 'buck1': '1000000', 'buck2': '900000', 'buck3': '1800000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1228800'] ['/dev/mmcblk0p6 / ext4 ro']
+[   56] CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[   56] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  121] ['copied, 2.17818 s, 144 MB/s'] ['1 threads write 8.15', '1 threads read 4.24', '1 threads copy 3.56', '8 threads write 9.85', '8 threads read 10.26', '8 threads copy 4.07'] ['4 MiB 202.7', '64 MiB 259.6', '1024 MiB 404.6'] [('MiB 6800 passes 23 secs 41 bad 0 moved 8.00 GB/s', '')]
+[  121] after: [('aldo1', '3300000'), ('aldo2', '500000'), ('aldo3', '500000'), ('aldo4', '500000'), ('dldo1', '1200000'), ('dldo2', '500000'), ('dldo3', '500000'), ('dldo4', '1950000'), ('dldo5', '500000'), ('dldo6', '1800000'), ('dldo7', '500000'), ('buck1', '1000000'), ('buck2', '900000'), ('buck3', '1800000'), ('buck4', '3300000'), ('buck5', '2100000'), ('buck6', '1100000')]
+[  124] FDL again
+[  124] OK
+# v3200-950-b
+[    8] training PASS window 9
+[   16] U-Boot
+[   35] watchdog 150 s, starting Linux
+[   46] Linux shell
+[   46] clocks [('cci550_clk', '245760000'), ('pmua_aclk', '245760000'), ('cpu_c1_core_clk', '1228800000'), ('cpu_c1_ace_clk', '614400000'), ('cpu_c0_core_clk', '1228800000'), ('cpu_c0_ace_clk', '614400000')]
+[   55] {'aldo1': '3300000', 'aldo2': '500000', 'aldo3': '500000', 'aldo4': '500000', 'dldo1': '1200000', 'dldo2': '500000', 'dldo3': '500000', 'dldo4': '1950000', 'dldo5': '500000', 'dldo6': '1800000', 'dldo7': '500000', 'buck1': '950000', 'buck2': '900000', 'buck3': '1800000', 'buck4': '3300000', 'buck5': '2100000', 'buck6': '1100000'} CPU ['1228800'] ['/dev/mmcblk0p6 / ext4 ro']
+[   55] CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[   55] CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+[  121] ['copied, 2.01491 s, 156 MB/s'] ['1 threads write 8.16', '1 threads read 4.25', '1 threads copy 3.52', '8 threads write 9.92', '8 threads read 10.17', '8 threads copy 4.04'] ['4 MiB 199.1', '64 MiB 256.3', '1024 MiB 396.9'] [('MiB 6800 passes 23 secs 41 bad 0 moved 8.00 GB/s', '')]
+[  141] no answer, once more
+[  162] silence: hang
+[  162] after: []
+[  275] FDL again
+[  275] MEMORY ERRORS or hang
+[?2004l
+[?2004h> [?2004l
+[?2004h> [?2004l
+[?2004h> sys: 0x1000
+bm:2
+ROM: usb download handler
+
+# v3200-925-b
+[    8] training PASS window 9
+[   16] U-Boot
+[   35] watchdog 150 s, starting Linux
+[   56] Linux shell
+[   57] clocks [('cci550_clk', '245760000'), ('pmua_aclk', '245760000'), ('cpu_c1_core_clk', '614400000'), ('cpu_c1_ace_clk', '307200000'), ('cpu_c0_core_clk', '614400000'), ('cpu_c0_ace_clk', '307200000')]
+[   75] {} CPU [] ['/dev/mmcblk0p6 / ext4 ro']
+[   75] CCI reg 00000110 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[   75] CCI reg 00000010 source MHz 491.52 aclk reg 00000000 MHz 245.76
+[  175] silence: hang
+[  194] after: []
+[  197] FDL again
+[  197] MEMORY ERRORS or hang
+[?2004h[root@archlinux tmp]# [?2004l
+cat: /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq: No such file or directory
+CPU
+/dev/mmcblk0p6 / ext4 ro,relatime,norecovery 0 0
+[    1.367003] aldo2: failed to get the current voltage: -EINVAL
+[    1.367055] spacemit-p1-regulator spacemit-p1-regulator.1.auto: error -EINVAL: error registering regulator aldo2
+[    1.367086] spacemit-p1-regulator spacemit-p1-regulator.1.auto: probe with driver spacemit-p1-regulator failed with error -22
+RC=0=
+[?2004h[root@archlinux tmp]# [?2004l
+[?2004h[root@archlinux tmp]# [?2004l
+WDT 1 s
+[?2004h[root@archlinux tmp]# sys: 0x1000
+bm:2
+ROM: usb download handler
+usb2d_initialize : enter 
+Controller Run
+usb rst int
+SETUP: 0x80 0x6 0x100 
+usb rst int
+SETUP: 0x0 0x5 0x10 
+S
+# v3200-900-b
+[    8] training PASS window 9
+[   49] no U-Boot
+[   54] HANG between the training and U-Boot
+boot wdt
+testing_driver: leaving, vdd 900000 uV
+DDR is ready
+No SPI controller (-19)
+Trying to boot from UART
+Cspl: ymodem err - Cancelled
+Error: -1
+SPL: Unsupported Boot Device!
+Trying to boot from MMC1
+

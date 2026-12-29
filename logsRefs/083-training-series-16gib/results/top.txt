@@ -1,0 +1,15 @@
+[ddrsh] prompt on /dev/ttyUSB0
+3/3  cl=40 rxodt=5 rxdrv=5 socodt=6 mem=4 vdd=1160 vdd1=1950 rate=3700 fp=2 vdd2=1100   | PASS w7; PASS w7; PASS w7
+3/3  cl=40 rxodt=5 rxdrv=5 socodt=6 mem=4 vdd=1160 vdd1=1950 rate=3800 fp=2 vdd2=1100   | PASS w7; PASS w7; PASS w7
+3/3  cl=40 rxodt=5 rxdrv=5 socodt=6 mem=4 vdd=1160 vdd1=1950 rate=3866 fp=2 vdd2=1100   | PASS w7; PASS w7; PASS w7
+2/3  cl=40 rxodt=5 rxdrv=5 socodt=6 mem=4 vdd=1160 vdd1=1950 rate=3900 fp=2 vdd2=1100   | phy 0x0 rx6 tx5 bad1 bits 4000000000000000; PASS w7; PASS w7
+3/3  cl=40 rxodt=5 rxdrv=5 socodt=6 mem=4 vdd=1160 vdd1=1950 rate=3933 fp=2 vdd2=1100   | PASS w7; PASS w7; PASS w7
+3/3  cl=40 rxodt=5 rxdrv=5 socodt=6 mem=4 vdd=1160 vdd1=1950 rate=3966 fp=2 vdd2=1100   | PASS w7; PASS w7; PASS w7
+2/3  cl=40 rxodt=5 rxdrv=5 socodt=6 mem=4 vdd=1160 vdd1=1950 rate=4000 fp=2 vdd2=1100   | PASS w7; phy 0x0 rx5 tx5 sum73 bad5 bits 0000000000001000; PASS w7
+0/3  cl=40 rxodt=5 rxdrv=5 socodt=6 mem=4 vdd=1160 vdd1=1950 rate=4133 fp=2 vdd2=1100   | phy 0x0 rx5 tx5 sum69 eye; phy 0x0 rx5 tx5 sum69 eye; phy 0x0 rx5 tx5 sum69 eye
+[ddrsh] HANG: the board started again: b'dd_1v8, value:1800000\r\ntesting_driver: cs_num 2, rate 0, type LPDDR4X\r\nSWEEP vdd_core 900000 uV\r\nvdd2 1100000 uV\r\nvdd1 1800000 uV\r\ntesting_driver: press a key\r\n'
+[ddrsh] prompt on /dev/ttyUSB0
+[ddrsh] HANG: the board started again: b'dd_1v8, value:1800000\r\ntesting_driver: cs_num 2, rate 0, type LPDDR4X\r\nSWEEP vdd_core 900000 uV\r\nvdd2 1100000 uV\r\nvdd1 1800000 uV\r\ntesting_driver: press a key\r\n'
+[ddrsh] prompt on /dev/ttyUSB0
+0/2  cl=40 rxodt=5 rxdrv=5 socodt=6 mem=4 vdd=1160 vdd1=1950 rate=4266 fp=2 vdd2=1100   | HANG; HANG
+[ddrsh] plan done

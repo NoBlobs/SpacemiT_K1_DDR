@@ -273,9 +273,12 @@ taps; ``[measured]`` across both reference boards in
 #. **Order:** per-rank 5-bit WL (``+0x24``) edge search
    (``logsRefs/003-indep-wl-vref-16gib/readme.md``); coarse RX Vref sweep on
    sub-PHY A (``VREF0``, bytes 0/1) and sub-PHY B (``VREF1``, bytes 2/3) by
-   worst-lane delay window width (``logsRefs/002-indep-vref-edge-16gib/readme.md``);
+   worst-lane delay window width (``logsRefs/002-indep-vref-edge-16gib/readme.md``),
+   keeping the first of equally wide steps (:doc:`notes`), measured over two bursts
+   with different data (:ref:`rx-vref-false`);
    coarse TX Vref (``MR14`` 21..36) sweep; then per-rank, per-lane RX (32 codes)
-   and TX (48 codes) delay centering followed by a 3-seed, 8 KiB verification
+   and TX (48 codes) delay centering, which first writes the whole 4 KiB that the
+   edge check reads (:ref:`rx-dq-fill`), followed by a 3-seed, 8 KiB verification
    and ``k1_ddrt_check_mr14()``.
 #. **Two-stage search with D-cache off:** ``k1_eye_edges()`` binary-searches the
    left and right passing edges from the PI seed using short patterns (64–256 B)

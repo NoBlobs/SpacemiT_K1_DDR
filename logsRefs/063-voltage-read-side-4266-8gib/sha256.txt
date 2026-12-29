@@ -1,0 +1,2 @@
+6f12baad5ce1301aeb241e5692c7c78c8d470cffb3e88d383187cde6ded5879a  FSBL, test terminal, core limit 1.10 V
+aed41c1bc14baf1851f7d1199a8e1924ceaa6e070d36d7b8f795f1aace693a4e  FSBL, test terminal, core limit 1.16 V

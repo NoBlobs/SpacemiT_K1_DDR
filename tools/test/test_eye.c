@@ -79,3 +79,37 @@ void test_indep_eye_verify_fail(void)
 	CHECK_EQ(k1_ddr_eye_measure(DDR, 1, fp, &env), K1_DDRT_EIO);
 	CHECK(log_has("verify FAIL"));
 }
+
+/* log 084: from some Vref step on, every delay "passes" with old data */
+void test_indep_eye_stale_vref(void)
+{
+	const uint32_t fp = 2;
+	const struct k1_ddrt_env env = env_timed();
+	const uintptr_t slice = DDR + K1_PHY_OFF + (fp << K1_PHY_SLICE_SHIFT);
+
+	model_reset(DDR, fp, 2);
+	model_seed_indep_eye(fp);
+	g_model.eye_stale_step = 13;
+	log_clear();
+	CHECK_EQ(k1_ddr_eye_measure(DDR, 2, fp, &env), K1_DDRT_OK);
+	CHECK_EQ((model_peek(slice + K1_SLICE_VREF0) >> 16) & 0xf, 5);
+	CHECK_EQ((model_peek(slice + K1_SLICE_VREF1) >> 16) & 0xf, 5);
+}
+
+/* logs 083 and 084: what an earlier step wrote is gone after a MR14 write */
+void test_indep_eye_mr14_moves(void)
+{
+	const uint32_t fp = 2;
+	const struct k1_ddrt_env env = env_timed();
+
+	model_reset(DDR, fp, 2);
+	model_seed_indep_eye(fp);
+	g_model.eye_mr14_moves = true;
+	/* inside the window, not at its centre: the search has to move it */
+	model_poke(DDR + K1_PHY_OFF + (fp << K1_PHY_SLICE_SHIFT) +
+		   K1_BYTE_OFF[0] + K1_BYTE_RX_DQ, 14);
+	log_clear();
+	CHECK_EQ(k1_ddr_eye_measure(DDR, 2, fp, &env), K1_DDRT_OK);
+	CHECK_EQ(eye_tap(fp, 0, 0, K1_BYTE_RX_DQ) & K1_RX_DLY_MASK, 16);
+	CHECK(!log_has("centre 255"));
+}

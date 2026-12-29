@@ -1,0 +1,381 @@
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=26 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 4 (min window 9) widths 7 7 6 8 9 9 9 9 9 9 8 7 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 7 7 7 8 8 9 9 7 7 7 1 0 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@6 tx 8@25 eye 0 bad 0 cs0 lat 282112 trap 0 end 1 slow 0 cs1 lat 281715 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=26 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 5 (min window 9) widths 6 7 7 8 8 9 9 9 9 9 8 7 7 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 7 7 8 8 8 9 9 8 8 7 6 5 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@6 tx 8@24 eye 0 bad 0 cs0 lat 282135 trap 0 end 1 slow 0 cs1 lat 281906 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=26 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 6 (min window 9) widths 6 6 7 8 8 8 9 9 9 9 7 7 6 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 7 7 8 8 8 9 8 8 7 7 6 3 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@6 tx 8@23 eye 0 bad 0 cs0 lat 282173 trap 0 end 1 slow 0 cs1 lat 281814 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=26 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 5 (min window 9) widths 6 7 7 8 8 9 9 9 9 8 7 6 1 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 4 7 7 8 8 8 9 8 8 7 6 6 4 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@6 tx 8@25 eye 0 bad 0 cs0 lat 282150 trap 0 end 1 slow 0 cs1 lat 281822 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=26 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 5 (min window 9) widths 6 7 7 8 8 9 9 9 9 8 8 7 7 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 5 7 7 7 8 8 9 9 8 8 7 6 5 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@7 tx 8@25 eye 0 bad 0 cs0 lat 289100 trap 0 end 1 slow 0 cs1 lat 289093 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=22 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 6 (min window 9) widths 7 7 7 8 8 8 9 9 9 8 7 7 3 0 0 0
+indep: fp2 rx vref B best 7 (min window 9) widths 6 6 7 8 8 8 8 9 8 8 7 6 5 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@6 tx 8@25 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278686 trap 0 end 1 slow 0 bank 00000a14 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=22 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 4 (min window 9) widths 6 6 7 8 9 9 9 9 9 8 8 7 6 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 7 7 7 8 8 9 9 8 8 7 7 5 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@5 tx 8@25 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278686 trap 0 end 1 slow 0 bank 00000a14 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=22 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 5 (min window 9) widths 6 7 7 8 8 9 9 9 8 8 8 7 7 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 7 7 8 8 8 9 9 8 8 6 6 1 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@5 tx 8@23 eye 0 bad 0 cs0 lat 278694 trap 0 end 1 slow 0 cs1 lat 278694 trap 0 end 1 slow 0 bank 00000a14 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=22 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 5 (min window 9) widths 6 7 7 8 8 9 9 9 9 8 8 7 6 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 7 7 8 8 8 9 9 8 8 7 6 5 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@6 tx 8@24 eye 0 bad 0 cs0 lat 282089 trap 0 end 1 slow 0 cs1 lat 281990 trap 0 end 1 slow 0 bank 00000a14 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=22 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 5 (min window 9) widths 6 7 7 8 8 9 8 9 8 8 7 7 4 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 4 7 6 8 8 8 9 9 8 8 7 6 6 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@6 tx 8@23 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278686 trap 0 end 1 slow 0 bank 00000a14 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=32 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 4 (min window 9) widths 6 7 7 8 9 9 9 9 9 8 8 7 7 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 5 6 7 8 8 8 9 9 8 8 7 7 5 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@7 tx 8@23 eye 0 bad 0 cs0 lat 289100 trap 0 end 1 slow 0 cs1 lat 289100 trap 0 end 1 slow 0 bank 00000e1c 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=32 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 5 (min window 9) widths 6 7 7 8 8 9 9 9 9 9 8 7 7 0 0 0
+indep: fp2 rx vref B best 4 (min window 9) widths 4 7 7 8 9 9 9 9 8 8 7 6 5 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@5 tx 8@23 eye 0 bad 0 cs0 lat 289108 trap 0 end 1 slow 0 cs1 lat 289100 trap 0 end 1 slow 0 bank 00000e1c 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=32 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 6 (min window 10) widths 6 7 7 7 8 9 10 9 9 9 8 7 3 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 3 7 6 7 8 8 9 9 8 7 7 6 1 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@5 tx 8@24 eye 0 bad 0 cs0 lat 289108 trap 0 end 1 slow 0 cs1 lat 289108 trap 0 end 1 slow 0 bank 00000e1c 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=32 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 6 (min window 10) widths 6 7 7 8 8 9 10 9 9 8 8 7 2 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 7 7 8 8 8 9 9 8 8 7 6 0 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@4 tx 8@24 eye 0 bad 0 cs0 lat 289085 trap 0 end 1 slow 0 cs1 lat 289085 trap 0 end 1 slow 0 bank 00000e1c 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=32 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 5 (min window 9) widths 6 6 7 8 8 9 9 9 9 9 8 7 4 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 7 7 7 8 8 9 9 8 8 7 6 5 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@5 tx 8@25 eye 0 bad 0 cs0 lat 289115 trap 0 end 1 slow 0 cs1 lat 289115 trap 0 end 1 slow 0 bank 00000e1c 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=36 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 5 (min window 9) widths 1 6 7 8 8 9 9 9 9 8 8 7 6 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 7 7 8 8 8 9 9 8 8 7 6 5 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@7 tx 8@24 eye 0 bad 0 cs0 lat 294044 trap 0 end 1 slow 0 cs1 lat 293014 trap 0 end 1 slow 0 bank 00001020 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=36 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 6 (min window 10) widths 6 7 7 8 8 9 10 9 9 8 7 6 5 0 0 0
+indep: fp2 rx vref B best 4 (min window 9) widths 6 7 7 8 9 9 8 9 8 8 7 6 6 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@6 tx 9@29 eye 0 bad 0 cs0 lat 289108 trap 0 end 1 slow 0 cs1 lat 289108 trap 0 end 1 slow 0 bank 00001020 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=36 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 5 (min window 9) widths 7 7 7 8 8 9 9 9 9 9 8 7 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 7 6 8 8 8 9 9 8 8 7 6 0 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@4 tx 8@23 eye 0 bad 0 cs0 lat 289108 trap 0 end 1 slow 0 cs1 lat 289108 trap 0 end 1 slow 0 bank 00001020 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=36 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 5 (min window 9) widths 7 6 7 8 8 9 9 9 8 9 8 7 1 0 0 0
+indep: fp2 rx vref B best 4 (min window 9) widths 6 7 7 8 9 9 9 9 8 8 7 6 0 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@5 tx 8@23 eye 0 bad 0 cs0 lat 289108 trap 0 end 1 slow 0 cs1 lat 289100 trap 0 end 1 slow 0 bank 00001020 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=36 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 5 (min window 9) widths 6 7 7 8 8 9 9 9 9 8 8 7 1 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 7 6 8 8 8 9 9 8 7 7 6 0 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@5 tx 8@23 eye 0 bad 0 cs0 lat 289108 trap 0 end 1 slow 0 cs1 lat 289100 trap 0 end 1 slow 0 bank 00001020 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=40 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 4 (min window 9) widths 6 7 7 8 9 9 9 9 9 8 8 7 7 0 0 0
+indep: fp2 rx vref B best 7 (min window 9) widths 4 7 7 8 8 8 8 9 8 8 7 6 6 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@7 tx 9@29 eye 0 bad 0 cs0 lat 289131 trap 0 end 1 slow 0 cs1 lat 289108 trap 0 end 1 slow 0 bank 00001224 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=40 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 6 (min window 9) widths 6 7 7 8 8 8 9 9 9 9 8 7 1 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 7 7 7 8 8 9 9 8 8 7 6 1 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@5 tx 9@31 eye 0 bad 0 cs0 lat 289108 trap 0 end 1 slow 0 cs1 lat 289123 trap 0 end 1 slow 0 bank 00001224 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=40 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 6 (min window 10) widths 6 7 7 8 8 9 10 9 9 8 8 7 1 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 7 7 8 8 8 9 9 8 8 7 6 6 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@6 tx 8@23 eye 0 bad 0 cs0 lat 296897 trap 0 end 1 slow 0 cs1 lat 296516 trap 0 end 1 slow 0 bank 00001224 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=40 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 6 (min window 10) widths 6 7 7 8 8 9 10 9 9 8 8 3 0 0 0 0
+indep: fp2 rx vref B best 5 (min window 9) widths 6 7 7 8 8 9 9 9 8 8 7 6 0 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@4 tx 8@24 eye 0 bad 0 cs0 lat 296920 trap 0 end 1 slow 0 cs1 lat 296569 trap 0 end 1 slow 0 bank 00001224 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=40 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 5 (min window 9) widths 6 7 7 8 8 9 9 9 9 8 8 7 0 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 6 6 8 8 8 9 9 8 8 7 6 0 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@6 tx 9@31 eye 0 bad 0 cs0 lat 289131 trap 0 end 1 slow 0 cs1 lat 289108 trap 0 end 1 slow 0 bank 00001224 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=16 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 5 (min window 9) widths 6 7 7 8 8 9 9 9 9 9 8 7 6 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 3 7 6 8 8 8 9 9 8 8 7 6 0 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@4 tx 5@31 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278694 trap 0 end 1 slow 0 bank 0000080e 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=16 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 7 (min window 10) widths 6 7 7 8 8 9 9 10 9 9 7 7 6 0 0 0
+indep: fp2 rx vref B best 5 (min window 9) widths 4 7 7 8 8 9 9 9 8 8 7 6 5 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@6 tx 5@32 eye 0 bad 0 cs0 lat 273483 trap 0 end 1 slow 0 cs1 lat 273483 trap 0 end 1 slow 0 bank 0000080e 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=16 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 6 (min window 10) widths 6 6 7 8 8 9 10 10 8 9 8 7 6 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 5 7 7 8 8 8 9 9 8 8 7 6 5 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@6 tx 5@31 eye 0 bad 0 cs0 lat 273490 trap 0 end 1 slow 0 cs1 lat 273483 trap 0 end 1 slow 0 bank 0000080e 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=16 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 7 (min window 9) widths 6 6 6 8 8 8 8 9 9 8 7 7 1 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 7 7 8 8 8 9 9 8 8 7 4 0 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@4 tx 5@31 eye 0 bad 0 cs0 lat 278678 trap 0 end 1 slow 0 cs1 lat 278694 trap 0 end 1 slow 0 bank 0000080e 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=16 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 5 (min window 9) widths 6 7 7 8 8 9 9 9 8 8 8 7 5 0 0 0
+indep: fp2 rx vref B best 6 (min window 9) widths 6 7 7 8 8 8 9 9 8 8 7 6 3 0 0 0
+SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@5 tx 5@31 eye 0 bad 0 cs0 lat 273475 trap 0 end 1 slow 0 cs1 lat 273490 trap 0 end 1 slow 0 bank 0000080e 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=10 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp2 cs0 verify FAIL (3/3 patterns bad)
+indep: fp2 cs1 verify FAIL (3/3 patterns bad)
+indep: eye training done in 1617066 us, verify FAIL (6 rank-fails), MR14 check rc -5
+[E]SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@6 tx 5@32 eye -5 bad 0 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 0000060a 80a90151 36541838 FAIL
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=10 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp2 cs0 verify FAIL (3/3 patterns bad)
+indep: fp2 cs1 verify FAIL (3/3 patterns bad)
+indep: eye training done in 1617042 us, verify FAIL (6 rank-fails), MR14 check rc -5
+[E]SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@4 tx 5@31 eye -5 bad 0 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 0000060a 80a90151 36541838 FAIL
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=10 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp2 cs0 verify FAIL (3/3 patterns bad)
+indep: fp2 cs1 verify FAIL (3/3 patterns bad)
+indep: eye training done in 1617060 us, verify FAIL (6 rank-fails), MR14 check rc -5
+[E]SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@4 tx 5@32 eye -5 bad 0 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 0000060a 80a90151 36541838 FAIL
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=10 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp2 cs0 verify FAIL (3/3 patterns bad)
+indep: fp2 cs1 verify FAIL (3/3 patterns bad)
+indep: eye training done in 1617042 us, verify FAIL (6 rank-fails), MR14 check rc -5
+[E]SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 9@5 tx 5@31 eye -5 bad 0 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 0000060a 80a90151 36541838 FAIL
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=2 cl=10 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp2 rx vref A best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp2 cs0 verify FAIL (3/3 patterns bad)
+indep: fp2 cs1 verify FAIL (3/3 patterns bad)
+indep: eye training done in 1617050 us, verify FAIL (6 rank-fails), MR14 check rc -5
+[E]SWEEP 2666 fp2 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@6 tx 5@31 eye -5 bad 0 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 0000060a 80a90151 36541838 FAIL
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=26 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 5 (min window 9) widths 5 6 7 8 8 9 9 9 8 8 7 6 1 0 0 0
+indep: fp3 rx vref B best 4 (min window 8) widths 3 6 6 6 8 8 8 8 8 7 7 4 0 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 8@24 eye 0 bad 0 cs0 lat 282150 trap 0 end 1 slow 0 cs1 lat 281982 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=26 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 5 (min window 9) widths 5 7 7 7 8 9 9 9 9 8 8 7 0 0 0 0
+indep: fp3 rx vref B best 4 (min window 8) widths 1 6 6 7 8 8 8 8 8 7 7 6 5 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 8@24 eye 0 bad 0 cs0 lat 282203 trap 0 end 1 slow 0 cs1 lat 281936 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=26 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 5 (min window 9) widths 6 7 6 8 8 9 9 9 8 8 8 6 1 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 1 6 7 6 8 8 9 8 8 8 7 7 5 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 8@22 eye 0 bad 0 cs0 lat 282150 trap 0 end 1 slow 0 cs1 lat 281585 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=26 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 6 (min window 9) widths 1 6 7 8 8 8 9 8 8 8 7 7 3 0 0 0
+indep: fp3 rx vref B best 7 (min window 9) widths 1 6 6 7 8 8 8 9 8 8 7 7 6 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 8@23 eye 0 bad 0 cs0 lat 282173 trap 0 end 1 slow 0 cs1 lat 281990 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=26 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 5 (min window 9) widths 4 6 6 8 8 9 9 8 8 8 7 7 5 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 1 5 6 7 8 8 9 9 8 8 6 6 6 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 8@25 eye 0 bad 0 cs0 lat 289085 trap 0 end 1 slow 0 cs1 lat 289108 trap 0 end 1 slow 0 bank 00000c18 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=22 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 5 (min window 9) widths 6 7 7 7 8 9 9 8 8 8 7 7 0 0 0 0
+indep: fp3 rx vref B best 4 (min window 8) widths 3 6 7 6 8 8 8 8 8 7 7 5 5 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@4 tx 8@24 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278686 trap 0 end 1 slow 0 bank 00000a14 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=22 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 4 (min window 9) widths 1 3 6 8 9 8 8 9 8 8 8 6 6 0 0 0
+indep: fp3 rx vref B best 7 (min window 9) widths 1 6 7 7 8 8 8 9 8 7 7 6 5 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 8@24 eye 0 bad 0 cs0 lat 282157 trap 0 end 1 slow 0 cs1 lat 282081 trap 0 end 1 slow 0 bank 00000a14 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=22 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 6 (min window 9) widths 6 7 6 8 8 8 9 9 8 8 7 6 1 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 2 6 6 7 7 8 9 8 8 7 7 6 3 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@5 tx 8@24 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278694 trap 0 end 1 slow 0 bank 00000a14 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=22 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 7 (min window 9) widths 1 7 6 7 8 8 8 9 8 8 8 6 5 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 1 6 6 6 7 8 9 9 8 8 7 6 5 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 8@22 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278686 trap 0 end 1 slow 0 bank 00000a14 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=22 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 6 (min window 9) widths 2 6 7 8 8 8 9 8 8 8 7 6 6 0 0 0
+indep: fp3 rx vref B best 5 (min window 9) widths 2 6 7 7 8 9 9 9 8 7 7 6 5 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 8@23 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278686 trap 0 end 1 slow 0 bank 00000a14 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=32 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 4 (min window 9) widths 1 6 7 8 9 8 9 9 8 8 7 7 6 0 0 0
+indep: fp3 rx vref B best 4 (min window 8) widths 2 6 7 7 8 8 8 8 8 7 7 6 1 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 8@24 eye 0 bad 0 cs0 lat 289100 trap 0 end 1 slow 0 cs1 lat 289093 trap 0 end 1 slow 0 bank 00000e1c 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=32 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 4 (min window 9) widths 0 5 7 8 9 9 8 8 8 8 7 6 6 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 0 5 6 7 8 8 9 8 8 7 7 6 5 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@7 tx 8@25 eye 0 bad 0 cs0 lat 289115 trap 0 end 1 slow 0 cs1 lat 289108 trap 0 end 1 slow 0 bank 00000e1c 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=32 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 5 (min window 9) widths 5 6 7 7 8 9 9 8 8 7 8 7 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 2 6 7 6 7 8 9 9 8 7 7 6 6 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 8@24 eye 0 bad 0 cs0 lat 289115 trap 0 end 1 slow 0 cs1 lat 289115 trap 0 end 1 slow 0 bank 00000e1c 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=32 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 5 (min window 9) widths 6 7 7 8 8 9 9 8 8 8 7 7 0 0 0 0
+indep: fp3 rx vref B best 3 (min window 8) widths 6 6 6 8 8 8 8 8 8 7 7 2 0 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@3 tx 8@25 eye 0 bad 0 cs0 lat 289115 trap 0 end 1 slow 0 cs1 lat 289115 trap 0 end 1 slow 0 bank 00000e1c 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=32 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 5 (min window 9) widths 6 6 7 8 8 9 9 8 9 8 7 6 1 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 2 6 7 7 7 8 9 9 8 8 7 6 5 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 8@24 eye 0 bad 0 cs0 lat 289093 trap 0 end 1 slow 0 cs1 lat 289108 trap 0 end 1 slow 0 bank 00000e1c 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=36 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 5 (min window 9) widths 1 3 7 8 8 9 8 8 9 8 7 7 6 0 0 0
+indep: fp3 rx vref B best 5 (min window 8) widths 4 6 7 7 7 8 8 8 8 7 7 7 5 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 8@25 eye 0 bad 0 cs0 lat 289108 trap 0 end 1 slow 0 cs1 lat 289093 trap 0 end 1 slow 0 bank 00001020 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=36 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 5 (min window 9) widths 7 7 6 8 8 9 9 8 8 8 7 7 2 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 2 5 6 7 7 8 9 8 8 8 7 6 1 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@5 tx 8@23 eye 0 bad 0 cs0 lat 289100 trap 0 end 1 slow 0 cs1 lat 289108 trap 0 end 1 slow 0 bank 00001020 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=36 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 4 (min window 9) widths 6 6 7 8 9 8 9 8 8 8 7 6 0 0 0 0
+indep: fp3 rx vref B best 7 (min window 9) widths 4 6 6 7 8 8 8 9 8 8 7 6 1 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@4 tx 8@23 eye 0 bad 0 cs0 lat 289100 trap 0 end 1 slow 0 cs1 lat 289100 trap 0 end 1 slow 0 bank 00001020 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=36 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 6 (min window 9) widths 6 6 7 8 8 8 9 9 8 8 8 7 6 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 2 6 6 7 7 8 9 9 8 7 6 6 6 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 8@23 eye 0 bad 0 cs0 lat 289108 trap 0 end 1 slow 0 cs1 lat 289100 trap 0 end 1 slow 0 bank 00001020 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=36 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 6 (min window 9) widths 6 7 5 7 8 8 9 9 8 7 7 6 3 0 0 0
+indep: fp3 rx vref B best 5 (min window 9) widths 2 7 6 7 8 9 9 8 8 6 7 6 6 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 9@31 eye 0 bad 0 cs0 lat 289108 trap 0 end 1 slow 0 cs1 lat 289108 trap 0 end 1 slow 0 bank 00001020 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=40 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 5 (min window 9) widths 5 6 6 8 8 9 8 9 9 7 7 7 1 0 0 0
+indep: fp3 rx vref B best 4 (min window 8) widths 4 6 6 6 8 8 8 8 8 6 7 6 0 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@4 tx 9@29 eye 0 bad 0 cs0 lat 289123 trap 0 end 1 slow 0 cs1 lat 289108 trap 0 end 1 slow 0 bank 00001224 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=40 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 4 (min window 9) widths 6 7 7 7 9 8 9 9 9 8 7 6 0 0 0 0
+indep: fp3 rx vref B best 7 (min window 9) widths 5 6 7 7 8 8 8 9 8 7 7 6 5 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@4 tx 8@23 eye 0 bad 0 cs0 lat 289123 trap 0 end 1 slow 0 cs1 lat 289131 trap 0 end 1 slow 0 bank 00001224 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=40 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 5 (min window 9) widths 6 6 7 7 8 9 9 9 9 8 8 7 6 0 0 0
+indep: fp3 rx vref B best 7 (min window 9) widths 2 6 6 6 7 8 8 9 8 8 7 6 1 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@7 tx 9@32 eye 0 bad 0 cs0 lat 289154 trap 0 end 1 slow 0 cs1 lat 289131 trap 0 end 1 slow 0 bank 00001224 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=40 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 4 (min window 9) widths 5 7 7 8 9 8 9 8 8 7 7 4 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 6 6 7 7 7 8 9 9 8 8 7 3 0 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 9@31 eye 0 bad 0 cs0 lat 296897 trap 0 end 1 slow 0 cs1 lat 296577 trap 0 end 1 slow 0 bank 00001224 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=40 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 6 (min window 9) widths 6 6 6 7 8 8 9 8 9 8 8 7 3 0 0 0
+indep: fp3 rx vref B best 7 (min window 9) widths 1 6 7 7 8 8 8 9 8 7 7 6 5 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 8@23 eye 0 bad 0 cs0 lat 289138 trap 0 end 1 slow 0 cs1 lat 289115 trap 0 end 1 slow 0 bank 00001224 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=16 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 6 (min window 9) widths 6 7 7 8 8 8 9 8 8 8 7 6 1 0 0 0
+indep: fp3 rx vref B best 7 (min window 9) widths 2 6 7 7 7 8 8 9 8 7 7 6 6 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 5@31 eye 0 bad 0 cs0 lat 273483 trap 0 end 1 slow 0 cs1 lat 273483 trap 0 end 1 slow 0 bank 0000080e 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=16 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 6 (min window 9) widths 6 7 7 8 8 8 9 8 9 8 7 3 0 0 0 0
+indep: fp3 rx vref B best 5 (min window 9) widths 6 5 6 7 8 9 8 9 8 8 7 1 0 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@4 tx 5@31 eye 0 bad 0 cs0 lat 273490 trap 0 end 1 slow 0 cs1 lat 273483 trap 0 end 1 slow 0 bank 0000080e 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=16 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 3 (min window 8) widths 5 7 7 8 8 8 8 8 8 8 8 7 3 0 0 0
+indep: fp3 rx vref B best 7 (min window 9) widths 1 6 6 7 8 8 8 9 9 6 7 7 6 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 5@31 eye 0 bad 0 cs0 lat 278694 trap 0 end 1 slow 0 cs1 lat 278686 trap 0 end 1 slow 0 bank 0000080e 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=16 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 5 (min window 9) widths 6 6 7 8 8 9 9 9 9 8 8 6 0 0 0 0
+indep: fp3 rx vref B best 8 (min window 9) widths 5 6 6 7 8 8 8 8 9 7 7 6 4 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@4 tx 5@31 eye 0 bad 0 cs0 lat 273490 trap 0 end 1 slow 0 cs1 lat 273483 trap 0 end 1 slow 0 bank 0000080e 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=16 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 7 (min window 9) widths 6 7 7 8 8 8 8 9 8 8 7 6 0 0 0 0
+indep: fp3 rx vref B best 6 (min window 9) widths 5 7 6 6 7 8 9 8 9 7 7 6 0 0 0 0
+SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@4 tx 5@32 eye 0 bad 0 cs0 lat 273483 trap 0 end 1 slow 0 cs1 lat 273498 trap 0 end 1 slow 0 bank 0000080e 80a90151 36541838 PASS
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=10 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp3 rx vref B best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp3 cs0 verify FAIL (3/3 patterns bad)
+indep: fp3 cs1 verify FAIL (3/3 patterns bad)
+indep: eye training done in 1617053 us, verify FAIL (6 rank-fails), MR14 check rc -5
+[E]SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 5@31 eye -5 bad 0 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 0000060a 80a90151 36541838 FAIL
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=10 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp3 rx vref B best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp3 cs0 verify FAIL (3/3 patterns bad)
+indep: fp3 cs1 verify FAIL (3/3 patterns bad)
+indep: eye training done in 1617038 us, verify FAIL (6 rank-fails), MR14 check rc -5
+[E]SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 5@32 eye -5 bad 0 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 0000060a 80a90151 36541838 FAIL
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=10 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp3 rx vref B best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp3 cs0 verify FAIL (3/3 patterns bad)
+indep: fp3 cs1 verify FAIL (3/3 patterns bad)
+indep: eye training done in 1617047 us, verify FAIL (6 rank-fails), MR14 check rc -5
+[E]SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@4 tx 5@31 eye -5 bad 0 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 0000060a 80a90151 36541838 FAIL
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=10 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp3 rx vref B best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp3 cs0 verify FAIL (3/3 patterns bad)
+indep: fp3 cs1 verify FAIL (3/3 patterns bad)
+indep: eye training done in 1617022 us, verify FAIL (6 rank-fails), MR14 check rc -5
+[E]SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 8@4 tx 5@32 eye -5 bad 0 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 0000060a 80a90151 36541838 FAIL
+DDR> train rate=2666 mem=4 vdd=900 vdd1=1800 fp=3 cl=10 vdd2=1100
+SWEEP vdd_core 900000 uV
+indep: fp3 rx vref A best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp3 rx vref B best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp3 cs0 verify FAIL (3/3 patterns bad)
+indep: fp3 cs1 verify FAIL (3/3 patterns bad)
+indep: eye training done in 1617041 us, verify FAIL (6 rank-fails), MR14 check rc -5
+[E]SWEEP 2666 fp3 prof 6 pll 203c5555 50dd6538 rc 0 step - pass 3 fp3 stage 0 phy 0x0 rx 9@6 tx 5@31 eye -5 bad 0 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 0000060a 80a90151 36541838 FAIL
+SWEEP vdd_core 900000 uV

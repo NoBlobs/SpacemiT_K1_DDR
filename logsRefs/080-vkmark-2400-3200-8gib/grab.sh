@@ -1,0 +1,2 @@
+# on the board: one frame of eight scenes, to look at
+. /tmp/vkenv.sh; cd /tmp/vkm; i=0; for b in vertex texture:anisotropy=16 shading:shading=phong shading:shading=cel effect2d:kernel=edge effect2d:kernel=blur desktop cube; do i=$((i+1)); timeout 20 env LD_PRELOAD=/tmp/vkm/grabvk.so GRAB=100 GRABFILE=/tmp/vkm/$i.ppm ./vkmark --winsys headless --winsys-dir . --data-dir data -b $b:duration=2 2>&1 | grep -E "FrameTime|rror|terminate"; done; tar cf /tmp/ppm.tar *.ppm; dmesg | grep -iE "powervr|pvr" | tail -2 | cut -c1-150; echo GRABBED

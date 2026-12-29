@@ -153,10 +153,26 @@ tree that holds the signing tool (`VENDOR_UBOOT=`), which is only executed.
   1200, 1333, 2400 and 2666. `data_rate` 1333 programmes the 2666 PLL1 VCO
   and parks at fp0 (≈1333 MT/s; 026/027). Logs 015/023 used the 2400 VCO at
   that request. `ddr_init` returns an error if that verify
-  fails, then retries at a safer rate (2666→2400→1066, 1333→1200→1066,
-  2400/1200→1066) before giving up. The DQS read-gate stays with the PI. `cs_num 1` on this two-rank
+  fails, then retries at a safer rate (2666→2400→2133→1333→1200→1066)
+  before giving up. The DQS read-gate stays with the PI. `cs_num 1` on this two-rank
   package trains CS0 only (8 GiB mapped); a following PI pass does not keep
   DRAM at two mid-window addresses.
+- 2133 MT/s (fp3) runs on LPDDR4X on both boards (log 058, training done by the
+  U-Boot driver that shares this code). The firmware image itself has not run
+  on a board since fp3 and the new fallback steps were added.
+- The DDR PLLs accept other rates: with test builds of the U-Boot driver, the
+  8 GiB board trained at every step of about 33 MT/s from 716 to 2666 (log 060)
+  and up to 2800 (log 059). fp0 and fp1 also reach 2666 with the timings of fp2
+  or fp3 (log 061), and fp2 and fp3 train up to 3200 with adjusted timings, not
+  tested in Linux at the time (log 062). With higher voltages training passes up
+  to 3933 (log 063). In Linux, 3200 and 3400 ran without errors once the DMI delays were
+  centred and the core voltage or VDD1 raised; 3500 and 3600 did not
+  (logs 068, 071, 082). The 16 GiB board ran up to 3633 without errors in the same
+  short tests (logs 086, 087).
+  None of the new rates is supported; 2666 stays the highest rate of the firmware. The
+  settings and what they require of Linux are in `docs/overclocking/`.
+- The bandwidth the CPU sees is limited by the clock of the CCI-550, which this
+  firmware does not set (log 065).
 - 1-rank / x16 (4 GiB) and LPDDR4 (non-X) configurations are described from
   encodings and command formats but have not been measured on hardware.
 - The PI training sequencer is used as a black box; its internal algorithm is

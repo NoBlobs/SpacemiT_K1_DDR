@@ -1,0 +1,32 @@
+[ddrsh] prompt on /dev/ttyUSB0
+3/3  fp=2 rate=2700 cl=16 vdd2=1100   | PASS w10; PASS w10; PASS w10
+3/3  fp=2 rate=2700 cl=22 vdd2=1100   | PASS w10; PASS w10; PASS w10
+3/3  fp=2 rate=2700 cl=26 vdd2=1100   | PASS w10; PASS w10; PASS w10
+3/3  fp=2 rate=2700 cl=32 vdd2=1100   | PASS w10; PASS w10; PASS w10
+3/3  fp=2 rate=2700 cl=40 vdd2=1100   | PASS w10; PASS w10; PASS w10
+3/3  fp=2 rate=2800 cl=16 vdd2=1100   | PASS w9; PASS w9; PASS w9
+1/3  fp=2 rate=2800 cl=22 vdd2=1100   | PASS w9; phy 0x0 rx9 tx8 eye; phy 0x0 rx9 tx8 eye
+2/3  fp=2 rate=2800 cl=26 vdd2=1100   | PASS w9; phy 0x0 rx9 tx8 eye; PASS w9
+1/3  fp=2 rate=2800 cl=32 vdd2=1100   | phy 0x0 rx9 tx8 eye; phy 0x0 rx9 tx8 eye; PASS w9
+2/3  fp=2 rate=2800 cl=40 vdd2=1100   | PASS w9; phy 0x0 rx9 tx8 eye; PASS w9
+0/3  fp=2 rate=2900 cl=16 vdd2=1100   | phy 0x0 rx8 tx8 eye; phy 0x0 rx8 tx8 eye; phy 0x0 rx8 tx8 eye
+3/3  fp=2 rate=2900 cl=22 vdd2=1100   | PASS w9; PASS w9; PASS w9
+3/3  fp=2 rate=2900 cl=26 vdd2=1100   | PASS w9; PASS w9; PASS w9
+3/3  fp=2 rate=2900 cl=32 vdd2=1100   | PASS w9; PASS w9; PASS w9
+2/3  fp=2 rate=2900 cl=40 vdd2=1100   | PASS w9; PASS w9; phy 0xc rx31 tx0 sum0
+0/3  fp=2 rate=3000 cl=16 vdd2=1100   | phy 0x0 rx8 tx7 eye; phy 0x0 rx8 tx7 eye; phy 0x0 rx8 tx7 eye
+3/3  fp=2 rate=3000 cl=22 vdd2=1100   | PASS w8; PASS w8; PASS w8
+3/3  fp=2 rate=3000 cl=26 vdd2=1100   | PASS w8; PASS w8; PASS w8
+3/3  fp=2 rate=3000 cl=32 vdd2=1100   | PASS w8; PASS w8; PASS w8
+2/3  fp=2 rate=3000 cl=40 vdd2=1100   | PASS w8; phy 0x0 rx8 tx7 eye; PASS w8
+0/3  fp=2 rate=3100 cl=16 vdd2=1100   | phy 0x0 rx7 tx7 eye; phy 0x0 rx7 tx7 eye; phy 0x0 rx7 tx7 eye
+3/3  fp=2 rate=3100 cl=22 vdd2=1100   | PASS w8; PASS w8; PASS w8
+3/3  fp=2 rate=3100 cl=26 vdd2=1100   | PASS w8; PASS w8; PASS w8
+3/3  fp=2 rate=3100 cl=32 vdd2=1100   | PASS w8; PASS w8; PASS w8
+3/3  fp=2 rate=3100 cl=40 vdd2=1100   | PASS w8; PASS w8; PASS w8
+0/3  fp=2 rate=3200 cl=16 vdd2=1100   | phy 0x0 rx7 tx6 eye; phy 0x0 rx7 tx6 eye; phy 0x0 rx7 tx6 eye
+3/3  fp=2 rate=3200 cl=22 vdd2=1100   | PASS w8; PASS w8; PASS w8
+3/3  fp=2 rate=3200 cl=26 vdd2=1100   | PASS w8; PASS w8; PASS w8
+3/3  fp=2 rate=3200 cl=32 vdd2=1100   | PASS w8; PASS w8; PASS w8
+2/3  fp=2 rate=3200 cl=40 vdd2=1100   | phy 0x0 rx7 tx6 eye; PASS w8; PASS w8
+[ddrsh] plan done

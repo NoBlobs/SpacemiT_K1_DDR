@@ -160,7 +160,7 @@ Results
    * - ``struct k1_ddrt_pi_stats``
      - per stage: operations issued, "stale first read" count, max polls, max µs
    * - ``struct k1_ddr_boot_report``
-     - rc, failing step, final fp, MR5/MR8, byte mode, size, up to 5 pass
+     - rc, failing step, final fp, MR5/MR8, byte mode, size, up to 4 pass
        summaries, STATUS/CTL_FREQ/CLKSEL on return, total µs
    * - ``struct k1_ddr_pass_summary``
      - per pass: rc, pp, Rx index, MR14, failing stage, PHY status, gate code of

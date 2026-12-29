@@ -21,6 +21,21 @@ and write (``+0x00``) DQ taps that training centres (``[measured]`` across both
 ranks in ``logsRefs/000-indep-eye-memory-pattern-sweep/readme.md`` through
 ``logsRefs/005-indep-cs1-16gib/readme.md``).
 
+DMI line and read DBI
+---------------------
+
+The DMI line of each byte has its own delays, TX at ``+0x20`` and RX at
+``+0x50``. The independent eye does not move them; they keep the values of the
+PI training, which can be up to two steps off the middle of a window of 6 to 10.
+At 3000 and 3200 MT/s this causes read errors in Linux, and centring the delays
+removes them (``logsRefs/068-dmi-centering-3000-3200-8gib/readme.md``).
+``ddr+0x30c`` bit 9 (``0x200`` of the fixed field ``0x314``) enables
+the read DBI: with the bit clear, every RX DMI delay from 0 to 31 passes, and the
+read errors seen in Linux at 3200 MT/s change from a whole inverted byte to single
+bits (``[measured]`` on the 8 GiB board in
+``logsRefs/064-linux-3000-3600-8gib/readme.md``). The meaning of the bit is
+inferred from this behaviour.
+
 Analog COMMON blocks
 ====================
 

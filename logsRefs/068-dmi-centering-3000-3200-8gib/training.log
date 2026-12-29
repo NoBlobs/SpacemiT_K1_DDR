@@ -1,0 +1,188 @@
+DDR> train rate=3200 fp=2 cl=40 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 4 (min window 8) widths 6 7 8 8 8 8 7 6 6 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 9) widths 6 8 7 8 9 9 8 7 6 0 0 0 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 14+7 now 17
+indep: fp2 cs0 rx b1 dmi was 17 window 14+8 now 18
+indep: fp2 cs0 rx b2 dmi was 17 window 14+9 now 18
+indep: fp2 cs0 rx b3 dmi was 16 window 14+8 now 18
+indep: fp2 cs0 tx b0 dmi was 33 window 29+9 now 33
+indep: fp2 cs0 tx b1 dmi was 35 window 31+10 now 36
+indep: fp2 cs0 tx b2 dmi was 33 window 30+8 now 34
+indep: fp2 cs0 tx b3 dmi was 36 window 32+10 now 37
+indep: fp2 cs1 rx b0 dmi was 17 window 15+6 now 18
+indep: fp2 cs1 rx b1 dmi was 17 window 14+8 now 18
+indep: fp2 cs1 rx b2 dmi was 16 window 14+9 now 18
+indep: fp2 cs1 rx b3 dmi was 17 window 14+8 now 18
+indep: fp2 cs1 tx b0 dmi was 32 window 28+10 now 33
+indep: fp2 cs1 tx b1 dmi was 34 window 31+9 now 35
+indep: fp2 cs1 tx b2 dmi was 33 window 30+8 now 34
+indep: fp2 cs1 tx b3 dmi was 36 window 32+11 now 37
+SWEEP 3200 fp2 prof 6 pll 203d5555 50dd6743 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@3 tx 8@30 eye 0 bad 0 cs0 lat 278694 trap 0 end 1 slow 0 cs1 lat 278686 trap 0 end 1 slow 0 bank 00001224 80cb0195 41651d44 PASS
+DDR> train rate=3200 fp=2 cl=40 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 4 (min window 8) widths 6 7 8 8 8 8 7 7 5 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 9) widths 7 7 8 8 9 9 8 7 6 4 0 0 0 0 0 0
+SWEEP 3200 fp2 prof 6 pll 203d5555 50dd6743 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@3 tx 8@27 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278694 trap 0 end 1 slow 0 bank 00001224 80cb0195 41651d44 PASS
+DDR> train rate=3000 fp=2 cl=40 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 4 (min window 10) widths 7 8 9 10 10 9 9 8 7 3 0 0 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 9) widths 7 7 8 9 9 9 8 7 7 6 0 0 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 14+8 now 18
+indep: fp2 cs0 rx b1 dmi was 18 window 14+9 now 18
+indep: fp2 cs0 rx b2 dmi was 17 window 15+8 now 19
+indep: fp2 cs0 rx b3 dmi was 17 window 13+10 now 18
+indep: fp2 cs0 tx b0 dmi was 34 window 30+10 now 35
+indep: fp2 cs0 tx b1 dmi was 36 window 32+11 now 37
+indep: fp2 cs0 tx b2 dmi was 34 window 30+9 now 34
+indep: fp2 cs0 tx b3 dmi was 37 window 32+11 now 37
+indep: fp2 cs1 rx b0 dmi was 18 window 14+8 now 18
+indep: fp2 cs1 rx b1 dmi was 17 window 14+9 now 18
+indep: fp2 cs1 rx b2 dmi was 17 window 14+9 now 18
+indep: fp2 cs1 rx b3 dmi was 17 window 13+10 now 18
+indep: fp2 cs1 tx b0 dmi was 34 window 29+11 now 34
+indep: fp2 cs1 tx b1 dmi was 35 window 31+11 now 36
+indep: fp2 cs1 tx b2 dmi was 34 window 31+9 now 35
+indep: fp2 cs1 tx b3 dmi was 37 window 33+11 now 38
+SWEEP 3000 fp2 prof 6 pll 203c0000 50dd663f rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@3 tx 9@27 eye 0 bad 0 cs0 lat 283187 trap 0 end 1 slow 0 cs1 lat 283546 trap 0 end 1 slow 0 bank 00001224 80be017c 3d5f1b3f PASS
+DDR> train rate=3000 fp=2 cl=40 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 4 (min window 9) widths 8 7 9 9 9 9 9 8 7 1 0 0 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 9) widths 7 7 8 9 9 9 8 7 7 6 0 0 0 0 0 0
+SWEEP 3000 fp2 prof 6 pll 203c0000 50dd663f rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@3 tx 9@28 eye 0 bad 0 cs0 lat 289108 trap 0 end 1 slow 0 cs1 lat 289100 trap 0 end 1 slow 0 bank 00001224 80be017c 3d5f1b3f PASS
+DDR> train rate=3200 fp=2 cl=40 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 4 (min window 8) widths 6 7 7 7 8 8 7 7 5 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 9) widths 7 7 7 8 8 9 8 7 6 0 0 0 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 14+7 now 17
+indep: fp2 cs0 rx b1 dmi was 18 window 14+8 now 18
+indep: fp2 cs0 rx b2 dmi was 16 window 14+9 now 18
+indep: fp2 cs0 rx b3 dmi was 16 window 14+8 now 18
+indep: fp2 cs0 tx b0 dmi was 33 window 29+9 now 33
+indep: fp2 cs0 tx b1 dmi was 35 window 32+9 now 36
+indep: fp2 cs0 tx b2 dmi was 33 window 30+8 now 34
+indep: fp2 cs0 tx b3 dmi was 36 window 33+9 now 37
+indep: fp2 cs1 rx b0 dmi was 17 window 15+7 now 18
+indep: fp2 cs1 rx b1 dmi was 17 window 14+8 now 18
+indep: fp2 cs1 rx b2 dmi was 17 window 14+9 now 18
+indep: fp2 cs1 rx b3 dmi was 17 window 14+8 now 18
+indep: fp2 cs1 tx b0 dmi was 32 window 28+10 now 33
+indep: fp2 cs1 tx b1 dmi was 35 window 32+9 now 36
+indep: fp2 cs1 tx b2 dmi was 33 window 30+8 now 34
+indep: fp2 cs1 tx b3 dmi was 36 window 32+11 now 37
+SWEEP 3200 fp2 prof 6 pll 203d5555 50dd6743 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@3 tx 8@28 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278686 trap 0 end 1 slow 0 bank 00001224 80cb0195 41651d44 PASS
+DDR> train rate=3200 fp=2 cl=40 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 4 (min window 8) widths 6 6 8 8 8 8 7 6 5 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 9) widths 6 7 7 8 9 9 8 7 6 1 0 0 0 0 0 0
+SWEEP 3200 fp2 prof 6 pll 203d5555 50dd6743 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@3 tx 8@29 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278694 trap 0 end 1 slow 0 bank 00001224 80cb0195 41651d44 PASS
+DDR> train rate=3000 fp=2 cl=40 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 4 (min window 9) widths 7 7 9 9 9 9 9 8 7 3 0 0 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 9) widths 7 7 8 9 9 9 8 7 7 6 0 0 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 14+8 now 18
+indep: fp2 cs0 rx b1 dmi was 17 window 14+9 now 18
+indep: fp2 cs0 rx b2 dmi was 17 window 14+10 now 19
+indep: fp2 cs0 rx b3 dmi was 17 window 13+10 now 18
+indep: fp2 cs0 tx b0 dmi was 34 window 30+10 now 35
+indep: fp2 cs0 tx b1 dmi was 36 window 32+11 now 37
+indep: fp2 cs0 tx b2 dmi was 34 window 30+10 now 35
+indep: fp2 cs0 tx b3 dmi was 37 window 33+11 now 38
+indep: fp2 cs1 rx b0 dmi was 17 window 14+8 now 18
+indep: fp2 cs1 rx b1 dmi was 17 window 14+9 now 18
+indep: fp2 cs1 rx b2 dmi was 17 window 14+9 now 18
+indep: fp2 cs1 rx b3 dmi was 17 window 13+10 now 18
+indep: fp2 cs1 tx b0 dmi was 34 window 29+11 now 34
+indep: fp2 cs1 tx b1 dmi was 35 window 31+11 now 36
+indep: fp2 cs1 tx b2 dmi was 34 window 31+9 now 35
+indep: fp2 cs1 tx b3 dmi was 37 window 33+11 now 38
+SWEEP 3000 fp2 prof 6 pll 203c0000 50dd663f rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@3 tx 9@28 eye 0 bad 0 cs0 lat 289100 trap 0 end 1 slow 0 cs1 lat 289100 trap 0 end 1 slow 0 bank 00001224 80be017c 3d5f1b3f PASS
+DDR> train rate=3000 fp=2 cl=40 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=0 rxfix=4 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 4 (min window 9) widths 8 8 9 9 9 9 9 8 7 2 0 0 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 9) widths 7 8 9 9 9 9 8 7 7 5 0 0 0 0 0 0
+SWEEP 3000 fp2 prof 6 pll 203c0000 50dd663f rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@3 tx 9@28 eye 0 bad 0 cs0 lat 289085 trap 0 end 1 slow 0 cs1 lat 289093 trap 0 end 1 slow 0 bank 00001224 80be017c 3d5f1b3f PASS
+DDR> train rate=3200 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 4 (min window 8) widths 6 7 7 8 8 8 7 7 5 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 9) widths 6 7 7 8 8 9 8 7 6 5 0 0 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 14+7 now 17
+indep: fp2 cs0 rx b1 dmi was 17 window 14+8 now 18
+indep: fp2 cs0 rx b2 dmi was 17 window 14+9 now 18
+indep: fp2 cs0 rx b3 dmi was 17 window 14+8 now 18
+indep: fp2 cs0 tx b0 dmi was 33 window 29+10 now 34
+indep: fp2 cs0 tx b1 dmi was 34 window 31+10 now 36
+indep: fp2 cs0 tx b2 dmi was 33 window 29+8 now 33
+indep: fp2 cs0 tx b3 dmi was 35 window 31+10 now 36
+indep: fp2 cs1 rx b0 dmi was 17 window 15+6 now 18
+indep: fp2 cs1 rx b1 dmi was 17 window 14+8 now 18
+indep: fp2 cs1 rx b2 dmi was 17 window 14+9 now 18
+indep: fp2 cs1 rx b3 dmi was 17 window 13+9 now 17
+indep: fp2 cs1 tx b0 dmi was 32 window 28+11 now 33
+indep: fp2 cs1 tx b1 dmi was 34 window 31+10 now 36
+indep: fp2 cs1 tx b2 dmi was 32 window 29+9 now 33
+indep: fp2 cs1 tx b3 dmi was 35 window 31+10 now 36
+SWEEP 3200 fp2 prof 6 pll 203d5555 50dd6743 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@3 tx 7@21 eye 0 bad 0 cs0 lat 278434 trap 0 end 1 slow 0 cs1 lat 278526 trap 0 end 1 slow 0 bank 00000e1c 80cb0195 41651d44 PASS
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 4 (min window 9) widths 7 8 9 9 9 9 9 8 7 6 0 0 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 9) widths 8 8 8 9 9 9 8 7 7 1 0 0 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 17 window 14+8 now 18
+indep: fp2 cs0 rx b1 dmi was 18 window 14+9 now 18
+indep: fp2 cs0 rx b2 dmi was 18 window 14+9 now 18
+indep: fp2 cs0 rx b3 dmi was 17 window 13+10 now 18
+indep: fp2 cs0 tx b0 dmi was 33 window 29+10 now 34
+indep: fp2 cs0 tx b1 dmi was 35 window 31+10 now 36
+indep: fp2 cs0 tx b2 dmi was 33 window 30+8 now 34
+indep: fp2 cs0 tx b3 dmi was 36 window 33+10 now 38
+indep: fp2 cs1 rx b0 dmi was 18 window 15+7 now 18
+indep: fp2 cs1 rx b1 dmi was 18 window 14+9 now 18
+indep: fp2 cs1 rx b2 dmi was 18 window 14+9 now 18
+indep: fp2 cs1 rx b3 dmi was 17 window 13+10 now 18
+indep: fp2 cs1 tx b0 dmi was 33 window 29+11 now 34
+indep: fp2 cs1 tx b1 dmi was 34 window 30+10 now 35
+indep: fp2 cs1 tx b2 dmi was 34 window 30+9 now 34
+indep: fp2 cs1 tx b3 dmi was 37 window 33+11 now 38
+SWEEP 3000 fp2 prof 6 pll 203c0000 50dd663f rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@4 tx 8@22 eye 0 bad 0 cs0 lat 282142 trap 0 end 1 slow 0 cs1 lat 282165 trap 0 end 1 slow 0 bank 00000e1c 80be017c 3d5f1b3f PASS
+DDR> train rate=3200 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 4 (min window 8) widths 6 6 7 8 8 8 7 6 5 0 0 0 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 9) widths 7 6 8 8 8 9 8 7 6 0 0 0 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 16 window 14+7 now 17
+indep: fp2 cs0 rx b1 dmi was 17 window 14+8 now 18
+indep: fp2 cs0 rx b2 dmi was 16 window 14+9 now 18
+indep: fp2 cs0 rx b3 dmi was 16 window 14+8 now 18
+indep: fp2 cs0 tx b0 dmi was 33 window 29+10 now 34
+indep: fp2 cs0 tx b1 dmi was 34 window 31+10 now 36
+indep: fp2 cs0 tx b2 dmi was 33 window 28+9 now 32
+indep: fp2 cs0 tx b3 dmi was 35 window 31+10 now 36
+indep: fp2 cs1 rx b0 dmi was 17 window 15+7 now 18
+indep: fp2 cs1 rx b1 dmi was 17 window 14+8 now 18
+indep: fp2 cs1 rx b2 dmi was 17 window 14+9 now 18
+indep: fp2 cs1 rx b3 dmi was 17 window 14+8 now 18
+indep: fp2 cs1 tx b0 dmi was 32 window 28+11 now 33
+indep: fp2 cs1 tx b1 dmi was 34 window 31+10 now 36
+indep: fp2 cs1 tx b2 dmi was 33 window 30+9 now 34
+indep: fp2 cs1 tx b3 dmi was 35 window 31+10 now 36
+SWEEP 3200 fp2 prof 6 pll 203d5555 50dd6743 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 7@3 tx 7@21 eye 0 bad 0 cs0 lat 273483 trap 0 end 1 slow 0 cs1 lat 273490 trap 0 end 1 slow 0 bank 00000e1c 80cb0195 41651d44 PASS
+DDR> train rate=3000 fp=2 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd2=1100 mem=4 dm=2 rxfix=4 vdd=1100 vdd1=1950
+SWEEP vdd_core 1100000 uV
+indep: fp2 rx vref A best 4 (min window 9) widths 8 8 9 9 9 9 8 8 7 5 0 0 0 0 0 0
+indep: fp2 rx vref B best 4 (min window 9) widths 8 7 8 9 9 9 8 7 7 6 0 0 0 0 0 0
+indep: fp2 cs0 rx b0 dmi was 16 window 14+8 now 18
+indep: fp2 cs0 rx b1 dmi was 17 window 14+9 now 18
+indep: fp2 cs0 rx b2 dmi was 17 window 14+9 now 18
+indep: fp2 cs0 rx b3 dmi was 17 window 13+10 now 18
+indep: fp2 cs0 tx b0 dmi was 33 window 29+10 now 34
+indep: fp2 cs0 tx b1 dmi was 35 window 31+11 now 36
+indep: fp2 cs0 tx b2 dmi was 33 window 30+9 now 34
+indep: fp2 cs0 tx b3 dmi was 36 window 33+10 now 38
+indep: fp2 cs1 rx b0 dmi was 17 window 14+8 now 18
+indep: fp2 cs1 rx b1 dmi was 17 window 14+9 now 18
+indep: fp2 cs1 rx b2 dmi was 17 window 14+9 now 18
+indep: fp2 cs1 rx b3 dmi was 17 window 13+10 now 18
+indep: fp2 cs1 tx b0 dmi was 33 window 29+11 now 34
+indep: fp2 cs1 tx b1 dmi was 34 window 30+10 now 35
+indep: fp2 cs1 tx b2 dmi was 33 window 30+9 now 34
+indep: fp2 cs1 tx b3 dmi was 36 window 32+11 now 37
+SWEEP 3000 fp2 prof 6 pll 203c0000 50dd663f rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@3 tx 8@24 eye 0 bad 0 cs0 lat 278686 trap 0 end 1 slow 0 cs1 lat 278678 trap 0 end 1 slow 0 bank 00000e1c 80be017c 3d5f1b3f PASS

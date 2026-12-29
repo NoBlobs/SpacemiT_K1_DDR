@@ -1,0 +1,202 @@
+== 2400 12:12:40
+[    4] training PASS window 11
+sent gpuload.sh
+sent vkenv.sh
+sent vkm.tgz
+gpu_clk 1000000000 pll2_d3
+-- GPU 1000000000
+VKM 1920x1080 vertex:device-local=true 671 frames, 223.8 FPS vkmark FPS: 223 RC 0
+VKM 1920x1080 vertex:device-local=false 669 frames, 222.9 FPS vkmark FPS: 222 RC 0
+VKM 1920x1080 texture:anisotropy=0 462 frames, 153.7 FPS vkmark FPS: 153 RC 0
+VKM 1920x1080 texture:anisotropy=16 459 frames, 152.8 FPS vkmark FPS: 152 RC 0
+VKM 1920x1080 shading:shading=gouraud 510 frames, 170.1 FPS vkmark FPS: 169 RC 0
+VKM 1920x1080 shading:shading=blinn-phong-inf 409 frames, 136.2 FPS vkmark FPS: 136 RC 0
+VKM 1920x1080 shading:shading=phong 317 frames, 105.8 FPS vkmark FPS: 105 RC 0
+VKM 1920x1080 shading:shading=cel 320 frames, 106.7 FPS vkmark FPS: 106 RC 0
+VKM 1920x1080 effect2d:kernel=edge 137 frames, 45.6 FPS vkmark FPS: 45 RC 0
+VKM 1920x1080 effect2d:kernel=blur 71 frames, 23.6 FPS vkmark FPS: 23 RC 0
+VKM 1920x1080 desktop 153 frames, 51.0 FPS vkmark FPS: 50 RC 0
+VKM 1920x1080 cube 740 frames, 246.5 FPS vkmark FPS: 246 RC 0
+VKM 1920x1080 clear 1896 frames, 632.0 FPS vkmark FPS: 631 RC 0
+VKM 800x600 vertex:device-local=true 1236 frames, 412.1 FPS vkmark FPS: 411 RC 0
+VKM 800x600 vertex:device-local=false 1229 frames, 409.7 FPS vkmark FPS: 409 RC 0
+VKM 800x600 texture:anisotropy=0 1095 frames, 364.8 FPS vkmark FPS: 364 RC 0
+VKM 800x600 texture:anisotropy=16 1086 frames, 361.8 FPS vkmark FPS: 361 RC 0
+VKM 800x600 shading:shading=gouraud 898 frames, 299.4 FPS vkmark FPS: 299 RC 0
+VKM 800x600 shading:shading=blinn-phong-inf 783 frames, 261.0 FPS vkmark FPS: 260 RC 0
+VKM 800x600 shading:shading=phong 626 frames, 208.6 FPS vkmark FPS: 208 RC 0
+VKM 800x600 shading:shading=cel 627 frames, 209.0 FPS vkmark FPS: 208 RC 0
+VKM 800x600 effect2d:kernel=edge 485 frames, 161.6 FPS vkmark FPS: 161 RC 0
+VKM 800x600 effect2d:kernel=blur 259 frames, 86.2 FPS vkmark FPS: 86 RC 0
+VKM 800x600 desktop 505 frames, 168.1 FPS vkmark FPS: 168 RC 0
+VKM 800x600 cube 1662 frames, 554.1 FPS vkmark FPS: 553 RC 0
+VKM 800x600 clear 4107 frames, 1369.1 FPS vkmark FPS: 1368 RC 0
+VKM 1920x1080 vertex:device-local=true 670 frames, 223.2 FPS vkmark FPS: 223 RC 0
+VKM 1920x1080 vertex:device-local=false 666 frames, 222.1 FPS vkmark FPS: 221 RC 0
+VKM 1920x1080 texture:anisotropy=0 462 frames, 153.9 FPS vkmark FPS: 153 RC 0
+VKM 1920x1080 texture:anisotropy=16 457 frames, 152.3 FPS vkmark FPS: 152 RC 0
+VKM 1920x1080 shading:shading=gouraud 512 frames, 170.5 FPS vkmark FPS: 170 RC 0
+VKM 1920x1080 shading:shading=blinn-phong-inf 408 frames, 136.1 FPS vkmark FPS: 135 RC 0
+VKM 1920x1080 shading:shading=phong 318 frames, 105.9 FPS vkmark FPS: 105 RC 0
+VKM 1920x1080 shading:shading=cel 320 frames, 106.7 FPS vkmark FPS: 106 RC 0
+VKM 1920x1080 effect2d:kernel=edge 137 frames, 45.6 FPS vkmark FPS: 45 RC 0
+VKM 1920x1080 effect2d:kernel=blur 71 frames, 23.6 FPS vkmark FPS: 23 RC 0
+VKM 1920x1080 desktop 153 frames, 51.0 FPS vkmark FPS: 50 RC 0
+VKM 1920x1080 cube 738 frames, 246.1 FPS vkmark FPS: 245 RC 0
+VKM 1920x1080 clear 1898 frames, 632.6 FPS vkmark FPS: 632 RC 0
+gpu_clk 1000000000
+gpu_clk 819200000 pll1_d3_819p2
+-- GPU 819200000
+VKM 1920x1080 vertex:device-local=true 576 frames, 191.8 FPS vkmark FPS: 191 RC 0
+VKM 1920x1080 vertex:device-local=false 578 frames, 192.5 FPS vkmark FPS: 192 RC 0
+VKM 1920x1080 texture:anisotropy=0 394 frames, 131.1 FPS vkmark FPS: 131 RC 0
+VKM 1920x1080 texture:anisotropy=16 390 frames, 129.9 FPS vkmark FPS: 129 RC 0
+VKM 1920x1080 shading:shading=gouraud 439 frames, 146.2 FPS vkmark FPS: 146 RC 0
+VKM 1920x1080 shading:shading=blinn-phong-inf 346 frames, 115.2 FPS vkmark FPS: 115 RC 0
+VKM 1920x1080 shading:shading=phong 266 frames, 88.8 FPS vkmark FPS: 88 RC 0
+VKM 1920x1080 shading:shading=cel 269 frames, 89.5 FPS vkmark FPS: 89 RC 0
+VKM 1920x1080 effect2d:kernel=edge 115 frames, 38.2 FPS vkmark FPS: 38 RC 0
+VKM 1920x1080 effect2d:kernel=blur 59 frames, 19.6 FPS vkmark FPS: 19 RC 0
+VKM 1920x1080 desktop 128 frames, 42.4 FPS vkmark FPS: 42 RC 0
+VKM 1920x1080 cube 637 frames, 212.3 FPS vkmark FPS: 212 RC 0
+VKM 1920x1080 clear 1708 frames, 569.4 FPS vkmark FPS: 569 RC 0
+gpu_clk 819200000
+dldo4 1800000
+buck1 1100000
+1600000
+[  259] OK
+== 2666 12:17:04
+[    4] training PASS window 10
+sent gpuload.sh
+sent vkenv.sh
+sent vkm.tgz
+gpu_clk 1000000000 pll2_d3
+-- GPU 1000000000
+VKM 1920x1080 vertex:device-local=true 685 frames, 228.4 FPS vkmark FPS: 228 RC 0
+VKM 1920x1080 vertex:device-local=false 684 frames, 228.0 FPS vkmark FPS: 227 RC 0
+VKM 1920x1080 texture:anisotropy=0 470 frames, 156.4 FPS vkmark FPS: 156 RC 0
+VKM 1920x1080 texture:anisotropy=16 465 frames, 154.9 FPS vkmark FPS: 154 RC 0
+VKM 1920x1080 shading:shading=gouraud 522 frames, 174.0 FPS vkmark FPS: 173 RC 0
+VKM 1920x1080 shading:shading=blinn-phong-inf 413 frames, 137.7 FPS vkmark FPS: 137 RC 0
+VKM 1920x1080 shading:shading=phong 321 frames, 107.1 FPS vkmark FPS: 106 RC 0
+VKM 1920x1080 shading:shading=cel 323 frames, 107.8 FPS vkmark FPS: 107 RC 0
+VKM 1920x1080 effect2d:kernel=edge 138 frames, 46.0 FPS vkmark FPS: 45 RC 0
+VKM 1920x1080 effect2d:kernel=blur 72 frames, 23.7 FPS vkmark FPS: 23 RC 0
+VKM 1920x1080 desktop 154 frames, 51.3 FPS vkmark FPS: 51 RC 0
+VKM 1920x1080 cube 754 frames, 251.4 FPS vkmark FPS: 251 RC 0
+VKM 1920x1080 clear 1986 frames, 662.0 FPS vkmark FPS: 661 RC 0
+VKM 800x600 vertex:device-local=true 1280 frames, 426.8 FPS vkmark FPS: 426 RC 0
+VKM 800x600 vertex:device-local=false 1273 frames, 424.2 FPS vkmark FPS: 424 RC 0
+VKM 800x600 texture:anisotropy=0 1130 frames, 376.7 FPS vkmark FPS: 376 RC 0
+VKM 800x600 texture:anisotropy=16 1119 frames, 372.8 FPS vkmark FPS: 372 RC 0
+VKM 800x600 shading:shading=gouraud 929 frames, 309.8 FPS vkmark FPS: 309 RC 0
+VKM 800x600 shading:shading=blinn-phong-inf 800 frames, 266.6 FPS vkmark FPS: 266 RC 0
+VKM 800x600 shading:shading=phong 640 frames, 213.5 FPS vkmark FPS: 213 RC 0
+VKM 800x600 shading:shading=cel 639 frames, 212.9 FPS vkmark FPS: 212 RC 0
+VKM 800x600 effect2d:kernel=edge 496 frames, 165.1 FPS vkmark FPS: 165 RC 0
+VKM 800x600 effect2d:kernel=blur 263 frames, 87.5 FPS vkmark FPS: 87 RC 0
+VKM 800x600 desktop 513 frames, 171.0 FPS vkmark FPS: 170 RC 0
+VKM 800x600 cube 1735 frames, 578.3 FPS vkmark FPS: 578 RC 0
+VKM 800x600 clear 4355 frames, 1451.8 FPS vkmark FPS: 1451 RC 0
+VKM 1920x1080 vertex:device-local=true 685 frames, 228.2 FPS vkmark FPS: 228 RC 0
+VKM 1920x1080 vertex:device-local=false 680 frames, 226.8 FPS vkmark FPS: 226 RC 0
+VKM 1920x1080 texture:anisotropy=0 468 frames, 156.0 FPS vkmark FPS: 155 RC 0
+VKM 1920x1080 texture:anisotropy=16 465 frames, 154.8 FPS vkmark FPS: 154 RC 0
+VKM 1920x1080 shading:shading=gouraud 523 frames, 174.3 FPS vkmark FPS: 174 RC 0
+VKM 1920x1080 shading:shading=blinn-phong-inf 413 frames, 137.7 FPS vkmark FPS: 137 RC 0
+VKM 1920x1080 shading:shading=phong 321 frames, 107.0 FPS vkmark FPS: 106 RC 0
+VKM 1920x1080 shading:shading=cel 323 frames, 107.6 FPS vkmark FPS: 107 RC 0
+VKM 1920x1080 effect2d:kernel=edge 139 frames, 46.1 FPS vkmark FPS: 46 RC 0
+VKM 1920x1080 effect2d:kernel=blur 72 frames, 23.7 FPS vkmark FPS: 23 RC 0
+VKM 1920x1080 desktop 154 frames, 51.3 FPS vkmark FPS: 51 RC 0
+VKM 1920x1080 cube 754 frames, 251.1 FPS vkmark FPS: 251 RC 0
+VKM 1920x1080 clear 1988 frames, 662.6 FPS vkmark FPS: 662 RC 0
+gpu_clk 1000000000
+gpu_clk 819200000 pll1_d3_819p2
+-- GPU 819200000
+VKM 1920x1080 vertex:device-local=true 585 frames, 195.2 FPS vkmark FPS: 194 RC 0
+VKM 1920x1080 vertex:device-local=false 586 frames, 195.3 FPS vkmark FPS: 195 RC 0
+VKM 1920x1080 texture:anisotropy=0 399 frames, 132.9 FPS vkmark FPS: 132 RC 0
+VKM 1920x1080 texture:anisotropy=16 395 frames, 131.5 FPS vkmark FPS: 131 RC 0
+VKM 1920x1080 shading:shading=gouraud 446 frames, 148.7 FPS vkmark FPS: 148 RC 0
+VKM 1920x1080 shading:shading=blinn-phong-inf 349 frames, 116.4 FPS vkmark FPS: 116 RC 0
+VKM 1920x1080 shading:shading=phong 269 frames, 89.5 FPS vkmark FPS: 89 RC 0
+VKM 1920x1080 shading:shading=cel 270 frames, 90.1 FPS vkmark FPS: 89 RC 0
+VKM 1920x1080 effect2d:kernel=edge 116 frames, 38.5 FPS vkmark FPS: 38 RC 0
+VKM 1920x1080 effect2d:kernel=blur 60 frames, 19.7 FPS vkmark FPS: 19 RC 0
+VKM 1920x1080 desktop 128 frames, 42.6 FPS vkmark FPS: 42 RC 0
+VKM 1920x1080 cube 647 frames, 215.6 FPS vkmark FPS: 215 RC 0
+VKM 1920x1080 clear 1738 frames, 579.2 FPS vkmark FPS: 579 RC 0
+gpu_clk 819200000
+dldo4 1800000
+buck1 1100000
+1600000
+[  258] OK
+== 3200 12:21:26
+[    8] training PASS window 8
+sent gpuload.sh
+sent vkenv.sh
+sent vkm.tgz
+gpu_clk 1000000000 pll2_d3
+-- GPU 1000000000
+VKM 1920x1080 vertex:device-local=true 696 frames, 232.0 FPS vkmark FPS: 231 RC 0
+VKM 1920x1080 vertex:device-local=false 695 frames, 231.5 FPS vkmark FPS: 231 RC 0
+VKM 1920x1080 texture:anisotropy=0 476 frames, 158.4 FPS vkmark FPS: 158 RC 0
+VKM 1920x1080 texture:anisotropy=16 472 frames, 157.0 FPS vkmark FPS: 157 RC 0
+VKM 1920x1080 shading:shading=gouraud 529 frames, 176.4 FPS vkmark FPS: 176 RC 0
+VKM 1920x1080 shading:shading=blinn-phong-inf 419 frames, 139.5 FPS vkmark FPS: 139 RC 0
+VKM 1920x1080 shading:shading=phong 323 frames, 107.7 FPS vkmark FPS: 107 RC 0
+VKM 1920x1080 shading:shading=cel 326 frames, 108.7 FPS vkmark FPS: 108 RC 0
+VKM 1920x1080 effect2d:kernel=edge 139 frames, 46.3 FPS vkmark FPS: 46 RC 0
+VKM 1920x1080 effect2d:kernel=blur 72 frames, 23.8 FPS vkmark FPS: 23 RC 0
+VKM 1920x1080 desktop 155 frames, 51.5 FPS vkmark FPS: 51 RC 0
+VKM 1920x1080 cube 767 frames, 255.5 FPS vkmark FPS: 255 RC 0
+VKM 1920x1080 clear 2040 frames, 680.1 FPS vkmark FPS: 679 RC 0
+VKM 800x600 vertex:device-local=true 1313 frames, 437.6 FPS vkmark FPS: 437 RC 0
+VKM 800x600 vertex:device-local=false 1313 frames, 437.6 FPS vkmark FPS: 437 RC 0
+VKM 800x600 texture:anisotropy=0 1162 frames, 387.3 FPS vkmark FPS: 387 RC 0
+VKM 800x600 texture:anisotropy=16 1155 frames, 384.7 FPS vkmark FPS: 384 RC 0
+VKM 800x600 shading:shading=gouraud 954 frames, 318.1 FPS vkmark FPS: 317 RC 0
+VKM 800x600 shading:shading=blinn-phong-inf 818 frames, 272.6 FPS vkmark FPS: 272 RC 0
+VKM 800x600 shading:shading=phong 648 frames, 216.2 FPS vkmark FPS: 215 RC 0
+VKM 800x600 shading:shading=cel 650 frames, 216.6 FPS vkmark FPS: 216 RC 0
+VKM 800x600 effect2d:kernel=edge 503 frames, 167.6 FPS vkmark FPS: 167 RC 0
+VKM 800x600 effect2d:kernel=blur 267 frames, 88.7 FPS vkmark FPS: 88 RC 0
+VKM 800x600 desktop 519 frames, 172.9 FPS vkmark FPS: 172 RC 0
+VKM 800x600 cube 1797 frames, 598.9 FPS vkmark FPS: 598 RC 0
+VKM 800x600 clear 4537 frames, 1512.5 FPS vkmark FPS: 1512 RC 0
+VKM 1920x1080 vertex:device-local=true 694 frames, 231.3 FPS vkmark FPS: 231 RC 0
+VKM 1920x1080 vertex:device-local=false 693 frames, 231.0 FPS vkmark FPS: 230 RC 0
+VKM 1920x1080 texture:anisotropy=0 476 frames, 158.3 FPS vkmark FPS: 158 RC 0
+VKM 1920x1080 texture:anisotropy=16 472 frames, 157.1 FPS vkmark FPS: 157 RC 0
+VKM 1920x1080 shading:shading=gouraud 531 frames, 176.9 FPS vkmark FPS: 176 RC 0
+VKM 1920x1080 shading:shading=blinn-phong-inf 418 frames, 139.5 FPS vkmark FPS: 139 RC 0
+VKM 1920x1080 shading:shading=phong 323 frames, 107.7 FPS vkmark FPS: 107 RC 0
+VKM 1920x1080 shading:shading=cel 326 frames, 108.6 FPS vkmark FPS: 108 RC 0
+VKM 1920x1080 effect2d:kernel=edge 139 frames, 46.3 FPS vkmark FPS: 46 RC 0
+VKM 1920x1080 effect2d:kernel=blur 72 frames, 23.8 FPS vkmark FPS: 23 RC 0
+VKM 1920x1080 desktop 155 frames, 51.5 FPS vkmark FPS: 51 RC 0
+VKM 1920x1080 cube 768 frames, 256.0 FPS vkmark FPS: 255 RC 0
+VKM 1920x1080 clear 2042 frames, 680.7 FPS vkmark FPS: 680 RC 0
+gpu_clk 1000000000
+gpu_clk 819200000 pll1_d3_819p2
+-- GPU 819200000
+VKM 1920x1080 vertex:device-local=true 592 frames, 197.2 FPS vkmark FPS: 197 RC 0
+VKM 1920x1080 vertex:device-local=false 590 frames, 196.7 FPS vkmark FPS: 196 RC 0
+VKM 1920x1080 texture:anisotropy=0 403 frames, 134.3 FPS vkmark FPS: 134 RC 0
+VKM 1920x1080 texture:anisotropy=16 399 frames, 132.7 FPS vkmark FPS: 132 RC 0
+VKM 1920x1080 shading:shading=gouraud 451 frames, 150.5 FPS vkmark FPS: 150 RC 0
+VKM 1920x1080 shading:shading=blinn-phong-inf 352 frames, 117.4 FPS vkmark FPS: 117 RC 0
+VKM 1920x1080 shading:shading=phong 270 frames, 90.1 FPS vkmark FPS: 89 RC 0
+VKM 1920x1080 shading:shading=cel 273 frames, 90.8 FPS vkmark FPS: 90 RC 0
+VKM 1920x1080 effect2d:kernel=edge 116 frames, 38.6 FPS vkmark FPS: 38 RC 0
+VKM 1920x1080 effect2d:kernel=blur 60 frames, 19.8 FPS vkmark FPS: 19 RC 0
+VKM 1920x1080 desktop 129 frames, 42.7 FPS vkmark FPS: 42 RC 0
+VKM 1920x1080 cube 654 frames, 217.8 FPS vkmark FPS: 217 RC 0
+VKM 1920x1080 clear 1754 frames, 584.6 FPS vkmark FPS: 584 RC 0
+gpu_clk 819200000
+dldo4 1900000
+buck1 1100000
+1600000
+[  262] OK
+ALL DONE 12:25:53

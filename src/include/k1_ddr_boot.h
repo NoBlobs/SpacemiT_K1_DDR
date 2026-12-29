@@ -66,7 +66,7 @@ struct k1_ddr_boot_report {
 	bool byte_mode;
 	uint32_t size_mb;	/* all ranks */
 	uint32_t n_pass;
-	struct k1_ddr_pass_summary pass[5];
+	struct k1_ddr_pass_summary pass[4];
 	uint32_t status;	/* MC STATUS on return */
 	uint32_t ctl_freq;
 	uint32_t clksel;	/* PMU+0x3b4 on return */
@@ -89,7 +89,7 @@ bool k1_ddr_can_fallback(int rc, enum k1_ddr_step step);
 
 /*
  * k1_ddr_boot() at cfg->data_rate, then the rate ladder on a retryable
- * failure (2666→2400→1066, 1333→1200→1066, 2400/1200→1066). prepare()
+ * failure (2666→2400→2133→1333→1200→1066). prepare()
  * runs before each attempt; after() runs only when that attempt's boot
  * returned 0 (final independent eye lives here). On a retryable after()
  * failure the ladder continues. cfg->data_rate becomes the rate of the
@@ -105,10 +105,13 @@ bool k1_ddr_can_fallback(int rc, enum k1_ddr_step step);
 	void *ctx);
 
 /* data_rate -> fp left running at the end (doc 30) */
-uint32_t k1_ddr_final_fp(enum k1_ddr_type type, uint32_t data_rate);
+uint32_t k1_ddr_final_fp(uint32_t data_rate);
 
-/* fps trained after the second pp0, in order; returns how many */
-uint32_t k1_ddr_dfc_plan(enum k1_ddr_type type, uint8_t fps[3]);
+/*
+ * fps trained after the second pp0, in order; returns how many. Only the
+ * points the final one needs, so a bad fp2 does not fail the slower rates.
+ */
+uint32_t k1_ddr_dfc_plan(uint32_t final_fp, uint8_t fps[2]);
 
 const char *k1_ddr_step_name(enum k1_ddr_step step);
 

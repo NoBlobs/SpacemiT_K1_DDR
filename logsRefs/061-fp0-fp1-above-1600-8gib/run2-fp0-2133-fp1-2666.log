@@ -1,0 +1,722 @@
+fastboot_handle_command: 00024480
+Starting download of 148608 bytes
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+usb_rx_bytes : len= 148608 pBuf= 0xc0800000
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+usb_rx_bytes : len= 4096 pBuf= 0xc0838720
+fastboot_handle_command: continue
+usb_tx_bytes : len= 65 pBuf= 0xc083fe88 
+j...
+
+<debug_uart>
+
+U-Boot SPL 2027.01-rc5 (Dec 27 2026 - 16:30:45 -0300)
+Fail to detect board:-2
+vdd_core, value:900000
+vdd_1v8, value:1800000
+SWEEP start guard fp0, cs_num 2
+TRY 2400 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 11) widths 7 8 8 9 10 10 11 11 10 10 9 9 8 0 0 0
+indep: fp2 rx vref B best 7 (min window 11) widths 7 7 8 8 9 10 10 11 10 9 9 8 8 0 0 0
+indep: fp2 tx mr14 best 25 (min window 11) widths 10 10 10 10 11 11 11 11 11 11 11 11 11 11 11 10
+NATIVE 2400 fp2 prof 0 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10@5 tx 10@32 eye 0 bad 0 cs0 lat 294097 trap 0 end 1 slow 0 cs1 lat 292404 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+SWEEP guard self-test: trap 6, end 0, slow 1, works
+TRY 1600 fp0 prof 0
+indep: fp0 rx vref A best 4 (min window 18) widths 15 16 17 17 18 18 18 17 17 17 16 15 15 11 0 0
+indep: fp0 rx vref B best 5 (min window 17) widths 14 15 15 16 16 17 17 17 17 16 16 16 15 11 2 0
+indep: fp0 tx mr14 best 34 (min window 16) widths 14 14 14 14 14 14 15 15 15 15 15 15 15 16 16 16
+SWEEP 1600 fp0 prof 0 pll 203d5555 50dd6743 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 17@5 tx 14@36 eye 0 bad 0 cs0 lat 320358 trap 0 end 1 slow 0 cs1 lat 320365 trap 0 end 1 slow 0 bank 0000080e 805400a8 18330f22 PASS
+TRY 1600 fp0 prof 4
+indep: fp0 rx vref A best 5 (min window 18) widths 15 16 16 17 17 18 18 18 17 16 16 15 15 12 9 0
+indep: fp0 rx vref B best 5 (min window 17) widths 14 15 16 16 16 17 17 17 17 17 16 16 15 12 8 0
+indep: fp0 tx mr14 best 35 (min window 16) widths 14 14 14 15 15 15 15 15 15 15 15 15 15 15 16 16
+SWEEP 1600 fp0 prof 4 pll 203d5555 50dd6743 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 17@5 tx 13@28 eye 0 bad 0 cs0 lat 320365 trap 0 end 1 slow 0 cs1 lat 320365 trap 0 end 1 slow 0 bank 0000080e 807000e0 18330f22 PASS
+TRY 1600 fp0 prof 1
+indep: fp0 rx vref A best 5 (min window 18) widths 16 16 16 17 17 18 18 18 17 17 16 16 15 11 2 0
+indep: fp0 rx vref B best 6 (min window 18) widths 14 15 15 16 16 17 18 17 17 16 16 16 15 12 2 0
+indep: fp0 tx mr14 best 33 (min window 16) widths 14 14 15 14 15 15 15 15 15 15 15 15 16 16 16 16
+SWEEP 1600 fp0 prof 1 pll 203d5555 50dd6743 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 17@5 tx 13@28 eye 0 bad 0 cs0 lat 335990 trap 0 end 1 slow 0 cs1 lat 335983 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 1600 fp0 prof 2
+indep: fp0 rx vref A best 5 (min window 18) widths 16 16 16 17 17 18 18 17 17 17 16 16 15 12 10 0
+indep: fp0 rx vref B best 5 (min window 17) widths 14 15 15 16 16 17 17 17 17 16 16 16 15 12 6 0
+indep: fp0 tx mr14 best 27 (min window 18) widths 17 17 17 17 17 17 18 18 18 18 18 18 18 18 18 18
+SWEEP 1600 fp0 prof 2 pll 203d5555 50dd6743 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 17@5 tx 17@32 eye 0 bad 0 cs0 lat 351585 trap 0 end 1 slow 0 cs1 lat 351600 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 1600 fp0 prof 3
+indep: fp0 rx vref A best 5 (min window 18) widths 16 16 17 17 17 18 18 17 17 16 16 15 15 12 8 0
+indep: fp0 rx vref B best 7 (min window 18) widths 14 15 15 16 16 17 17 18 17 16 16 16 15 12 8 0
+indep: fp0 tx mr14 best 27 (min window 18) widths 17 17 17 17 17 17 18 18 18 18 18 18 18 18 18 18
+SWEEP 1600 fp0 prof 3 pll 203d5555 50dd6743 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 17@5 tx 17@32 eye 0 bad 0 cs0 lat 353370 trap 0 end 1 slow 0 cs1 lat 351699 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 1633 fp0 prof 0
+indep: fp0 rx vref A best 6 (min window 18) widths 15 16 16 16 17 17 18 17 17 16 16 15 14 11 11 2
+indep: fp0 rx vref B best 5 (min window 17) widths 14 15 15 15 16 17 17 17 17 16 15 15 15 12 8 0
+indep: fp0 tx mr14 best 32 (min window 15) widths 13 14 14 14 14 14 14 14 14 14 14 15 14 15 15 15
+SWEEP 1633 fp0 prof 0 pll 20205555 50dd6744 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 17@6 tx 13@32 eye 0 bad 160 cs0 lat 0 trap 6 end 0 slow 15 cs1 lat 320350 trap 0 end 1 slow 0 bank 0000080e 805400a8 18330f22 FAIL
+TRY 2400 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 11) widths 7 8 8 9 10 10 11 11 10 10 9 9 8 0 0 0
+indep: fp2 rx vref B best 5 (min window 10) widths 7 7 8 9 9 10 10 10 10 10 9 9 8 0 0 0
+indep: fp2 tx mr14 best 23 (min window 11) widths 10 10 11 11 11 11 11 11 11 11 11 11 11 11 11 10
+NATIVE 2400 fp2 prof 0 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10@6 tx 10@29 eye 0 bad 0 cs0 lat 294013 trap 0 end 1 slow 0 cs1 lat 292404 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 1633 fp0 prof 0
+indep: fp0 rx vref A best 6 (min window 18) widths 15 16 16 16 17 17 18 17 17 16 16 15 14 11 0 0
+indep: fp0 rx vref B best 5 (min window 17) widths 14 14 15 16 16 17 17 17 17 16 15 15 15 12 0 0
+indep: fp0 tx mr14 best 33 (min window 15) widths 13 13 14 14 14 14 14 14 14 14 14 14 15 15 15 15
+SWEEP 1633 fp0 prof 0 pll 20205555 50dd6744 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 17@5 tx 13@31 eye 0 bad 185 cs0 lat 0 trap 6 end 0 slow 3 cs1 lat 320350 trap 0 end 1 slow 0 bank 0000080e 805400a8 18330f22 FAIL
+TRY 1633 fp0 prof 4
+indep: fp0 rx vref A best 6 (min window 18) widths 15 16 16 16 17 17 18 17 17 16 16 15 15 11 11 0
+indep: fp0 rx vref B best 5 (min window 17) widths 14 15 15 16 16 17 17 17 17 16 15 15 14 11 3 0
+indep: fp0 tx mr14 best 32 (min window 15) widths 13 13 13 14 14 14 14 14 14 14 14 15 15 15 15 15
+SWEEP 1633 fp0 prof 4 pll 20205555 50dd6744 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 17@6 tx 13@32 eye 0 bad 0 cs0 lat 320343 trap 0 end 1 slow 0 cs1 lat 320365 trap 0 end 1 slow 0 bank 0000080e 807000e0 18330f22 PASS
+TRY 1633 fp0 prof 1
+indep: fp0 rx vref A best 6 (min window 18) widths 15 15 16 16 17 17 18 17 17 16 16 16 15 11 11 0
+indep: fp0 rx vref B best 5 (min window 17) widths 14 15 15 16 16 17 17 17 17 16 15 15 15 11 5 0
+indep: fp0 tx mr14 best 34 (min window 15) widths 13 13 13 14 14 14 14 14 14 14 14 14 14 15 15 15
+SWEEP 1633 fp0 prof 1 pll 20205555 50dd6744 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 17@6 tx 13@31 eye 0 bad 0 cs0 lat 334854 trap 0 end 1 slow 0 cs1 lat 334877 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 1633 fp0 prof 2
+indep: fp0 rx vref A best 6 (min window 18) widths 15 15 16 16 17 17 18 17 17 16 16 15 14 11 0 0
+indep: fp0 rx vref B best 5 (min window 17) widths 14 15 15 16 16 17 17 17 17 16 16 15 14 2 0 0
+indep: fp0 tx mr14 best 30 (min window 18) widths 17 17 17 17 17 17 17 17 17 18 18 18 18 17 17 16
+SWEEP 1633 fp0 prof 2 pll 20205555 50dd6744 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 16@3 tx 16@24 eye 0 bad 0 cs0 lat 341888 trap 0 end 1 slow 0 cs1 lat 341598 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 1633 fp0 prof 3
+indep: fp0 rx vref A best 6 (min window 18) widths 15 16 15 16 17 17 18 17 17 16 16 15 15 12 1 0
+indep: fp0 rx vref B best 5 (min window 17) widths 14 15 15 16 16 17 17 17 17 16 16 15 15 11 0 0
+indep: fp0 tx mr14 best 30 (min window 18) widths 16 17 17 17 17 17 17 17 17 18 18 18 18 17 17 17
+SWEEP 1633 fp0 prof 3 pll 20205555 50dd6744 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 16@4 tx 16@24 eye 0 bad 0 cs0 lat 351608 trap 0 end 1 slow 0 cs1 lat 351623 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 1666 fp0 prof 0
+indep: fp0 rx vref A best 4 (min window 16) widths 14 14 15 15 16 16 16 16 16 15 15 14 14 11 10 0
+indep: fp0 rx vref B best 6 (min window 17) widths 13 14 14 16 16 16 17 16 16 15 15 14 13 11 9 0
+indep: fp0 tx mr14 best 25 (min window 14) widths 13 13 13 13 14 14 14 14 14 14 14 14 14 14 14 14
+SWEEP 1666 fp0 prof 0 pll 20235555 50dd6745 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 17@7 tx 12@28 eye 0 bad 489 cs0 lat 0 trap 6 end 0 slow 29 cs1 lat 316322 trap 0 end 1 slow 0 bank 0000080e 805400a8 18330f22 FAIL
+TRY 2400 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 11) widths 7 8 8 9 10 10 11 11 10 10 9 9 8 0 0 0
+indep: fp2 rx vref B best 5 (min window 10) widths 8 7 8 9 9 10 10 10 10 10 9 8 8 0 0 0
+indep: fp2 tx mr14 best 24 (min window 11) widths 10 10 10 11 11 11 11 11 11 11 11 11 11 11 10 10
+NATIVE 2400 fp2 prof 0 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10@5 tx 10@30 eye 0 bad 0 cs0 lat 294136 trap 0 end 1 slow 0 cs1 lat 292472 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 1666 fp0 prof 0
+indep: fp0 rx vref A best 7 (min window 17) widths 14 15 15 16 16 16 16 17 16 16 15 14 13 11 0 0
+indep: fp0 rx vref B best 6 (min window 17) widths 13 14 14 15 16 16 17 16 16 15 15 15 14 8 0 0
+indep: fp0 tx mr14 best 36 (min window 15) widths 13 13 13 13 14 14 14 14 14 14 14 14 14 14 14 15
+SWEEP 1666 fp0 prof 0 pll 20235555 50dd6745 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 16@6 tx 13@36 eye 0 bad 420 cs0 lat 0 trap 6 end 0 slow 20 cs1 lat 316642 trap 0 end 1 slow 0 bank 0000080e 805400a8 18330f22 FAIL
+TRY 1666 fp0 prof 4
+indep: fp0 rx vref A best 4 (min window 16) widths 14 15 15 15 16 16 16 16 16 16 15 14 13 11 0 0
+indep: fp0 rx vref B best 5 (min window 16) widths 14 14 14 15 15 16 16 16 16 15 15 14 13 11 1 0
+indep: fp0 tx mr14 best 36 (min window 15) widths 13 13 13 13 14 14 14 14 14 14 14 14 14 14 14 15
+SWEEP 1666 fp0 prof 4 pll 20235555 50dd6745 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 17@6 tx 12@29 eye 0 bad 0 cs0 lat 320343 trap 0 end 1 slow 0 cs1 lat 319114 trap 0 end 1 slow 0 bank 0000080e 807000e0 18330f22 PASS
+TRY 1666 fp0 prof 1
+indep: fp0 rx vref A best 6 (min window 17) widths 14 15 15 15 15 16 17 16 16 15 15 14 14 10 0 0
+indep: fp0 rx vref B best 6 (min window 17) widths 14 14 15 15 15 15 17 16 16 15 15 14 14 11 0 0
+indep: fp0 tx mr14 best 26 (min window 14) widths 13 13 13 13 13 14 14 14 14 14 14 14 14 14 14 14
+SWEEP 1666 fp0 prof 1 pll 20235555 50dd6745 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 16@5 tx 13@36 eye 0 bad 0 cs0 lat 326454 trap 0 end 1 slow 0 cs1 lat 325485 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 1666 fp0 prof 2
+indep: fp0 rx vref A best 7 (min window 17) widths 14 15 15 16 16 16 16 17 16 15 15 14 13 11 0 0
+indep: fp0 rx vref B best 5 (min window 16) widths 13 14 15 15 15 16 16 16 16 16 15 15 13 11 1 0
+indep: fp0 tx mr14 best 23 (min window 17) widths 16 16 17 17 17 17 17 17 17 17 17 17 17 16 16 16
+SWEEP 1666 fp0 prof 2 pll 20235555 50dd6745 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 16@6 tx 16@27 eye 0 bad 0 cs0 lat 341194 trap 0 end 1 slow 0 cs1 lat 341186 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 1666 fp0 prof 3
+indep: fp0 rx vref A best 6 (min window 17) widths 14 14 15 16 15 16 17 16 16 15 15 14 13 0 0 0
+indep: fp0 rx vref B best 4 (min window 16) widths 13 14 14 15 16 15 16 16 16 15 15 15 14 0 0 0
+indep: fp0 tx mr14 best 24 (min window 17) widths 16 16 16 17 17 17 17 17 17 17 17 17 17 17 16 16
+SWEEP 1666 fp0 prof 3 pll 20235555 50dd6745 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 15@2 tx 16@28 eye 0 bad 0 cs0 lat 351615 trap 0 end 1 slow 0 cs1 lat 351615 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 1700 fp0 prof 4
+indep: fp0 rx vref A best 6 (min window 17) widths 14 15 15 15 16 16 17 16 16 15 15 14 14 10 1 0
+indep: fp0 rx vref B best 5 (min window 16) widths 13 14 14 15 15 16 16 16 16 15 15 14 13 10 0 0
+indep: fp0 tx mr14 best 28 (min window 14) widths 12 13 13 13 13 13 13 14 14 14 14 14 14 14 14 14
+SWEEP 1700 fp0 prof 4 pll 203eaaab 50dd6747 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 16@6 tx 12@32 eye 0 bad 0 cs0 lat 314147 trap 0 end 1 slow 0 cs1 lat 313087 trap 0 end 1 slow 0 bank 0000080e 807000e0 18330f22 PASS
+TRY 1700 fp0 prof 1
+indep: fp0 rx vref A best 6 (min window 17) widths 14 15 15 15 16 16 17 16 16 15 15 14 14 11 6 0
+indep: fp0 rx vref B best 5 (min window 16) widths 13 14 14 15 15 16 16 16 16 15 15 15 14 11 0 0
+indep: fp0 tx mr14 best 26 (min window 14) widths 13 13 13 13 13 14 13 14 14 14 14 14 14 14 14 14
+SWEEP 1700 fp0 prof 1 pll 203eaaab 50dd6747 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 16@6 tx 12@30 eye 0 bad 0 cs0 lat 320426 trap 0 end 1 slow 0 cs1 lat 320373 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 1700 fp0 prof 2
+indep: fp0 rx vref A best 6 (min window 17) widths 14 15 15 15 16 16 17 16 16 15 15 14 14 11 1 0
+indep: fp0 rx vref B best 7 (min window 17) widths 13 14 14 15 15 16 16 17 16 15 15 14 14 10 0 0
+indep: fp0 tx mr14 best 27 (min window 17) widths 16 16 16 16 16 16 17 17 17 17 17 16 17 16 16 16
+SWEEP 1700 fp0 prof 2 pll 203eaaab 50dd6747 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 16@6 tx 15@22 eye 0 bad 0 cs0 lat 341087 trap 0 end 1 slow 0 cs1 lat 337409 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 1700 fp0 prof 3
+indep: fp0 rx vref A best 6 (min window 17) widths 14 15 15 16 16 16 17 16 16 15 15 14 14 11 0 0
+indep: fp0 rx vref B best 5 (min window 16) widths 13 14 14 15 15 16 16 16 16 15 14 14 14 10 0 0
+indep: fp0 tx mr14 best 26 (min window 17) widths 16 16 16 16 16 17 16 17 17 17 16 17 16 16 16 16
+SWEEP 1700 fp0 prof 3 pll 203eaaab 50dd6747 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 16@5 tx 15@22 eye 0 bad 0 cs0 lat 345603 trap 0 end 1 slow 0 cs1 lat 345306 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 1733 fp0 prof 4
+indep: fp0 rx vref A best 6 (min window 17) widths 14 14 15 15 16 16 17 16 15 15 15 14 13 11 0 0
+indep: fp0 rx vref B best 5 (min window 16) widths 13 13 14 15 15 16 16 16 16 15 14 14 14 5 0 0
+indep: fp0 tx mr14 best 32 (min window 14) widths 12 12 12 12 13 12 13 13 13 13 13 14 14 14 14 14
+SWEEP 1733 fp0 prof 4 pll 2021aaab 50dd6748 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 15@5 tx 12@35 eye 0 bad 0 cs0 lat 309944 trap 0 end 1 slow 0 cs1 lat 309936 trap 0 end 1 slow 0 bank 0000080e 807000e0 18330f22 PASS
+TRY 1733 fp0 prof 1
+indep: fp0 rx vref A best 6 (min window 17) widths 14 14 15 15 16 16 17 16 15 15 15 14 13 10 0 0
+indep: fp0 rx vref B best 5 (min window 16) widths 13 14 14 15 15 16 16 16 16 15 15 14 13 0 0 0
+indep: fp0 tx mr14 best 32 (min window 14) widths 12 12 12 12 13 13 13 13 13 13 13 14 14 14 14 14
+SWEEP 1733 fp0 prof 1 pll 2021aaab 50dd6748 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 15@4 tx 12@35 eye 0 bad 0 cs0 lat 320350 trap 0 end 1 slow 0 cs1 lat 320358 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 1733 fp0 prof 2
+indep: fp0 rx vref A best 4 (min window 16) widths 14 14 15 15 16 16 16 16 15 15 15 14 14 10 0 0
+indep: fp0 rx vref B best 5 (min window 16) widths 13 13 14 15 15 16 16 16 16 15 14 14 13 10 0 0
+indep: fp0 tx mr14 best 31 (min window 17) widths 15 15 16 16 16 16 16 16 16 16 17 16 16 16 16 16
+SWEEP 1733 fp0 prof 2 pll 2021aaab 50dd6748 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 15@5 tx 15@24 eye 0 bad 0 cs0 lat 335983 trap 0 end 1 slow 0 cs1 lat 335990 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 1733 fp0 prof 3
+indep: fp0 rx vref A best 5 (min window 16) widths 14 14 14 15 15 16 16 16 16 15 15 14 13 11 0 0
+indep: fp0 rx vref B best 6 (min window 16) widths 13 14 14 14 15 15 16 16 16 15 14 14 14 1 0 0
+indep: fp0 tx mr14 best 29 (min window 17) widths 15 15 15 16 16 16 16 16 17 16 16 16 16 16 16 16
+SWEEP 1733 fp0 prof 3 pll 2021aaab 50dd6748 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 15@4 tx 15@26 eye 0 bad 0 cs0 lat 341186 trap 0 end 1 slow 0 cs1 lat 341194 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 1766 fp0 prof 4
+indep: fp0 rx vref A best 5 (min window 16) widths 13 14 14 15 15 16 16 15 15 15 15 14 13 8 0 0
+indep: fp0 rx vref B best 7 (min window 16) widths 13 13 14 14 14 15 15 16 15 15 14 13 13 0 0 0
+indep: fp0 tx mr14 best 35 (min window 14) widths 12 12 12 12 12 12 12 13 13 13 13 13 13 13 14 14
+SWEEP 1766 fp0 prof 4 pll 203caaab 50dd674a rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 15@5 tx 11@31 eye 0 bad 0 cs0 lat 306785 trap 0 end 1 slow 0 cs1 lat 306877 trap 0 end 1 slow 0 bank 0000080e 807000e0 18330f22 PASS
+TRY 1766 fp0 prof 1
+indep: fp0 rx vref A best 5 (min window 16) widths 13 14 14 15 15 16 16 15 15 15 14 14 13 7 0 0
+indep: fp0 rx vref B best 7 (min window 16) widths 13 13 13 14 14 15 15 16 15 15 14 13 13 0 0 0
+indep: fp0 tx mr14 best 34 (min window 14) widths 12 12 12 12 13 13 13 13 13 13 13 13 13 14 13 14
+SWEEP 1766 fp0 prof 1 pll 203caaab 50dd674a rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 15@5 tx 11@32 eye 0 bad 0 cs0 lat 320350 trap 0 end 1 slow 0 cs1 lat 320350 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 1766 fp0 prof 2
+indep: fp0 rx vref A best 5 (min window 16) widths 13 14 14 15 15 16 16 15 15 15 14 13 13 8 0 0
+indep: fp0 rx vref B best 7 (min window 16) widths 12 13 13 14 14 15 15 16 15 14 14 13 13 0 0 0
+indep: fp0 tx mr14 best 26 (min window 16) widths 15 15 15 15 15 16 16 16 16 16 16 16 16 16 16 16
+SWEEP 1766 fp0 prof 2 pll 203caaab 50dd674a rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 15@5 tx 14@22 eye 0 bad 0 cs0 lat 335983 trap 0 end 1 slow 0 cs1 lat 335975 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 1766 fp0 prof 3
+indep: fp0 rx vref A best 5 (min window 16) widths 13 14 14 15 15 16 16 15 15 15 14 14 13 10 0 0
+indep: fp0 rx vref B best 7 (min window 16) widths 13 13 14 14 14 15 15 16 15 15 14 14 13 1 0 0
+indep: fp0 tx mr14 best 26 (min window 16) widths 15 15 15 15 15 16 16 16 16 16 16 16 16 16 16 16
+SWEEP 1766 fp0 prof 3 pll 203caaab 50dd674a rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 15@5 tx 15@30 eye 0 bad 0 cs0 lat 341194 trap 0 end 1 slow 0 cs1 lat 341186 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 1800 fp0 prof 4
+indep: fp0 rx vref A best 5 (min window 16) widths 13 14 14 15 14 16 15 16 15 15 14 14 13 10 2 0
+indep: fp0 rx vref B best 6 (min window 16) widths 12 13 13 14 14 15 16 15 15 14 14 13 12 0 0 0
+indep: fp0 tx mr14 best 31 (min window 13) widths 12 12 12 12 12 12 12 12 12 12 13 13 13 13 13 13
+SWEEP 1800 fp0 prof 4 pll 20200000 50dd674b rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 15@6 tx 11@34 eye 0 bad 0 cs0 lat 303115 trap 0 end 1 slow 0 cs1 lat 302986 trap 0 end 1 slow 0 bank 0000080e 807000e0 18330f22 PASS
+TRY 1800 fp0 prof 1
+indep: fp0 rx vref A best 5 (min window 16) widths 13 14 14 15 14 16 15 15 15 14 14 13 12 0 0 0
+indep: fp0 rx vref B best 5 (min window 15) widths 12 13 13 14 14 15 15 15 15 14 13 13 13 0 0 0
+indep: fp0 tx mr14 best 30 (min window 13) widths 12 12 12 12 12 12 12 12 12 13 12 13 13 13 13 13
+SWEEP 1800 fp0 prof 1 pll 20200000 50dd674b rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 15@5 tx 11@33 eye 0 bad 0 cs0 lat 315582 trap 0 end 1 slow 0 cs1 lat 318702 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 1800 fp0 prof 2
+indep: fp0 rx vref A best 7 (min window 16) widths 13 14 14 15 15 15 15 16 15 14 14 13 13 10 2 0
+indep: fp0 rx vref B best 5 (min window 15) widths 12 13 13 14 14 15 15 15 15 15 14 13 13 9 0 0
+indep: fp0 tx mr14 best 27 (min window 16) widths 15 15 15 15 15 15 16 15 16 16 16 16 16 16 16 15
+SWEEP 1800 fp0 prof 2 pll 20200000 50dd674b rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 15@7 tx 14@23 eye 0 bad 0 cs0 lat 331237 trap 0 end 1 slow 0 cs1 lat 325576 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 1800 fp0 prof 3
+indep: fp0 rx vref A best 5 (min window 16) widths 13 14 14 15 15 16 15 15 15 14 14 13 12 10 2 0
+indep: fp0 rx vref B best 5 (min window 15) widths 12 12 13 14 14 15 15 15 15 14 13 13 13 9 0 0
+indep: fp0 tx mr14 best 28 (min window 16) widths 15 15 15 15 15 15 15 16 16 16 16 16 16 16 16 15
+SWEEP 1800 fp0 prof 3 pll 20200000 50dd674b rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 15@7 tx 14@24 eye 0 bad 0 cs0 lat 340629 trap 0 end 1 slow 0 cs1 lat 335983 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 1833 fp0 prof 4
+indep: fp0 rx vref A best 5 (min window 15) widths 13 13 14 13 14 15 15 15 15 14 13 13 12 0 0 0
+indep: fp0 rx vref B best 8 (min window 15) widths 12 12 12 13 14 14 14 14 15 14 13 13 12 0 0 0
+indep: fp0 tx mr14 best 33 (min window 13) widths 11 12 12 12 12 12 12 12 12 12 12 12 13 13 13 13
+SWEEP 1833 fp0 prof 4 pll 20230000 50dd674c rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 14@6 tx 11@36 eye 0 bad 0 cs0 lat 301605 trap 0 end 1 slow 0 cs1 lat 301605 trap 0 end 1 slow 0 bank 0000080e 807000e0 18330f22 PASS
+TRY 1833 fp0 prof 1
+indep: fp0 rx vref A best 4 (min window 15) widths 12 12 13 14 15 15 15 14 15 14 13 13 12 9 0 0
+indep: fp0 rx vref B best 5 (min window 15) widths 12 12 13 13 13 15 15 15 14 14 13 12 12 0 0 0
+indep: fp0 tx mr14 best 33 (min window 13) widths 11 11 12 12 11 12 12 12 12 12 12 12 13 13 13 13
+SWEEP 1833 fp0 prof 1 pll 20230000 50dd674c rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 15@6 tx 10@30 eye 0 bad 0 cs0 lat 310295 trap 0 end 1 slow 0 cs1 lat 312309 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 1833 fp0 prof 2
+indep: fp0 rx vref A best 4 (min window 15) widths 12 13 13 14 15 15 15 15 14 14 13 13 12 9 0 0
+indep: fp0 rx vref B best 5 (min window 15) widths 11 12 12 13 14 15 14 14 14 13 13 13 12 1 0 0
+indep: fp0 tx mr14 best 31 (min window 16) widths 14 15 15 15 15 15 15 15 15 15 16 16 14 15 15 14
+SWEEP 1833 fp0 prof 2 pll 20230000 50dd674c rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 15@7 tx 14@27 eye 0 bad 0 cs0 lat 320373 trap 0 end 1 slow 0 cs1 lat 320373 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 1833 fp0 prof 3
+indep: fp0 rx vref A best 5 (min window 15) widths 12 12 12 14 14 15 15 15 15 14 13 12 12 1 0 0
+indep: fp0 rx vref B best 7 (min window 15) widths 11 12 13 13 13 14 14 15 14 14 13 12 12 1 0 0
+indep: fp0 tx mr14 best 24 (min window 15) widths 14 14 14 15 15 15 15 15 15 15 15 15 15 15 14 14
+SWEEP 1833 fp0 prof 3 pll 20230000 50dd674c rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 15@7 tx 14@26 eye 0 bad 0 cs0 lat 335990 trap 0 end 1 slow 0 cs1 lat 335983 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 1866 fp0 prof 4
+indep: fp0 rx vref A best 4 (min window 15) widths 12 13 13 14 15 15 15 15 14 14 14 13 12 0 0 0
+indep: fp0 rx vref B best 7 (min window 15) widths 12 12 13 13 14 14 14 15 14 14 13 12 12 0 0 0
+indep: fp0 tx mr14 best 35 (min window 13) widths 11 11 11 11 11 11 12 12 12 12 12 12 12 12 13 13
+SWEEP 1866 fp0 prof 4 pll 203e0000 50dd674e rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 14@5 tx 10@34 eye 0 bad 0 cs0 lat 299530 trap 0 end 1 slow 0 cs1 lat 299530 trap 0 end 1 slow 0 bank 0000080e 807000e0 18330f22 PASS
+TRY 1866 fp0 prof 1
+indep: fp0 rx vref A best 5 (min window 15) widths 12 13 13 14 14 15 15 15 14 14 13 13 12 0 0 0
+indep: fp0 rx vref B best 7 (min window 15) widths 12 12 13 13 13 14 14 15 14 14 13 12 12 0 0 0
+indep: fp0 tx mr14 best 36 (min window 13) widths 11 11 11 11 11 12 12 12 12 12 12 12 12 12 12 13
+SWEEP 1866 fp0 prof 1 pll 203e0000 50dd674e rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 14@5 tx 10@32 eye 0 bad 0 cs0 lat 309944 trap 0 end 1 slow 0 cs1 lat 309936 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 1866 fp0 prof 2
+indep: fp0 rx vref A best 4 (min window 15) widths 12 13 13 14 15 15 15 15 14 13 13 13 12 0 0 0
+indep: fp0 rx vref B best 6 (min window 15) widths 12 12 13 13 13 14 15 15 14 13 12 12 12 0 0 0
+indep: fp0 tx mr14 best 27 (min window 15) widths 14 14 14 14 14 14 15 14 15 15 15 15 15 14 14 14
+SWEEP 1866 fp0 prof 2 pll 203e0000 50dd674e rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 14@5 tx 13@21 eye 0 bad 0 cs0 lat 321563 trap 0 end 1 slow 0 cs1 lat 320381 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 1866 fp0 prof 3
+indep: fp0 rx vref A best 5 (min window 15) widths 12 13 13 14 14 15 15 15 15 14 13 13 12 1 0 0
+indep: fp0 rx vref B best 7 (min window 15) widths 11 12 13 13 13 14 14 15 14 13 13 12 12 0 0 0
+indep: fp0 tx mr14 best 26 (min window 15) widths 14 14 14 14 14 15 15 15 15 15 15 15 15 15 14 14
+SWEEP 1866 fp0 prof 3 pll 203e0000 50dd674e rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 14@5 tx 13@22 eye 0 bad 0 cs0 lat 335975 trap 0 end 1 slow 0 cs1 lat 335975 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 1900 fp0 prof 4
+indep: fp0 rx vref A best 4 (min window 14) widths 12 13 13 13 14 14 14 14 14 14 13 13 12 0 0 0
+indep: fp0 rx vref B best 5 (min window 14) widths 11 12 12 13 13 14 14 14 14 13 12 12 11 0 0 0
+indep: fp0 tx mr14 best 30 (min window 12) widths 10 10 10 11 11 11 11 11 11 12 12 12 12 12 12 12
+SWEEP 1900 fp0 prof 4 pll 20215555 50dd674f rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 14@6 tx 9@26 eye 0 bad 0 cs0 lat 296928 trap 0 end 1 slow 0 cs1 lat 297233 trap 0 end 1 slow 0 bank 0000080e 807000e0 18330f22 PASS
+TRY 1900 fp0 prof 1
+indep: fp0 rx vref A best 7 (min window 15) widths 13 13 13 14 14 14 14 15 14 14 13 12 12 0 0 0
+indep: fp0 rx vref B best 5 (min window 14) widths 11 11 12 13 13 14 14 14 14 13 12 12 11 0 0 0
+indep: fp0 tx mr14 best 30 (min window 12) widths 10 10 11 11 11 11 11 11 11 12 12 12 12 12 12 12
+SWEEP 1900 fp0 prof 1 pll 20215555 50dd674f rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 14@6 tx 10@35 eye 0 bad 0 cs0 lat 304733 trap 0 end 1 slow 0 cs1 lat 305931 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 1900 fp0 prof 2
+indep: fp0 rx vref A best 6 (min window 15) widths 12 13 13 14 13 14 15 15 14 13 13 12 12 0 0 0
+indep: fp0 rx vref B best 5 (min window 14) widths 11 12 12 13 13 14 14 14 14 13 12 12 11 0 0 0
+indep: fp0 tx mr14 best 30 (min window 15) widths 14 14 14 14 14 14 14 14 14 15 15 14 14 14 14 14
+SWEEP 1900 fp0 prof 2 pll 20215555 50dd674f rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 14@6 tx 13@24 eye 0 bad 0 cs0 lat 320358 trap 0 end 1 slow 0 cs1 lat 320350 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 1900 fp0 prof 3
+indep: fp0 rx vref A best 5 (min window 15) widths 12 13 13 14 14 15 15 15 14 14 13 13 12 0 0 0
+indep: fp0 rx vref B best 5 (min window 14) widths 11 11 12 13 13 14 14 14 14 13 12 12 11 0 0 0
+indep: fp0 tx mr14 best 30 (min window 15) widths 14 14 14 14 14 14 14 14 14 15 15 14 14 14 14 14
+SWEEP 1900 fp0 prof 3 pll 20215555 50dd674f rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 14@6 tx 13@24 eye 0 bad 0 cs0 lat 332809 trap 0 end 1 slow 0 cs1 lat 325492 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 1933 fp0 prof 4
+indep: fp0 rx vref A best 5 (min window 14) widths 11 12 12 13 13 14 14 14 14 14 13 12 12 0 0 0
+indep: fp0 rx vref B best 5 (min window 14) widths 11 11 12 13 13 14 14 14 13 13 12 11 11 0 0 0
+indep: fp0 tx mr14 best 33 (min window 12) widths 10 10 10 10 11 11 11 11 11 11 11 11 12 11 12 12
+SWEEP 1933 fp0 prof 4 pll 203c5555 50dd6751 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 13@5 tx 9@30 eye 0 bad 0 cs0 lat 293151 trap 0 end 1 slow 0 cs1 lat 294357 trap 0 end 1 slow 0 bank 0000080e 807000e0 18330f22 PASS
+TRY 1933 fp0 prof 1
+indep: fp0 rx vref A best 4 (min window 14) widths 11 12 12 13 14 14 14 14 14 13 13 12 11 0 0 0
+indep: fp0 rx vref B best 5 (min window 14) widths 11 12 12 13 13 14 14 14 13 13 12 11 11 0 0 0
+indep: fp0 tx mr14 best 33 (min window 12) widths 10 10 11 10 11 11 11 11 11 11 11 11 12 12 12 12
+SWEEP 1933 fp0 prof 1 pll 203c5555 50dd6751 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 13@5 tx 9@30 eye 0 bad 0 cs0 lat 304725 trap 0 end 1 slow 0 cs1 lat 304710 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 1933 fp0 prof 2
+indep: fp0 rx vref A best 6 (min window 15) widths 11 12 12 13 13 14 15 14 14 13 13 12 12 0 0 0
+indep: fp0 rx vref B best 5 (min window 14) widths 11 11 12 13 13 14 14 14 14 13 12 11 11 0 0 0
+indep: fp0 tx mr14 best 22 (min window 14) widths 13 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14
+SWEEP 1933 fp0 prof 2 pll 203c5555 50dd6751 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 13@5 tx 13@27 eye 0 bad 0 cs0 lat 320335 trap 0 end 1 slow 0 cs1 lat 320358 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 1933 fp0 prof 3
+indep: fp0 rx vref A best 5 (min window 14) widths 11 12 12 13 13 14 14 14 14 13 13 12 11 0 0 0
+indep: fp0 rx vref B best 5 (min window 14) widths 11 12 12 13 13 14 14 14 13 13 12 11 11 0 0 0
+indep: fp0 tx mr14 best 22 (min window 14) widths 13 14 13 14 14 14 14 14 14 14 14 14 14 14 14 14
+SWEEP 1933 fp0 prof 3 pll 203c5555 50dd6751 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 13@4 tx 13@26 eye 0 bad 0 cs0 lat 320365 trap 0 end 1 slow 0 cs1 lat 320365 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 1966 fp0 prof 4
+indep: fp0 rx vref A best 5 (min window 14) widths 11 12 12 13 13 14 14 14 14 13 13 12 11 0 0 0
+indep: fp0 rx vref B best 6 (min window 14) widths 11 11 12 12 13 13 14 14 13 13 12 11 11 0 0 0
+indep: fp0 tx mr14 best 35 (min window 12) widths 9 9 10 10 10 10 10 11 11 11 11 11 11 11 12 12
+SWEEP 1966 fp0 prof 4 pll 203f5555 50dd6752 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 13@5 tx 9@33 eye 0 bad 0 cs0 lat 290260 trap 0 end 1 slow 0 cs1 lat 290931 trap 0 end 1 slow 0 bank 0000080e 807000e0 18330f22 PASS
+TRY 1966 fp0 prof 1
+indep: fp0 rx vref A best 5 (min window 14) widths 11 12 12 13 13 14 14 14 14 13 13 12 11 0 0 0
+indep: fp0 rx vref B best 5 (min window 14) widths 11 11 12 12 13 14 13 13 13 13 12 11 10 0 0 0
+indep: fp0 tx mr14 best 27 (min window 11) widths 9 10 9 10 10 10 11 11 11 11 11 11 11 11 11 11
+SWEEP 1966 fp0 prof 1 pll 203f5555 50dd6752 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 13@5 tx 9@32 eye 0 bad 0 cs0 lat 301612 trap 0 end 1 slow 0 cs1 lat 301307 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 1966 fp0 prof 2
+indep: fp0 rx vref A best 5 (min window 14) widths 11 12 12 13 13 14 14 14 14 13 13 12 11 0 0 0
+indep: fp0 rx vref B best 5 (min window 14) widths 10 11 12 12 13 14 13 14 13 12 12 11 10 0 0 0
+indep: fp0 tx mr14 best 25 (min window 14) widths 13 13 13 13 14 14 14 14 14 14 14 14 14 14 14 14
+SWEEP 1966 fp0 prof 2 pll 203f5555 50dd6752 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 13@5 tx 13@30 eye 0 bad 0 cs0 lat 314231 trap 0 end 1 slow 0 cs1 lat 313232 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 1966 fp0 prof 3
+indep: fp0 rx vref A best 5 (min window 14) widths 11 12 12 13 13 14 14 14 14 13 12 12 11 0 0 0
+indep: fp0 rx vref B best 6 (min window 14) widths 10 11 12 12 13 13 14 14 13 13 12 11 11 0 0 0
+indep: fp0 tx mr14 best 24 (min window 14) widths 13 13 13 14 14 14 14 14 14 14 14 14 14 14 14 14
+SWEEP 1966 fp0 prof 3 pll 203f5555 50dd6752 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 13@5 tx 13@30 eye 0 bad 0 cs0 lat 320358 trap 0 end 1 slow 0 cs1 lat 320381 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2000 fp0 prof 4
+indep: fp0 rx vref A best 5 (min window 14) widths 11 12 12 13 13 14 14 14 13 13 13 12 11 0 0 0
+indep: fp0 rx vref B best 5 (min window 13) widths 10 11 11 12 12 13 13 13 13 13 12 11 10 0 0 0
+indep: fp0 tx mr14 best 31 (min window 11) widths 9 9 9 9 9 10 10 10 10 10 11 11 11 11 11 11
+SWEEP 2000 fp0 prof 4 pll 2022aaab 50dd6753 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 13@5 tx 9@35 eye 0 bad 0 cs0 lat 289100 trap 0 end 1 slow 0 cs1 lat 289100 trap 0 end 1 slow 0 bank 0000080e 807000e0 18330f22 PASS
+TRY 2000 fp0 prof 1
+indep: fp0 rx vref A best 5 (min window 14) widths 11 12 12 13 13 14 14 14 13 13 13 12 11 0 0 0
+indep: fp0 rx vref B best 5 (min window 13) widths 10 11 11 12 12 13 13 13 13 12 12 11 10 0 0 0
+indep: fp0 tx mr14 best 30 (min window 11) widths 9 10 10 10 10 10 10 10 10 11 10 11 11 11 11 11
+SWEEP 2000 fp0 prof 1 pll 2022aaab 50dd6753 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 13@6 tx 9@33 eye 0 bad 0 cs0 lat 299507 trap 0 end 1 slow 0 cs1 lat 299537 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 2000 fp0 prof 2
+indep: fp0 rx vref A best 5 (min window 14) widths 11 12 12 13 13 14 14 14 13 13 12 12 11 0 0 0
+indep: fp0 rx vref B best 5 (min window 13) widths 10 10 12 12 12 13 13 13 13 12 12 11 10 0 0 0
+indep: fp0 tx mr14 best 26 (min window 14) widths 13 13 13 13 13 14 14 14 14 14 14 14 14 14 14 14
+SWEEP 2000 fp0 prof 2 pll 2022aaab 50dd6753 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 13@5 tx 12@25 eye 0 bad 0 cs0 lat 310981 trap 0 end 1 slow 0 cs1 lat 309944 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 2000 fp0 prof 3
+indep: fp0 rx vref A best 5 (min window 14) widths 11 12 12 13 13 14 14 14 13 12 12 12 11 0 0 0
+indep: fp0 rx vref B best 5 (min window 13) widths 10 10 11 12 12 13 13 13 13 12 11 11 10 0 0 0
+indep: fp0 tx mr14 best 27 (min window 14) widths 13 13 13 13 13 13 14 14 14 14 14 14 14 14 13 13
+SWEEP 2000 fp0 prof 3 pll 2022aaab 50dd6753 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 13@6 tx 12@25 eye 0 bad 0 cs0 lat 320358 trap 0 end 1 slow 0 cs1 lat 320350 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2033 fp0 prof 4
+indep: fp0 rx vref A best 5 (min window 13) widths 11 12 12 12 12 13 13 13 13 12 12 11 11 0 0 0
+indep: fp0 rx vref B best 5 (min window 13) widths 10 10 11 12 12 13 13 13 13 12 11 11 10 0 0 0
+indep: fp0 tx mr14 best 33 (min window 11) widths 9 9 9 10 10 10 10 10 10 10 10 10 11 11 11 11
+SWEEP 2033 fp0 prof 4 pll 203daaab 50dd6755 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 13@6 tx 9@36 eye 0 bad 0 cs0 lat 289100 trap 0 end 1 slow 0 cs1 lat 289100 trap 0 end 1 slow 0 bank 0000080e 807000e0 18330f22 PASS
+TRY 2033 fp0 prof 1
+indep: fp0 rx vref A best 4 (min window 13) widths 11 12 12 12 13 13 13 13 13 13 12 11 11 0 0 0
+indep: fp0 rx vref B best 5 (min window 13) widths 10 10 11 12 12 13 13 13 13 12 11 11 10 0 0 0
+indep: fp0 tx mr14 best 33 (min window 11) widths 9 9 9 9 9 9 9 10 10 10 10 10 11 11 11 11
+SWEEP 2033 fp0 prof 1 pll 203daaab 50dd6755 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 12@4 tx 9@36 eye 0 bad 0 cs0 lat 297256 trap 0 end 1 slow 0 cs1 lat 298439 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 2033 fp0 prof 2
+indep: fp0 rx vref A best 7 (min window 14) widths 11 12 12 13 13 13 13 14 13 13 12 11 10 0 0 0
+indep: fp0 rx vref B best 6 (min window 13) widths 10 10 11 12 12 12 13 13 12 12 11 11 10 0 0 0
+indep: fp0 tx mr14 best 30 (min window 14) widths 12 13 13 13 13 13 13 13 13 14 14 14 13 13 13 13
+SWEEP 2033 fp0 prof 2 pll 203daaab 50dd6755 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 13@6 tx 12@25 eye 0 bad 0 cs0 lat 309936 trap 0 end 1 slow 0 cs1 lat 309936 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 2033 fp0 prof 3
+indep: fp0 rx vref A best 3 (min window 13) widths 10 12 12 13 13 13 13 13 13 13 12 12 11 0 0 0
+indep: fp0 rx vref B best 5 (min window 13) widths 10 10 11 12 12 13 13 13 13 12 12 11 10 0 0 0
+indep: fp0 tx mr14 best 28 (min window 14) widths 12 13 13 13 13 13 13 14 14 14 14 13 13 13 13 13
+SWEEP 2033 fp0 prof 3 pll 203daaab 50dd6755 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 13@6 tx 12@25 eye 0 bad 0 cs0 lat 320343 trap 0 end 1 slow 0 cs1 lat 320343 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2066 fp0 prof 4
+indep: fp0 rx vref A best 4 (min window 12) widths 9 10 11 11 12 12 12 12 12 12 11 11 10 0 0 0
+indep: fp0 rx vref B best 7 (min window 13) widths 9 10 10 10 11 12 12 13 12 11 11 10 9 0 0 0
+indep: fp0 tx mr14 best 36 (min window 11) widths 9 9 9 9 9 9 9 9 10 10 10 10 10 10 10 11
+SWEEP 2066 fp0 prof 4 pll 2020aaab 50dd6756 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 12@5 tx 8@26 eye 0 bad 9 cs0 lat 289093 trap 0 end 1 slow 0 cs1 lat 289100 trap 0 end 1 slow 0 bank 0000080e 807000e0 18330f22 FAIL
+TRY 2400 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 11) widths 7 8 8 9 10 10 11 11 10 10 9 9 8 0 0 0
+indep: fp2 rx vref B best 7 (min window 11) widths 7 7 8 9 9 10 10 11 10 10 9 8 7 0 0 0
+indep: fp2 tx mr14 best 23 (min window 11) widths 10 10 11 11 11 11 11 11 11 11 11 11 11 11 11 10
+NATIVE 2400 fp2 prof 0 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10@5 tx 10@32 eye 0 bad 0 cs0 lat 294204 trap 0 end 1 slow 0 cs1 lat 292541 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2066 fp0 prof 4
+indep: fp0 rx vref A best 7 (min window 13) widths 10 11 11 11 11 12 12 13 12 12 11 10 10 0 0 0
+indep: fp0 rx vref B best 4 (min window 12) widths 10 10 11 11 12 12 12 12 12 12 11 10 9 0 0 0
+indep: fp0 tx mr14 best 29 (min window 10) widths 9 9 9 9 9 9 9 9 10 10 10 10 10 10 10 10
+SWEEP 2066 fp0 prof 4 pll 2020aaab 50dd6756 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 12@7 tx 8@27 eye 0 bad 9 cs0 lat 289100 trap 0 end 1 slow 0 cs1 lat 289100 trap 0 end 1 slow 0 bank 0000080e 807000e0 18330f22 FAIL
+TRY 2066 fp0 prof 1
+indep: fp0 rx vref A best 7 (min window 13) widths 9 11 10 11 11 12 12 13 12 11 11 10 9 0 0 0
+indep: fp0 rx vref B best 7 (min window 13) widths 8 9 11 12 11 12 12 13 12 11 11 10 9 0 0 0
+indep: fp0 tx mr14 best 36 (min window 11) widths 8 8 9 9 9 9 9 9 10 10 10 10 10 10 10 11
+SWEEP 2066 fp0 prof 1 pll 2020aaab 50dd6756 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 12@5 tx 8@27 eye 0 bad 0 cs0 lat 296882 trap 0 end 1 slow 0 cs1 lat 296340 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 2066 fp0 prof 2
+indep: fp0 rx vref A best 6 (min window 13) widths 9 11 11 11 12 12 13 13 12 12 11 11 10 0 0 0
+indep: fp0 rx vref B best 5 (min window 12) widths 10 10 10 11 11 12 12 12 12 11 10 10 10 0 0 0
+indep: fp0 tx mr14 best 31 (min window 14) widths 12 13 13 13 13 13 13 13 13 13 14 14 13 13 13 13
+SWEEP 2066 fp0 prof 2 pll 2020aaab 50dd6756 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 12@5 tx 12@28 eye 0 bad 0 cs0 lat 309677 trap 0 end 1 slow 0 cs1 lat 309066 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 2066 fp0 prof 3
+indep: fp0 rx vref A best 6 (min window 13) widths 10 11 11 11 12 12 13 12 12 11 11 10 9 0 0 0
+indep: fp0 rx vref B best 7 (min window 13) widths 9 10 11 11 12 12 12 13 12 12 10 11 10 0 0 0
+indep: fp0 tx mr14 best 25 (min window 13) widths 12 12 12 12 13 13 13 13 13 13 13 13 13 13 13 13
+SWEEP 2066 fp0 prof 3 pll 2020aaab 50dd6756 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 13@6 tx 12@28 eye 0 bad 0 cs0 lat 320343 trap 0 end 1 slow 0 cs1 lat 320358 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2100 fp0 prof 4
+indep: fp0 rx vref A best 5 (min window 13) widths 10 11 11 12 12 13 13 13 13 12 12 11 10 0 0 0
+indep: fp0 rx vref B best 7 (min window 13) widths 10 10 10 11 12 12 12 13 12 12 11 10 9 0 0 0
+indep: fp0 tx mr14 best 30 (min window 10) widths 8 8 8 8 8 9 9 9 9 10 10 10 10 10 10 10
+SWEEP 2100 fp0 prof 4 pll 203c0000 50dd6758 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 12@5 tx 8@29 eye 0 bad 193 cs0 lat 0 trap 6 end 0 slow 14 cs1 lat 286964 trap 0 end 1 slow 0 bank 0000080e 807000e0 18330f22 FAIL
+TRY 2400 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 11) widths 8 8 8 9 10 10 11 10 11 10 10 9 8 0 0 0
+indep: fp2 rx vref B best 7 (min window 11) widths 7 7 8 8 9 10 10 11 10 9 9 9 8 0 0 0
+indep: fp2 tx mr14 best 25 (min window 11) widths 10 10 10 10 11 11 11 11 11 11 11 11 11 11 11 10
+NATIVE 2400 fp2 prof 0 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10@6 tx 10@31 eye 0 bad 0 cs0 lat 294097 trap 0 end 1 slow 0 cs1 lat 292465 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2100 fp0 prof 4
+indep: fp0 rx vref A best 5 (min window 13) widths 10 11 11 12 12 13 13 13 12 11 11 10 10 0 0 0
+indep: fp0 rx vref B best 7 (min window 13) widths 9 10 11 11 12 12 12 13 12 12 11 10 10 0 0 0
+indep: fp0 tx mr14 best 30 (min window 10) widths 8 8 8 9 8 9 9 9 9 10 10 10 10 10 10 10
+SWEEP 2100 fp0 prof 4 pll 203c0000 50dd6758 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 12@5 tx 8@29 eye 0 bad 242 cs0 lat 0 trap 6 end 0 slow 5 cs1 lat 286346 trap 0 end 1 slow 0 bank 0000080e 807000e0 18330f22 FAIL
+TRY 2100 fp0 prof 1
+indep: fp0 rx vref A best 5 (min window 13) widths 10 11 11 12 12 13 13 13 13 12 11 11 10 0 0 0
+indep: fp0 rx vref B best 5 (min window 13) widths 9 10 11 11 12 13 12 13 12 12 11 10 10 0 0 0
+indep: fp0 tx mr14 best 32 (min window 10) widths 8 8 8 8 8 9 9 9 9 9 9 10 10 10 10 10
+SWEEP 2100 fp0 prof 1 pll 203c0000 50dd6758 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 12@5 tx 8@30 eye 0 bad 0 cs0 lat 292930 trap 0 end 1 slow 0 cs1 lat 293006 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 2100 fp0 prof 2
+indep: fp0 rx vref A best 5 (min window 13) widths 10 11 11 12 12 13 13 13 12 12 11 11 10 0 0 0
+indep: fp0 rx vref B best 7 (min window 13) widths 9 10 11 11 11 12 12 13 12 12 11 11 9 0 0 0
+indep: fp0 tx mr14 best 26 (min window 13) widths 12 12 12 12 12 13 13 13 13 13 13 13 13 13 13 12
+SWEEP 2100 fp0 prof 2 pll 203c0000 50dd6758 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 12@5 tx 12@31 eye 0 bad 0 cs0 lat 304740 trap 0 end 1 slow 0 cs1 lat 304725 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 2100 fp0 prof 3
+indep: fp0 rx vref A best 5 (min window 13) widths 10 11 11 12 12 13 13 12 12 12 11 11 10 0 0 0
+indep: fp0 rx vref B best 7 (min window 13) widths 9 10 10 11 12 12 12 13 12 12 11 10 10 0 0 0
+indep: fp0 tx mr14 best 26 (min window 13) widths 12 12 12 12 12 13 13 13 13 13 13 13 13 13 13 12
+SWEEP 2100 fp0 prof 3 pll 203c0000 50dd6758 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 12@5 tx 12@30 eye 0 bad 0 cs0 lat 317909 trap 0 end 1 slow 0 cs1 lat 313987 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2133 fp0 prof 1
+indep: fp0 rx vref A best 7 (min window 13) widths 9 11 11 12 11 12 12 13 12 11 11 11 10 0 0 0
+indep: fp0 rx vref B best 5 (min window 12) widths 9 10 10 11 11 12 12 12 12 11 11 10 9 0 0 0
+indep: fp0 tx mr14 best 32 (min window 10) widths 8 8 8 8 8 8 9 9 9 9 9 10 10 10 10 10
+SWEEP 2133 fp0 prof 1 pll 203f0000 50dd6759 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 11@4 tx 8@33 eye 0 bad 0 cs0 lat 297271 trap 0 end 1 slow 0 cs1 lat 297874 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 2133 fp0 prof 2
+indep: fp0 rx vref A best 6 (min window 13) widths 10 11 11 12 11 12 13 12 12 11 11 10 10 0 0 0
+indep: fp0 rx vref B best 5 (min window 12) widths 9 10 10 11 11 12 12 12 12 11 11 10 9 0 0 0
+indep: fp0 tx mr14 best 30 (min window 13) widths 11 12 12 12 12 12 12 12 12 13 13 13 13 13 11 11
+SWEEP 2133 fp0 prof 2 pll 203f0000 50dd6759 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 12@6 tx 12@32 eye 0 bad 0 cs0 lat 303718 trap 0 end 1 slow 0 cs1 lat 301887 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 2133 fp0 prof 3
+indep: fp0 rx vref A best 5 (min window 13) widths 10 10 11 11 11 13 12 13 12 11 11 10 10 0 0 0
+indep: fp0 rx vref B best 5 (min window 12) widths 9 10 10 11 11 12 12 12 12 12 11 10 9 0 0 0
+indep: fp0 tx mr14 best 29 (min window 13) widths 12 12 12 12 12 12 12 12 13 13 13 13 13 11 12 11
+SWEEP 2133 fp0 prof 3 pll 203f0000 50dd6759 rc 0 step - pass 4 fp0 stage 0 phy 0x0 rx 12@6 tx 11@25 eye 0 bad 0 cs0 lat 311622 trap 0 end 1 slow 0 cs1 lat 312545 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2166 fp1 prof 0
+indep: fp1 rx vref A best 4 (min window 12) widths 9 10 11 11 12 12 12 12 12 11 11 10 10 0 0 0
+indep: fp1 rx vref B best 5 (min window 12) widths 9 9 10 11 11 12 12 12 12 11 10 10 9 0 0 0
+indep: fp1 tx mr14 best 34 (min window 10) widths 8 8 8 8 8 8 9 9 9 9 9 9 9 10 10 10
+SWEEP 2166 fp1 prof 0 pll 20220000 50dd675a rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 11@5 tx 8@34 eye 0 bad 2501 cs0 lat 0 trap 6 end 0 slow 79 cs1 lat 0 trap 6 end 0 slow 3 bank 0000080e 807000e0 18330f22 FAIL
+TRY 2400 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 11) widths 8 8 8 9 10 10 11 11 10 10 9 9 8 0 0 0
+indep: fp2 rx vref B best 7 (min window 11) widths 7 7 8 8 9 10 10 11 10 10 9 8 7 0 0 0
+indep: fp2 tx mr14 best 25 (min window 11) widths 10 10 10 10 11 11 11 11 11 11 11 11 11 11 11 10
+NATIVE 2400 fp2 prof 0 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10@5 tx 10@31 eye 0 bad 0 cs0 lat 294067 trap 0 end 1 slow 0 cs1 lat 292442 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2166 fp1 prof 0
+indep: fp1 rx vref A best 6 (min window 13) widths 9 10 11 11 12 12 13 13 12 11 11 10 10 0 0 0
+indep: fp1 rx vref B best 5 (min window 12) widths 9 10 10 0 11 12 12 12 11 11 10 10 9 0 0 0
+indep: fp1 tx mr14 best 34 (min window 10) widths 7 8 8 8 8 8 9 8 9 9 9 9 9 10 9 10
+SWEEP 2166 fp1 prof 0 pll 20220000 50dd675a rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 11@4 tx 8@33 eye 0 bad 2577 cs0 lat 0 trap 6 end 0 slow 88 cs1 lat 0 trap 6 end 0 slow 2 bank 0000080e 807000e0 18330f22 FAIL
+TRY 2166 fp1 prof 1
+indep: fp1 rx vref A best 7 (min window 13) widths 9 10 11 11 12 12 12 13 12 11 10 10 10 0 0 0
+indep: fp1 rx vref B best 5 (min window 12) widths 9 9 10 11 11 12 12 12 12 11 10 10 9 0 0 0
+indep: fp1 tx mr14 best 34 (min window 10) widths 8 8 8 8 8 8 8 8 9 9 9 9 9 10 10 10
+SWEEP 2166 fp1 prof 1 pll 20220000 50dd675a rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 11@4 tx 8@34 eye 0 bad 0 cs0 lat 289108 trap 0 end 1 slow 0 cs1 lat 289100 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 2166 fp1 prof 2
+indep: fp1 rx vref A best 6 (min window 13) widths 9 10 10 11 12 12 13 13 12 11 11 10 9 0 0 0
+indep: fp1 rx vref B best 5 (min window 12) widths 9 9 10 11 11 12 12 12 11 11 10 10 9 0 0 0
+indep: fp1 tx mr14 best 29 (min window 13) widths 11 11 12 12 12 12 12 12 13 12 12 13 12 12 11 11
+SWEEP 2166 fp1 prof 2 pll 20220000 50dd675a rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 11@4 tx 11@28 eye 0 bad 0 cs0 lat 301216 trap 0 end 1 slow 0 cs1 lat 299545 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 2166 fp1 prof 3
+indep: fp1 rx vref A best 6 (min window 13) widths 9 10 10 11 11 12 13 12 12 11 11 10 10 0 0 0
+indep: fp1 rx vref B best 5 (min window 12) widths 9 9 10 11 11 12 12 12 11 10 10 10 9 0 0 0
+indep: fp1 tx mr14 best 31 (min window 13) widths 11 11 12 12 12 12 12 12 12 12 13 13 11 11 11 11
+SWEEP 2166 fp1 prof 3 pll 20220000 50dd675a rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 11@4 tx 11@28 eye 0 bad 0 cs0 lat 309944 trap 0 end 1 slow 0 cs1 lat 309867 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2200 fp1 prof 0
+indep: fp1 rx vref A best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp1 rx vref B best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp1 tx mr14 best 35 (min window 3) widths 0 0 0 0 0 0 0 1 1 2 2 2 2 2 3 2
+SWEEP 2200 fp1 prof 0 pll 203d5555 50dd675c rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 11@6 tx 8@36 eye -5 bad 0 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 0000080e 807000e0 18330f22 FAIL
+TRY 2400 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 11) widths 8 8 8 9 9 10 11 11 10 10 9 9 8 0 0 0
+indep: fp2 rx vref B best 7 (min window 11) widths 7 7 8 8 9 10 10 11 10 10 9 8 8 0 0 0
+indep: fp2 tx mr14 best 25 (min window 11) widths 10 10 10 10 11 11 11 11 11 11 11 11 11 11 11 10
+NATIVE 2400 fp2 prof 0 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10@6 tx 10@31 eye 0 bad 0 cs0 lat 294113 trap 0 end 1 slow 0 cs1 lat 292465 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2200 fp1 prof 0
+indep: fp1 rx vref A best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp1 rx vref B best 0 (min window 0) widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+indep: fp1 tx mr14 best 31 (min window 3) widths 2 2 2 2 2 2 2 2 2 2 3 2 2 3 2 3
+SWEEP 2200 fp1 prof 0 pll 203d5555 50dd675c rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 11@6 tx 8@36 eye -5 bad 0 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 0000080e 807000e0 18330f22 FAIL
+TRY 2200 fp1 prof 1
+indep: fp1 rx vref A best 6 (min window 12) widths 9 10 10 11 11 11 12 12 11 11 10 10 9 0 0 0
+indep: fp1 rx vref B best 6 (min window 12) widths 9 10 9 11 11 11 12 12 11 11 10 9 9 0 0 0
+indep: fp1 tx mr14 best 35 (min window 10) widths 7 7 8 8 8 8 8 8 8 8 9 9 9 9 10 10
+SWEEP 2200 fp1 prof 1 pll 203d5555 50dd675c rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 11@6 tx 8@36 eye 0 bad 0 cs0 lat 290550 trap 0 end 1 slow 0 cs1 lat 292991 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 2200 fp1 prof 2
+indep: fp1 rx vref A best 6 (min window 13) widths 9 10 10 11 11 12 13 12 11 11 10 10 10 0 0 0
+indep: fp1 rx vref B best 3 (min window 11) widths 9 9 9 11 11 11 11 11 11 11 10 9 9 0 0 0
+indep: fp1 tx mr14 best 23 (min window 12) widths 11 11 12 12 12 12 12 12 12 12 12 11 11 11 11 11
+SWEEP 2200 fp1 prof 2 pll 203d5555 50dd675c rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 11@6 tx 11@29 eye 0 bad 0 cs0 lat 299514 trap 0 end 1 slow 0 cs1 lat 299507 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 2200 fp1 prof 3
+indep: fp1 rx vref A best 4 (min window 12) widths 9 10 10 11 12 12 12 12 12 11 10 10 10 0 0 0
+indep: fp1 rx vref B best 6 (min window 12) widths 9 10 9 10 11 11 12 12 11 11 10 10 9 0 0 0
+indep: fp1 tx mr14 best 25 (min window 12) widths 11 11 11 11 12 12 12 12 12 12 12 12 11 11 11 11
+SWEEP 2200 fp1 prof 3 pll 203d5555 50dd675c rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 11@6 tx 11@30 eye 0 bad 0 cs0 lat 309936 trap 0 end 1 slow 0 cs1 lat 304733 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2233 fp1 prof 1
+indep: fp1 rx vref A best 6 (min window 12) widths 9 9 9 10 11 11 12 12 11 11 10 9 9 0 0 0
+indep: fp1 rx vref B best 6 (min window 12) widths 8 9 9 10 11 11 12 11 11 10 10 9 9 0 0 0
+indep: fp1 tx mr14 best 32 (min window 9) widths 7 7 7 8 8 8 8 8 8 8 8 9 9 9 9 9
+SWEEP 2233 fp1 prof 1 pll 20205555 50dd675d rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 11@6 tx 7@28 eye 0 bad 0 cs0 lat 289100 trap 0 end 1 slow 0 cs1 lat 289108 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 2233 fp1 prof 2
+indep: fp1 rx vref A best 6 (min window 12) widths 8 9 10 10 11 11 12 12 11 11 10 10 9 0 0 0
+indep: fp1 rx vref B best 4 (min window 11) widths 8 9 9 10 11 11 11 11 11 10 10 9 9 0 0 0
+indep: fp1 tx mr14 best 25 (min window 12) widths 11 11 11 11 12 12 12 12 12 12 11 11 11 11 11 11
+SWEEP 2233 fp1 prof 2 pll 20205555 50dd675d rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 11@6 tx 11@32 eye 0 bad 0 cs0 lat 296768 trap 0 end 1 slow 0 cs1 lat 295906 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 2233 fp1 prof 3
+indep: fp1 rx vref A best 6 (min window 12) widths 8 10 9 10 11 11 12 12 11 11 10 10 9 0 0 0
+indep: fp1 rx vref B best 6 (min window 12) widths 8 9 9 10 11 11 12 11 11 10 9 9 9 0 0 0
+indep: fp1 tx mr14 best 25 (min window 12) widths 11 11 11 11 12 12 12 12 12 11 11 11 11 11 11 11
+SWEEP 2233 fp1 prof 3 pll 20205555 50dd675d rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 11@6 tx 11@32 eye 0 bad 0 cs0 lat 305282 trap 0 end 1 slow 0 cs1 lat 304733 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2266 fp1 prof 1
+indep: fp1 rx vref A best 5 (min window 11) widths 8 9 9 10 10 11 11 11 10 10 10 8 8 0 0 0
+indep: fp1 rx vref B best 6 (min window 11) widths 7 8 8 9 10 10 11 11 10 9 9 9 8 0 0 0
+indep: fp1 tx mr14 best 33 (min window 9) widths 7 7 7 7 8 8 8 8 8 8 8 8 9 9 9 9
+SWEEP 2266 fp1 prof 1 pll 20235555 50dd675e rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 11@6 tx 7@30 eye 0 bad 0 cs0 lat 289108 trap 0 end 1 slow 0 cs1 lat 289108 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 2266 fp1 prof 2
+indep: fp1 rx vref A best 5 (min window 11) widths 8 8 9 9 10 11 11 11 10 10 9 9 8 0 0 0
+indep: fp1 rx vref B best 6 (min window 11) widths 7 8 8 9 9 10 11 10 10 9 9 8 8 0 0 0
+indep: fp1 tx mr14 best 27 (min window 12) widths 11 11 11 11 11 11 12 12 12 11 11 11 11 11 11 11
+SWEEP 2266 fp1 prof 2 pll 20235555 50dd675e rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 10@4 tx 11@34 eye 0 bad 0 cs0 lat 294654 trap 0 end 1 slow 0 cs1 lat 293037 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 2266 fp1 prof 3
+indep: fp1 rx vref A best 6 (min window 11) widths 8 8 9 10 10 10 11 11 10 10 9 8 8 0 0 0
+indep: fp1 rx vref B best 6 (min window 11) widths 7 8 8 9 10 10 11 10 10 10 9 8 8 0 0 0
+indep: fp1 tx mr14 best 27 (min window 12) widths 11 11 11 11 11 11 12 12 12 12 11 11 11 11 11 11
+SWEEP 2266 fp1 prof 3 pll 20235555 50dd675e rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 11@7 tx 10@24 eye 0 bad 0 cs0 lat 302024 trap 0 end 1 slow 0 cs1 lat 301719 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2300 fp1 prof 1
+indep: fp1 rx vref A best 6 (min window 12) widths 8 9 9 10 11 11 12 11 11 10 10 9 8 0 0 0
+indep: fp1 rx vref B best 5 (min window 11) widths 8 8 9 10 10 11 11 11 11 10 9 9 8 0 0 0
+indep: fp1 tx mr14 best 33 (min window 9) widths 6 7 7 7 7 7 8 8 8 8 8 8 9 8 9 9
+SWEEP 2300 fp1 prof 1 pll 203eaaab 50dd6760 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 11@6 tx 7@33 eye 0 bad 0 cs0 lat 282089 trap 0 end 1 slow 0 cs1 lat 282119 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 2300 fp1 prof 2
+indep: fp1 rx vref A best 4 (min window 11) widths 9 9 10 10 11 11 11 11 11 10 10 9 8 0 0 0
+indep: fp1 rx vref B best 6 (min window 11) widths 8 8 9 9 9 10 11 11 11 10 9 9 8 0 0 0
+indep: fp1 tx mr14 best 29 (min window 12) widths 11 11 11 11 11 11 11 11 12 11 11 11 11 11 11 11
+SWEEP 2300 fp1 prof 2 pll 203eaaab 50dd6760 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 10@5 tx 10@27 eye 0 bad 0 cs0 lat 299514 trap 0 end 1 slow 0 cs1 lat 299140 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 2300 fp1 prof 3
+indep: fp1 rx vref A best 6 (min window 11) widths 8 9 9 10 10 10 11 11 11 10 10 9 8 0 0 0
+indep: fp1 rx vref B best 5 (min window 11) widths 8 8 9 10 9 11 11 11 11 10 10 8 8 0 0 0
+indep: fp1 tx mr14 best 22 (min window 11) widths 10 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11
+SWEEP 2300 fp1 prof 3 pll 203eaaab 50dd6760 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 10@4 tx 10@25 eye 0 bad 0 cs0 lat 300949 trap 0 end 1 slow 0 cs1 lat 299606 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2333 fp1 prof 1
+indep: fp1 rx vref A best 6 (min window 11) widths 8 9 10 9 10 10 11 11 11 10 9 9 8 0 0 0
+indep: fp1 rx vref B best 6 (min window 11) widths 8 7 8 9 9 10 11 11 11 10 9 8 8 0 0 0
+indep: fp1 tx mr14 best 33 (min window 9) widths 6 6 6 7 7 7 7 7 8 8 8 8 9 8 9 9
+SWEEP 2333 fp1 prof 1 pll 2021aaab 50dd6761 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 10@5 tx 7@36 eye 0 bad 0 cs0 lat 278694 trap 0 end 1 slow 0 cs1 lat 278694 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 2333 fp1 prof 2
+indep: fp1 rx vref A best 6 (min window 11) widths 8 9 9 10 10 10 11 11 11 10 10 9 8 0 0 0
+indep: fp1 rx vref B best 6 (min window 11) widths 8 7 8 9 9 10 11 11 10 10 9 8 8 0 0 0
+indep: fp1 tx mr14 best 21 (min window 11) widths 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11
+SWEEP 2333 fp1 prof 2 pll 2021aaab 50dd6761 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 10@4 tx 10@28 eye 0 bad 0 cs0 lat 295364 trap 0 end 1 slow 0 cs1 lat 294509 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 2333 fp1 prof 3
+indep: fp1 rx vref A best 6 (min window 11) widths 8 9 9 10 10 10 11 11 11 10 10 9 8 0 0 0
+indep: fp1 rx vref B best 7 (min window 11) widths 7 9 9 9 9 10 10 11 10 10 9 9 8 0 0 0
+indep: fp1 tx mr14 best 22 (min window 11) widths 10 11 11 11 11 11 11 11 11 11 11 11 11 11 11 11
+SWEEP 2333 fp1 prof 3 pll 2021aaab 50dd6761 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 10@4 tx 10@28 eye 0 bad 0 cs0 lat 300048 trap 0 end 1 slow 0 cs1 lat 298843 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2366 fp1 prof 1
+indep: fp1 rx vref A best 6 (min window 11) widths 8 8 9 10 10 10 11 11 10 10 9 9 8 0 0 0
+indep: fp1 rx vref B best 7 (min window 11) widths 7 8 8 9 9 10 10 11 10 10 9 8 8 0 0 0
+indep: fp1 tx mr14 best 30 (min window 8) widths 6 6 6 6 7 7 7 7 7 8 8 8 8 8 8 8
+SWEEP 2366 fp1 prof 1 pll 203caaab 50dd6763 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 10@6 tx 6@26 eye 0 bad 0 cs0 lat 278694 trap 0 end 1 slow 0 cs1 lat 278694 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 2366 fp1 prof 2
+indep: fp1 rx vref A best 6 (min window 11) widths 8 8 9 9 10 10 11 11 10 10 9 9 8 0 0 0
+indep: fp1 rx vref B best 5 (min window 10) widths 7 7 8 9 9 10 10 10 10 10 9 8 7 0 0 0
+indep: fp1 tx mr14 best 21 (min window 11) widths 11 10 11 11 11 11 11 11 11 11 11 11 11 11 11 10
+SWEEP 2366 fp1 prof 2 pll 203caaab 50dd6763 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 10@5 tx 10@29 eye 0 bad 0 cs0 lat 289108 trap 0 end 1 slow 0 cs1 lat 289108 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 2366 fp1 prof 3
+indep: fp1 rx vref A best 6 (min window 11) widths 8 9 9 9 10 10 11 11 10 10 9 9 8 0 0 0
+indep: fp1 rx vref B best 7 (min window 11) widths 7 7 9 9 9 10 10 11 10 10 9 8 8 0 0 0
+indep: fp1 tx mr14 best 23 (min window 11) widths 10 10 11 11 11 11 11 11 11 11 11 11 11 11 10 11
+SWEEP 2366 fp1 prof 3 pll 203caaab 50dd6763 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 10@5 tx 10@29 eye 0 bad 0 cs0 lat 296875 trap 0 end 1 slow 0 cs1 lat 295616 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2400 fp1 prof 1
+indep: fp1 rx vref A best 7 (min window 11) widths 7 8 8 9 10 10 10 11 10 10 9 9 8 0 0 0
+indep: fp1 rx vref B best 7 (min window 11) widths 7 7 8 9 9 10 10 11 10 9 9 8 7 0 0 0
+indep: fp1 tx mr14 best 32 (min window 8) widths 6 7 6 7 6 7 7 7 7 7 7 8 8 8 8 8
+SWEEP 2400 fp1 prof 1 pll 20200000 50dd6764 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 10@6 tx 6@28 eye 0 bad 0 cs0 lat 278633 trap 0 end 1 slow 0 cs1 lat 278686 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 2400 fp1 prof 2
+indep: fp1 rx vref A best 6 (min window 11) widths 7 8 9 9 10 10 11 11 10 9 9 8 8 0 0 0
+indep: fp1 rx vref B best 5 (min window 10) widths 7 7 8 9 9 10 10 10 10 9 9 8 7 0 0 0
+indep: fp1 tx mr14 best 25 (min window 11) widths 10 10 10 10 11 11 11 11 11 11 11 11 11 11 11 11
+SWEEP 2400 fp1 prof 2 pll 20200000 50dd6764 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 10@6 tx 10@31 eye 0 bad 0 cs0 lat 289108 trap 0 end 1 slow 0 cs1 lat 289108 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 2400 fp1 prof 3
+indep: fp1 rx vref A best 6 (min window 11) widths 7 8 8 9 10 10 11 10 10 10 9 9 8 0 0 0
+indep: fp1 rx vref B best 7 (min window 11) widths 7 7 8 9 9 10 10 11 10 10 9 8 7 0 0 0
+indep: fp1 tx mr14 best 24 (min window 11) widths 10 10 10 11 10 11 11 11 11 11 11 11 11 10 10 10
+SWEEP 2400 fp1 prof 3 pll 20200000 50dd6764 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 10@6 tx 10@32 eye 0 bad 0 cs0 lat 293006 trap 0 end 1 slow 0 cs1 lat 292381 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2433 fp1 prof 1
+indep: fp1 rx vref A best 6 (min window 11) widths 7 8 9 9 10 10 11 11 10 10 9 8 8 0 0 0
+indep: fp1 rx vref B best 5 (min window 10) widths 7 7 8 9 9 10 10 10 10 9 9 8 7 0 0 0
+indep: fp1 tx mr14 best 32 (min window 8) widths 6 5 6 7 7 7 7 7 7 7 7 8 7 8 8 8
+SWEEP 2433 fp1 prof 1 pll 20230000 50dd6765 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 10@6 tx 6@31 eye 0 bad 0 cs0 lat 273490 trap 0 end 1 slow 0 cs1 lat 274238 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 2433 fp1 prof 2
+indep: fp1 rx vref A best 6 (min window 11) widths 7 8 8 9 10 10 11 10 10 10 9 8 8 0 0 0
+indep: fp1 rx vref B best 5 (min window 10) widths 7 7 8 8 9 10 10 10 10 9 9 8 7 0 0 0
+indep: fp1 tx mr14 best 26 (min window 11) widths 10 10 10 10 10 11 11 11 11 11 11 11 11 10 10 10
+SWEEP 2433 fp1 prof 2 pll 20230000 50dd6765 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 10@6 tx 10@34 eye 0 bad 0 cs0 lat 288139 trap 0 end 1 slow 0 cs1 lat 286781 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 2433 fp1 prof 3
+indep: fp1 rx vref A best 6 (min window 11) widths 7 8 8 9 10 10 11 11 10 9 9 8 7 0 0 0
+indep: fp1 rx vref B best 5 (min window 10) widths 7 7 8 8 9 10 10 10 10 9 9 8 7 0 0 0
+indep: fp1 tx mr14 best 25 (min window 11) widths 10 10 10 10 11 10 11 11 11 11 11 11 11 10 10 10
+SWEEP 2433 fp1 prof 3 pll 20230000 50dd6765 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 10@6 tx 10@34 eye 0 bad 0 cs0 lat 289115 trap 0 end 1 slow 0 cs1 lat 289108 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2466 fp1 prof 1
+indep: fp1 rx vref A best 4 (min window 10) widths 7 8 8 9 10 10 10 10 9 9 9 8 7 0 0 0
+indep: fp1 rx vref B best 5 (min window 10) widths 6 7 8 8 9 10 10 10 10 9 8 8 6 0 0 0
+indep: fp1 tx mr14 best 33 (min window 8) widths 5 5 6 7 5 7 7 7 7 7 7 7 8 8 8 8
+SWEEP 2466 fp1 prof 1 pll 203e0000 50dd6767 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 10@6 tx 6@32 eye 0 bad 0 cs0 lat 273475 trap 0 end 1 slow 0 cs1 lat 273490 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 2466 fp1 prof 2
+indep: fp1 rx vref A best 5 (min window 10) widths 7 8 9 9 9 10 10 10 10 9 9 8 7 0 0 0
+indep: fp1 rx vref B best 5 (min window 10) widths 7 7 8 8 9 10 10 10 10 9 9 8 7 0 0 0
+indep: fp1 tx mr14 best 28 (min window 11) widths 10 10 10 10 10 10 10 11 11 11 11 11 11 10 10 10
+SWEEP 2466 fp1 prof 2 pll 203e0000 50dd6767 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 10@6 tx 10@32 eye 0 bad 0 cs0 lat 282814 trap 0 end 1 slow 0 cs1 lat 282173 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 2466 fp1 prof 3
+indep: fp1 rx vref A best 4 (min window 10) widths 7 8 8 9 10 10 10 10 10 9 9 8 7 0 0 0
+indep: fp1 rx vref B best 5 (min window 10) widths 6 7 8 8 9 10 10 10 10 9 9 8 5 0 0 0
+indep: fp1 tx mr14 best 28 (min window 11) widths 10 10 10 10 10 10 10 11 11 11 11 11 10 10 10 10
+SWEEP 2466 fp1 prof 3 pll 203e0000 50dd6767 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 9@4 tx 10@31 eye 0 bad 0 cs0 lat 289115 trap 0 end 1 slow 0 cs1 lat 289100 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2500 fp1 prof 1
+k1-ddrt: phy-status failed: cs 0 rc -5 pi_status 0x80008067
+k1-ddr: training failed, rc -5
+SWEEP 2500 fp1 prof 1 pll 20215555 50dd6768 rc -5 step training pass 3 fp1 stage 8 phy 0x8 rx 9@4 tx 6@35 eye 0 bad 0 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 0000080e 8096012b 2044142d FAIL
+TRY 2400 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 11) widths 7 8 8 9 10 10 11 10 10 9 9 9 8 0 0 0
+indep: fp2 rx vref B best 7 (min window 11) widths 7 7 8 9 9 10 10 11 10 10 9 8 8 0 0 0
+indep: fp2 tx mr14 best 24 (min window 11) widths 10 10 10 11 11 11 11 11 11 11 11 11 11 11 11 10
+NATIVE 2400 fp2 prof 0 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10@6 tx 10@32 eye 0 bad 0 cs0 lat 294136 trap 0 end 1 slow 0 cs1 lat 292465 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2500 fp1 prof 1
+indep: fp1 rx vref A best 5 (min window 10) widths 7 8 8 9 9 10 10 10 10 9 9 8 8 0 0 0
+indep: fp1 rx vref B best 6 (min window 10) widths 6 7 7 8 9 8 10 10 10 9 8 8 7 0 0 0
+indep: fp1 tx mr14 best 34 (min window 8) widths 5 5 6 6 6 6 7 7 7 7 7 7 7 8 8 8
+SWEEP 2500 fp1 prof 1 pll 20215555 50dd6768 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 9@4 tx 6@32 eye 0 bad 0 cs0 lat 273498 trap 0 end 1 slow 0 cs1 lat 273483 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 2500 fp1 prof 2
+indep: fp1 rx vref A best 5 (min window 10) widths 7 8 8 9 9 10 10 10 10 9 9 8 7 0 0 0
+indep: fp1 rx vref B best 7 (min window 10) widths 7 7 7 8 9 9 9 10 9 9 8 7 3 0 0 0
+indep: fp1 tx mr14 best 29 (min window 11) widths 9 10 10 10 10 10 10 10 11 11 10 11 10 10 10 10
+SWEEP 2500 fp1 prof 2 pll 20215555 50dd6768 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 9@4 tx 9@22 eye 0 bad 0 cs0 lat 289100 trap 0 end 1 slow 0 cs1 lat 289100 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 2500 fp1 prof 3
+indep: fp1 rx vref A best 5 (min window 10) widths 7 8 8 9 9 10 10 10 10 9 9 8 7 0 0 0
+indep: fp1 rx vref B best 6 (min window 10) widths 6 7 8 8 8 9 10 10 9 9 8 7 1 0 0 0
+indep: fp1 tx mr14 best 22 (min window 10) widths 9 10 10 10 10 10 10 10 10 10 10 10 10 10 10 9
+SWEEP 2500 fp1 prof 3 pll 20215555 50dd6768 rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 9@4 tx 9@26 eye 0 bad 0 cs0 lat 289115 trap 0 end 1 slow 0 cs1 lat 289100 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2533 fp1 prof 1
+indep: fp1 rx vref A best 6 (min window 10) widths 7 7 8 8 9 9 10 10 9 9 8 8 7 0 0 0
+indep: fp1 rx vref B best 7 (min window 10) widths 6 7 7 8 9 9 9 10 10 8 8 7 1 0 0 0
+indep: fp1 tx mr14 best 35 (min window 8) widths 6 6 5 5 6 6 6 6 6 7 7 7 7 7 8 8
+SWEEP 2533 fp1 prof 1 pll 203c5555 50dd676a rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 9@5 tx 6@35 eye 0 bad 0 cs0 lat 271316 trap 0 end 1 slow 0 cs1 lat 272140 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 2533 fp1 prof 2
+indep: fp1 rx vref A best 5 (min window 10) widths 7 8 8 9 9 10 10 10 10 9 8 8 7 0 0 0
+indep: fp1 rx vref B best 7 (min window 10) widths 6 7 7 8 9 9 9 10 9 9 8 7 6 0 0 0
+indep: fp1 tx mr14 best 24 (min window 10) widths 9 9 9 10 10 10 10 10 10 10 10 10 10 10 10 10
+SWEEP 2533 fp1 prof 2 pll 203c5555 50dd676a rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 9@6 tx 9@27 eye 0 bad 0 cs0 lat 280815 trap 0 end 1 slow 0 cs1 lat 280784 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 2533 fp1 prof 3
+indep: fp1 rx vref A best 6 (min window 10) widths 7 8 8 8 9 9 10 10 10 9 9 8 7 0 0 0
+indep: fp1 rx vref B best 6 (min window 10) widths 6 7 7 8 9 8 10 10 9 9 8 8 6 0 0 0
+indep: fp1 tx mr14 best 24 (min window 10) widths 9 9 9 10 10 10 10 10 10 10 10 10 10 10 10 10
+SWEEP 2533 fp1 prof 3 pll 203c5555 50dd676a rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 9@5 tx 9@27 eye 0 bad 0 cs0 lat 289108 trap 0 end 1 slow 0 cs1 lat 289100 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2566 fp1 prof 1
+k1-ddrt: phy-status failed: cs 0 rc -5 pi_status 0x80008067
+k1-ddr: training failed, rc -5
+SWEEP 2566 fp1 prof 1 pll 203f5555 50dd676b rc -5 step training pass 3 fp1 stage 8 phy 0x8 rx 9@6 tx 6@36 eye 0 bad 0 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 0000080e 8096012b 2044142d FAIL
+TRY 2400 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 11) widths 7 8 8 9 10 10 11 11 10 10 9 9 8 0 0 0
+indep: fp2 rx vref B best 7 (min window 11) widths 7 8 8 9 9 10 10 11 10 9 9 8 8 0 0 0
+indep: fp2 tx mr14 best 24 (min window 11) widths 10 10 10 11 11 11 11 11 11 11 11 11 11 11 11 10
+NATIVE 2400 fp2 prof 0 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10@5 tx 10@31 eye 0 bad 0 cs0 lat 293907 trap 0 end 1 slow 0 cs1 lat 292488 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2566 fp1 prof 1
+indep: fp1 rx vref A best 6 (min window 10) widths 7 7 8 8 9 9 10 10 9 9 8 8 7 0 0 0
+indep: fp1 rx vref B best 7 (min window 10) widths 6 7 7 7 8 9 9 10 9 8 8 6 6 0 0 0
+indep: fp1 tx mr14 best 35 (min window 8) widths 5 5 6 5 6 6 6 6 6 7 7 7 7 7 8 8
+SWEEP 2566 fp1 prof 1 pll 203f5555 50dd676b rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 9@6 tx 6@36 eye 0 bad 0 cs0 lat 273490 trap 0 end 1 slow 0 cs1 lat 273490 trap 0 end 1 slow 0 bank 0000080e 8096012b 2044142d PASS
+TRY 2566 fp1 prof 2
+indep: fp1 rx vref A best 6 (min window 10) widths 7 7 7 8 9 9 10 10 9 9 8 8 7 0 0 0
+indep: fp1 rx vref B best 5 (min window 9) widths 6 7 7 8 8 9 9 9 9 9 8 7 6 0 0 0
+indep: fp1 tx mr14 best 24 (min window 10) widths 9 9 9 10 10 10 10 10 10 10 10 10 10 10 10 9
+SWEEP 2566 fp1 prof 2 pll 203f5555 50dd676b rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 9@6 tx 9@27 eye 0 bad 0 cs0 lat 278869 trap 0 end 1 slow 0 cs1 lat 278701 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 2566 fp1 prof 3
+indep: fp1 rx vref A best 6 (min window 10) widths 7 7 8 8 9 9 10 10 9 9 8 7 7 0 0 0
+indep: fp1 rx vref B best 5 (min window 9) widths 6 7 7 7 8 9 9 9 9 8 7 7 6 0 0 0
+indep: fp1 tx mr14 best 25 (min window 10) widths 9 9 9 9 10 10 10 10 10 10 10 10 10 10 10 10
+SWEEP 2566 fp1 prof 3 pll 203f5555 50dd676b rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 9@6 tx 9@28 eye 0 bad 0 cs0 lat 289108 trap 0 end 1 slow 0 cs1 lat 289100 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2600 fp1 prof 1
+k1-ddrt: phy-status failed: cs 0 rc -5 pi_status 0x80008067
+k1-ddr: training failed, rc -5
+SWEEP 2600 fp1 prof 1 pll 2022aaab 50dd676c rc -5 step training pass 3 fp1 stage 8 phy 0x8 rx 8@4 tx 5@31 eye 0 bad 0 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 0000080e 8096012b 2044142d FAIL
+TRY 2400 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 11) widths 7 8 8 9 9 10 11 11 10 10 9 9 8 0 0 0
+indep: fp2 rx vref B best 7 (min window 11) widths 7 7 9 8 9 10 10 11 10 10 9 8 8 0 0 0
+indep: fp2 tx mr14 best 23 (min window 11) widths 10 10 11 10 11 11 11 11 11 11 11 11 11 11 11 10
+NATIVE 2400 fp2 prof 0 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10@5 tx 10@29 eye 0 bad 0 cs0 lat 294097 trap 0 end 1 slow 0 cs1 lat 292495 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2600 fp1 prof 1
+k1-ddrt: phy-status failed: cs 0 rc -5 pi_status 0x80008067
+k1-ddr: training failed, rc -5
+SWEEP 2600 fp1 prof 1 pll 2022aaab 50dd676c rc -5 step training pass 3 fp1 stage 8 phy 0x8 rx 9@6 tx 5@30 eye 0 bad 0 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 0000080e 8096012b 2044142d FAIL
+TRY 2600 fp1 prof 2
+indep: fp1 rx vref A best 6 (min window 10) widths 7 7 8 8 9 9 10 9 9 9 8 7 7 0 0 0
+indep: fp1 rx vref B best 6 (min window 9) widths 6 6 6 7 8 8 9 9 8 7 7 7 6 0 0 0
+indep: fp1 tx mr14 best 26 (min window 10) widths 9 9 9 9 9 10 10 10 10 10 10 10 10 10 9 9
+SWEEP 2600 fp1 prof 2 pll 2022aaab 50dd676c rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 9@6 tx 9@30 eye 0 bad 0 cs0 lat 278694 trap 0 end 1 slow 0 cs1 lat 278495 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 2600 fp1 prof 3
+indep: fp1 rx vref A best 7 (min window 10) widths 7 7 7 8 9 9 9 10 9 9 8 7 7 0 0 0
+indep: fp1 rx vref B best 5 (min window 9) widths 6 7 7 7 8 9 9 9 9 8 7 6 6 0 0 0
+indep: fp1 tx mr14 best 26 (min window 10) widths 9 9 9 9 9 10 10 10 10 10 10 10 10 9 9 9
+SWEEP 2600 fp1 prof 3 pll 2022aaab 50dd676c rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 9@6 tx 9@31 eye 0 bad 0 cs0 lat 289108 trap 0 end 1 slow 0 cs1 lat 289108 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2633 fp1 prof 1
+k1-ddrt: phy-status failed: cs 0 rc -5 pi_status 0x80008067
+k1-ddr: training failed, rc -5
+SWEEP 2633 fp1 prof 1 pll 203daaab 50dd676e rc -5 step training pass 3 fp1 stage 8 phy 0x8 rx 9@6 tx 5@31 eye 0 bad 0 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 0000080e 8096012b 2044142d FAIL
+TRY 2400 fp2 prof 0
+indep: fp2 rx vref A best 6 (min window 11) widths 7 8 9 9 10 10 11 11 10 10 9 9 8 0 0 0
+indep: fp2 rx vref B best 7 (min window 11) widths 7 7 8 8 9 10 10 11 10 10 9 8 7 0 0 0
+indep: fp2 tx mr14 best 23 (min window 11) widths 10 10 11 11 11 11 11 11 11 11 11 11 11 11 11 10
+NATIVE 2400 fp2 prof 0 pll 2a203b00 50dd6432 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 10@6 tx 10@30 eye 0 bad 0 cs0 lat 294021 trap 0 end 1 slow 0 cs1 lat 292480 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2633 fp1 prof 1
+k1-ddrt: phy-status failed: cs 0 rc -5 pi_status 0x80008067
+k1-ddr: training failed, rc -5
+SWEEP 2633 fp1 prof 1 pll 203daaab 50dd676e rc -5 step training pass 3 fp1 stage 8 phy 0x8 rx 9@6 tx 5@31 eye 0 bad 0 cs0 lat 0 trap 0 end 0 slow 0 cs1 lat 0 trap 0 end 0 slow 0 bank 0000080e 8096012b 2044142d FAIL
+TRY 2633 fp1 prof 2
+indep: fp1 rx vref A best 7 (min window 10) widths 6 7 7 8 9 9 9 10 9 9 8 7 6 0 0 0
+indep: fp1 rx vref B best 6 (min window 9) widths 6 6 7 7 8 8 9 9 8 8 7 6 6 0 0 0
+indep: fp1 tx mr14 best 26 (min window 10) widths 9 9 9 9 9 10 10 10 10 10 10 10 10 10 10 8
+SWEEP 2633 fp1 prof 2 pll 203daaab 50dd676e rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 9@6 tx 9@34 eye 0 bad 0 cs0 lat 276779 trap 0 end 1 slow 0 cs1 lat 277168 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 2633 fp1 prof 3
+indep: fp1 rx vref A best 4 (min window 9) widths 6 7 7 8 9 9 9 9 9 9 8 7 7 0 0 0
+indep: fp1 rx vref B best 6 (min window 9) widths 6 6 7 7 8 8 9 9 8 7 7 7 6 0 0 0
+indep: fp1 tx mr14 best 26 (min window 10) widths 9 9 9 9 9 10 10 10 10 10 10 10 10 10 9 9
+SWEEP 2633 fp1 prof 3 pll 203daaab 50dd676e rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 9@6 tx 9@33 eye 0 bad 0 cs0 lat 289100 trap 0 end 1 slow 0 cs1 lat 289108 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2666 fp1 prof 2
+indep: fp1 rx vref A best 6 (min window 9) widths 5 6 7 7 8 8 9 8 8 7 7 6 3 0 0 0
+indep: fp1 rx vref B best 7 (min window 9) widths 2 6 6 6 7 8 8 9 8 7 7 7 5 0 0 0
+indep: fp1 tx mr14 best 26 (min window 10) widths 9 9 9 9 9 10 10 10 10 10 10 10 10 10 8 8
+SWEEP 2666 fp1 prof 2 pll 2020aaab 50dd676f rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 9@6 tx 8@22 eye 0 bad 0 cs0 lat 273551 trap 0 end 1 slow 0 cs1 lat 275382 trap 0 end 1 slow 0 bank 00000c18 8096012b 2044142d PASS
+TRY 2666 fp1 prof 3
+indep: fp1 rx vref A best 3 (min window 8) widths 5 6 7 8 8 8 8 8 7 8 7 5 0 0 0 0
+indep: fp1 rx vref B best 4 (min window 8) widths 5 6 6 6 8 8 8 8 7 6 7 0 0 0 0 0
+indep: fp1 tx mr14 best 26 (min window 10) widths 9 9 9 9 9 10 10 10 10 10 10 10 10 9 9 8
+SWEEP 2666 fp1 prof 3 pll 2020aaab 50dd676f rc 0 step - pass 3 fp1 stage 0 phy 0x0 rx 8@3 tx 8@25 eye 0 bad 0 cs0 lat 282157 trap 0 end 1 slow 0 cs1 lat 281829 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+TRY 2666 fp2 prof 0
+indep: fp2 rx vref A best 5 (min window 9) widths 6 7 7 8 8 9 9 9 9 9 8 7 6 0 0 0
+indep: fp2 rx vref B best 7 (min window 9) widths 6 7 6 8 8 8 8 9 8 8 7 6 4 0 0 0
+indep: fp2 tx mr14 best 28 (min window 10) widths 9 9 9 9 9 9 9 10 10 10 10 10 10 10 9 8
+NATIVE 2666 fp2 prof 0 pll 203c5555 50dd6538 rc 0 step - pass 4 fp2 stage 0 phy 0x0 rx 8@5 tx 8@23 eye 0 bad 0 cs0 lat 282180 trap 0 end 1 slow 0 cs1 lat 281990 trap 0 end 1 slow 0 bank 00000c18 80a80151 36541838 PASS
+SWEEP-DONE rc 0, 268807 ms
+DDR is ready
+No SPI controller (-19)
+Trying to boot from UART
+C

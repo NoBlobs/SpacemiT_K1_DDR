@@ -1,0 +1,10 @@
+[ddrsh] prompt on /dev/ttyUSB0
+0/3  mem=4 rate=2666 cl=10 vdd2=1100   | phy 0x0 rx9 tx8 eye; phy 0x0 rx9 tx8 eye; phy 0x0 rx9 tx8 eye
+3/3  mem=4 rate=2666 cl=16 vdd2=1100   | PASS w10; PASS w10; PASS w10
+3/3  mem=4 rate=2666 cl=22 vdd2=1100   | PASS w10; PASS w10; PASS w10
+3/3  mem=4 rate=2666 cl=26 vdd2=1100   | PASS w10; PASS w10; PASS w10
+3/3  mem=4 rate=2666 cl=32 vdd2=1100   | PASS w10; PASS w10; PASS w10
+3/3  mem=4 rate=2666 cl=36 vdd2=1100   | PASS w10; PASS w10; PASS w10
+3/3  mem=4 rate=2666 cl=40 vdd2=1100   | PASS w10; PASS w10; PASS w10
+3/3  mem=4 rate=2666 fp=3 vdd2=1100   | PASS w10; PASS w10; PASS w10
+[ddrsh] plan done

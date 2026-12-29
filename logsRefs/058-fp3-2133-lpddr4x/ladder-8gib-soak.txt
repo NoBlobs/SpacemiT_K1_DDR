@@ -1,0 +1,105 @@
+version
+U-Boot 2027.01-rc5-00011-gc1c51ea21d33 (Dec 27 2026 - 08:13:25 -0300)
+
+riscv64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0
+GNU ld (GNU Binutils for Debian) 2.44
+=> 
+ymodem True bytes 650500
+setenv bootargs console=ttyS0,115200 earlycon=sbi loglevel=8 clk_ignore_unused pd_ignore_unused swiotlb=65536 workqueue.default_affinity_scope=system rdinit=/init
+=> 
+ext4load mmc 0:6 0x50000000 /boot/vmlinuz-7.4.0-rc4-preempt
+29646336 bytes read in 2121 ms (13.3 MiB/s)
+=> 
+cp.b 0x40095000 0x31000000 0x9d04
+=> 
+fdt addr 0x31000000
+Working FDT set to 31000000
+=> 
+fdt resize 8192
+=> 
+RESULT: DONE
+K1SOAK: start[    2.468016] pci 0001:00:00.0: [1e5d:3003] type 01 class 0x060400 PCIe Root Port
+MemTotal:        8041680 kB[    2.474936]   with environment:
+K1SOAK: test 0: -j 8 -m 128
+soak pid 123 progress loops 1 errors 0
+soak pid 122 progress loops 1 errors 0
+soak pid 127 progress loops 1 errors 0
+soak pid 124 progress loops 1 errors 0
+soak pid 126 progress loops 1 errors 0
+soak pid 121 progress loops 1 errors 0
+soak pid 125 progress loops 1 errors 0
+soak pid 128 progress loops 1 errors 0
+soak pid 122 progress loops 20 errors 0
+soak pid 123 progress loops 20 errors 0
+soak pid 127 progress loops 20 errors 0
+soak pid 124 progress loops 20 errors 0
+soak pid 125 progress loops 20 errors 0
+soak pid 126 progress loops 20 errors 0
+soak pid 128 progress loops 20 errors 0
+soak pid 121 progress loops 20 errors 0
+soak pid 122 progress loops 40 errors 0
+soak pid 123 progress loops 40 errors 0
+soak pid 124 progress loops 40 errors 0
+soak pid 127 progress loops 40 errors 0
+soak pid 126 progress loops 40 errors 0
+soak pid 125 progress loops 40 errors 0
+soak pid 121 progress loops 40 errors 0
+soak pid 128 progress loops 40 errors 0
+soak pid 122 loops 44 errors 0
+soak pid 124 loops 44 errors 0
+soak pid 123 loops 44 errors 0
+soak pid 126 loops 44 errors 0
+soak pid 121 loops 44 errors 0
+soak pid 127 loops 44 errors 0
+soak pid 125 loops 44 errors 0
+soak pid 128 loops 44 errors 0
+K1SOAK: test 0 status 0x0
+K1SOAK: test 1: -j 2 -m 1024
+soak pid 131 progress loops 1 errors 0
+soak pid 130 progress loops 1 errors 0
+soak pid 131 progress loops 20 errors 0
+soak pid 130 progress loops 20 errors 0
+soak pid 130 loops 29 errors 0
+soak pid 131 loops 30 errors 0
+K1SOAK: test 1 status 0x0
+K1SOAK: test 2: -j 4 -m 1536
+soak pid 133 progress loops 1 errors 0
+soak pid 135 progress loops 1 errors 0
+soak pid 134 progress loops 1 errors 0
+soak pid 136 progress loops 1 errors 0
+soak pid 133 progress loops 20 errors 0
+soak pid 135 progress loops 20 errors 0
+soak pid 134 progress loops 20 errors 0
+soak pid 136 progress loops 20 errors 0
+soak pid 134 loops 20 errors 0
+soak pid 136 loops 20 errors 0
+soak pid 133 loops 21 errors 0
+soak pid 135 loops 21 errors 0
+K1SOAK: test 2 status 0x0
+K1SOAK: test 3: -j 8 -m 768
+soak pid 143 progress loops 1 errors 0
+soak pid 142 progress loops 1 errors 0
+soak pid 138 progress loops 1 errors 0
+soak pid 145 progress loops 1 errors 0
+soak pid 144 progress loops 1 errors 0
+soak pid 140 progress loops 1 errors 0
+soak pid 139 progress loops 1 errors 0
+soak pid 141 progress loops 1 errors 0
+soak pid 143 progress loops 20 errors 0
+soak pid 142 progress loops 20 errors 0
+soak pid 138 progress loops 20 errors 0
+soak pid 145 progress loops 20 errors 0
+soak pid 141 progress loops 20 errors 0
+soak pid 144 progress loops 20 errors 0
+soak pid 140 progress loops 20 errors 0
+soak pid 139 progress loops 20 errors 0
+soak pid 145 loops 30 errors 0
+soak pid 141 loops 30 errors 0
+soak pid 140 loops 30 errors 0
+soak pid 142 loops 31 errors 0
+soak pid 138 loops 31 errors 0
+soak pid 143 loops 31 errors 0
+soak pid 139 loops 30 errors 0
+soak pid 144 loops 31 errors 0
+K1SOAK: test 3 status 0x0
+K1SOAK: DONE

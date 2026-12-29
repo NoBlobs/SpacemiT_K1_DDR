@@ -1,0 +1,262 @@
+== 2400 11:51:13
+[    4] training PASS window 11
+sent gpuload.sh
+sent gpurun.sh
+sent tgv.tgz
+MAKE 0
+60c8f9699f061c8fc5315fe81b02bea830be6e5e47775074b56ea77633dbfceb  /tmp/tgv
+[   76.827761] powervr cac00000.gpu: [drm] FW version v1.2 (build 1 OS)
+gpu_clk 1000000000 pll2_d3
+-- GPU 1000000000
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-bandwidth   32016.0 ms  median GB/s: write 2.30, read 6.81; both ways added: copy 2.60, texture 0.94
+                                                   min      median         p95
+        write                                    28.66       29.12       29.46 ms/64MiB (10)
+        read                                      9.85        9.85        9.86 ms/64MiB (10)
+        copy                                     51.44       51.60       51.70 ms/64MiB (10)
+        texture to render target, 2048x2048       35.64       35.68       35.70 ms/frame (10)
+RC 0
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-read        19010.2 ms  best median GB/s: 6.81 in 64 MiB (128 invocations, all in turns), 9.84 in 8 KiB
+                                                   min      median         p95
+        1 KiB per step                           14.05       14.05       14.06 ms/64MiB (4)
+        256 bytes per step                       14.03       14.05       14.06 ms/64MiB (4)
+        64 bytes per step                        14.11       14.11       14.12 ms/64MiB (4)
+        16 bytes per step                        26.35       26.52       26.81 ms/64MiB (4)
+        4 bytes per step                         79.91       81.06       83.69 ms/64MiB (4)
+        256 bytes, half the sums                 14.07       14.08       14.08 ms/64MiB (4)
+        256 bytes, twice the sums                14.07       14.08       14.09 ms/64MiB (4)
+        256 bytes, in turns                      11.08       11.08       11.15 ms/64MiB (4)
+        64 bytes, in turns                       10.64       10.65       10.65 ms/64MiB (4)
+        256 bytes, groups of 128                 14.03       14.04       14.04 ms/64MiB (4)
+        8 KiB again and again                     6.82        6.82        6.82 ms/64MiB (4)
+        8 KiB, half the sums                      6.82        6.82        6.83 ms/64MiB (4)
+        1 invocation                            486.48      486.49      486.53 ms/64MiB (4)
+        4 invocations, all in turns             131.54      131.55      131.56 ms/64MiB (4)
+        16 invocations, all in turns             41.20       41.21       41.23 ms/64MiB (4)
+        32 invocations, all in turns             26.14       26.15       26.16 ms/64MiB (4)
+        64 invocations, all in turns             13.23       13.24       13.24 ms/64MiB (4)
+        128 invocations, all in turns             9.85        9.85        9.85 ms/64MiB (4)
+        512 invocations, all in turns            10.27       10.28       10.30 ms/64MiB (4)
+        512 invocations, 128 KiB apart           70.60       70.62       70.80 ms/64MiB (4)
+RC 0
+gpu_clk 1000000000
+[  136.166726] powervr cac00000.gpu: [drm] FW version v1.2 (build 1 OS)
+gpu_clk 819200000 pll1_d3_819p2
+-- GPU 819200000
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-bandwidth   32391.2 ms  median GB/s: write 2.14, read 5.93; both ways added: copy 2.61, texture 0.78
+                                                   min      median         p95
+        write                                    30.40       31.39       31.89 ms/64MiB (10)
+        read                                     11.31       11.32       11.32 ms/64MiB (10)
+        copy                                     51.26       51.44       51.71 ms/64MiB (10)
+        texture to render target, 2048x2048       43.23       43.27       43.31 ms/frame (10)
+RC 0
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-read        20119.0 ms  best median GB/s: 5.95 in 64 MiB (512 invocations, all in turns), 8.12 in 8 KiB
+                                                   min      median         p95
+        1 KiB per step                           14.75       14.75       14.76 ms/64MiB (4)
+        256 bytes per step                       14.74       14.75       14.75 ms/64MiB (4)
+        64 bytes per step                        14.74       14.75       14.75 ms/64MiB (4)
+        16 bytes per step                        27.71       27.77       27.86 ms/64MiB (4)
+        4 bytes per step                         90.75       90.83       92.76 ms/64MiB (4)
+        256 bytes, half the sums                 14.74       14.74       14.74 ms/64MiB (4)
+        256 bytes, twice the sums                14.88       14.90       14.92 ms/64MiB (4)
+        256 bytes, in turns                      12.03       12.03       12.09 ms/64MiB (4)
+        64 bytes, in turns                       11.81       11.83       11.84 ms/64MiB (4)
+        256 bytes, groups of 128                 14.74       14.75       14.75 ms/64MiB (4)
+        8 KiB again and again                     8.27        8.27        8.27 ms/64MiB (4)
+        8 KiB, half the sums                      8.27        8.27        8.27 ms/64MiB (4)
+        1 invocation                            568.66      568.68      568.80 ms/64MiB (4)
+        4 invocations, all in turns             151.36      151.40      151.41 ms/64MiB (4)
+        16 invocations, all in turns             47.40       47.40       47.40 ms/64MiB (4)
+        32 invocations, all in turns             30.30       30.30       30.31 ms/64MiB (4)
+        64 invocations, all in turns             15.34       15.35       15.35 ms/64MiB (4)
+        128 invocations, all in turns            11.30       11.30       11.35 ms/64MiB (4)
+        512 invocations, all in turns            11.26       11.28       11.30 ms/64MiB (4)
+        512 invocations, 128 KiB apart           70.13       70.15       70.15 ms/64MiB (4)
+RC 0
+gpu_clk 819200000
+dldo4 1800000
+buck1 1100000
+1600000
+[  231] OK
+== 2666 11:55:08
+[    4] training PASS window 10
+sent gpuload.sh
+sent gpurun.sh
+sent tgv.tgz
+MAKE 0
+60c8f9699f061c8fc5315fe81b02bea830be6e5e47775074b56ea77633dbfceb  /tmp/tgv
+[   71.854553] powervr cac00000.gpu: [drm] FW version v1.2 (build 1 OS)
+gpu_clk 1000000000 pll2_d3
+-- GPU 1000000000
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-bandwidth   30322.2 ms  median GB/s: write 2.42, read 7.02; both ways added: copy 2.69, texture 0.94
+                                                   min      median         p95
+        write                                    27.42       27.75       28.27 ms/64MiB (10)
+        read                                      9.56        9.56        9.57 ms/64MiB (10)
+        copy                                     49.78       49.86       50.03 ms/64MiB (10)
+        texture to render target, 2048x2048       35.53       35.56       35.58 ms/frame (10)
+RC 0
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-read        18901.5 ms  best median GB/s: 6.99 in 64 MiB (128 invocations, all in turns), 9.89 in 8 KiB
+                                                   min      median         p95
+        1 KiB per step                           11.59       11.60       11.60 ms/64MiB (4)
+        256 bytes per step                       11.59       11.60       11.60 ms/64MiB (4)
+        64 bytes per step                        11.88       11.90       11.94 ms/64MiB (4)
+        16 bytes per step                        26.33       26.44       26.65 ms/64MiB (4)
+        4 bytes per step                         83.84       84.11       84.35 ms/64MiB (4)
+        256 bytes, half the sums                 11.64       11.64       11.65 ms/64MiB (4)
+        256 bytes, twice the sums                11.93       11.94       11.97 ms/64MiB (4)
+        256 bytes, in turns                      10.50       10.50       10.51 ms/64MiB (4)
+        64 bytes, in turns                       10.10       10.10       10.10 ms/64MiB (4)
+        256 bytes, groups of 128                 11.59       11.59       11.60 ms/64MiB (4)
+        8 KiB again and again                     6.79        6.79        6.79 ms/64MiB (4)
+        8 KiB, half the sums                      6.79        6.79        6.79 ms/64MiB (4)
+        1 invocation                            474.45      474.51      474.64 ms/64MiB (4)
+        4 invocations, all in turns             126.71      126.73      126.96 ms/64MiB (4)
+        16 invocations, all in turns             39.84       39.84       39.84 ms/64MiB (4)
+        32 invocations, all in turns             25.44       25.44       25.44 ms/64MiB (4)
+        64 invocations, all in turns             12.89       12.90       12.93 ms/64MiB (4)
+        128 invocations, all in turns             9.60        9.60        9.60 ms/64MiB (4)
+        512 invocations, all in turns             9.82        9.85        9.88 ms/64MiB (4)
+        512 invocations, 128 KiB apart           68.77       68.79       68.83 ms/64MiB (4)
+RC 0
+gpu_clk 1000000000
+[  126.997080] powervr cac00000.gpu: [drm] FW version v1.2 (build 1 OS)
+gpu_clk 819200000 pll1_d3_819p2
+-- GPU 819200000
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-bandwidth   31102.3 ms  median GB/s: write 2.19, read 6.03; both ways added: copy 2.70, texture 0.78
+                                                   min      median         p95
+        write                                    29.74       30.60       30.75 ms/64MiB (10)
+        read                                     11.12       11.12       11.13 ms/64MiB (10)
+        copy                                     49.60       49.64       49.82 ms/64MiB (10)
+        texture to render target, 2048x2048       43.09       43.15       43.18 ms/frame (10)
+RC 0
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-read        19703.7 ms  best median GB/s: 6.05 in 64 MiB (512 invocations, all in turns), 8.13 in 8 KiB
+                                                   min      median         p95
+        1 KiB per step                           14.61       14.62       14.63 ms/64MiB (4)
+        256 bytes per step                       14.61       14.62       14.63 ms/64MiB (4)
+        64 bytes per step                        14.66       14.67       14.68 ms/64MiB (4)
+        16 bytes per step                        26.40       26.43       26.44 ms/64MiB (4)
+        4 bytes per step                         89.73       90.07       92.11 ms/64MiB (4)
+        256 bytes, half the sums                 14.65       14.65       14.65 ms/64MiB (4)
+        256 bytes, twice the sums                14.75       14.78       14.80 ms/64MiB (4)
+        256 bytes, in turns                      11.62       11.62       11.62 ms/64MiB (4)
+        64 bytes, in turns                       11.52       11.53       11.58 ms/64MiB (4)
+        256 bytes, groups of 128                 14.62       14.62       14.63 ms/64MiB (4)
+        8 KiB again and again                     8.26        8.26        8.26 ms/64MiB (4)
+        8 KiB, half the sums                      8.25        8.26        8.26 ms/64MiB (4)
+        1 invocation                            556.81      556.83      556.84 ms/64MiB (4)
+        4 invocations, all in turns             148.25      148.25      148.27 ms/64MiB (4)
+        16 invocations, all in turns             46.45       46.46       46.52 ms/64MiB (4)
+        32 invocations, all in turns             29.86       29.87       29.87 ms/64MiB (4)
+        64 invocations, all in turns             15.03       15.04       15.04 ms/64MiB (4)
+        128 invocations, all in turns            11.12       11.12       11.12 ms/64MiB (4)
+        512 invocations, all in turns            11.08       11.09       11.11 ms/64MiB (4)
+        512 invocations, 128 KiB apart           68.50       68.52       68.57 ms/64MiB (4)
+RC 0
+gpu_clk 819200000
+dldo4 1800000
+buck1 1100000
+1600000
+[  221] OK
+== 3200 11:58:54
+[    8] training PASS window 8
+sent gpuload.sh
+sent gpurun.sh
+sent tgv.tgz
+MAKE 0
+60c8f9699f061c8fc5315fe81b02bea830be6e5e47775074b56ea77633dbfceb  /tmp/tgv
+[   72.993690] powervr cac00000.gpu: [drm] FW version v1.2 (build 1 OS)
+gpu_clk 1000000000 pll2_d3
+-- GPU 1000000000
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-bandwidth   29155.0 ms  median GB/s: write 2.59, read 7.27; both ways added: copy 2.67, texture 0.95
+                                                   min      median         p95
+        write                                    25.60       25.91       26.35 ms/64MiB (10)
+        read                                      9.22        9.23        9.27 ms/64MiB (10)
+        copy                                     50.10       50.18       50.28 ms/64MiB (10)
+        texture to render target, 2048x2048       35.43       35.46       35.47 ms/frame (10)
+RC 0
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-read        18450.7 ms  best median GB/s: 7.26 in 64 MiB (128 invocations, all in turns), 9.91 in 8 KiB
+                                                   min      median         p95
+        1 KiB per step                           10.99       11.00       11.01 ms/64MiB (4)
+        256 bytes per step                       11.03       11.03       11.04 ms/64MiB (4)
+        64 bytes per step                        11.30       11.31       11.32 ms/64MiB (4)
+        16 bytes per step                        24.95       25.02       25.06 ms/64MiB (4)
+        4 bytes per step                         86.06       86.18       86.96 ms/64MiB (4)
+        256 bytes, half the sums                 11.06       11.06       11.07 ms/64MiB (4)
+        256 bytes, twice the sums                11.88       11.90       11.91 ms/64MiB (4)
+        256 bytes, in turns                       9.99       10.00       10.00 ms/64MiB (4)
+        64 bytes, in turns                        9.70        9.71        9.71 ms/64MiB (4)
+        256 bytes, groups of 128                 11.02       11.02       11.03 ms/64MiB (4)
+        8 KiB again and again                     6.77        6.78        6.78 ms/64MiB (4)
+        8 KiB, half the sums                      6.77        6.77        6.78 ms/64MiB (4)
+        1 invocation                            467.54      467.54      467.56 ms/64MiB (4)
+        4 invocations, all in turns             123.41      123.42      123.44 ms/64MiB (4)
+        16 invocations, all in turns             38.82       38.83       38.83 ms/64MiB (4)
+        32 invocations, all in turns             24.81       24.81       24.81 ms/64MiB (4)
+        64 invocations, all in turns             12.51       12.51       12.51 ms/64MiB (4)
+        128 invocations, all in turns             9.23        9.24        9.24 ms/64MiB (4)
+        512 invocations, all in turns             9.40        9.41        9.45 ms/64MiB (4)
+        512 invocations, 128 KiB apart           66.67       66.68       66.69 ms/64MiB (4)
+RC 0
+gpu_clk 1000000000
+[  128.063748] powervr cac00000.gpu: [drm] FW version v1.2 (build 1 OS)
+gpu_clk 819200000 pll1_d3_819p2
+-- GPU 819200000
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-bandwidth   29570.9 ms  median GB/s: write 2.28, read 6.06; both ways added: copy 2.67, texture 0.78
+                                                   min      median         p95
+        write                                    29.26       29.50       29.82 ms/64MiB (10)
+        read                                     11.07       11.08       11.08 ms/64MiB (10)
+        copy                                     50.28       50.33       50.38 ms/64MiB (10)
+        texture to render target, 2048x2048       43.04       43.09       43.11 ms/frame (10)
+RC 0
+testGpuFwVulkan: Vulkan 1.3 (instance 1.4, device 1.3)
+testGpuFwVulkan: device 0: PowerVR B-Series BXE-2-32 MC1
+PASS    bench-read        19372.5 ms  best median GB/s: 6.11 in 64 MiB (512 invocations, all in turns), 8.13 in 8 KiB
+                                                   min      median         p95
+        1 KiB per step                           13.13       13.14       13.15 ms/64MiB (4)
+        256 bytes per step                       13.12       13.13       13.14 ms/64MiB (4)
+        64 bytes per step                        13.37       13.38       13.40 ms/64MiB (4)
+        16 bytes per step                        24.43       24.55       24.63 ms/64MiB (4)
+        4 bytes per step                         83.58       84.04       84.33 ms/64MiB (4)
+        256 bytes, half the sums                 13.25       13.25       13.26 ms/64MiB (4)
+        256 bytes, twice the sums                14.28       14.31       14.37 ms/64MiB (4)
+        256 bytes, in turns                      11.32       11.33       11.33 ms/64MiB (4)
+        64 bytes, in turns                       11.25       11.25       11.26 ms/64MiB (4)
+        256 bytes, groups of 128                 13.13       13.14       13.17 ms/64MiB (4)
+        8 KiB again and again                     8.25        8.25        8.26 ms/64MiB (4)
+        8 KiB, half the sums                      8.25        8.25        8.25 ms/64MiB (4)
+        1 invocation                            547.85      547.87      547.96 ms/64MiB (4)
+        4 invocations, all in turns             147.01      147.04      147.06 ms/64MiB (4)
+        16 invocations, all in turns             45.88       45.88       45.88 ms/64MiB (4)
+        32 invocations, all in turns             29.28       29.28       29.28 ms/64MiB (4)
+        64 invocations, all in turns             14.82       14.83       14.85 ms/64MiB (4)
+        128 invocations, all in turns            11.08       11.08       11.08 ms/64MiB (4)
+        512 invocations, all in turns            10.96       10.99       11.02 ms/64MiB (4)
+        512 invocations, 128 KiB apart           69.64       69.64       69.65 ms/64MiB (4)
+RC 0
+gpu_clk 819200000
+dldo4 1900000
+buck1 1100000
+1600000
+[  222] OK
+ALL DONE 12:02:41
