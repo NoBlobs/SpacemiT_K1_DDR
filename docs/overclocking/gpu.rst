@@ -16,13 +16,81 @@ The BXE-2-32 normally runs at up to 819.2 MHz. At 1 GHz:
   the GPU project of the same author (``Imagination_Rogue``, logs E091 and E094).
 * **CPU and GPU share** ``vdd_core``. The minimum in Linux must then be 1.10 V at every clock of the
   CPU (:ref:`oc-linux-voltage`), or an idle CPU lowers the voltage of a busy GPU.
-* 1.10 V is above the design guide, so **the GPU at 1 GHz costs more margin than the DDR at 3200**,
+* 1.10 V is above the 1.05 V that Linux uses, so **the GPU at 1 GHz costs more margin than the DDR at 3200**,
   which is clean at 1.05 V.
 * **At 819.2 MHz 1.05 V is enough,** also with the DDR at 3200 and 3400: no error in two boots at each rate
   (``logsRefs/088-gpu-819-1000-3200-3400-8gib/readme.md``). With 1.10 V and 1 GHz there was none either.
 * **It helps the DDR a little:** with the core at 1.10 V, 3200 was also clean with VDD1 at 1.85 V.
 * 1 GHz comes from ``pll2_d3`` of the SoC, so the trap of ``pll1_d3`` (:ref:`oc-cci-linux`) does not apply to it while the
   CCI is at 819.2 MHz.
+
+.. _oc-gpu-together:
+
+Together with the DDR and CPU clocks
+====================================
+
+Mean gain of five vkmark scenes in 1920×1080, against GPU 819.2 MHz, CPU 1600 MHz and DDR 2666, with the core at 1.10 V
+(``logsRefs/099-vkmark-gpu-cpu-ddr-clocks-8gib/readme.md``):
+
+.. list-table::
+   :header-rows: 1
+
+   * -
+     - CPU otherwise idle
+     - Six cores reading memory
+   * - GPU 1 GHz
+     - **+18 %**
+     - +10 %
+   * - DDR 3200
+     - +1 %
+     - +6 %
+   * - CPU 1800 MHz
+     - +0.3 %
+     - −1 %
+   * - All three
+     - **+20 %**
+     - **+18 %**
+
+* **The gain of the GPU clock hardly depends on the other two:** 17.9 % at 2666 and 18.3 % at 3200, the same at both CPU clocks.
+* With a busy memory the faster DDR counts for graphics too.
+* vkmark does little work on the CPU. A program that the CPU limits was not measured.
+
+**Going from 819.2 MHz to 1 GHz while running slows the CCI down** if it uses ``pll1_d3`` as well: Linux closes that clock.
+Both of its gates, in the PLL and in the MPMU, must be open again before the CCI returns to 819.2 MHz, or the SoC stops.
+
+.. _oc-gpu-above:
+
+Above 1 GHz
+===========
+
+**Possible, but only by 5 to 7.5 %, and at a high price in voltage**
+(``logsRefs/098-gpu-above-1ghz-8gib/readme.md``, 8 GiB board):
+
+.. list-table::
+   :header-rows: 1
+
+   * - Core
+     - Highest clean clock
+     - First that failed
+   * - 1.10 V
+     - 1000 MHz
+     - 1025 MHz
+   * - 1.16 V
+     - **1050 MHz**
+     - 1065 MHz
+   * - 1.20 V
+     - 1075 MHz
+     - 1090 MHz
+
+* **All of these are above the absolute maximum of the core supply, 1.035 V** (:ref:`oc-cpu`). CPU and GPU share it.
+* 1050 MHz gives 3 to 5 % more FPS in vkmark and 0.5 to 3 % more bandwidth; 1075 MHz gives 4 to 7 % more FPS. All against
+  1 GHz, with the DDR at 3200.
+* Close to the limit nearly all tests pass. The first error is one wrong bit in a long read by the GPU, so a program that
+  seems to run well proves little.
+* Heat is not the limit: the GPU stayed below 42 °C.
+
+The clock is PLL2 / 3. PLL2 was raised from 3000 MHz while the GPU was off. This works only while nothing else uses PLL2,
+and Linux keeps showing 1 GHz. It is test code, not a setting of the driver or of Linux.
 
 What each clock gives
 =====================

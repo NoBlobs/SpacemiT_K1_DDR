@@ -1,0 +1,363 @@
+PLL3 saved 0050dd67 00000002 c3eaaaab
+#### ROUND 1 gpu_clk 819200000 pll1_d3_819p2
+core 0 loop 1241 M/s
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+BWC 1 819 1600 cores 00 gpu read cpu idle | GPU 6.029 GB/s busy 97 % | CPU 0.000 GB/s | errors 0
+BWC 1 819 1600 cores 00 gpu write cpu idle | GPU 2.308 GB/s busy 99 % | CPU 0.000 GB/s | errors 0
+BWC 1 819 1600 cores 08 gpu read cpu read | GPU 4.107 GB/s busy 93 % | CPU 4.662 GB/s | errors 0
+BWC 1 819 1600 cores 08 gpu read cpu write | GPU 1.494 GB/s busy 99 % | CPU 5.960 GB/s | errors 0
+BWC 1 819 1600 cores 08 gpu write cpu read | GPU 1.718 GB/s busy 97 % | CPU 2.635 GB/s | errors 0
+BWC 1 819 1600 cores 08 gpu write cpu write | GPU 1.626 GB/s busy 99 % | CPU 4.273 GB/s | errors 0
+BWC 1 819 1600 cores 80 gpu read cpu read | GPU 4.109 GB/s busy 94 % | CPU 4.680 GB/s | errors 0
+BWC 1 819 1600 cores 80 gpu read cpu write | GPU 1.497 GB/s busy 99 % | CPU 5.964 GB/s | errors 0
+BWC 1 819 1600 cores 80 gpu write cpu read | GPU 1.705 GB/s busy 98 % | CPU 2.617 GB/s | errors 0
+BWC 1 819 1600 cores 80 gpu write cpu write | GPU 1.625 GB/s busy 99 % | CPU 4.266 GB/s | errors 0
+BWC 1 819 1600 cores c0 gpu read cpu read | GPU 4.279 GB/s busy 94 % | CPU 4.403 GB/s | errors 0
+BWC 1 819 1600 cores c0 gpu read cpu write | GPU 1.328 GB/s busy 99 % | CPU 5.932 GB/s | errors 0
+BWC 1 819 1600 cores c0 gpu write cpu read | GPU 1.752 GB/s busy 97 % | CPU 2.482 GB/s | errors 0
+BWC 1 819 1600 cores c0 gpu write cpu write | GPU 1.589 GB/s busy 99 % | CPU 4.200 GB/s | errors 0
+BWC 1 819 1600 cores 88 gpu read cpu read | GPU 2.280 GB/s busy 92 % | CPU 7.167 GB/s | errors 0
+BWC 1 819 1600 cores 88 gpu read cpu write | GPU 1.308 GB/s busy 99 % | CPU 5.940 GB/s | errors 0
+BWC 1 819 1600 cores 88 gpu write cpu read | GPU 1.369 GB/s busy 96 % | CPU 4.817 GB/s | errors 0
+BWC 1 819 1600 cores 88 gpu write cpu write | GPU 1.602 GB/s busy 99 % | CPU 4.208 GB/s | errors 0
+BWC 1 819 1600 cores e0 gpu read cpu read | GPU 4.311 GB/s busy 94 % | CPU 4.356 GB/s | errors 0
+BWC 1 819 1600 cores e0 gpu read cpu write | GPU 1.313 GB/s busy 99 % | CPU 5.959 GB/s | errors 0
+BWC 1 819 1600 cores e0 gpu write cpu read | GPU 1.726 GB/s busy 97 % | CPU 2.473 GB/s | errors 0
+BWC 1 819 1600 cores e0 gpu write cpu write | GPU 1.563 GB/s busy 99 % | CPU 4.143 GB/s | errors 0
+BWC 1 819 1600 cores 8c gpu read cpu read | GPU 2.624 GB/s busy 92 % | CPU 6.838 GB/s | errors 0
+BWC 1 819 1600 cores 8c gpu read cpu write | GPU 1.311 GB/s busy 99 % | CPU 5.951 GB/s | errors 0
+BWC 1 819 1600 cores 8c gpu write cpu read | GPU 1.440 GB/s busy 95 % | CPU 4.568 GB/s | errors 0
+BWC 1 819 1600 cores 8c gpu write cpu write | GPU 1.565 GB/s busy 99 % | CPU 4.141 GB/s | errors 0
+BWC 1 819 1600 cores f0 gpu read cpu read | GPU 3.841 GB/s busy 94 % | CPU 5.248 GB/s | errors 0
+BWC 1 819 1600 cores f0 gpu read cpu write | GPU 1.309 GB/s busy 99 % | CPU 5.955 GB/s | errors 0
+BWC 1 819 1600 cores f0 gpu write cpu read | GPU 1.644 GB/s busy 97 % | CPU 2.957 GB/s | errors 0
+BWC 1 819 1600 cores f0 gpu write cpu write | GPU 1.527 GB/s busy 99 % | CPU 4.066 GB/s | errors 0
+BWC 1 819 1600 cores cc gpu read cpu read | GPU 2.910 GB/s busy 91 % | CPU 6.568 GB/s | errors 0
+BWC 1 819 1600 cores cc gpu read cpu write | GPU 1.314 GB/s busy 99 % | CPU 5.955 GB/s | errors 0
+BWC 1 819 1600 cores cc gpu write cpu read | GPU 1.467 GB/s busy 95 % | CPU 4.415 GB/s | errors 0
+BWC 1 819 1600 cores cc gpu write cpu write | GPU 1.524 GB/s busy 99 % | CPU 4.066 GB/s | errors 0
+BWC 1 819 1600 cores ff gpu read cpu read | GPU 2.494 GB/s busy 86 % | CPU 7.404 GB/s | errors 0
+BWC 1 819 1600 cores ff gpu read cpu write | GPU 1.263 GB/s busy 98 % | CPU 5.976 GB/s | errors 0
+BWC 1 819 1600 cores ff gpu write cpu read | GPU 1.262 GB/s busy 93 % | CPU 5.459 GB/s | errors 0
+BWC 1 819 1600 cores ff gpu write cpu write | GPU 1.453 GB/s busy 98 % | CPU 4.064 GB/s | errors 0
+PASS bench-shared 70265.7 ms 
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+T   60 s: soc 30 package 30 gpu 31 cluster0 30 cluster1 33 PEAK 32 32 33 35 36
+after: c0 00002247 c1 00002247 pll3 cb000000
+core 0 loop 1393 M/s
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+BWC 1 819 1800 cores 00 gpu read cpu idle | GPU 6.025 GB/s busy 97 % | CPU 0.000 GB/s | errors 0
+BWC 1 819 1800 cores 00 gpu write cpu idle | GPU 2.345 GB/s busy 99 % | CPU 0.000 GB/s | errors 0
+BWC 1 819 1800 cores 08 gpu read cpu read | GPU 4.048 GB/s busy 93 % | CPU 4.796 GB/s | errors 0
+BWC 1 819 1800 cores 08 gpu read cpu write | GPU 1.494 GB/s busy 99 % | CPU 5.944 GB/s | errors 0
+BWC 1 819 1800 cores 08 gpu write cpu read | GPU 1.745 GB/s busy 97 % | CPU 2.748 GB/s | errors 0
+BWC 1 819 1800 cores 08 gpu write cpu write | GPU 1.651 GB/s busy 99 % | CPU 4.333 GB/s | errors 0
+BWC 1 819 1800 cores 80 gpu read cpu read | GPU 4.043 GB/s busy 95 % | CPU 4.797 GB/s | errors 0
+BWC 1 819 1800 cores 80 gpu read cpu write | GPU 1.501 GB/s busy 99 % | CPU 5.968 GB/s | errors 0
+BWC 1 819 1800 cores 80 gpu write cpu read | GPU 1.747 GB/s busy 97 % | CPU 2.740 GB/s | errors 0
+BWC 1 819 1800 cores 80 gpu write cpu write | GPU 1.670 GB/s busy 99 % | CPU 4.366 GB/s | errors 0
+BWC 1 819 1800 cores c0 gpu read cpu read | GPU 4.215 GB/s busy 94 % | CPU 4.486 GB/s | errors 0
+BWC 1 819 1800 cores c0 gpu read cpu write | GPU 1.328 GB/s busy 99 % | CPU 5.929 GB/s | errors 0
+BWC 1 819 1800 cores c0 gpu write cpu read | GPU 1.760 GB/s busy 97 % | CPU 2.576 GB/s | errors 0
+BWC 1 819 1800 cores c0 gpu write cpu write | GPU 1.628 GB/s busy 99 % | CPU 4.270 GB/s | errors 0
+BWC 1 819 1800 cores 88 gpu read cpu read | GPU 2.288 GB/s busy 93 % | CPU 7.172 GB/s | errors 0
+BWC 1 819 1800 cores 88 gpu read cpu write | GPU 1.308 GB/s busy 99 % | CPU 5.940 GB/s | errors 0
+BWC 1 819 1800 cores 88 gpu write cpu read | GPU 1.396 GB/s busy 95 % | CPU 4.974 GB/s | errors 0
+BWC 1 819 1800 cores 88 gpu write cpu write | GPU 1.611 GB/s busy 99 % | CPU 4.252 GB/s | errors 0
+BWC 1 819 1800 cores e0 gpu read cpu read | GPU 4.214 GB/s busy 94 % | CPU 4.508 GB/s | errors 0
+BWC 1 819 1800 cores e0 gpu read cpu write | GPU 1.303 GB/s busy 99 % | CPU 5.950 GB/s | errors 0
+BWC 1 819 1800 cores e0 gpu write cpu read | GPU 1.745 GB/s busy 97 % | CPU 2.522 GB/s | errors 0
+BWC 1 819 1800 cores e0 gpu write cpu write | GPU 1.585 GB/s busy 99 % | CPU 4.199 GB/s | errors 0
+BWC 1 819 1800 cores 8c gpu read cpu read | GPU 2.640 GB/s busy 92 % | CPU 6.824 GB/s | errors 0
+BWC 1 819 1800 cores 8c gpu read cpu write | GPU 1.312 GB/s busy 99 % | CPU 5.958 GB/s | errors 0
+BWC 1 819 1800 cores 8c gpu write cpu read | GPU 1.477 GB/s busy 95 % | CPU 4.652 GB/s | errors 0
+BWC 1 819 1800 cores 8c gpu write cpu write | GPU 1.600 GB/s busy 99 % | CPU 4.220 GB/s | errors 0
+BWC 1 819 1800 cores f0 gpu read cpu read | GPU 3.804 GB/s busy 94 % | CPU 5.313 GB/s | errors 0
+BWC 1 819 1800 cores f0 gpu read cpu write | GPU 1.301 GB/s busy 99 % | CPU 5.949 GB/s | errors 0
+BWC 1 819 1800 cores f0 gpu write cpu read | GPU 1.671 GB/s busy 97 % | CPU 3.065 GB/s | errors 0
+BWC 1 819 1800 cores f0 gpu write cpu write | GPU 1.550 GB/s busy 99 % | CPU 4.128 GB/s | errors 0
+BWC 1 819 1800 cores cc gpu read cpu read | GPU 2.913 GB/s busy 91 % | CPU 6.572 GB/s | errors 0
+BWC 1 819 1800 cores cc gpu read cpu write | GPU 1.308 GB/s busy 99 % | CPU 5.952 GB/s | errors 0
+BWC 1 819 1800 cores cc gpu write cpu read | GPU 1.511 GB/s busy 95 % | CPU 4.488 GB/s | errors 0
+BWC 1 819 1800 cores cc gpu write cpu write | GPU 1.546 GB/s busy 99 % | CPU 4.137 GB/s | errors 0
+BWC 1 819 1800 cores ff gpu read cpu read | GPU 2.458 GB/s busy 87 % | CPU 7.428 GB/s | errors 0
+BWC 1 819 1800 cores ff gpu read cpu write | GPU 1.274 GB/s busy 99 % | CPU 5.980 GB/s | errors 0
+BWC 1 819 1800 cores ff gpu write cpu read | GPU 1.272 GB/s busy 93 % | CPU 5.548 GB/s | errors 0
+BWC 1 819 1800 cores ff gpu write cpu write | GPU 1.482 GB/s busy 98 % | CPU 4.128 GB/s | errors 0
+PASS bench-shared 69618.5 ms 
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+T  120 s: soc 33 package 33 gpu 33 cluster0 35 cluster1 37 PEAK 33 34 34 37 38
+at 1228
+PLL3 restored
+#### ROUND 1 gpu_clk 1000000000 pll2_d3
+core 0 loop 1241 M/s
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+BWC 1 1000 1600 cores 00 gpu read cpu idle | GPU 6.984 GB/s busy 96 % | CPU 0.000 GB/s | errors 0
+BWC 1 1000 1600 cores 00 gpu write cpu idle | GPU 2.436 GB/s busy 99 % | CPU 0.000 GB/s | errors 0
+BWC 1 1000 1600 cores 08 gpu read cpu read | GPU 4.176 GB/s busy 93 % | CPU 4.615 GB/s | errors 0
+BWC 1 1000 1600 cores 08 gpu read cpu write | GPU 1.494 GB/s busy 99 % | CPU 5.955 GB/s | errors 0
+BWC 1 1000 1600 cores 08 gpu write cpu read | GPU 1.712 GB/s busy 97 % | CPU 2.435 GB/s | errors 0
+BWC 1 1000 1600 cores 08 gpu write cpu write | GPU 1.580 GB/s busy 99 % | CPU 4.208 GB/s | errors 0
+BWC 1 1000 1600 cores 80 gpu read cpu read | GPU 4.181 GB/s busy 94 % | CPU 4.646 GB/s | errors 0
+BWC 1 1000 1600 cores 80 gpu read cpu write | GPU 1.497 GB/s busy 99 % | CPU 5.967 GB/s | errors 0
+BWC 1 1000 1600 cores 80 gpu write cpu read | GPU 1.722 GB/s busy 98 % | CPU 2.439 GB/s | errors 0
+BWC 1 1000 1600 cores 80 gpu write cpu write | GPU 1.594 GB/s busy 99 % | CPU 4.229 GB/s | errors 0
+BWC 1 1000 1600 cores c0 gpu read cpu read | GPU 4.355 GB/s busy 93 % | CPU 4.423 GB/s | errors 0
+BWC 1 1000 1600 cores c0 gpu read cpu write | GPU 1.350 GB/s busy 99 % | CPU 5.931 GB/s | errors 0
+BWC 1 1000 1600 cores c0 gpu write cpu read | GPU 1.736 GB/s busy 97 % | CPU 2.381 GB/s | errors 0
+BWC 1 1000 1600 cores c0 gpu write cpu write | GPU 1.557 GB/s busy 99 % | CPU 4.158 GB/s | errors 0
+BWC 1 1000 1600 cores 88 gpu read cpu read | GPU 2.317 GB/s busy 92 % | CPU 7.136 GB/s | errors 0
+BWC 1 1000 1600 cores 88 gpu read cpu write | GPU 1.333 GB/s busy 99 % | CPU 5.938 GB/s | errors 0
+BWC 1 1000 1600 cores 88 gpu write cpu read | GPU 1.414 GB/s busy 95 % | CPU 4.771 GB/s | errors 0
+BWC 1 1000 1600 cores 88 gpu write cpu write | GPU 1.550 GB/s busy 99 % | CPU 4.171 GB/s | errors 0
+BWC 1 1000 1600 cores e0 gpu read cpu read | GPU 4.410 GB/s busy 93 % | CPU 4.332 GB/s | errors 0
+BWC 1 1000 1600 cores e0 gpu read cpu write | GPU 1.328 GB/s busy 99 % | CPU 5.963 GB/s | errors 0
+BWC 1 1000 1600 cores e0 gpu write cpu read | GPU 1.736 GB/s busy 97 % | CPU 2.356 GB/s | errors 0
+BWC 1 1000 1600 cores e0 gpu write cpu write | GPU 1.515 GB/s busy 99 % | CPU 4.102 GB/s | errors 0
+BWC 1 1000 1600 cores 8c gpu read cpu read | GPU 2.704 GB/s busy 91 % | CPU 6.763 GB/s | errors 0
+BWC 1 1000 1600 cores 8c gpu read cpu write | GPU 1.335 GB/s busy 99 % | CPU 5.960 GB/s | errors 0
+BWC 1 1000 1600 cores 8c gpu write cpu read | GPU 1.492 GB/s busy 95 % | CPU 4.332 GB/s | errors 0
+BWC 1 1000 1600 cores 8c gpu write cpu write | GPU 1.519 GB/s busy 99 % | CPU 4.114 GB/s | errors 0
+BWC 1 1000 1600 cores f0 gpu read cpu read | GPU 3.929 GB/s busy 93 % | CPU 5.188 GB/s | errors 0
+BWC 1 1000 1600 cores f0 gpu read cpu write | GPU 1.327 GB/s busy 99 % | CPU 5.960 GB/s | errors 0
+BWC 1 1000 1600 cores f0 gpu write cpu read | GPU 1.654 GB/s busy 97 % | CPU 2.794 GB/s | errors 0
+BWC 1 1000 1600 cores f0 gpu write cpu write | GPU 1.488 GB/s busy 99 % | CPU 4.043 GB/s | errors 0
+BWC 1 1000 1600 cores cc gpu read cpu read | GPU 3.002 GB/s busy 91 % | CPU 6.474 GB/s | errors 0
+BWC 1 1000 1600 cores cc gpu read cpu write | GPU 1.329 GB/s busy 99 % | CPU 5.955 GB/s | errors 0
+BWC 1 1000 1600 cores cc gpu write cpu read | GPU 1.504 GB/s busy 95 % | CPU 4.175 GB/s | errors 0
+BWC 1 1000 1600 cores cc gpu write cpu write | GPU 1.496 GB/s busy 99 % | CPU 4.059 GB/s | errors 0
+BWC 1 1000 1600 cores ff gpu read cpu read | GPU 2.524 GB/s busy 86 % | CPU 7.396 GB/s | errors 0
+BWC 1 1000 1600 cores ff gpu read cpu write | GPU 1.295 GB/s busy 99 % | CPU 6.000 GB/s | errors 0
+BWC 1 1000 1600 cores ff gpu write cpu read | GPU 1.299 GB/s busy 92 % | CPU 5.344 GB/s | errors 0
+BWC 1 1000 1600 cores ff gpu write cpu write | GPU 1.429 GB/s busy 98 % | CPU 4.025 GB/s | errors 0
+PASS bench-shared 70477.5 ms 
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+T  210 s: soc 32 package 32 gpu 33 cluster0 33 cluster1 35 PEAK 33 35 35 38 39
+after: c0 00002247 c1 00002247 pll3 cb000000
+core 0 loop 1394 M/s
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+BWC 1 1000 1800 cores 00 gpu read cpu idle | GPU 7.012 GB/s busy 97 % | CPU 0.000 GB/s | errors 0
+BWC 1 1000 1800 cores 00 gpu write cpu idle | GPU 2.411 GB/s busy 99 % | CPU 0.000 GB/s | errors 0
+BWC 1 1000 1800 cores 08 gpu read cpu read | GPU 4.134 GB/s busy 93 % | CPU 4.728 GB/s | errors 0
+BWC 1 1000 1800 cores 08 gpu read cpu write | GPU 1.498 GB/s busy 99 % | CPU 5.944 GB/s | errors 0
+BWC 1 1000 1800 cores 08 gpu write cpu read | GPU 1.719 GB/s busy 97 % | CPU 2.509 GB/s | errors 0
+BWC 1 1000 1800 cores 08 gpu write cpu write | GPU 1.577 GB/s busy 99 % | CPU 4.184 GB/s | errors 0
+BWC 1 1000 1800 cores 80 gpu read cpu read | GPU 4.131 GB/s busy 94 % | CPU 4.766 GB/s | errors 0
+BWC 1 1000 1800 cores 80 gpu read cpu write | GPU 1.498 GB/s busy 99 % | CPU 5.961 GB/s | errors 0
+BWC 1 1000 1800 cores 80 gpu write cpu read | GPU 1.704 GB/s busy 98 % | CPU 2.502 GB/s | errors 0
+BWC 1 1000 1800 cores 80 gpu write cpu write | GPU 1.584 GB/s busy 99 % | CPU 4.196 GB/s | errors 0
+BWC 1 1000 1800 cores c0 gpu read cpu read | GPU 4.408 GB/s busy 94 % | CPU 4.330 GB/s | errors 0
+BWC 1 1000 1800 cores c0 gpu read cpu write | GPU 1.351 GB/s busy 99 % | CPU 5.927 GB/s | errors 0
+BWC 1 1000 1800 cores c0 gpu write cpu read | GPU 1.722 GB/s busy 98 % | CPU 2.325 GB/s | errors 0
+BWC 1 1000 1800 cores c0 gpu write cpu write | GPU 1.547 GB/s busy 99 % | CPU 4.122 GB/s | errors 0
+BWC 1 1000 1800 cores 88 gpu read cpu read | GPU 2.326 GB/s busy 92 % | CPU 7.136 GB/s | errors 0
+BWC 1 1000 1800 cores 88 gpu read cpu write | GPU 1.336 GB/s busy 99 % | CPU 5.939 GB/s | errors 0
+BWC 1 1000 1800 cores 88 gpu write cpu read | GPU 1.374 GB/s busy 96 % | CPU 4.704 GB/s | errors 0
+BWC 1 1000 1800 cores 88 gpu write cpu write | GPU 1.534 GB/s busy 99 % | CPU 4.115 GB/s | errors 0
+BWC 1 1000 1800 cores e0 gpu read cpu read | GPU 4.318 GB/s busy 94 % | CPU 4.471 GB/s | errors 0
+BWC 1 1000 1800 cores e0 gpu read cpu write | GPU 1.324 GB/s busy 99 % | CPU 5.960 GB/s | errors 0
+BWC 1 1000 1800 cores e0 gpu write cpu read | GPU 1.702 GB/s busy 98 % | CPU 2.359 GB/s | errors 0
+BWC 1 1000 1800 cores e0 gpu write cpu write | GPU 1.504 GB/s busy 99 % | CPU 4.048 GB/s | errors 0
+BWC 1 1000 1800 cores 8c gpu read cpu read | GPU 2.668 GB/s busy 91 % | CPU 6.835 GB/s | errors 0
+BWC 1 1000 1800 cores 8c gpu read cpu write | GPU 1.336 GB/s busy 99 % | CPU 5.958 GB/s | errors 0
+BWC 1 1000 1800 cores 8c gpu write cpu read | GPU 1.445 GB/s busy 95 % | CPU 4.398 GB/s | errors 0
+BWC 1 1000 1800 cores 8c gpu write cpu write | GPU 1.511 GB/s busy 99 % | CPU 4.067 GB/s | errors 0
+BWC 1 1000 1800 cores f0 gpu read cpu read | GPU 3.906 GB/s busy 94 % | CPU 5.237 GB/s | errors 0
+BWC 1 1000 1800 cores f0 gpu read cpu write | GPU 1.320 GB/s busy 99 % | CPU 5.958 GB/s | errors 0
+BWC 1 1000 1800 cores f0 gpu write cpu read | GPU 1.624 GB/s busy 97 % | CPU 2.815 GB/s | errors 0
+BWC 1 1000 1800 cores f0 gpu write cpu write | GPU 1.491 GB/s busy 99 % | CPU 4.019 GB/s | errors 0
+BWC 1 1000 1800 cores cc gpu read cpu read | GPU 2.976 GB/s busy 91 % | CPU 6.530 GB/s | errors 0
+BWC 1 1000 1800 cores cc gpu read cpu write | GPU 1.327 GB/s busy 99 % | CPU 5.954 GB/s | errors 0
+BWC 1 1000 1800 cores cc gpu write cpu read | GPU 1.480 GB/s busy 95 % | CPU 4.194 GB/s | errors 0
+BWC 1 1000 1800 cores cc gpu write cpu write | GPU 1.487 GB/s busy 99 % | CPU 4.021 GB/s | errors 0
+BWC 1 1000 1800 cores ff gpu read cpu read | GPU 2.505 GB/s busy 86 % | CPU 7.408 GB/s | errors 0
+BWC 1 1000 1800 cores ff gpu read cpu write | GPU 1.288 GB/s busy 99 % | CPU 5.978 GB/s | errors 0
+BWC 1 1000 1800 cores ff gpu write cpu read | GPU 1.266 GB/s busy 92 % | CPU 5.359 GB/s | errors 0
+BWC 1 1000 1800 cores ff gpu write cpu write | GPU 1.429 GB/s busy 98 % | CPU 3.991 GB/s | errors 0
+PASS bench-shared 70098.4 ms 
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+T  270 s: soc 32 package 34 gpu 35 cluster0 35 cluster1 37 PEAK 34 35 36 38 39
+at 1228
+PLL3 restored
+#### ROUND 2 gpu_clk 819200000 pll1_d3_819p2
+core 0 loop 1242 M/s
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+BWC 2 819 1600 cores 00 gpu read cpu idle | GPU 6.029 GB/s busy 97 % | CPU 0.000 GB/s | errors 0
+BWC 2 819 1600 cores 00 gpu write cpu idle | GPU 2.300 GB/s busy 99 % | CPU 0.000 GB/s | errors 0
+BWC 2 819 1600 cores 08 gpu read cpu read | GPU 4.108 GB/s busy 93 % | CPU 4.630 GB/s | errors 0
+BWC 2 819 1600 cores 08 gpu read cpu write | GPU 1.495 GB/s busy 99 % | CPU 5.958 GB/s | errors 0
+BWC 2 819 1600 cores 08 gpu write cpu read | GPU 1.706 GB/s busy 97 % | CPU 2.605 GB/s | errors 0
+BWC 2 819 1600 cores 08 gpu write cpu write | GPU 1.627 GB/s busy 99 % | CPU 4.269 GB/s | errors 0
+BWC 2 819 1600 cores 80 gpu read cpu read | GPU 4.105 GB/s busy 94 % | CPU 4.677 GB/s | errors 0
+BWC 2 819 1600 cores 80 gpu read cpu write | GPU 1.496 GB/s busy 99 % | CPU 5.974 GB/s | errors 0
+BWC 2 819 1600 cores 80 gpu write cpu read | GPU 1.703 GB/s busy 98 % | CPU 2.608 GB/s | errors 0
+BWC 2 819 1600 cores 80 gpu write cpu write | GPU 1.629 GB/s busy 99 % | CPU 4.288 GB/s | errors 0
+BWC 2 819 1600 cores c0 gpu read cpu read | GPU 4.246 GB/s busy 94 % | CPU 4.480 GB/s | errors 0
+BWC 2 819 1600 cores c0 gpu read cpu write | GPU 1.324 GB/s busy 99 % | CPU 5.925 GB/s | errors 0
+BWC 2 819 1600 cores c0 gpu write cpu read | GPU 1.724 GB/s busy 97 % | CPU 2.520 GB/s | errors 0
+BWC 2 819 1600 cores c0 gpu write cpu write | GPU 1.583 GB/s busy 99 % | CPU 4.186 GB/s | errors 0
+BWC 2 819 1600 cores 88 gpu read cpu read | GPU 2.301 GB/s busy 92 % | CPU 7.146 GB/s | errors 0
+BWC 2 819 1600 cores 88 gpu read cpu write | GPU 1.308 GB/s busy 99 % | CPU 5.941 GB/s | errors 0
+BWC 2 819 1600 cores 88 gpu write cpu read | GPU 1.373 GB/s busy 95 % | CPU 4.842 GB/s | errors 0
+BWC 2 819 1600 cores 88 gpu write cpu write | GPU 1.574 GB/s busy 99 % | CPU 4.188 GB/s | errors 0
+BWC 2 819 1600 cores e0 gpu read cpu read | GPU 4.266 GB/s busy 94 % | CPU 4.448 GB/s | errors 0
+BWC 2 819 1600 cores e0 gpu read cpu write | GPU 1.310 GB/s busy 99 % | CPU 5.955 GB/s | errors 0
+BWC 2 819 1600 cores e0 gpu write cpu read | GPU 1.702 GB/s busy 97 % | CPU 2.449 GB/s | errors 0
+BWC 2 819 1600 cores e0 gpu write cpu write | GPU 1.545 GB/s busy 99 % | CPU 4.113 GB/s | errors 0
+BWC 2 819 1600 cores 8c gpu read cpu read | GPU 2.630 GB/s busy 91 % | CPU 6.825 GB/s | errors 0
+BWC 2 819 1600 cores 8c gpu read cpu write | GPU 1.314 GB/s busy 99 % | CPU 5.956 GB/s | errors 0
+BWC 2 819 1600 cores 8c gpu write cpu read | GPU 1.444 GB/s busy 95 % | CPU 4.498 GB/s | errors 0
+BWC 2 819 1600 cores 8c gpu write cpu write | GPU 1.573 GB/s busy 99 % | CPU 4.160 GB/s | errors 0
+BWC 2 819 1600 cores f0 gpu read cpu read | GPU 3.844 GB/s busy 94 % | CPU 5.259 GB/s | errors 0
+BWC 2 819 1600 cores f0 gpu read cpu write | GPU 1.307 GB/s busy 99 % | CPU 5.953 GB/s | errors 0
+BWC 2 819 1600 cores f0 gpu write cpu read | GPU 1.646 GB/s busy 97 % | CPU 2.918 GB/s | errors 0
+BWC 2 819 1600 cores f0 gpu write cpu write | GPU 1.539 GB/s busy 99 % | CPU 4.083 GB/s | errors 0
+BWC 2 819 1600 cores cc gpu read cpu read | GPU 2.929 GB/s busy 91 % | CPU 6.556 GB/s | errors 0
+BWC 2 819 1600 cores cc gpu read cpu write | GPU 1.317 GB/s busy 99 % | CPU 5.956 GB/s | errors 0
+BWC 2 819 1600 cores cc gpu write cpu read | GPU 1.481 GB/s busy 95 % | CPU 4.342 GB/s | errors 0
+BWC 2 819 1600 cores cc gpu write cpu write | GPU 1.514 GB/s busy 99 % | CPU 4.066 GB/s | errors 0
+BWC 2 819 1600 cores ff gpu read cpu read | GPU 2.485 GB/s busy 86 % | CPU 7.421 GB/s | errors 0
+BWC 2 819 1600 cores ff gpu read cpu write | GPU 1.276 GB/s busy 98 % | CPU 5.980 GB/s | errors 0
+BWC 2 819 1600 cores ff gpu write cpu read | GPU 1.270 GB/s busy 93 % | CPU 5.458 GB/s | errors 0
+BWC 2 819 1600 cores ff gpu write cpu write | GPU 1.465 GB/s busy 98 % | CPU 4.056 GB/s | errors 0
+PASS bench-shared 70420.7 ms 
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+T  360 s: soc 32 package 34 gpu 34 cluster0 34 cluster1 36 PEAK 34 36 36 40 40
+after: c0 00002247 c1 00002247 pll3 cb000000
+core 0 loop 1393 M/s
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+BWC 2 819 1800 cores 00 gpu read cpu idle | GPU 6.029 GB/s busy 97 % | CPU 0.000 GB/s | errors 0
+BWC 2 819 1800 cores 00 gpu write cpu idle | GPU 2.314 GB/s busy 99 % | CPU 0.000 GB/s | errors 0
+BWC 2 819 1800 cores 08 gpu read cpu read | GPU 4.050 GB/s busy 93 % | CPU 4.782 GB/s | errors 0
+BWC 2 819 1800 cores 08 gpu read cpu write | GPU 1.495 GB/s busy 99 % | CPU 5.958 GB/s | errors 0
+BWC 2 819 1800 cores 08 gpu write cpu read | GPU 1.700 GB/s busy 97 % | CPU 2.633 GB/s | errors 0
+BWC 2 819 1800 cores 08 gpu write cpu write | GPU 1.622 GB/s busy 99 % | CPU 4.244 GB/s | errors 0
+BWC 2 819 1800 cores 80 gpu read cpu read | GPU 4.057 GB/s busy 94 % | CPU 4.794 GB/s | errors 0
+BWC 2 819 1800 cores 80 gpu read cpu write | GPU 1.500 GB/s busy 99 % | CPU 5.974 GB/s | errors 0
+BWC 2 819 1800 cores 80 gpu write cpu read | GPU 1.721 GB/s busy 97 % | CPU 2.668 GB/s | errors 0
+BWC 2 819 1800 cores 80 gpu write cpu write | GPU 1.631 GB/s busy 99 % | CPU 4.265 GB/s | errors 0
+BWC 2 819 1800 cores c0 gpu read cpu read | GPU 4.250 GB/s busy 94 % | CPU 4.455 GB/s | errors 0
+BWC 2 819 1800 cores c0 gpu read cpu write | GPU 1.317 GB/s busy 99 % | CPU 5.922 GB/s | errors 0
+BWC 2 819 1800 cores c0 gpu write cpu read | GPU 1.731 GB/s busy 97 % | CPU 2.474 GB/s | errors 0
+BWC 2 819 1800 cores c0 gpu write cpu write | GPU 1.572 GB/s busy 99 % | CPU 4.140 GB/s | errors 0
+BWC 2 819 1800 cores 88 gpu read cpu read | GPU 2.314 GB/s busy 92 % | CPU 7.146 GB/s | errors 0
+BWC 2 819 1800 cores 88 gpu read cpu write | GPU 1.310 GB/s busy 99 % | CPU 5.935 GB/s | errors 0
+BWC 2 819 1800 cores 88 gpu write cpu read | GPU 1.350 GB/s busy 96 % | CPU 4.809 GB/s | errors 0
+BWC 2 819 1800 cores 88 gpu write cpu write | GPU 1.567 GB/s busy 99 % | CPU 4.145 GB/s | errors 0
+BWC 2 819 1800 cores e0 gpu read cpu read | GPU 4.202 GB/s busy 94 % | CPU 4.487 GB/s | errors 0
+BWC 2 819 1800 cores e0 gpu read cpu write | GPU 1.308 GB/s busy 99 % | CPU 5.957 GB/s | errors 0
+BWC 2 819 1800 cores e0 gpu write cpu read | GPU 1.703 GB/s busy 97 % | CPU 2.459 GB/s | errors 0
+BWC 2 819 1800 cores e0 gpu write cpu write | GPU 1.530 GB/s busy 99 % | CPU 4.066 GB/s | errors 0
+BWC 2 819 1800 cores 8c gpu read cpu read | GPU 2.636 GB/s busy 91 % | CPU 6.835 GB/s | errors 0
+BWC 2 819 1800 cores 8c gpu read cpu write | GPU 1.312 GB/s busy 99 % | CPU 5.954 GB/s | errors 0
+BWC 2 819 1800 cores 8c gpu write cpu read | GPU 1.428 GB/s busy 95 % | CPU 4.468 GB/s | errors 0
+BWC 2 819 1800 cores 8c gpu write cpu write | GPU 1.546 GB/s busy 99 % | CPU 4.106 GB/s | errors 0
+BWC 2 819 1800 cores f0 gpu read cpu read | GPU 3.817 GB/s busy 94 % | CPU 5.291 GB/s | errors 0
+BWC 2 819 1800 cores f0 gpu read cpu write | GPU 1.303 GB/s busy 99 % | CPU 5.954 GB/s | errors 0
+BWC 2 819 1800 cores f0 gpu write cpu read | GPU 1.618 GB/s busy 97 % | CPU 2.952 GB/s | errors 0
+BWC 2 819 1800 cores f0 gpu write cpu write | GPU 1.512 GB/s busy 99 % | CPU 4.036 GB/s | errors 0
+BWC 2 819 1800 cores cc gpu read cpu read | GPU 2.903 GB/s busy 91 % | CPU 6.585 GB/s | errors 0
+BWC 2 819 1800 cores cc gpu read cpu write | GPU 1.309 GB/s busy 99 % | CPU 5.953 GB/s | errors 0
+BWC 2 819 1800 cores cc gpu write cpu read | GPU 1.448 GB/s busy 95 % | CPU 4.304 GB/s | errors 0
+BWC 2 819 1800 cores cc gpu write cpu write | GPU 1.502 GB/s busy 99 % | CPU 4.031 GB/s | errors 0
+BWC 2 819 1800 cores ff gpu read cpu read | GPU 2.449 GB/s busy 87 % | CPU 7.449 GB/s | errors 0
+BWC 2 819 1800 cores ff gpu read cpu write | GPU 1.270 GB/s busy 98 % | CPU 5.982 GB/s | errors 0
+BWC 2 819 1800 cores ff gpu write cpu read | GPU 1.259 GB/s busy 92 % | CPU 5.456 GB/s | errors 0
+BWC 2 819 1800 cores ff gpu write cpu write | GPU 1.439 GB/s busy 98 % | CPU 4.032 GB/s | errors 0
+PASS bench-shared 69898.9 ms 
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+T  420 s: soc 30 package 31 gpu 31 cluster0 33 cluster1 32 PEAK 34 36 36 40 43
+at 1228
+PLL3 restored
+#### ROUND 2 gpu_clk 1000000000 pll2_d3
+core 0 loop 1242 M/s
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+BWC 2 1000 1600 cores 00 gpu read cpu idle | GPU 7.004 GB/s busy 96 % | CPU 0.000 GB/s | errors 0
+BWC 2 1000 1600 cores 00 gpu write cpu idle | GPU 2.410 GB/s busy 99 % | CPU 0.000 GB/s | errors 0
+BWC 2 1000 1600 cores 08 gpu read cpu read | GPU 4.196 GB/s busy 93 % | CPU 4.610 GB/s | errors 0
+BWC 2 1000 1600 cores 08 gpu read cpu write | GPU 1.495 GB/s busy 99 % | CPU 5.945 GB/s | errors 0
+BWC 2 1000 1600 cores 08 gpu write cpu read | GPU 1.685 GB/s busy 97 % | CPU 2.398 GB/s | errors 0
+BWC 2 1000 1600 cores 08 gpu write cpu write | GPU 1.570 GB/s busy 99 % | CPU 4.277 GB/s | errors 0
+BWC 2 1000 1600 cores 80 gpu read cpu read | GPU 4.200 GB/s busy 94 % | CPU 4.621 GB/s | errors 0
+BWC 2 1000 1600 cores 80 gpu read cpu write | GPU 1.495 GB/s busy 99 % | CPU 5.960 GB/s | errors 0
+BWC 2 1000 1600 cores 80 gpu write cpu read | GPU 1.721 GB/s busy 98 % | CPU 2.433 GB/s | errors 0
+BWC 2 1000 1600 cores 80 gpu write cpu write | GPU 1.583 GB/s busy 99 % | CPU 4.291 GB/s | errors 0
+BWC 2 1000 1600 cores c0 gpu read cpu read | GPU 4.396 GB/s busy 93 % | CPU 4.318 GB/s | errors 0
+BWC 2 1000 1600 cores c0 gpu read cpu write | GPU 1.347 GB/s busy 99 % | CPU 5.927 GB/s | errors 0
+BWC 2 1000 1600 cores c0 gpu write cpu read | GPU 1.736 GB/s busy 97 % | CPU 2.318 GB/s | errors 0
+BWC 2 1000 1600 cores c0 gpu write cpu write | GPU 1.557 GB/s busy 99 % | CPU 4.223 GB/s | errors 0
+BWC 2 1000 1600 cores 88 gpu read cpu read | GPU 2.312 GB/s busy 92 % | CPU 7.139 GB/s | errors 0
+BWC 2 1000 1600 cores 88 gpu read cpu write | GPU 1.337 GB/s busy 99 % | CPU 5.943 GB/s | errors 0
+BWC 2 1000 1600 cores 88 gpu write cpu read | GPU 1.390 GB/s busy 95 % | CPU 4.664 GB/s | errors 0
+BWC 2 1000 1600 cores 88 gpu write cpu write | GPU 1.498 GB/s busy 99 % | CPU 4.192 GB/s | errors 0
+BWC 2 1000 1600 cores e0 gpu read cpu read | GPU 4.429 GB/s busy 93 % | CPU 4.274 GB/s | errors 0
+BWC 2 1000 1600 cores e0 gpu read cpu write | GPU 1.330 GB/s busy 99 % | CPU 5.958 GB/s | errors 0
+BWC 2 1000 1600 cores e0 gpu write cpu read | GPU 1.726 GB/s busy 97 % | CPU 2.318 GB/s | errors 0
+BWC 2 1000 1600 cores e0 gpu write cpu write | GPU 1.478 GB/s busy 99 % | CPU 4.148 GB/s | errors 0
+BWC 2 1000 1600 cores 8c gpu read cpu read | GPU 2.691 GB/s busy 91 % | CPU 6.773 GB/s | errors 0
+BWC 2 1000 1600 cores 8c gpu read cpu write | GPU 1.339 GB/s busy 99 % | CPU 5.959 GB/s | errors 0
+BWC 2 1000 1600 cores 8c gpu write cpu read | GPU 1.451 GB/s busy 95 % | CPU 4.328 GB/s | errors 0
+BWC 2 1000 1600 cores 8c gpu write cpu write | GPU 1.479 GB/s busy 99 % | CPU 4.152 GB/s | errors 0
+BWC 2 1000 1600 cores f0 gpu read cpu read | GPU 3.948 GB/s busy 93 % | CPU 5.193 GB/s | errors 0
+BWC 2 1000 1600 cores f0 gpu read cpu write | GPU 1.325 GB/s busy 99 % | CPU 5.958 GB/s | errors 0
+BWC 2 1000 1600 cores f0 gpu write cpu read | GPU 1.614 GB/s busy 97 % | CPU 2.734 GB/s | errors 0
+BWC 2 1000 1600 cores f0 gpu write cpu write | GPU 1.478 GB/s busy 99 % | CPU 4.118 GB/s | errors 0
+BWC 2 1000 1600 cores cc gpu read cpu read | GPU 3.011 GB/s busy 91 % | CPU 6.495 GB/s | errors 0
+BWC 2 1000 1600 cores cc gpu read cpu write | GPU 1.326 GB/s busy 99 % | CPU 5.950 GB/s | errors 0
+BWC 2 1000 1600 cores cc gpu write cpu read | GPU 1.507 GB/s busy 95 % | CPU 4.190 GB/s | errors 0
+BWC 2 1000 1600 cores cc gpu write cpu write | GPU 1.471 GB/s busy 99 % | CPU 4.117 GB/s | errors 0
+BWC 2 1000 1600 cores ff gpu read cpu read | GPU 2.513 GB/s busy 87 % | CPU 7.375 GB/s | errors 0
+BWC 2 1000 1600 cores ff gpu read cpu write | GPU 1.283 GB/s busy 98 % | CPU 5.990 GB/s | errors 0
+BWC 2 1000 1600 cores ff gpu write cpu read | GPU 1.286 GB/s busy 92 % | CPU 5.317 GB/s | errors 0
+BWC 2 1000 1600 cores ff gpu write cpu write | GPU 1.393 GB/s busy 98 % | CPU 4.085 GB/s | errors 0
+PASS bench-shared 70586.0 ms 
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+T  510 s: soc 30 package 30 gpu 31 cluster0 31 cluster1 30 PEAK 34 36 36 40 43
+after: c0 00002247 c1 00002247 pll3 cb000000
+core 0 loop 1392 M/s
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+BWC 2 1000 1800 cores 00 gpu read cpu idle | GPU 7.000 GB/s busy 97 % | CPU 0.000 GB/s | errors 0
+BWC 2 1000 1800 cores 00 gpu write cpu idle | GPU 2.392 GB/s busy 99 % | CPU 0.000 GB/s | errors 0
+BWC 2 1000 1800 cores 08 gpu read cpu read | GPU 4.137 GB/s busy 93 % | CPU 4.733 GB/s | errors 0
+BWC 2 1000 1800 cores 08 gpu read cpu write | GPU 1.496 GB/s busy 99 % | CPU 5.937 GB/s | errors 0
+BWC 2 1000 1800 cores 08 gpu write cpu read | GPU 1.693 GB/s busy 97 % | CPU 2.432 GB/s | errors 0
+BWC 2 1000 1800 cores 08 gpu write cpu write | GPU 1.549 GB/s busy 99 % | CPU 4.219 GB/s | errors 0
+BWC 2 1000 1800 cores 80 gpu read cpu read | GPU 4.126 GB/s busy 94 % | CPU 4.765 GB/s | errors 0
+BWC 2 1000 1800 cores 80 gpu read cpu write | GPU 1.501 GB/s busy 99 % | CPU 5.959 GB/s | errors 0
+BWC 2 1000 1800 cores 80 gpu write cpu read | GPU 1.687 GB/s busy 98 % | CPU 2.432 GB/s | errors 0
+BWC 2 1000 1800 cores 80 gpu write cpu write | GPU 1.553 GB/s busy 99 % | CPU 4.223 GB/s | errors 0
+BWC 2 1000 1800 cores c0 gpu read cpu read | GPU 4.359 GB/s busy 94 % | CPU 4.413 GB/s | errors 0
+BWC 2 1000 1800 cores c0 gpu read cpu write | GPU 1.345 GB/s busy 99 % | CPU 5.921 GB/s | errors 0
+BWC 2 1000 1800 cores c0 gpu write cpu read | GPU 1.720 GB/s busy 97 % | CPU 2.301 GB/s | errors 0
+BWC 2 1000 1800 cores c0 gpu write cpu write | GPU 1.507 GB/s busy 99 % | CPU 4.151 GB/s | errors 0
+BWC 2 1000 1800 cores 88 gpu read cpu read | GPU 2.316 GB/s busy 92 % | CPU 7.156 GB/s | errors 0
+BWC 2 1000 1800 cores 88 gpu read cpu write | GPU 1.333 GB/s busy 99 % | CPU 5.942 GB/s | errors 0
+BWC 2 1000 1800 cores 88 gpu write cpu read | GPU 1.396 GB/s busy 95 % | CPU 4.725 GB/s | errors 0
+BWC 2 1000 1800 cores 88 gpu write cpu write | GPU 1.517 GB/s busy 99 % | CPU 4.155 GB/s | errors 0
+BWC 2 1000 1800 cores e0 gpu read cpu read | GPU 4.329 GB/s busy 94 % | CPU 4.431 GB/s | errors 0
+BWC 2 1000 1800 cores e0 gpu read cpu write | GPU 1.321 GB/s busy 99 % | CPU 5.957 GB/s | errors 0
+BWC 2 1000 1800 cores e0 gpu write cpu read | GPU 1.695 GB/s busy 98 % | CPU 2.324 GB/s | errors 0
+BWC 2 1000 1800 cores e0 gpu write cpu write | GPU 1.501 GB/s busy 99 % | CPU 4.103 GB/s | errors 0
+BWC 2 1000 1800 cores 8c gpu read cpu read | GPU 2.686 GB/s busy 91 % | CPU 6.802 GB/s | errors 0
+BWC 2 1000 1800 cores 8c gpu read cpu write | GPU 1.331 GB/s busy 99 % | CPU 5.953 GB/s | errors 0
+BWC 2 1000 1800 cores 8c gpu write cpu read | GPU 1.461 GB/s busy 95 % | CPU 4.378 GB/s | errors 0
+BWC 2 1000 1800 cores 8c gpu write cpu write | GPU 1.498 GB/s busy 99 % | CPU 4.112 GB/s | errors 0
+BWC 2 1000 1800 cores f0 gpu read cpu read | GPU 3.894 GB/s busy 94 % | CPU 5.258 GB/s | errors 0
+BWC 2 1000 1800 cores f0 gpu read cpu write | GPU 1.321 GB/s busy 99 % | CPU 5.957 GB/s | errors 0
+BWC 2 1000 1800 cores f0 gpu write cpu read | GPU 1.632 GB/s busy 97 % | CPU 2.815 GB/s | errors 0
+BWC 2 1000 1800 cores f0 gpu write cpu write | GPU 1.465 GB/s busy 99 % | CPU 4.044 GB/s | errors 0
+BWC 2 1000 1800 cores cc gpu read cpu read | GPU 2.989 GB/s busy 91 % | CPU 6.515 GB/s | errors 0
+BWC 2 1000 1800 cores cc gpu read cpu write | GPU 1.327 GB/s busy 99 % | CPU 5.955 GB/s | errors 0
+BWC 2 1000 1800 cores cc gpu write cpu read | GPU 1.493 GB/s busy 95 % | CPU 4.168 GB/s | errors 0
+BWC 2 1000 1800 cores cc gpu write cpu write | GPU 1.466 GB/s busy 99 % | CPU 4.060 GB/s | errors 0
+BWC 2 1000 1800 cores ff gpu read cpu read | GPU 2.524 GB/s busy 86 % | CPU 7.396 GB/s | errors 0
+BWC 2 1000 1800 cores ff gpu read cpu write | GPU 1.291 GB/s busy 98 % | CPU 5.994 GB/s | errors 0
+BWC 2 1000 1800 cores ff gpu write cpu read | GPU 1.296 GB/s busy 92 % | CPU 5.425 GB/s | errors 0
+BWC 2 1000 1800 cores ff gpu write cpu write | GPU 1.419 GB/s busy 98 % | CPU 4.031 GB/s | errors 0
+PASS bench-shared 70004.2 ms 
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+T  570 s: soc 31 package 33 gpu 34 cluster0 34 cluster1 36 PEAK 34 36 36 40 43
+at 1228
+PLL3 restored
+buck1 1100000
+FINISHED

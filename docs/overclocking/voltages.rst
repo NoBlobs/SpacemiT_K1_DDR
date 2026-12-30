@@ -151,7 +151,7 @@ The same test on the BPI-F3 with 16 GiB (Micron), CL32, DMI centred
      - not run
 
 * **On this board the core alone sets the limit.** VDD1 stays at its normal 1.80 V.
-* Up to 3400 the core stays inside the design guide (1.05 V). 3500 and more are above it.
+* Up to 3400 the core stays within the 1.05 V that Linux uses. 3500 and more are above it.
 * **Its errors are blocks of 16 bytes in the wrong place**, not wrong bits as in byte 4 of the 8 GiB board. They come
   from the K1 and not from a data line, and nearly all are read errors.
 * **It has no fan, and the 8 GiB board has one** for the K1 and the DRAM, so the limits are not from the same temperature.

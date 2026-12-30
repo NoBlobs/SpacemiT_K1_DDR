@@ -1,0 +1,152 @@
+PLL3 saved 0050dd67 00000002 c3eaaaab
+#### ROUND 1 gpu_clk 819200000 pll1_d3_819p2
+PLL1 gates 58a98fff acgr 002471d3 -> 58a98fff 002471d3
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+core 0 loop 1238 M/s
+core 4 loop 1243 M/s
+VKL 819 1600 idle clear 1154 frames, 577.5 FPS RC 0
+VKL 819 1600 idle cube 428 frames, 213.9 FPS RC 0
+VKL 819 1600 idle vertex 390 frames, 194.8 FPS RC 0
+VKL 819 1600 idle desktop 86 frames, 42.5 FPS RC 0
+VKL 819 1600 idle effect2d:kernel=blur 40 frames, 19.7 FPS RC 0
+ALONE 819 1600 CPULOAD read 6 threads median 9.45 min 9.45 max 9.49 errors 0
+VKL 819 1600 read clear 535 frames, 267.3 FPS RC 0
+VKL 819 1600 read cube 272 frames, 135.9 FPS RC 0
+VKL 819 1600 read vertex 248 frames, 124.1 FPS RC 0
+VKL 819 1600 read desktop 74 frames, 36.9 FPS RC 0
+VKL 819 1600 read effect2d:kernel=blur 35 frames, 17.4 FPS RC 0
+WITH 819 1600 CPULOAD read 6 threads median 8.47 min 5.91 max 9.19 errors 0
+T   30 s: soc 30 package 31 gpu 31 cluster0 36 cluster1 34 PEAK 31 32 35 36 37
+after: c0 00002247 c1 00002247 pll3 cb000000
+core 0 loop 1398 M/s
+core 4 loop 1397 M/s
+VKL 819 1800 idle clear 1164 frames, 581.7 FPS RC 0
+VKL 819 1800 idle cube 429 frames, 214.5 FPS RC 0
+VKL 819 1800 idle vertex 390 frames, 195.1 FPS RC 0
+VKL 819 1800 idle desktop 86 frames, 42.5 FPS RC 0
+VKL 819 1800 idle effect2d:kernel=blur 40 frames, 19.7 FPS RC 0
+ALONE 819 1800 CPULOAD read 6 threads median 9.45 min 9.40 max 9.49 errors 0
+VKL 819 1800 read clear 525 frames, 262.5 FPS RC 0
+VKL 819 1800 read cube 267 frames, 133.4 FPS RC 0
+VKL 819 1800 read vertex 244 frames, 122.0 FPS RC 0
+VKL 819 1800 read desktop 73 frames, 36.4 FPS RC 0
+VKL 819 1800 read effect2d:kernel=blur 35 frames, 17.2 FPS RC 0
+WITH 819 1800 CPULOAD read 6 threads median 8.56 min 5.99 max 9.24 errors 0
+T   60 s: soc 31 package 32 gpu 33 cluster0 36 cluster1 37 PEAK 33 33 35 39 39
+at 1228
+PLL3 restored
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+#### ROUND 1 gpu_clk 1000000000 pll2_d3
+PLL1 gates 58a98ff9 acgr 002431d3 -> 58a98ffd 002471d3
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+core 0 loop 1241 M/s
+core 4 loop 1242 M/s
+VKL 1000 1600 idle clear 1320 frames, 660.0 FPS RC 0
+VKL 1000 1600 idle cube 498 frames, 249.1 FPS RC 0
+VKL 1000 1600 idle vertex 455 frames, 227.5 FPS RC 0
+VKL 1000 1600 idle desktop 103 frames, 51.2 FPS RC 0
+VKL 1000 1600 idle effect2d:kernel=blur 48 frames, 23.7 FPS RC 0
+ALONE 1000 1600 CPULOAD read 6 threads median 9.44 min 9.40 max 9.48 errors 0
+VKL 1000 1600 read clear 543 frames, 271.3 FPS RC 0
+VKL 1000 1600 read cube 295 frames, 147.6 FPS RC 0
+VKL 1000 1600 read vertex 270 frames, 134.9 FPS RC 0
+VKL 1000 1600 read desktop 87 frames, 43.2 FPS RC 0
+VKL 1000 1600 read effect2d:kernel=blur 41 frames, 20.4 FPS RC 0
+WITH 1000 1600 CPULOAD read 6 threads median 8.32 min 5.82 max 9.18 errors 0
+T   90 s: soc 28 package 28 gpu 28 cluster0 33 cluster1 36 PEAK 33 35 38 39 41
+after: c0 00002247 c1 00002247 pll3 cb000000
+core 0 loop 1398 M/s
+core 4 loop 1397 M/s
+VKL 1000 1800 idle clear 1333 frames, 666.6 FPS RC 0
+VKL 1000 1800 idle cube 501 frames, 250.4 FPS RC 0
+VKL 1000 1800 idle vertex 456 frames, 228.2 FPS RC 0
+VKL 1000 1800 idle desktop 103 frames, 51.3 FPS RC 0
+VKL 1000 1800 idle effect2d:kernel=blur 48 frames, 23.7 FPS RC 0
+ALONE 1000 1800 CPULOAD read 6 threads median 9.47 min 9.44 max 9.48 errors 0
+VKL 1000 1800 read clear 543 frames, 271.5 FPS RC 0
+VKL 1000 1800 read cube 297 frames, 148.2 FPS RC 0
+VKL 1000 1800 read vertex 271 frames, 135.4 FPS RC 0
+VKL 1000 1800 read desktop 87 frames, 43.1 FPS RC 0
+VKL 1000 1800 read effect2d:kernel=blur 41 frames, 20.3 FPS RC 0
+WITH 1000 1800 CPULOAD read 6 threads median 8.34 min 5.85 max 9.27 errors 0
+T  120 s: soc 28 package 30 gpu 32 cluster0 27 cluster1 28 PEAK 35 36 38 42 42
+at 1228
+PLL3 restored
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+#### ROUND 2 gpu_clk 819200000 pll1_d3_819p2
+PLL1 gates 58a98ffd acgr 002471d3 -> 58a98ffd 002471d3
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+core 0 loop 1242 M/s
+core 4 loop 1243 M/s
+VKL 819 1600 idle clear 1152 frames, 576.0 FPS RC 0
+VKL 819 1600 idle cube 424 frames, 212.1 FPS RC 0
+VKL 819 1600 idle vertex 388 frames, 194.1 FPS RC 0
+VKL 819 1600 idle desktop 85 frames, 42.5 FPS RC 0
+VKL 819 1600 idle effect2d:kernel=blur 40 frames, 19.7 FPS RC 0
+ALONE 819 1600 CPULOAD read 6 threads median 9.45 min 9.40 max 9.48 errors 0
+VKL 819 1600 read clear 532 frames, 265.8 FPS RC 0
+VKL 819 1600 read cube 274 frames, 136.9 FPS RC 0
+VKL 819 1600 read vertex 249 frames, 124.6 FPS RC 0
+VKL 819 1600 read desktop 74 frames, 37.0 FPS RC 0
+VKL 819 1600 read effect2d:kernel=blur 35 frames, 17.4 FPS RC 0
+WITH 819 1600 CPULOAD read 6 threads median 8.46 min 5.91 max 9.19 errors 0
+T  180 s: soc 33 package 34 gpu 36 cluster0 38 cluster1 40 PEAK 35 36 38 42 42
+after: c0 00002247 c1 00002247 pll3 cb000000
+core 0 loop 1396 M/s
+core 4 loop 1397 M/s
+VKL 819 1800 idle clear 1167 frames, 583.3 FPS RC 0
+VKL 819 1800 idle cube 427 frames, 213.2 FPS RC 0
+VKL 819 1800 idle vertex 390 frames, 194.7 FPS RC 0
+VKL 819 1800 idle desktop 85 frames, 42.5 FPS RC 0
+VKL 819 1800 idle effect2d:kernel=blur 40 frames, 19.7 FPS RC 0
+ALONE 819 1800 CPULOAD read 6 threads median 9.48 min 9.44 max 9.51 errors 0
+VKL 819 1800 read clear 524 frames, 261.5 FPS RC 0
+VKL 819 1800 read cube 270 frames, 135.1 FPS RC 0
+VKL 819 1800 read vertex 247 frames, 123.2 FPS RC 0
+VKL 819 1800 read desktop 74 frames, 36.9 FPS RC 0
+VKL 819 1800 read effect2d:kernel=blur 35 frames, 17.3 FPS RC 0
+WITH 819 1800 CPULOAD read 6 threads median 8.49 min 6.00 max 9.25 errors 0
+T  210 s: soc 32 package 33 gpu 33 cluster0 38 cluster1 40 PEAK 35 36 38 42 42
+at 1228
+PLL3 restored
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+#### ROUND 2 gpu_clk 1000000000 pll2_d3
+PLL1 gates 58a98ff9 acgr 002431d3 -> 58a98ffd 002471d3
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+core 0 loop 1242 M/s
+core 4 loop 1243 M/s
+VKL 1000 1600 idle clear 1318 frames, 658.8 FPS RC 0
+VKL 1000 1600 idle cube 500 frames, 250.0 FPS RC 0
+VKL 1000 1600 idle vertex 454 frames, 227.1 FPS RC 0
+VKL 1000 1600 idle desktop 103 frames, 51.3 FPS RC 0
+VKL 1000 1600 idle effect2d:kernel=blur 48 frames, 23.7 FPS RC 0
+ALONE 1000 1600 CPULOAD read 6 threads median 9.44 min 9.40 max 9.46 errors 0
+VKL 1000 1600 read clear 546 frames, 273.0 FPS RC 0
+VKL 1000 1600 read cube 293 frames, 146.5 FPS RC 0
+VKL 1000 1600 read vertex 271 frames, 135.5 FPS RC 0
+VKL 1000 1600 read desktop 86 frames, 43.0 FPS RC 0
+VKL 1000 1600 read effect2d:kernel=blur 41 frames, 20.4 FPS RC 0
+WITH 1000 1600 CPULOAD read 6 threads median 8.30 min 5.86 max 9.19 errors 0
+T  240 s: soc 31 package 34 gpu 31 cluster0 36 cluster1 37 PEAK 35 36 38 42 42
+after: c0 00002247 c1 00002247 pll3 cb000000
+core 0 loop 1396 M/s
+core 4 loop 1397 M/s
+VKL 1000 1800 idle clear 1327 frames, 663.5 FPS RC 0
+VKL 1000 1800 idle cube 501 frames, 250.2 FPS RC 0
+VKL 1000 1800 idle vertex 456 frames, 228.0 FPS RC 0
+VKL 1000 1800 idle desktop 103 frames, 51.3 FPS RC 0
+VKL 1000 1800 idle effect2d:kernel=blur 48 frames, 23.7 FPS RC 0
+ALONE 1000 1800 CPULOAD read 6 threads median 9.46 min 9.42 max 9.50 errors 0
+VKL 1000 1800 read clear 544 frames, 271.6 FPS RC 0
+VKL 1000 1800 read cube 292 frames, 145.7 FPS RC 0
+VKL 1000 1800 read vertex 270 frames, 135.1 FPS RC 0
+VKL 1000 1800 read desktop 86 frames, 43.0 FPS RC 0
+VKL 1000 1800 read effect2d:kernel=blur 41 frames, 20.3 FPS RC 0
+WITH 1000 1800 CPULOAD read 6 threads median 8.30 min 5.89 max 9.23 errors 0
+T  270 s: soc 31 package 33 gpu 32 cluster0 37 cluster1 39 PEAK 35 36 38 42 42
+at 1228
+PLL3 restored
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+buck1 1100000
+FINISHED
+[?2

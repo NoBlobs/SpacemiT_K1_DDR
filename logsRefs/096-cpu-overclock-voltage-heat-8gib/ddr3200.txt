@@ -1,0 +1,113 @@
+##### cpuoc-i
+rate=3200 cl=32 rxodt=5 rxdrv=5 socodt=6 vdd 1100 idle: soc 24 package 24 gpu 23 cluster0 24 cluster1 23
+18:51:21 1600 real 1599 | 8784 MB/s | wrong words 0 | wrong calculations 0 | soc 28 package 29 gpu 28 cluster0 33 cluster1 32
+18:52:01 1800 real 1799 | 8968 MB/s | wrong words 0 | wrong calculations 0 | soc 30 package 31 gpu 30 cluster0 35 cluster1 34
+18:52:41 1800 real 1800 | 8968 MB/s | wrong words 0 | wrong calculations 0 | soc 31 package 32 gpu 30 cluster0 35 cluster1 35
+18:53:22 1800 real 1799 | 8968 MB/s | wrong words 0 | wrong calculations 0 | soc 31 package 32 gpu 31 cluster0 36 cluster1 36
+left in the shell at 1228 MHz
+##### oclin-3200
+
+BUILT
+1228800
+1228800
+core 0 loop 613 M/s
+core 4 loop 613 M/s
+T   0 s: soc 27 package 29 gpu 28 cluster0 32 cluster1 30
+PEAK under load: soc 29 package 30 gpu 30 cluster0 37 cluster1 38
+CPULOAD rounds 712 wrong int 0 double 0 vector 0
+1100000
+
+#### 1600 MHz, reference
+
+1600000
+1600000
+RESULT MiB 3000 passes 29 secs 20 bad 0 moved 9.00 GB/s
+LAT 271.1 ns 
+
+1228800
+1228800
+#### 1800 MHz
+
+after: c0 00002247 c1 00002247 pll3 cb000000
+core 0 loop 898 M/s
+core 4 loop 898 M/s
+T   0 s: soc 28 package 30 gpu 27 cluster0 35 cluster1 36
+T  10 s: soc 34 package 32 gpu 31 cluster0 43 cluster1 43
+T  20 s: soc 32 package 34 gpu 32 cluster0 43 cluster1 46
+PEAK under load: soc 35 package 36 gpu 34 cluster0 46 cluster1 49
+CPULOAD rounds 10004 wrong int 0 double 0 vector 0
+
+t 10 passes 15 bad 0
+RESULT MiB 3000 passes 30 secs 20 bad 0 moved 9.38 GB/s
+LAT 260.7 ns 
+at 1228
+#### memory: 1800 MHz
+
+after: c0 00002247 c1 00002247 pll3 cb000000
+
+RESULT MiB 3000 passes 45 secs 30 bad 0 moved 9.31 GB/s
+LAT 267.2 ns 
+
+RESULT MiB 3000 passes 45 secs 30 bad 0 moved 9.34 GB/s
+LAT 258.6 ns 
+
+RESULT MiB 3000 passes 45 secs 30 bad 0 moved 9.34 GB/s
+LAT 266.9 ns 
+
+RESULT MiB 3000 passes 45 secs 30 bad 0 moved 9.29 GB/s
+LAT 259.7 ns 
+
+at 1228
+#### heat: 1800 MHz, 300 s
+
+after: c0 00002247 c1 00002247 pll3 cb000000
+[2] 479
+T  30 s: soc 35 package 36 gpu 34 cluster0 46 cluster1 48
+T  60 s: soc 36 package 36 gpu 36 cluster0 46 cluster1 48
+T  90 s: soc 35 package 35 gpu 33 cluster0 47 cluster1 49
+T 120 s: soc 34 package 36 gpu 35 cluster0 47 cluster1 49
+T 150 s: soc 37 package 36 gpu 37 cluster0 47 cluster1 48
+T 180 s: soc 35 package 38 gpu 34 cluster0 46 cluster1 47
+T 210 s: soc 35 package 36 gpu 34 cluster0 46 cluster1 45
+T 240 s: soc 36 package 36 gpu 35 cluster0 46 cluster1 47
+T 270 s: soc 33 package 35 gpu 35 cluster0 44 cluster1 49
+CPULOAD rounds 100006 wrong int 0 double 0 vector 0
+
+nohup: ignoring input
+core 0 loop 898 M/s
+core 4 loop 898 M/s
+T   0 s: soc 31 package 32 gpu 31 cluster0 37 cluster1 39
+T  10 s: soc 35 package 35 gpu 35 cluster0 45 cluster1 46
+T  20 s: soc 36 package 37 gpu 35 cluster0 42 cluster1 47
+T  30 s: soc 35 package 36 gpu 34 cluster0 46 cluster1 48
+T  40 s: soc 35 package 35 gpu 35 cluster0 45 cluster1 47
+T  50 s: soc 35 package 36 gpu 34 cluster0 47 cluster1 46
+T  60 s: soc 36 package 36 gpu 36 cluster0 46 cluster1 48
+T  70 s: soc 34 package 36 gpu 35 cluster0 47 cluster1 47
+T  80 s: soc 35 package 36 gpu 34 cluster0 46 cluster1 46
+T  90 s: soc 35 package 35 gpu 33 cluster0 47 cluster1 49
+T 100 s: soc 36 package 36 gpu 35 cluster0 44 cluster1 47
+T 110 s: soc 35 package 36 gpu 37 cluster0 46 cluster1 46
+T 120 s: soc 34 package 36 gpu 35 cluster0 47 cluster1 49
+T 130 s: soc 35 package 36 gpu 35 cluster0 42 cluster1 45
+T 140 s: soc 35 package 36 gpu 37 cluster0 46 cluster1 46
+T 150 s: soc 37 package 36 gpu 37 cluster0 47 cluster1 48
+T 160 s: soc 36 package 36 gpu 32 cluster0 45 cluster1 49
+T 170 s: soc 36 package 35 gpu 35 cluster0 46 cluster1 46
+T 180 s: soc 35 package 38 gpu 34 cluster0 46 cluster1 47
+T 190 s: soc 37 package 37 gpu 35 cluster0 47 cluster1 47
+T 200 s: soc 35 package 35 gpu 36 cluster0 45 cluster1 50
+T 210 s: soc 35 package 36 gpu 34 cluster0 46 cluster1 45
+T 220 s: soc 34 package 35 gpu 36 cluster0 47 cluster1 49
+T 230 s: soc 36 package 36 gpu 35 cluster0 47 cluster1 50
+T 240 s: soc 36 package 36 gpu 35 cluster0 46 cluster1 47
+T 250 s: soc 35 package 35 gpu 35 cluster0 46 cluster1 48
+T 260 s: soc 38 package 35 gpu 35 cluster0 47 cluster1 49
+T 270 s: soc 33 package 35 gpu 35 cluster0 44 cluster1 49
+T 280 s: soc 34 package 36 gpu 35 cluster0 47 cluster1 47
+T 290 s: soc 35 package 36 gpu 35 cluster0 45 cluster1 55
+PEAK under load: soc 38 package 39 gpu 38 cluster0 50 cluster1 55
+CPULOAD rounds 100006 wrong int 0 double 0 vector 0
+at 1228
+[  648] terminal again
+[  648] OK

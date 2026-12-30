@@ -135,7 +135,84 @@ What each side loses when both use the memory
 When both read, the GPU keeps 36 to 45 % of its bandwidth and the CPU 76 to 77 % (2400 to 3200).
 Against a CPU that writes, the GPU's reads fall to 18 to 20 %. A GPU that writes raises the latency of
 the CPU from 236 to 382 ns at 3200. The same cores computing without memory change nothing. Why the CPU
-gets more was not examined.
+gets more was not examined. A CPU at 1800 MHz changes none of this: :ref:`oc-cpu-gpu`.
+
+.. _oc-clusters:
+
+Which cores use the memory matters more than how many
+=====================================================
+
+vkmark (five scenes, 1920×1080) while other cores do nothing but use the memory; mean change of the FPS against no load
+(``logsRefs/100-vkmark-loaded-cores-placement-8gib/readme.md``):
+
+.. list-table::
+   :header-rows: 1
+
+   * - Loaded cores
+     - Reading, normal clocks
+     - Reading, raised clocks
+     - Writing, normal clocks
+   * - 1
+     - −12 to −13 %
+     - −14 to −15 %
+     - −12 to −13 %
+   * - 2 to 4 of one cluster
+     - −14 to −15 %
+     - −15 to −17 %
+     - −14 to −16 %
+   * - 2 to 4 of both clusters
+     - **−28 %**
+     - **−28 to −29 %**
+     - −15 to −17 %
+   * - All 8
+     - −39 %
+     - −40 %
+     - about −24 %
+
+Normal: GPU 819.2 MHz, CPU 1600 MHz, DDR 2666. Raised: 1 GHz, 1800 MHz, 3200.
+
+* **To protect graphics, keep programs that read much memory in one cluster** (cores 0 to 3 or 4 to 7). They then get less
+  bandwidth themselves: about 5.5 instead of 7.6 GB/s.
+* With one cluster reading, DDR 3200 gives 2 to 3 % more FPS, with both 5 to 9 %. The CPU clock gives nothing measurable.
+
+The bandwidth behind it, in GB/s, with a GPU that only reads (``logsRefs/101-cpu-gpu-bandwidth-by-cores-8gib/readme.md``):
+
+.. list-table::
+   :header-rows: 1
+
+   * - Cores reading
+     - Normal: GPU
+     - CPU
+     - Raised: GPU
+     - CPU
+   * - none
+     - 6.0
+     - —
+     - 7.2
+     - —
+   * - 1
+     - 4.1
+     - 4.7
+     - 5.0
+     - 5.3
+   * - 2 to 4 of one cluster
+     - 3.8 to 4.3
+     - 4.4 to 5.3
+     - 4.6 to 5.0
+     - 4.9 to 6.0
+   * - 2 to 4 of both clusters
+     - 2.3 to 2.9
+     - 6.6 to 7.2
+     - 2.8 to 3.5
+     - 7.6 to 8.5
+   * - All 8
+     - 2.5
+     - 7.4
+     - 3.0
+     - 8.7
+
+**One core that writes already cuts the reads of the GPU to 1.5 GB/s,** a quarter; more cores or the other cluster change
+that little.
 
 What the GPU gains alone depends on the program
 ===============================================

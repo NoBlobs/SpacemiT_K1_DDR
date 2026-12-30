@@ -1,0 +1,159 @@
+PLL3 saved 0050dd67 00000002 c3eaaaab
+#### ROUND 1 gpu_clk 819200000 pll1_d3_819p2
+core 0 loop 1241 M/s
+VKC 1 819 1600 idle none 579.6 213.9 194.8 42.5 19.7
+VKC 1 819 1600 read 3 396.9 180.5 166.3 41.0 19.2 | 1 cores 4.51 GB/s cluster0 4.51 cluster1 0.00 errors 0 | alone 1 cores 5.48 GB/s cluster0 5.48 cluster1 0.00 errors 0
+VKC 1 819 1600 read 7 421.9 183.3 168.9 41.2 19.2 | 1 cores 4.55 GB/s cluster0 0.00 cluster1 4.55 errors 0 | alone 1 cores 5.51 GB/s cluster0 0.00 cluster1 5.51 errors 0
+VKC 1 819 1600 read 6,7 393.3 178.6 164.6 40.8 19.1 | 2 cores 5.58 GB/s cluster0 0.00 cluster1 5.58 errors 0 | alone 2 cores 6.32 GB/s cluster0 0.00 cluster1 6.32 errors 0
+VKC 1 819 1600 read 3,7 291.9 144.5 131.0 37.4 17.5 | 2 cores 7.57 GB/s cluster0 3.66 cluster1 3.90 errors 0 | alone 2 cores 9.24 GB/s cluster0 4.62 cluster1 4.62 errors 0
+VKC 1 819 1600 read 5,6,7 391.7 177.5 164.1 40.8 19.0 | 3 cores 5.44 GB/s cluster0 0.00 cluster1 5.44 errors 0 | alone 3 cores 6.13 GB/s cluster0 0.00 cluster1 6.13 errors 0
+VKC 1 819 1600 read 2,3,7 287.5 142.9 130.8 37.6 17.7 | 3 cores 7.56 GB/s cluster0 3.51 cluster1 4.05 errors 0 | alone 3 cores 9.13 GB/s cluster0 4.38 cluster1 4.75 errors 0
+VKC 1 819 1600 read 4,5,6,7 384.3 175.4 162.2 40.7 19.0 | 4 cores 5.66 GB/s cluster0 0.00 cluster1 5.66 errors 0 | alone 4 cores 7.61 GB/s cluster0 0.00 cluster1 7.61 errors 0
+VKC 1 819 1600 read 2,3,6,7 279.8 140.8 128.7 37.4 17.6 | 4 cores 7.76 GB/s cluster0 3.31 cluster1 4.45 errors 0 | alone 4 cores 8.92 GB/s cluster0 4.44 cluster1 4.48 errors 0
+VKC 1 819 1600 read 0,1,2,3,4,5,6,7 167.2 113.3 104.7 35.1 16.7 | 8 cores 8.58 GB/s cluster0 4.11 cluster1 4.47 errors 0 | alone 8 cores 9.40 GB/s cluster0 4.72 cluster1 4.68 errors 0
+VKC 1 819 1600 write 3 413.3 187.9 163.7 40.9 19.0 | 1 cores 6.83 GB/s cluster0 6.83 cluster1 0.00 errors 0 | alone 1 cores 8.14 GB/s cluster0 8.14 cluster1 0.00 errors 0
+VKC 1 819 1600 write 7 418.8 191.5 166.9 41.3 19.0 | 1 cores 6.90 GB/s cluster0 0.00 cluster1 6.90 errors 0 | alone 1 cores 8.14 GB/s cluster0 0.00 cluster1 8.14 errors 0
+VKC 1 819 1600 write 6,7 401.1 186.2 161.1 40.5 19.0 | 2 cores 6.68 GB/s cluster0 0.00 cluster1 6.68 errors 0 | alone 2 cores 8.37 GB/s cluster0 0.00 cluster1 8.37 errors 0
+VKC 1 819 1600 write 3,7 396.3 183.1 159.4 40.3 19.0 | 2 cores 6.72 GB/s cluster0 3.23 cluster1 3.49 errors 0 | alone 2 cores 8.38 GB/s cluster0 4.23 cluster1 4.14 errors 0
+VKC 1 819 1600 write 5,6,7 392.9 181.6 157.7 40.2 18.9 | 3 cores 6.59 GB/s cluster0 0.00 cluster1 6.59 errors 0 | alone 3 cores 8.34 GB/s cluster0 0.00 cluster1 8.34 errors 0
+VKC 1 819 1600 write 2,3,7 385.7 181.0 157.1 40.0 18.9 | 3 cores 6.66 GB/s cluster0 3.24 cluster1 3.42 errors 0 | alone 3 cores 8.34 GB/s cluster0 4.21 cluster1 4.13 errors 0
+VKC 1 819 1600 write 4,5,6,7 384.8 179.3 155.9 40.0 18.9 | 4 cores 6.51 GB/s cluster0 0.00 cluster1 6.51 errors 0 | alone 4 cores 8.34 GB/s cluster0 0.00 cluster1 8.34 errors 0
+VKC 1 819 1600 write 2,3,6,7 379.7 177.7 154.4 39.7 18.8 | 4 cores 6.59 GB/s cluster0 3.21 cluster1 3.38 errors 0 | alone 4 cores 8.34 GB/s cluster0 4.18 cluster1 4.17 errors 0
+VKC 1 819 1600 write 0,1,2,3,4,5,6,7 301.8 167.4 127.9 38.6 18.5 | 8 cores 6.88 GB/s cluster0 3.38 cluster1 3.50 errors 0 | alone 8 cores 8.24 GB/s cluster0 4.12 cluster1 4.12 errors 0
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+T  270 s: soc 31 package 31 gpu 31 cluster0 33 cluster1 34 PEAK 35 36 38 41 41
+after: c0 00002247 c1 00002247 pll3 cb000000
+core 0 loop 1398 M/s
+VKC 1 819 1800 idle none 585.1 214.1 194.9 42.6 19.7
+VKC 1 819 1800 read 3 395.5 180.0 166.1 41.0 19.2 | 1 cores 4.90 GB/s cluster0 4.90 cluster1 0.00 errors 0 | alone 1 cores 6.12 GB/s cluster0 6.12 cluster1 0.00 errors 0
+VKC 1 819 1800 read 7 414.6 183.5 169.2 41.2 19.2 | 1 cores 4.90 GB/s cluster0 0.00 cluster1 4.90 errors 0 | alone 1 cores 6.18 GB/s cluster0 0.00 cluster1 6.18 errors 0
+VKC 1 819 1800 read 6,7 399.8 178.5 164.3 40.9 19.1 | 2 cores 5.69 GB/s cluster0 0.00 cluster1 5.69 errors 0 | alone 2 cores 6.64 GB/s cluster0 0.00 cluster1 6.64 errors 0
+VKC 1 819 1800 read 3,7 290.6 143.7 131.7 37.3 17.5 | 2 cores 7.63 GB/s cluster0 3.68 cluster1 3.96 errors 0 | alone 2 cores 9.32 GB/s cluster0 4.65 cluster1 4.67 errors 0
+VKC 1 819 1800 read 5,6,7 406.8 180.2 166.1 41.0 19.1 | 3 cores 4.79 GB/s cluster0 0.00 cluster1 4.79 errors 0 | alone 3 cores 6.25 GB/s cluster0 0.00 cluster1 6.25 errors 0
+VKC 1 819 1800 read 2,3,7 285.5 142.6 130.3 37.4 17.7 | 3 cores 7.64 GB/s cluster0 3.45 cluster1 4.19 errors 0 | alone 3 cores 9.22 GB/s cluster0 4.28 cluster1 4.94 errors 0
+VKC 1 819 1800 read 4,5,6,7 385.9 175.7 162.1 40.6 19.0 | 4 cores 5.73 GB/s cluster0 0.00 cluster1 5.73 errors 0 | alone 4 cores 7.77 GB/s cluster0 0.00 cluster1 7.77 errors 0
+VKC 1 819 1800 read 2,3,6,7 297.2 145.8 133.5 38.0 17.9 | 4 cores 7.39 GB/s cluster0 3.58 cluster1 3.81 errors 0 | alone 4 cores 8.95 GB/s cluster0 4.38 cluster1 4.57 errors 0
+VKC 1 819 1800 read 0,1,2,3,4,5,6,7 166.4 121.1 106.8 35.7 16.8 | 8 cores 8.58 GB/s cluster0 4.08 cluster1 4.49 errors 0 | alone 8 cores 9.39 GB/s cluster0 4.72 cluster1 4.67 errors 0
+VKC 1 819 1800 write 3 413.2 188.5 164.7 41.0 19.0 | 1 cores 6.82 GB/s cluster0 6.82 cluster1 0.00 errors 0 | alone 1 cores 8.13 GB/s cluster0 8.13 cluster1 0.00 errors 0
+VKC 1 819 1800 write 7 423.3 192.5 167.1 41.3 19.1 | 1 cores 6.87 GB/s cluster0 0.00 cluster1 6.87 errors 0 | alone 1 cores 8.14 GB/s cluster0 0.00 cluster1 8.14 errors 0
+VKC 1 819 1800 write 6,7 403.9 186.8 161.4 40.5 19.1 | 2 cores 6.66 GB/s cluster0 0.00 cluster1 6.66 errors 0 | alone 2 cores 8.35 GB/s cluster0 0.00 cluster1 8.35 errors 0
+VKC 1 819 1800 write 3,7 400.0 183.9 159.4 40.3 19.0 | 2 cores 6.69 GB/s cluster0 3.25 cluster1 3.44 errors 0 | alone 2 cores 8.36 GB/s cluster0 4.16 cluster1 4.20 errors 0
+VKC 1 819 1800 write 5,6,7 395.9 183.4 158.1 40.2 18.9 | 3 cores 6.56 GB/s cluster0 0.00 cluster1 6.56 errors 0 | alone 3 cores 8.37 GB/s cluster0 0.00 cluster1 8.37 errors 0
+VKC 1 819 1800 write 2,3,7 388.5 181.5 157.2 39.9 18.9 | 3 cores 6.63 GB/s cluster0 3.24 cluster1 3.39 errors 0 | alone 3 cores 8.36 GB/s cluster0 4.22 cluster1 4.14 errors 0
+VKC 1 819 1800 write 4,5,6,7 389.8 178.9 156.2 40.0 18.8 | 4 cores 6.48 GB/s cluster0 0.00 cluster1 6.48 errors 0 | alone 4 cores 8.34 GB/s cluster0 0.00 cluster1 8.34 errors 0
+VKC 1 819 1800 write 2,3,6,7 381.5 178.2 154.1 39.7 18.8 | 4 cores 6.56 GB/s cluster0 3.19 cluster1 3.37 errors 0 | alone 4 cores 8.35 GB/s cluster0 4.18 cluster1 4.17 errors 0
+VKC 1 819 1800 write 0,1,2,3,4,5,6,7 257.7 136.6 126.8 38.3 18.5 | 8 cores 6.97 GB/s cluster0 3.43 cluster1 3.54 errors 0 | alone 8 cores 8.26 GB/s cluster0 4.14 cluster1 4.12 errors 0
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+T  570 s: soc 32 package 33 gpu 31 cluster0 36 cluster1 37 PEAK 37 38 41 44 44
+at 1228
+PLL3 restored
+#### ROUND 1 gpu_clk 1000000000 pll2_d3
+core 0 loop 1241 M/s
+VKC 1 1000 1600 idle none 663.3 250.3 228.0 51.3 23.7
+VKC 1 1000 1600 read 3 405.1 204.9 188.4 48.9 22.9 | 1 cores 4.39 GB/s cluster0 4.39 cluster1 0.00 errors 0 | alone 1 cores 5.53 GB/s cluster0 5.53 cluster1 0.00 errors 0
+VKC 1 1000 1600 read 7 426.6 209.9 192.6 49.2 23.0 | 1 cores 4.40 GB/s cluster0 0.00 cluster1 4.40 errors 0 | alone 1 cores 5.56 GB/s cluster0 0.00 cluster1 5.56 errors 0
+VKC 1 1000 1600 read 6,7 411.3 205.7 189.0 48.9 22.9 | 2 cores 4.77 GB/s cluster0 0.00 cluster1 4.77 errors 0 | alone 2 cores 6.57 GB/s cluster0 0.00 cluster1 6.57 errors 0
+VKC 1 1000 1600 read 3,7 294.7 159.1 143.2 43.6 20.6 | 2 cores 7.49 GB/s cluster0 3.62 cluster1 3.87 errors 0 | alone 2 cores 9.13 GB/s cluster0 4.57 cluster1 4.56 errors 0
+VKC 1 1000 1600 read 5,6,7 398.6 201.6 185.1 48.7 22.7 | 3 cores 5.23 GB/s cluster0 0.00 cluster1 5.23 errors 0 | alone 3 cores 6.11 GB/s cluster0 0.00 cluster1 6.11 errors 0
+VKC 1 1000 1600 read 2,3,7 287.6 157.5 142.6 44.0 20.8 | 3 cores 7.47 GB/s cluster0 3.48 cluster1 3.99 errors 0 | alone 3 cores 9.13 GB/s cluster0 4.37 cluster1 4.76 errors 0
+VKC 1 1000 1600 read 4,5,6,7 392.9 198.2 181.9 48.5 22.6 | 4 cores 5.52 GB/s cluster0 0.00 cluster1 5.52 errors 0 | alone 4 cores 7.59 GB/s cluster0 0.00 cluster1 7.59 errors 0
+VKC 1 1000 1600 read 2,3,6,7 283.8 153.9 140.5 43.8 20.7 | 4 cores 7.64 GB/s cluster0 3.35 cluster1 4.29 errors 0 | alone 4 cores 8.89 GB/s cluster0 4.39 cluster1 4.50 errors 0
+VKC 1 1000 1600 read 0,1,2,3,4,5,6,7 168.3 123.2 113.5 41.6 19.8 | 8 cores 8.54 GB/s cluster0 4.07 cluster1 4.47 errors 0 | alone 8 cores 9.40 GB/s cluster0 4.74 cluster1 4.67 errors 0
+VKC 1 1000 1600 write 3 419.0 206.7 179.6 48.7 22.7 | 1 cores 6.69 GB/s cluster0 6.69 cluster1 0.00 errors 0 | alone 1 cores 8.13 GB/s cluster0 8.13 cluster1 0.00 errors 0
+VKC 1 1000 1600 write 7 421.6 211.3 183.3 48.9 22.8 | 1 cores 6.74 GB/s cluster0 0.00 cluster1 6.74 errors 0 | alone 1 cores 8.12 GB/s cluster0 0.00 cluster1 8.12 errors 0
+VKC 1 1000 1600 write 6,7 407.6 200.7 173.1 47.8 22.7 | 2 cores 6.55 GB/s cluster0 0.00 cluster1 6.55 errors 0 | alone 2 cores 8.36 GB/s cluster0 0.00 cluster1 8.36 errors 0
+VKC 1 1000 1600 write 3,7 397.8 197.5 170.6 47.4 22.6 | 2 cores 6.59 GB/s cluster0 3.20 cluster1 3.39 errors 0 | alone 2 cores 8.37 GB/s cluster0 4.20 cluster1 4.17 errors 0
+VKC 1 1000 1600 write 5,6,7 398.4 195.2 168.2 47.1 22.6 | 3 cores 6.47 GB/s cluster0 0.00 cluster1 6.47 errors 0 | alone 3 cores 8.35 GB/s cluster0 0.00 cluster1 8.35 errors 0
+VKC 1 1000 1600 write 2,3,7 391.0 195.5 166.9 46.9 22.5 | 3 cores 6.54 GB/s cluster0 3.20 cluster1 3.34 errors 0 | alone 3 cores 8.35 GB/s cluster0 4.21 cluster1 4.14 errors 0
+VKC 1 1000 1600 write 4,5,6,7 388.9 193.3 164.9 46.7 22.4 | 4 cores 6.39 GB/s cluster0 0.00 cluster1 6.39 errors 0 | alone 4 cores 8.34 GB/s cluster0 0.00 cluster1 8.34 errors 0
+VKC 1 1000 1600 write 2,3,6,7 382.1 191.7 164.3 46.6 22.4 | 4 cores 6.48 GB/s cluster0 3.15 cluster1 3.33 errors 0 | alone 4 cores 8.34 GB/s cluster0 4.17 cluster1 4.17 errors 0
+VKC 1 1000 1600 write 0,1,2,3,4,5,6,7 258.4 129.0 154.5 44.8 21.9 | 8 cores 6.89 GB/s cluster0 3.39 cluster1 3.50 errors 0 | alone 8 cores 8.27 GB/s cluster0 4.13 cluster1 4.14 errors 0
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+T  870 s: soc 33 package 35 gpu 35 cluster0 36 cluster1 37 PEAK 38 39 43 44 45
+after: c0 00002247 c1 00002247 pll3 cb000000
+core 0 loop 1396 M/s
+VKC 1 1000 1800 idle none 669.3 251.3 228.6 51.3 23.7
+VKC 1 1000 1800 read 3 403.5 204.8 188.3 48.9 22.9 | 1 cores 4.76 GB/s cluster0 4.76 cluster1 0.00 errors 0 | alone 1 cores 6.10 GB/s cluster0 6.10 cluster1 0.00 errors 0
+VKC 1 1000 1800 read 7 422.2 209.4 191.5 49.2 23.0 | 1 cores 4.77 GB/s cluster0 0.00 cluster1 4.77 errors 0 | alone 1 cores 6.13 GB/s cluster0 0.00 cluster1 6.13 errors 0
+VKC 1 1000 1800 read 6,7 403.5 203.0 185.8 48.7 22.8 | 2 cores 5.51 GB/s cluster0 0.00 cluster1 5.51 errors 0 | alone 2 cores 6.41 GB/s cluster0 0.00 cluster1 6.41 errors 0
+VKC 1 1000 1800 read 3,7 291.8 158.7 143.3 43.7 20.5 | 2 cores 7.54 GB/s cluster0 3.64 cluster1 3.91 errors 0 | alone 2 cores 9.30 GB/s cluster0 4.64 cluster1 4.65 errors 0
+VKC 1 1000 1800 read 5,6,7 402.2 202.3 185.0 48.7 22.7 | 3 cores 5.33 GB/s cluster0 0.00 cluster1 5.33 errors 0 | alone 3 cores 6.52 GB/s cluster0 0.00 cluster1 6.52 errors 0
+VKC 1 1000 1800 read 2,3,7 275.6 150.6 136.3 43.2 20.4 | 3 cores 7.83 GB/s cluster0 3.98 cluster1 3.85 errors 0 | alone 3 cores 9.21 GB/s cluster0 4.32 cluster1 4.90 errors 0
+VKC 1 1000 1800 read 4,5,6,7 392.8 199.1 182.0 48.5 22.6 | 4 cores 5.60 GB/s cluster0 0.00 cluster1 5.60 errors 0 | alone 4 cores 7.77 GB/s cluster0 0.00 cluster1 7.77 errors 0
+VKC 1 1000 1800 read 2,3,6,7 279.2 155.1 140.6 43.8 20.7 | 4 cores 7.65 GB/s cluster0 3.32 cluster1 4.33 errors 0 | alone 4 cores 8.95 GB/s cluster0 4.38 cluster1 4.57 errors 0
+VKC 1 1000 1800 read 0,1,2,3,4,5,6,7 164.5 125.0 113.0 41.5 19.7 | 8 cores 8.54 GB/s cluster0 4.09 cluster1 4.45 errors 0 | alone 8 cores 9.41 GB/s cluster0 4.73 cluster1 4.68 errors 0
+VKC 1 1000 1800 write 3 418.2 207.8 180.1 48.6 22.7 | 1 cores 6.66 GB/s cluster0 6.66 cluster1 0.00 errors 0 | alone 1 cores 8.12 GB/s cluster0 8.12 cluster1 0.00 errors 0
+VKC 1 1000 1800 write 7 427.0 211.8 182.6 48.9 22.8 | 1 cores 6.71 GB/s cluster0 0.00 cluster1 6.71 errors 0 | alone 1 cores 8.12 GB/s cluster0 0.00 cluster1 8.12 errors 0
+VKC 1 1000 1800 write 6,7 411.1 201.8 173.3 47.8 22.7 | 2 cores 6.52 GB/s cluster0 0.00 cluster1 6.52 errors 0 | alone 2 cores 8.37 GB/s cluster0 0.00 cluster1 8.37 errors 0
+VKC 1 1000 1800 write 3,7 400.7 199.0 170.7 47.5 22.7 | 2 cores 6.57 GB/s cluster0 3.20 cluster1 3.38 errors 0 | alone 2 cores 8.35 GB/s cluster0 4.21 cluster1 4.15 errors 0
+VKC 1 1000 1800 write 5,6,7 399.5 197.0 167.9 47.1 22.6 | 3 cores 6.43 GB/s cluster0 0.00 cluster1 6.43 errors 0 | alone 3 cores 8.31 GB/s cluster0 0.00 cluster1 8.31 errors 0
+VKC 1 1000 1800 write 2,3,7 390.6 196.4 169.1 47.0 22.5 | 3 cores 6.51 GB/s cluster0 3.18 cluster1 3.34 errors 0 | alone 3 cores 8.36 GB/s cluster0 4.22 cluster1 4.14 errors 0
+VKC 1 1000 1800 write 4,5,6,7 390.2 193.3 165.7 46.8 22.5 | 4 cores 6.36 GB/s cluster0 0.00 cluster1 6.36 errors 0 | alone 4 cores 8.33 GB/s cluster0 0.00 cluster1 8.33 errors 0
+VKC 1 1000 1800 write 2,3,6,7 384.5 191.7 164.1 46.5 22.4 | 4 cores 6.45 GB/s cluster0 3.12 cluster1 3.33 errors 0 | alone 4 cores 8.34 GB/s cluster0 4.17 cluster1 4.16 errors 0
+VKC 1 1000 1800 write 0,1,2,3,4,5,6,7 263.1 149.7 128.8 44.0 22.0 | 8 cores 6.89 GB/s cluster0 3.38 cluster1 3.51 errors 0 | alone 8 cores 8.27 GB/s cluster0 4.15 cluster1 4.12 errors 0
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+T 1140 s: soc 33 package 35 gpu 35 cluster0 35 cluster1 37 PEAK 39 41 43 45 46
+at 1228
+PLL3 restored
+#### ROUND 2 gpu_clk 819200000 pll1_d3_819p2
+core 0 loop 1241 M/s
+VKC 2 819 1600 idle none 575.2 213.4 194.5 42.5 19.7
+VKC 2 819 1600 read 3 397.6 180.5 166.8 41.0 19.2 | 1 cores 4.52 GB/s cluster0 4.52 cluster1 0.00 errors 0 | 
+VKC 2 819 1600 read 7 418.7 183.8 168.5 41.2 19.2 | 1 cores 4.57 GB/s cluster0 0.00 cluster1 4.57 errors 0 | 
+VKC 2 819 1600 read 6,7 398.5 179.2 165.1 40.9 19.1 | 2 cores 5.18 GB/s cluster0 0.00 cluster1 5.18 errors 0 | 
+VKC 2 819 1600 read 3,7 283.1 142.5 130.0 37.2 17.5 | 2 cores 7.65 GB/s cluster0 3.71 cluster1 3.94 errors 0 | 
+VKC 2 819 1600 read 5,6,7 402.3 179.6 165.6 40.9 19.1 | 3 cores 4.70 GB/s cluster0 0.00 cluster1 4.70 errors 0 | 
+VKC 2 819 1600 read 2,3,7 285.1 143.6 131.4 37.5 17.7 | 3 cores 7.55 GB/s cluster0 3.48 cluster1 4.07 errors 0 | 
+VKC 2 819 1600 read 4,5,6,7 384.8 174.9 161.9 40.7 19.0 | 4 cores 5.63 GB/s cluster0 0.00 cluster1 5.63 errors 0 | 
+VKC 2 819 1600 read 2,3,6,7 293.5 144.5 132.0 37.9 17.8 | 4 cores 7.45 GB/s cluster0 3.58 cluster1 3.87 errors 0 | 
+VKC 2 819 1600 read 0,1,2,3,4,5,6,7 168.3 113.0 105.8 35.8 16.9 | 8 cores 8.54 GB/s cluster0 4.11 cluster1 4.44 errors 0 | 
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+T 1290 s: soc 33 package 36 gpu 35 cluster0 40 cluster1 41 PEAK 39 41 43 45 46
+after: c0 00002247 c1 00002247 pll3 cb000000
+core 0 loop 1395 M/s
+VKC 2 819 1800 idle none 579.3 214.0 194.6 42.5 19.7
+VKC 2 819 1800 read 3 398.8 179.5 166.3 41.0 19.2 | 1 cores 4.95 GB/s cluster0 4.95 cluster1 0.00 errors 0 | 
+VKC 2 819 1800 read 7 418.7 183.7 168.7 41.2 19.2 | 1 cores 4.96 GB/s cluster0 0.00 cluster1 4.96 errors 0 | 
+VKC 2 819 1800 read 6,7 412.0 180.3 166.6 41.0 19.1 | 2 cores 5.02 GB/s cluster0 0.00 cluster1 5.02 errors 0 | 
+VKC 2 819 1800 read 3,7 287.4 142.2 129.6 37.1 17.4 | 2 cores 7.69 GB/s cluster0 3.72 cluster1 3.98 errors 0 | 
+VKC 2 819 1800 read 5,6,7 403.8 179.2 165.7 40.9 19.1 | 3 cores 4.85 GB/s cluster0 0.00 cluster1 4.85 errors 0 | 
+VKC 2 819 1800 read 2,3,7 281.2 141.8 129.7 37.5 17.6 | 3 cores 7.68 GB/s cluster0 3.47 cluster1 4.21 errors 0 | 
+VKC 2 819 1800 read 4,5,6,7 388.6 175.8 162.0 40.7 19.0 | 4 cores 5.70 GB/s cluster0 0.00 cluster1 5.70 errors 0 | 
+VKC 2 819 1800 read 2,3,6,7 289.1 143.6 132.0 37.8 17.8 | 4 cores 7.49 GB/s cluster0 3.66 cluster1 3.83 errors 0 | 
+VKC 2 819 1800 read 0,1,2,3,4,5,6,7 163.5 121.6 105.6 35.4 16.9 | 8 cores 8.56 GB/s cluster0 4.11 cluster1 4.44 errors 0 | 
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+T 1440 s: soc 37 package 38 gpu 37 cluster0 44 cluster1 46 PEAK 39 41 43 45 46
+at 1228
+PLL3 restored
+#### ROUND 2 gpu_clk 1000000000 pll2_d3
+core 0 loop 1242 M/s
+VKC 2 1000 1600 idle none 662.8 249.4 227.8 51.3 23.7
+VKC 2 1000 1600 read 3 404.0 206.5 189.6 48.9 23.0 | 1 cores 4.42 GB/s cluster0 4.42 cluster1 0.00 errors 0 | 
+VKC 2 1000 1600 read 7 429.5 210.7 192.3 49.1 23.0 | 1 cores 4.46 GB/s cluster0 0.00 cluster1 4.46 errors 0 | 
+VKC 2 1000 1600 read 6,7 408.5 204.3 188.3 48.8 22.8 | 2 cores 4.98 GB/s cluster0 0.00 cluster1 4.98 errors 0 | 
+VKC 2 1000 1600 read 3,7 290.9 155.9 142.3 43.7 20.5 | 2 cores 7.54 GB/s cluster0 3.66 cluster1 3.88 errors 0 | 
+VKC 2 1000 1600 read 5,6,7 406.7 203.8 186.7 48.9 22.8 | 3 cores 4.64 GB/s cluster0 0.00 cluster1 4.64 errors 0 | 
+VKC 2 1000 1600 read 2,3,7 287.8 156.6 142.9 43.9 20.8 | 3 cores 7.50 GB/s cluster0 3.52 cluster1 3.98 errors 0 | 
+VKC 2 1000 1600 read 4,5,6,7 392.3 199.1 182.5 48.5 22.6 | 4 cores 5.51 GB/s cluster0 0.00 cluster1 5.51 errors 0 | 
+VKC 2 1000 1600 read 2,3,6,7 295.7 159.1 145.8 44.5 21.1 | 4 cores 7.37 GB/s cluster0 3.57 cluster1 3.80 errors 0 | 
+VKC 2 1000 1600 read 0,1,2,3,4,5,6,7 165.6 118.6 124.0 41.6 19.7 | 8 cores 8.50 GB/s cluster0 4.09 cluster1 4.41 errors 0 | 
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+T 1590 s: soc 36 package 38 gpu 37 cluster0 45 cluster1 45 PEAK 39 41 44 46 47
+after: c0 00002247 c1 00002247 pll3 cb000000
+core 0 loop 1397 M/s
+VKC 2 1000 1800 idle none 663.2 251.0 228.3 51.3 23.7
+VKC 2 1000 1800 read 3 403.7 205.7 188.7 49.0 23.0 | 1 cores 4.80 GB/s cluster0 4.80 cluster1 0.00 errors 0 | 
+VKC 2 1000 1800 read 7 425.1 210.4 192.0 49.1 23.0 | 1 cores 4.85 GB/s cluster0 0.00 cluster1 4.85 errors 0 | 
+VKC 2 1000 1800 read 6,7 418.0 205.7 189.1 48.8 22.8 | 2 cores 4.89 GB/s cluster0 0.00 cluster1 4.89 errors 0 | 
+VKC 2 1000 1800 read 3,7 290.6 157.4 142.6 43.6 20.5 | 2 cores 7.60 GB/s cluster0 3.67 cluster1 3.93 errors 0 | 
+VKC 2 1000 1800 read 5,6,7 410.0 204.2 187.0 48.8 22.8 | 3 cores 4.79 GB/s cluster0 0.00 cluster1 4.79 errors 0 | 
+VKC 2 1000 1800 read 2,3,7 282.0 156.4 141.3 43.9 20.8 | 3 cores 7.60 GB/s cluster0 3.45 cluster1 4.15 errors 0 | 
+VKC 2 1000 1800 read 4,5,6,7 394.4 199.7 182.5 48.5 22.6 | 4 cores 5.55 GB/s cluster0 0.00 cluster1 5.55 errors 0 | 
+VKC 2 1000 1800 read 2,3,6,7 292.2 158.3 144.7 44.3 21.0 | 4 cores 7.40 GB/s cluster0 3.57 cluster1 3.82 errors 0 | 
+VKC 2 1000 1800 read 0,1,2,3,4,5,6,7 169.3 123.4 112.1 41.4 19.7 | 8 cores 8.52 GB/s cluster0 4.11 cluster1 4.41 errors 0 | 
+CCI reg 00000012 source MHz 819.20 aclk reg 00000000 MHz 245.76
+T 1740 s: soc 38 package 39 gpu 38 cluster0 45 cluster1 46 PEAK 39 41 44 46 47
+at 1228
+PLL3 restored
+buck1 1100000
+FINISHED

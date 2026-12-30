@@ -1,0 +1,36 @@
+##### cpuoc-g
+== 1180 mV, 12 s: 1896 1920 1944 1968 2000
+vdd 1180 idle: soc 26 package 26 gpu 25 cluster0 25 cluster1 25
+18:00:52 1896 real 1895 | 7815 MB/s | wrong words 0 | wrong calculations 0 | soc 31 package 31 gpu 30 cluster0 36 cluster1 35
+18:01:04 1920 real 1919 | 7828 MB/s | wrong words 0 | wrong calculations 0 | soc 31 package 32 gpu 30 cluster0 35 cluster1 35
+18:01:16 1944 real 1943 | 7838 MB/s | wrong words 0 | wrong calculations 0 | soc 32 package 33 gpu 30 cluster0 37 cluster1 36
+18:01:29 1968 real 1967 | 7855 MB/s | wrong words 944 | wrong calculations 0 | soc 32 package 32 gpu 31 cluster0 36 cluster1 35
+18:01:41 1968 real 1967 | 7719 MB/s | wrong words 4353208 | wrong calculations 0 | soc 32 package 33 gpu 32 cluster0 36 cluster1 36
+limit: below 1968
+left in the shell at 1228 MHz
+== 1200 mV, 12 s: 1920 1944 1968 2000
+vdd 1200 idle: soc 29 package 30 gpu 28 cluster0 30 cluster1 29
+18:01:58 1920 real 1919 | 7832 MB/s | wrong words 0 | wrong calculations 0 | soc 33 package 33 gpu 33 cluster0 38 cluster1 36
+18:02:10 1944 real 1943 | 7842 MB/s | wrong words 0 | wrong calculations 0 | soc 33 package 33 gpu 32 cluster0 38 cluster1 37
+18:02:22 1968 real 1968 | 7854 MB/s | wrong words 0 | wrong calculations 0 | soc 33 package 35 gpu 33 cluster0 39 cluster1 38
+18:02:34 2000 real 1999 | 2731359305 MB/s | wrong words 1437661589 | wrong calculations 2035990309 | soc 33 package 34 gpu 33 cluster0 38 cluster1 38
+18:02:47 2000 real 2000 | 3374823008 MB/s | wrong words 22498288 | wrong calculations 611510992 | soc 34 package 34 gpu 33 cluster0 38 cluster1 37
+limit: below 2000
+left in the shell at 1228 MHz
+##### cpuoc-h
+== 1180 mV, 40 s: 1944 1944
+vdd 1180 idle: soc 27 package 27 gpu 27 cluster0 27 cluster1 27
+18:04:59 1944 real 1943 | 7849 MB/s | wrong words 0 | wrong calculations 0 | soc 33 package 33 gpu 32 cluster0 38 cluster1 36
+18:05:39 1944 real 1943 | 7850 MB/s | wrong words 0 | wrong calculations 0 | soc 34 package 34 gpu 33 cluster0 38 cluster1 38
+left in the shell at 1228 MHz
+== 1200 mV, 40 s: 1944 1944
+vdd 1200 idle: soc 30 package 31 gpu 30 cluster0 31 cluster1 29
+18:06:24 1944 real 1943 | 7848 MB/s | wrong words 0 | wrong calculations 0 | soc 34 package 35 gpu 34 cluster0 40 cluster1 39
+18:07:04 1944 real 1943 | 7849 MB/s | wrong words 0 | wrong calculations 0 | soc 35 package 35 gpu 33 cluster0 40 cluster1 40
+left in the shell at 1228 MHz
+== 1200 mV, 40 s: 1968 1968
+vdd 1200 idle: soc 31 package 31 gpu 32 cluster0 31 cluster1 31
+18:07:48 1968 real 1967 | 7860 MB/s | wrong words 64 | wrong calculations 0 | soc 35 package 35 gpu 34 cluster0 40 cluster1 39
+18:08:29 1968 real 1967 | 7862 MB/s | wrong words 48 | wrong calculations 0 | soc 35 package 36 gpu 35 cluster0 39 cluster1 39
+limit: below 1968
+left in the shell at 1228 MHz

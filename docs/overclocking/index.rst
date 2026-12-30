@@ -13,17 +13,18 @@ driver (:ref:`driver-shell`), unless a line says otherwise. One BPI-F3 with 16 G
 .. warning::
 
    **None of this is supported.** The firmware trains at most 2666 MT/s and changes no
-   voltage. The quoted limits of the K1 core supply are 1.035 V in the datasheet and
-   1.05 V in the design guide; 1.10 V and 1.16 V are above both. The effect on the life of
+   voltage. The K1 datasheet (V7.1, section 5.2) gives 1.035 V as the **absolute maximum** of the core
+   supply, and mainline Linux uses 1.05 V at 1.6 GHz; 1.10 V and more are above both. The effect on the life of
    the chip and the temperature were not measured.
 
-There are four things to change, each with its own page:
+There are five things to change, each with its own page:
 
 * the **DDR rate and its timings**: :doc:`memory`;
 * the **supplies**: :doc:`voltages`;
 * the **CCI**, the interconnect between the CPU and the DDR: :doc:`cci`. Without it the CPU gains nothing from a
   faster DDR;
-* the **GPU clock**: :doc:`gpu`.
+* the **GPU clock**: :doc:`gpu`;
+* the **CPU clock**: :doc:`cpu`. It gains little in memory work.
 
 .. _oc-dependencies:
 
@@ -66,6 +67,9 @@ No setting stands alone. Read this table before changing one of them.
    * - **Core voltage** down to 1.00 V or less
      - the CPU at 1.23 GHz or less
      - the CPU needs 1.05 V at 1.6 GHz
+   * - **CPU clock** above 1.6 GHz
+     - a core of 1.10 V for 1800 MHz (:ref:`oc-cpu`)
+     - at 1.05 V the CPU hangs from 1632 MHz
    * - **GPU clock** of 1 GHz
      - a core of 1.10 V, also as the minimum of the CPU
        (:ref:`oc-gpu-clock`)
@@ -124,7 +128,7 @@ Settings that ran without errors
      - 819.2 MHz
      - up to 819.2 MHz
      - 7 of 7 boots clean, 6 GCC builds of U-Boot (logs 071, 073, 086), 2 of 2 boots with
-       the GPU (log 088). **The best pair for 3200**: the core stays inside the design guide
+       the GPU (log 088). **The best pair for 3200**: the core stays at the 1.05 V that Linux uses
    * - 3200
      - 1.10 V
      - 1.90 V
@@ -165,5 +169,6 @@ and without builds (:ref:`oc-two-boards`).
    voltages
    cci
    gpu
+   cpu
    results
    method

@@ -1,0 +1,93 @@
+BUILT
+1228800
+1228800
+after: c0 00002247 c1 00002247 pll3 cb000000
+core 0 loop 1397 M/s
+core 4 loop 1397 M/s
+CPULOAD rounds 672 wrong int 0 double 0 vector 0
+BUILD 1 rc 0 secs 191.7 files 821 differ 0 sum 89ba4d274e04170c compiler-errors 0 kernel 0
+BUILD 2 rc 0 secs 190.7 files 821 differ 0 sum 89ba4d274e04170c compiler-errors 0 kernel 0
+BUILD 3 rc 0 secs 190.5 files 821 differ 0 sum 89ba4d274e04170c compiler-errors 0 kernel 0
+BUILD 4 rc 0 secs 191.1 files 821 differ 0 sum 89ba4d274e04170c compiler-errors 0 kernel 0
+BUILD 5 rc 0 secs 191.1 files 821 differ 0 sum 89ba4d274e04170c compiler-errors 0 kernel 0
+BUILD 6 rc 0 secs 191.1 files 821 differ 0 sum 89ba4d274e04170c compiler-errors 0 kernel 0
+BUILD 7 rc 0 secs 191.2 files 821 differ 0 sum 89ba4d274e04170c compiler-errors 0 kernel 0
+BUILD 8 rc 0 secs 191.0 files 821 differ 0 sum 89ba4d274e04170c compiler-errors 0 kernel 0
+BUILD 9 rc 0 secs 191.3 files 821 differ 0 sum 89ba4d274e04170c compiler-errors 0 kernel 0
+END
+T 1980 s: soc 36 package 36 gpu 36 cluster0 37 cluster1 37 PEAK 41 42 41 49 50
+T    0 s: soc 33 package 32 gpu 32 cluster0 34 cluster1 35 PEAK 33 32 32 34 35
+T   30 s: soc 31 package 31 gpu 31 cluster0 32 cluster1 34 PEAK 33 33 32 34 36
+T   60 s: soc 33 package 33 gpu 33 cluster0 33 cluster1 34 PEAK 35 36 35 43 44
+T   90 s: soc 34 package 35 gpu 34 cluster0 39 cluster1 40 PEAK 36 37 37 44 44
+T  120 s: soc 37 package 39 gpu 37 cluster0 44 cluster1 44 PEAK 37 39 38 45 46
+T  150 s: soc 38 package 39 gpu 37 cluster0 44 cluster1 45 PEAK 39 39 38 45 46
+T  180 s: soc 38 package 38 gpu 38 cluster0 45 cluster1 47 PEAK 39 39 39 46 47
+T  210 s: soc 39 package 39 gpu 37 cluster0 45 cluster1 45 PEAK 40 39 39 46 47
+T  240 s: soc 35 package 35 gpu 36 cluster0 36 cluster1 35 PEAK 40 40 39 47 48
+T  270 s: soc 34 package 35 gpu 35 cluster0 37 cluster1 38 PEAK 40 40 39 47 48
+T  300 s: soc 38 package 39 gpu 37 cluster0 45 cluster1 45 PEAK 40 40 39 47 48
+T  330 s: soc 40 package 38 gpu 37 cluster0 45 cluster1 45 PEAK 40 40 39 47 48
+T  360 s: soc 37 package 39 gpu 38 cluster0 45 cluster1 47 PEAK 40 40 39 47 48
+T  390 s: soc 39 package 39 gpu 38 cluster0 47 cluster1 47 PEAK 40 40 39 47 48
+T  420 s: soc 38 package 40 gpu 38 cluster0 46 cluster1 47 PEAK 40 41 39 48 48
+T  450 s: soc 35 package 36 gpu 35 cluster0 38 cluster1 37 PEAK 40 41 39 48 48
+T  480 s: soc 34 package 36 gpu 35 cluster0 36 cluster1 36 PEAK 40 41 39 48 48
+T  510 s: soc 38 package 39 gpu 38 cluster0 45 cluster1 46 PEAK 40 41 39 48 48
+T  540 s: soc 38 package 39 gpu 38 cluster0 45 cluster1 47 PEAK 40 41 39 48 48
+T  570 s: soc 37 package 39 gpu 38 cluster0 46 cluster1 47 PEAK 40 41 40 48 48
+T  600 s: soc 38 package 40 gpu 39 cluster0 47 cluster1 47 PEAK 40 41 40 48 48
+T  630 s: soc 38 package 40 gpu 38 cluster0 47 cluster1 47 PEAK 40 41 40 48 49
+T  660 s: soc 39 package 40 gpu 39 cluster0 47 cluster1 46 PEAK 40 41 40 48 49
+T  690 s: soc 35 package 36 gpu 36 cluster0 37 cluster1 38 PEAK 40 41 40 48 49
+T  720 s: soc 38 package 39 gpu 38 cluster0 45 cluster1 45 PEAK 40 41 40 48 49
+T  750 s: soc 38 package 39 gpu 38 cluster0 45 cluster1 45 PEAK 40 41 40 48 49
+T  780 s: soc 39 package 40 gpu 38 cluster0 46 cluster1 47 PEAK 40 41 40 48 49
+T  810 s: soc 40 package 41 gpu 39 cluster0 47 cluster1 47 PEAK 40 41 40 48 49
+T  840 s: soc 36 package 37 gpu 37 cluster0 39 cluster1 38 PEAK 40 42 40 48 49
+T  870 s: soc 39 package 41 gpu 40 cluster0 46 cluster1 47 PEAK 40 42 40 48 49
+T  900 s: soc 35 package 36 gpu 36 cluster0 37 cluster1 36 PEAK 40 42 40 48 49
+T  930 s: soc 38 package 38 gpu 37 cluster0 45 cluster1 44 PEAK 40 42 40 48 49
+T  960 s: soc 38 package 38 gpu 38 cluster0 43 cluster1 43 PEAK 40 42 40 48 49
+T  990 s: soc 39 package 41 gpu 39 cluster0 46 cluster1 47 PEAK 40 42 40 48 49
+T 1020 s: soc 39 package 39 gpu 38 cluster0 46 cluster1 47 PEAK 40 42 40 48 50
+T 1050 s: soc 39 package 40 gpu 40 cluster0 47 cluster1 46 PEAK 40 42 40 48 50
+T 1080 s: soc 39 package 39 gpu 39 cluster0 47 cluster1 47 PEAK 40 42 40 48 50
+T 1110 s: soc 36 package 36 gpu 36 cluster0 38 cluster1 39 PEAK 40 42 40 48 50
+T 1140 s: soc 35 package 36 gpu 35 cluster0 37 cluster1 39 PEAK 40 42 40 48 50
+T 1170 s: soc 38 package 38 gpu 38 cluster0 46 cluster1 46 PEAK 40 42 40 48 50
+T 1200 s: soc 39 package 40 gpu 38 cluster0 47 cluster1 48 PEAK 40 42 40 48 50
+T 1230 s: soc 39 package 41 gpu 38 cluster0 47 cluster1 47 PEAK 40 42 40 48 50
+T 1260 s: soc 39 package 39 gpu 40 cluster0 46 cluster1 47 PEAK 40 42 40 48 50
+T 1290 s: soc 38 package 38 gpu 39 cluster0 46 cluster1 47 PEAK 40 42 40 48 50
+T 1320 s: soc 36 package 36 gpu 38 cluster0 39 cluster1 38 PEAK 40 42 40 48 50
+T 1350 s: soc 37 package 37 gpu 36 cluster0 37 cluster1 37 PEAK 40 42 40 48 50
+T 1380 s: soc 38 package 39 gpu 38 cluster0 45 cluster1 47 PEAK 40 42 40 48 50
+T 1410 s: soc 39 package 39 gpu 39 cluster0 47 cluster1 48 PEAK 40 42 40 48 50
+T 1440 s: soc 39 package 41 gpu 39 cluster0 48 cluster1 47 PEAK 40 42 40 48 50
+T 1470 s: soc 39 package 40 gpu 40 cluster0 46 cluster1 49 PEAK 40 42 41 48 50
+T 1500 s: soc 39 package 39 gpu 39 cluster0 46 cluster1 47 PEAK 41 42 41 48 50
+T 1530 s: soc 39 package 40 gpu 40 cluster0 47 cluster1 47 PEAK 41 42 41 48 50
+T 1560 s: soc 36 package 36 gpu 36 cluster0 37 cluster1 36 PEAK 41 42 41 48 50
+T 1590 s: soc 36 package 37 gpu 37 cluster0 39 cluster1 38 PEAK 41 42 41 48 50
+T 1620 s: soc 38 package 39 gpu 38 cluster0 45 cluster1 46 PEAK 41 42 41 48 50
+T 1650 s: soc 39 package 39 gpu 39 cluster0 47 cluster1 46 PEAK 41 42 41 48 50
+T 1680 s: soc 39 package 39 gpu 39 cluster0 46 cluster1 47 PEAK 41 42 41 48 50
+T 1710 s: soc 39 package 41 gpu 41 cluster0 47 cluster1 48 PEAK 41 42 41 48 50
+T 1740 s: soc 39 package 40 gpu 40 cluster0 47 cluster1 48 PEAK 41 42 41 48 50
+T 1770 s: soc 35 package 37 gpu 36 cluster0 38 cluster1 37 PEAK 41 42 41 48 50
+T 1800 s: soc 38 package 40 gpu 38 cluster0 45 cluster1 46 PEAK 41 42 41 48 50
+T 1830 s: soc 38 package 41 gpu 38 cluster0 45 cluster1 47 PEAK 41 42 41 48 50
+T 1860 s: soc 40 package 40 gpu 40 cluster0 47 cluster1 48 PEAK 41 42 41 48 50
+T 1890 s: soc 39 package 39 gpu 39 cluster0 46 cluster1 48 PEAK 41 42 41 48 50
+T 1920 s: soc 39 package 41 gpu 40 cluster0 47 cluster1 47 PEAK 41 42 41 48 50
+T 1950 s: soc 39 package 41 gpu 39 cluster0 47 cluster1 48 PEAK 41 42 41 48 50
+T 1980 s: soc 36 package 36 gpu 36 cluster0 37 cluster1 37 PEAK 41 42 41 49 50
+## CPU and memory load together, 120 s
+core 0 loop 1396 M/s
+core 4 loop 1394 M/s
+PEAK under load: soc 47 package 48 gpu 45 cluster0 59 cluster1 61
+CPULOAD rounds 21990 wrong int 0 double 0 vector 0
+RESULT MiB 3000 passes 107 secs 115 bad 0 moved 5.83 GB/s
+T 2131 s: soc 38 package 38 gpu 38 cluster0 38 cluster1 38 PEAK 47 46 45 58 60
+at 1228

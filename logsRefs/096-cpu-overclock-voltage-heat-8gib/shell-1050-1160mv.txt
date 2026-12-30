@@ -1,0 +1,117 @@
+##### cpuoc-a
+vdd 1160 idle: soc 27 package 28 gpu 27 cluster0 28 cluster1 28
+16:41:39 1600 real 1600 | 7619 MB/s | wrong words 0 | wrong calculations 0 | soc 32 package 32 gpu 32 cluster0 35 cluster1 35
+16:41:39 1650 CLOCK clock not set CPU at 1228 MHz
+16:41:39 1650 CLOCK clock not set CPU at 1228 MHz
+limit: below 1650
+left in the shell at 1228 MHz
+##### cpuoc-b
+vdd 1160 idle: soc 27 package 28 gpu 26 cluster0 27 cluster1 27
+16:53:59 1600 real 1599 | 7616 MB/s | wrong words 0 | wrong calculations 0 | soc 31 package 31 gpu 30 cluster0 34 cluster1 34
+16:53:59 1650 CLOCK CPU at 1682 MHz
+16:53:59 1650 CLOCK CPU at 1682 MHz
+limit: below 1650
+left in the shell at 1228 MHz
+##### cpuoc-c
+vdd 1160 idle: soc 28 package 28 gpu 28 cluster0 28 cluster1 27
+16:54:47 1656 real 1655 | 7659 MB/s | wrong words 0 | wrong calculations 0 | soc 32 package 32 gpu 31 cluster0 35 cluster1 34
+16:54:59 1704 real 1703 | 7692 MB/s | wrong words 0 | wrong calculations 0 | soc 32 package 33 gpu 32 cluster0 36 cluster1 36
+16:55:12 1752 real 1751 | 7727 MB/s | wrong words 0 | wrong calculations 0 | soc 32 package 33 gpu 31 cluster0 37 cluster1 36
+16:55:24 1800 real 1800 | 7752 MB/s | wrong words 0 | wrong calculations 0 | soc 33 package 35 gpu 32 cluster0 37 cluster1 38
+16:55:36 1848 real 1848 | 7781 MB/s | wrong words 0 | wrong calculations 0 | soc 34 package 34 gpu 33 cluster0 39 cluster1 37
+16:55:49 1920 real 1920 | 7819 MB/s | wrong words 0 | wrong calculations 0 | soc 34 package 35 gpu 33 cluster0 39 cluster1 37
+16:56:01 1968 real 1968 | 1276133565 MB/s | wrong words 68120599 | wrong calculations 2553440976 | soc 34 package 35 gpu 34 cluster0 39 cluster1 37
+16:56:13 1968 real 1968 | 4312 MB/s | wrong words 84721536 | wrong calculations 0 | soc 35 package 35 gpu 33 cluster0 38 cluster1 38
+limit: below 1968
+left in the shell at 1228 MHz
+##### cpuoc-d
+vdd 1160 idle: soc 29 package 30 gpu 30 cluster0 31 cluster1 30
+16:57:22 1920 real 1920 | 7829 MB/s | wrong words 8 | wrong calculations 0 | soc 35 package 35 gpu 34 cluster0 38 cluster1 38
+16:58:03 1920 real 1919 | 7828 MB/s | wrong words 8 | wrong calculations 0 | soc 36 package 36 gpu 35 cluster0 40 cluster1 39
+limit: below 1920
+left in the shell at 1228 MHz
+vdd 1160 idle: soc 31 package 32 gpu 32 cluster0 33 cluster1 33
+16:58:19 1936 real 1936 | 7825 MB/s | wrong words 304 | wrong calculations 0 | soc 35 package 36 gpu 35 cluster0 40 cluster1 39
+16:58:32 1936 real 1936 | 7826 MB/s | wrong words 368 | wrong calculations 0 | soc 36 package 36 gpu 35 cluster0 39 cluster1 40
+limit: below 1936
+left in the shell at 1228 MHz
+vdd 1100 idle: soc 31 package 32 gpu 32 cluster0 33 cluster1 32
+16:58:48 1704 real 1703 | 7683 MB/s | wrong words 0 | wrong calculations 0 | soc 35 package 35 gpu 34 cluster0 37 cluster1 38
+16:59:00 1752 real 1751 | 7726 MB/s | wrong words 0 | wrong calculations 0 | soc 35 package 35 gpu 34 cluster0 38 cluster1 38
+16:59:13 1800 real 1800 | 7748 MB/s | wrong words 0 | wrong calculations 0 | soc 35 package 34 gpu 34 cluster0 38 cluster1 37
+16:59:25 1848 real 1848 | 7777 MB/s | wrong words 8 | wrong calculations 0 | soc 35 package 35 gpu 34 cluster0 37 cluster1 37
+16:59:37 1848 real 1848 | 7780 MB/s | wrong words 0 | wrong calculations 0 | soc 35 package 34 gpu 35 cluster0 38 cluster1 38
+17:00:21 1920 HANG or reset
+17:01:04 1920 HANG or reset
+limit: below 1920
+left in the shell at 1228 MHz
+vdd 1050 idle: soc 28 package 30 gpu 29 cluster0 30 cluster1 28
+17:02:03 1632 HANG or reset
+17:02:59 1632 HANG or reset
+limit: below 1632
+left in the shell at 1228 MHz
+##### cpuoc-e
+== 1160 mV, 12 s: 1968:3 2000:3
+vdd 1160 idle: soc 27 package 27 gpu 27 cluster0 27 cluster1 27
+17:09:26 1968:3 HANG or reset
+17:10:17 1968:3 HANG or reset
+limit: below 1968:3
+left in the shell at 1228 MHz
+== 1160 mV, 12 s: 2000:4
+vdd 1160 idle: soc 27 package 28 gpu 27 cluster0 27 cluster1 27
+17:10:42 2000:4 HANG or reset
+17:11:03 2000:4 HANG or reset
+limit: below 2000:4
+left in the shell at 1228 MHz
+== 1160 mV, 40 s: 1920:3
+vdd 1160 idle: soc 27 package 28 gpu 28 cluster0 28 cluster1 28
+17:12:26 1920:3 HANG or reset
+17:12:52 1920:3 HANG or reset
+limit: below 1920:3
+left in the shell at 1228 MHz
+== 1160 mV, 40 s: 1848:2
+vdd 1160 idle: soc 29 package 29 gpu 28 cluster0 28 cluster1 28
+17:14:15 1848:2 HANG or reset
+17:15:34 1848:2 HANG or reset
+limit: below 1848:2
+left in the shell at 1228 MHz
+== 1100 mV, 40 s: 1800:2
+vdd 1100 idle: soc 29 package 29 gpu 28 cluster0 28 cluster1 29
+17:16:57 1800:2 HANG or reset
+17:18:17 1800:2 HANG or reset
+limit: below 1800:2
+left in the shell at 1228 MHz
+== 1050 mV, 12 s: 1600:2
+vdd 1050 idle: soc 27 package 28 gpu 28 cluster0 28 cluster1 28
+17:18:33 1600:2 real 1600 | 7614 MB/s | wrong words 0 | wrong calculations 0 | soc 31 package 31 gpu 30 cluster0 34 cluster1 33
+left in the shell at 1228 MHz
+##### cpuoc-f
+== 1160 mV, 10 s: 1600:3
+vdd 1160 idle: soc 28 package 28 gpu 29 cluster0 29 cluster1 29
+17:19:06 1600:3 real 1599 | 7598 MB/s | wrong words 0 | wrong calculations 0 | soc 33 package 32 gpu 31 cluster0 35 cluster1 36
+left in the shell at 1228 MHz
+== 1160 mV, 10 s: 1656:4
+vdd 1160 idle: soc 29 package 29 gpu 28 cluster0 29 cluster1 29
+17:19:21 1656:4 real 1656 | 7499 MB/s | wrong words 0 | wrong calculations 0 | soc 32 package 33 gpu 31 cluster0 36 cluster1 36
+left in the shell at 1228 MHz
+== 1160 mV, 12 s: 2000:2
+vdd 1160 idle: soc 29 package 30 gpu 29 cluster0 30 cluster1 31
+17:19:46 2000:2 HANG or reset
+17:20:07 2000:2 HANG or reset
+limit: below 2000:2
+left in the shell at 1228 MHz
+== 1160 mV, 40 s: 1896:2
+vdd 1160 idle: soc 27 package 30 gpu 28 cluster0 28 cluster1 28
+17:21:30 1896:2 HANG or reset
+17:22:49 1896:2 HANG or reset
+limit: below 1896:2
+left in the shell at 1228 MHz
+== 1160 mV, 40 s: 1872:2
+vdd 1160 idle: soc 29 package 29 gpu 28 cluster0 29 cluster1 29
+17:24:12 1872:2 HANG or reset
+17:25:31 1872:2 HANG or reset
+limit: below 1872:2
+left in the shell at 1228 MHz
+== 1160 mV, 120 s: 1848:2
+vdd 1160 idle: soc 29 package 29 gpu 29 cluster0 29 cluster1 28
+17:28:15 1848:2 HANG or reset

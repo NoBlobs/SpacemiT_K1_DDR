@@ -1,0 +1,185 @@
+diff --git a/drivers/ram/spacemit/Kconfig b/drivers/ram/spacemit/Kconfig
+index 9cc5101ebe..d79ca1563a 100644
+--- a/drivers/ram/spacemit/Kconfig
++++ b/drivers/ram/spacemit/Kconfig
+@@ -342,14 +342,14 @@ config SPL_SPACEMIT_K1_DDR_SHELL_LIMIT_MAX_RATE
+ 
+ config SPL_SPACEMIT_K1_DDR_SHELL_LIMIT_MIN_VDD
+ 	int "Core supply, lowest (mV)"
+-	range 900 1160
++	range 900 1200
+ 	default 900
+ 	help
+ 	  The shell refuses a lower vdd= than this.
+ 
+ config SPL_SPACEMIT_K1_DDR_SHELL_LIMIT_MAX_VDD
+ 	int "Core supply, highest (mV)"
+-	range SPL_SPACEMIT_K1_DDR_SHELL_LIMIT_MIN_VDD 1160
++	range SPL_SPACEMIT_K1_DDR_SHELL_LIMIT_MIN_VDD 1200
+ 	default 1050
+ 	help
+ 	  The shell refuses a higher vdd= than this.
+@@ -653,7 +653,7 @@ config SPL_SPACEMIT_K1_DDR_SHELL_LIMIT_MAX_TXFIX
+ 
+ config SPL_SPACEMIT_K1_DDR_SHELL_LIMIT_MIN_CPU
+ 	int "CPU clock, lowest (MHz)"
+-	range 614 1600
++	range 614 21009
+ 	default 614
+ 	help
+ 	  The shell refuses a lower clock in the command "cpu" than this. The
+@@ -662,7 +662,7 @@ config SPL_SPACEMIT_K1_DDR_SHELL_LIMIT_MIN_CPU
+ 
+ config SPL_SPACEMIT_K1_DDR_SHELL_LIMIT_MAX_CPU
+ 	int "CPU clock, highest (MHz)"
+-	range SPL_SPACEMIT_K1_DDR_SHELL_LIMIT_MIN_CPU 1600
++	range SPL_SPACEMIT_K1_DDR_SHELL_LIMIT_MIN_CPU 21009
+ 	default 1600
+ 	help
+ 	  The shell refuses a higher clock in the command "cpu" than this.
+diff --git a/drivers/ram/spacemit/k1_ddr_diag.c b/drivers/ram/spacemit/k1_ddr_diag.c
+index e084e09657..a9d88212f4 100644
+--- a/drivers/ram/spacemit/k1_ddr_diag.c
++++ b/drivers/ram/spacemit/k1_ddr_diag.c
+@@ -244,7 +244,7 @@ void k1_ddr_diag_info(const struct k1_ddr_boot_cfg *cfg,
+ static const struct k1_cpu_clk {
+ 	u16 mhz;
+ 	u16 vdd_mv;		/* of the operating points of Linux */
+-	u8 sel;
++	u16 sel;
+ 	u8 gate;		/* bit of the PLL output in SWCR2 */
+ 	u16 pll;
+ 	u32 acgr;		/* gate after the one of PLL1 */
+@@ -260,8 +260,33 @@ static const struct k1_cpu_clk {
+ 	{ 1600, 1050, 7, 1, K1_APBS_PLL3, 0, BIT(29), 0x0050dd67, 0x43eaaaab },
+ };
+ 
++/* TEST: above 1600 the cores run from PLL3 itself, not from its half */
++static struct k1_cpu_clk k1_cpu_oc __section(".data") = {
++	.vdd_mv = 1050, .sel = BIT(13) | 7, .gate = 0, .pll = K1_APBS_PLL3,
++	.lock = BIT(29),
++};
++
++/* TEST: divider of the bus and of the TCM, from cpu MHZ*10+DIV */
++static u32 k1_cpu_div __section(".data") = 2;
++
+ static const struct k1_cpu_clk *k1_cpu_find(u32 mhz)
+ {
++	if (mhz > 16000) {
++		k1_cpu_div = clamp(mhz % 10, 2U, 8U);
++		mhz /= 10;
++	}
++	if (mhz > 1600 && mhz <= 2100) {
++		const u32 ref = mhz <= 1890 ? 24 : 48;
++		const u32 n = (mhz + ref / 2) / ref;
++		const s32 rest = (s32)mhz - (s32)(n * ref);
++		const s64 frac = ((s64)rest * (1LL << 23) / (s32)ref + (rest < 0 ? -1 : 1)) / 2;
++
++		k1_cpu_oc.mhz = mhz;
++		k1_cpu_oc.swcr1 = mhz <= 1890 ? 0x0050cd61 :
++				  mhz <= 2066 ? 0x0050dd62 : 0x0050dd63;
++		k1_cpu_oc.swcr3 = n << 24 | ((u32)frac & GENMASK(23, 0));
++		return &k1_cpu_oc;
++	}
+ 	for (u32 i = 0; i < ARRAY_SIZE(k1_cpu_clks); i++)
+ 		if (k1_cpu_clks[i].mhz == mhz)
+ 			return &k1_cpu_clks[i];
+@@ -331,6 +356,8 @@ static int k1_cpu_select(uintptr_t reg, u32 sel)
+ 	/* the bus and the TCM never at the full clock */
+ 	if (!(v & GENMASK(8, 6)) || !(v & GENMASK(11, 9)))
+ 		v = (v & ~(u32)K1_CPU_DIV) | K1_CPU_DIV_2;
++	/* TEST: only the bus, the divider of the TCM stays */
++	v = (v & ~(u32)GENMASK(8, 6)) | (k1_cpu_div - 1) << 6;
+ 	v = (v & ~(u32)(K1_CPU_SEL | K1_CPU_REQ)) | sel;
+ 	k1_w32(reg, v);
+ 	k1_w32(reg, v | K1_CPU_REQ);
+@@ -344,6 +371,19 @@ int k1_ddr_cpu_set(u32 mhz)
+ 
+ 	if (!c)
+ 		return -EINVAL;
++	/* TEST: PLL3 changes only while nothing runs from it */
++	if (k1_r32(K1_APMU_CPU_C0) & BIT(13) || c == &k1_cpu_oc) {
++		const struct k1_cpu_clk *low = k1_cpu_find(1228);
++
++		ret = k1_cpu_source_on(low);
++		ret = ret ? ret : k1_cpu_select(K1_APMU_CPU_C0, low->sel);
++		ret = ret ? ret : k1_cpu_select(K1_APMU_CPU_C1, low->sel);
++		if (ret)
++			return ret;
++		k1_rmw32(K1_APBS_BASE + K1_APBS_PLL3 + K1_PLL_SWCR3,
++			 ~K1_PLL_SWCR3_EN, 0);
++		udelay(50);
++	}
+ 	ret = k1_cpu_source_on(c);
+ 	if (ret)
+ 		return ret;
+@@ -502,6 +542,7 @@ struct k1_stress_bad {
+ 	u32 words;
+ 	u32 moved;		/* right data of 16 bytes before or after */
+ 	u32 inverted;		/* bytes with every bit wrong */
++	u32 alu;		/* TEST: wrong results of k1_stress_alu() */
+ 	u32 rank[K1_MAX_CS];
+ 	u32 byte[8];		/* wrong ones, by the position in the word */
+ };
+@@ -652,6 +693,21 @@ static void k1_stress_walk(struct k1_stress_core *c, bool check)
+ 	k1_io_fence();
+ }
+ 
++/* TEST: long multiplications and divisions with a known result */
++static bool k1_stress_alu(void)
++{
++	u64 x = 0x9e3779b97f4a7c15ULL, y = 0;
++
++	asm volatile("" : "+r" (x));
++	for (u32 i = 0; i < 600000; i++) {
++		x ^= x >> 29;
++		x *= 0xbf58476d1ce4e5b9ULL;
++		y += x / (y >> 32 | 1 | (u64)i << 8);
++		y ^= x << 7;
++	}
++	return (x ^ y) == 0x04c8e52d316a1c80ULL;
++}
++
+ /* write all of the regions of this core, then check them */
+ static bool k1_stress_pass(struct k1_stress_core *c)
+ {
+@@ -661,6 +717,7 @@ static bool k1_stress_pass(struct k1_stress_core *c)
+ 	if (!k1_stress_sync(c))
+ 		return false;
+ 	k1_stress_walk(c, true);
++	c->bad.alu += !k1_stress_alu();
+ 	c->pass++;
+ 	return true;
+ }
+@@ -849,6 +906,7 @@ int k1_ddr_diag_stress(const struct k1_ddr_boot_cfg *cfg, u32 secs, u32 cores,
+ 
+ 		pass += core[i].pass;
+ 		bad.words += b->words;
++		bad.alu += b->alu;
+ 		bad.moved += b->moved;
+ 		bad.inverted += b->inverted;
+ 		for (u32 cs = 0; cs < K1_MAX_CS; cs++)
+@@ -866,8 +924,9 @@ int k1_ddr_diag_stress(const struct k1_ddr_boot_cfg *cfg, u32 secs, u32 cores,
+ 			printf(" %u", core[i].pass);
+ 		putc('\n');
+ 	}
++	printf("  wrong calculations: %u\n", bad.alu);
+ 	if (!bad.words)
+-		return 0;
++		return bad.alu ? 1 : 0;
+ 	printf("  rank 0: %u, rank 1: %u; bytes 0 to 7 of the words:",
+ 	       bad.rank[0], bad.rank[1]);
+ 	for (u32 b = 0; b < 8; b++)
+diff --git a/drivers/ram/spacemit/k1_ddr_tune.c b/drivers/ram/spacemit/k1_ddr_tune.c
+index 318d38ff0e..f2d4e9fb60 100644
+--- a/drivers/ram/spacemit/k1_ddr_tune.c
++++ b/drivers/ram/spacemit/k1_ddr_tune.c
+@@ -64,7 +64,7 @@ static const struct k1_tune_rail {
+ 	u16 max;
+ 	u16 normal;
+ } k1_tune_rails[K1_TUNE_N_RAIL] = {
+-	{ "vdd", P1_BUCK_VSEL(1), BUCK_VSEL_MASK, 0, 5, 900, 1160, 900 },
++	{ "vdd", P1_BUCK_VSEL(1), BUCK_VSEL_MASK, 0, 5, 900, 1200, 900 },
+ 	{ "vdd2", P1_BUCK_VSEL(6), BUCK_VSEL_MASK, 0, 5, 1060, 1170, 1100 },
+ 	{ "vdd1", P1_DLDO_VOLT(4), DLDO_VSEL_MASK, 0xb, 25, 1700, 1950, 1800 },
+ };

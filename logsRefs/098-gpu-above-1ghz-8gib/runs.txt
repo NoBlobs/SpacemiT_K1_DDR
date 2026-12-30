@@ -1,0 +1,553 @@
+##### core and DDR: 1160-2666
+PLL3 saved 0050dd67 00000002 c3eaaaab
+PLL3 3200 locked, CPU at half
+core 0 loop 1241 M/s
+PLL3 3300 locked, CPU at half
+core 0 loop 1280 M/s
+PLL3 3400 locked, CPU at half
+core 0 loop 1319 M/s
+PLL3 3500 locked, CPU at half
+core 0 loop 1358 M/s
+PLL3 3600 locked, CPU at half
+core 0 loop 1385 M/s
+PLL3 3700 locked, CPU at half
+core 0 loop 1436 M/s
+PLL3 3750 locked, CPU at half
+core 0 loop 1451 M/s
+at 1228
+PLL3 restored
+#### GPU 1000 MHz
+PLL2 was 0050dd66 00000000 3fe00000
+PLL2 set 0050dd66 3fe00000
+[   59.743205] powervr cac00000.gpu: [drm] FW version v1.2 (build 1 OS)
+PLL2 0050dd66 00000004 bfe00000 lock 1 gpu 00140012
+PASS    pre-cdm             266.3 ms  64 groups x 64, 4096 LCG iterations, 4 dispatches
+BENCH   pre-cdm      5 runs: min 266.1 ms, avg 289.5 ms, max 379.9 ms
+ALL-TESTS RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+REPEAT xfer 40 of 40
+REPEAT image-copy 40 of 40
+T  120 s: soc 27 package 28 gpu 28 cluster0 28 cluster1 27 PEAK 30 31 36 42 42
+#### GPU 1050 MHz
+PLL2 was 0050dd66 00000000 3fe00000
+PLL2 set 0050dd67 42e80000
+[  192.969000] powervr cac00000.gpu: [drm] FW version v1.2 (build 1 OS)
+PLL2 0050dd67 00000004 c2e80000 lock 1 gpu 00140012
+PASS    pre-cdm             261.2 ms  64 groups x 64, 4096 LCG iterations, 4 dispatches
+BENCH   pre-cdm      5 runs: min 260.5 ms, avg 263.1 ms, max 271.2 ms
+ALL-TESTS RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+REPEAT xfer 40 of 40
+REPEAT image-copy 40 of 40
+T  270 s: soc 27 package 29 gpu 27 cluster0 28 cluster1 28 PEAK 31 31 36 42 42
+#### GPU 1100 MHz
+PLL2 was 0050dd67 00000000 42e80000
+PLL2 set 0050dd67 45f00000
+[  325.564747] powervr cac00000.gpu: [drm] FW version v1.2 (build 1 OS)
+PLL2 0050dd67 00000004 c5f00000 lock 1 gpu 00140012
+PASS    pre-cdm             255.2 ms  64 groups x 64, 4096 LCG iterations, 4 dispatches
+BENCH   pre-cdm      5 runs: min 255.1 ms, avg 257.7 ms, max 266.2 ms
+ALL-TESTS RC 1 == groups: render 6/22 second 8/8 compute 4/7 transfer 2/7 texture 1/2 sync 2/4 memory 1/2 robust 2/2 power 1/3 stress 2/7
+FAIL    multiframe          347.5 ms  frame 4: 256 of 65536 pixels wrong
+FAIL    pre-ta              322.8 ms  frame 0: 848 of 262144 pixels wrong
+FAIL    bigpb              1541.6 ms  frame 0: 3199 of 1048576 pixels wrong
+FAIL    bigpb-layers       1634.8 ms  frame 0 layer 0 (grid): 2629 of 1048576 pixels wrong
+FAIL    partial-render     2761.7 ms  clear, attachment 0, view 0: 7944 of 1048576 pixels wrong
+REPEAT xfer 0 of 40
+REPEAT image-copy 0 of 40
+T  330 s: soc 27 package 27 gpu 28 cluster0 28 cluster1 27 PEAK 31 31 36 42 42
+STOP: errors at 1100
+buck1 1160000
+##### core and DDR: 1160-2666b
+PLL3 saved 0050dd67 00000002 c3eaaaab
+#### GPU 1065 MHz
+PLL2 was 0050dd66 00000000 3fe00000
+PLL2 set 0050dd67 43e40000
+[   48.566331] powervr cac00000.gpu: [drm] FW version v1.2 (build 1 OS)
+PLL2 0050dd67 00000004 c3e40000 lock 1 gpu 00140012
+PASS    pre-cdm             258.5 ms  64 groups x 64, 4096 LCG iterations, 4 dispatches
+BENCH   pre-cdm      5 runs: min 258.5 ms, avg 283.5 ms, max 380.1 ms
+ALL-TESTS RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+REPEAT xfer 40 of 40
+REPEAT image-copy 40 of 40
+T  120 s: soc 26 package 27 gpu 28 cluster0 28 cluster1 29 PEAK 30 31 33 31 30
+#### GPU 1075 MHz
+PLL2 was 0050dd67 00000000 43e40000
+PLL2 set 0050dd67 430c0000
+[  180.647842] powervr cac00000.gpu: [drm] FW version v1.2 (build 1 OS)
+PLL2 0050dd67 00000004 c30c0000 lock 1 gpu 00140012
+PASS    pre-cdm             257.8 ms  64 groups x 64, 4096 LCG iterations, 4 dispatches
+BENCH   pre-cdm      5 runs: min 257.6 ms, avg 259.9 ms, max 267.6 ms
+ALL-TESTS RC 1 == groups: render 21/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+FAIL    partial-render    11696.7 ms  mrt, attachment 4, view 0: 6 of 1048576 pixels wrong
+REPEAT xfer 40 of 40
+REPEAT image-copy 40 of 40
+T  240 s: soc 27 package 28 gpu 27 cluster0 28 cluster1 28 PEAK 30 31 34 31 31
+STOP: errors at 1075
+buck1 1160000
+##### core and DDR: 1100-2666b
+PLL3 saved 0050dd67 00000002 c3eaaaab
+#### GPU 1025 MHz
+PLL2 was 0050dd66 00000000 3fe00000
+PLL2 set 0050dd67 40040000
+[   48.639224] powervr cac00000.gpu: [drm] FW version v1.2 (build 1 OS)
+PLL2 0050dd67 00000004 c0040000 lock 1 gpu 00140012
+PASS    pre-cdm             262.5 ms  64 groups x 64, 4096 LCG iterations, 4 dispatches
+BENCH   pre-cdm      5 runs: min 262.5 ms, avg 285.5 ms, max 374.1 ms
+ALL-TESTS RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+REPEAT xfer 40 of 40
+REPEAT image-copy 40 of 40
+T  120 s: soc 26 package 27 gpu 27 cluster0 27 cluster1 27 PEAK 29 30 33 29 29
+#### GPU 1050 MHz
+PLL2 was 0050dd67 00000000 40040000
+PLL2 set 0050dd67 42e80000
+[  181.404321] powervr cac00000.gpu: [drm] FW version v1.2 (build 1 OS)
+PLL2 0050dd67 00000004 c2e80000 lock 1 gpu 00140012
+PASS    pre-cdm             261.1 ms  64 groups x 64, 4096 LCG iterations, 4 dispatches
+BENCH   pre-cdm      5 runs: min 261.1 ms, avg 263.6 ms, max 272.2 ms
+ALL-TESTS RC 1 == groups: render 17/22 second 8/8 compute 6/7 transfer 5/7 texture 2/2 sync 2/4 memory 2/2 robust 2/2 power 2/3 stress 3/7
+FAIL    bigpb              2414.2 ms  frame 1: 1 of 1048576 pixels wrong
+FAIL    bigpb-layers       1640.2 ms  frame 0 layer 0 (grid): 1 of 1048576 pixels wrong
+FAIL    partial-render     3955.4 ms  load, attachment 0, view 0: 257 of 1048576 pixels wrong
+FAIL    mrt                 158.2 ms  frame 0 attachment 0: 1 of 6144 pixels wrong
+FAIL    sizes             11505.5 ms  4096x4096: 6 of 16777216 pixels wrong
+REPEAT xfer 25 of 40
+REPEAT image-copy 31 of 40
+T  210 s: soc 27 package 27 gpu 28 cluster0 27 cluster1 28 PEAK 29 30 33 29 30
+[  272.571643] powervr cac00000.gpu: [drm] Received context reset notification on context 1
+[  272.571660] powervr cac00000.gpu: [drm]   Reset reason=1 (Guilty lockup)
+STOP: errors at 1050
+buck1 1100000
+##### core and DDR: 1160-3200gain
+#### GPU 1000 MHz
+PLL2 0050dd66 00000004 bfe00000 lock 1 gpu 00140012
+SHARED gpu read    cpu idle    | GPU    7.256 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    7.258 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.253 GB/s    busy  91 % | CPU    8.259 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.428 GB/s    busy  99 % | CPU    6.461 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    6.980 GB/s    busy  96 % | CPU  254.687 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.506 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.510 GB/s    busy  99 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.473 GB/s    busy  96 % | CPU    5.349 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.578 GB/s    busy  99 % | CPU    4.342 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.257 GB/s    busy  99 % | CPU  377.818 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  658.281 ns      busy  78 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  658.718 ns      busy  78 % | CPU    1.862 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  943.282 ns      busy  71 % | CPU   10.480 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  820.156 ns      busy  76 % | CPU    8.308 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   10.691 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU    9.801 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  235.600 ns | errors 0
+SHARED gpu read    cpu idle    | GPU    7.251 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    7.258 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.255 GB/s    busy  91 % | CPU    8.251 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.424 GB/s    busy  99 % | CPU    6.459 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    6.978 GB/s    busy  96 % | CPU  254.870 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.519 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.528 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.483 GB/s    busy  96 % | CPU    5.359 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.539 GB/s    busy  99 % | CPU    4.315 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.249 GB/s    busy  99 % | CPU  378.098 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  658.256 ns      busy  78 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  658.748 ns      busy  78 % | CPU    1.862 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  943.818 ns      busy  71 % | CPU   10.480 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  817.778 ns      busy  75 % | CPU    8.309 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   10.690 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU    9.800 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  234.940 ns | errors 0
+T   30 s: soc 32 package 33 gpu 32 cluster0 37 cluster1 38 PEAK 33 35 36 39 42
+#### GPU 1050 MHz
+PLL2 0050dd67 00000004 c2e80000 lock 1 gpu 00140012
+SHARED gpu read    cpu idle    | GPU    7.350 GB/s    busy  96 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    7.350 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.268 GB/s    busy  91 % | CPU    8.237 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.435 GB/s    busy  99 % | CPU    6.457 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    7.109 GB/s    busy  96 % | CPU  259.248 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.640 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.635 GB/s    busy  99 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.561 GB/s    busy  96 % | CPU    5.513 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.640 GB/s    busy  99 % | CPU    4.349 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.388 GB/s    busy  99 % | CPU  379.508 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  636.843 ns      busy  78 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  637.090 ns      busy  78 % | CPU    1.862 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  923.321 ns      busy  70 % | CPU   10.449 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  793.329 ns      busy  75 % | CPU    8.316 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   10.677 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU    9.786 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  237.725 ns | errors 0
+SHARED gpu read    cpu idle    | GPU    7.350 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    7.343 GB/s    busy  96 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.268 GB/s    busy  91 % | CPU    8.241 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.419 GB/s    busy  99 % | CPU    6.451 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    7.118 GB/s    busy  96 % | CPU  258.808 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.640 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.628 GB/s    busy  99 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.566 GB/s    busy  96 % | CPU    5.494 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.657 GB/s    busy  99 % | CPU    4.363 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.386 GB/s    busy  98 % | CPU  381.713 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  636.900 ns      busy  78 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  637.106 ns      busy  78 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  923.127 ns      busy  71 % | CPU   10.475 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  794.066 ns      busy  75 % | CPU    8.331 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   10.678 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU    9.771 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  237.616 ns | errors 0
+T   90 s: soc 35 package 36 gpu 38 cluster0 40 cluster1 44 PEAK 35 37 38 41 44
+#### GPU 1000 MHz
+PLL2 0050dd66 00000004 bfe00000 lock 1 gpu 00140012
+SHARED gpu read    cpu idle    | GPU    7.241 GB/s    busy  96 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    7.240 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.241 GB/s    busy  90 % | CPU    8.278 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.421 GB/s    busy  99 % | CPU    6.456 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    6.954 GB/s    busy  96 % | CPU  255.770 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.680 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.683 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.554 GB/s    busy  96 % | CPU    5.599 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.655 GB/s    busy  99 % | CPU    4.424 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.423 GB/s    busy  98 % | CPU  370.326 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  658.075 ns      busy  78 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  658.585 ns      busy  78 % | CPU    1.862 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  942.319 ns      busy  71 % | CPU   10.465 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  816.873 ns      busy  75 % | CPU    8.338 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   10.672 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU    9.812 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  236.163 ns | errors 0
+SHARED gpu read    cpu idle    | GPU    7.232 GB/s    busy  96 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    7.242 GB/s    busy  97 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.244 GB/s    busy  91 % | CPU    8.263 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.429 GB/s    busy  99 % | CPU    6.465 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    6.955 GB/s    busy  96 % | CPU  255.544 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.673 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.671 GB/s    busy  99 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.572 GB/s    busy  96 % | CPU    5.688 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.647 GB/s    busy  99 % | CPU    4.428 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.409 GB/s    busy  98 % | CPU  371.708 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  658.111 ns      busy  78 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  658.477 ns      busy  78 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  943.063 ns      busy  71 % | CPU   10.451 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  816.790 ns      busy  75 % | CPU    8.328 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   10.660 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU    9.825 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  235.827 ns | errors 0
+T  150 s: soc 35 package 36 gpu 37 cluster0 32 cluster1 32 PEAK 37 38 38 42 44
+#### GPU 1050 MHz
+PLL2 0050dd67 00000004 c2e80000 lock 1 gpu 00140012
+SHARED gpu read    cpu idle    | GPU    7.351 GB/s    busy  96 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    7.351 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.262 GB/s    busy  91 % | CPU    8.251 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.424 GB/s    busy  99 % | CPU    6.451 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    7.123 GB/s    busy  96 % | CPU  257.773 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.709 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.714 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.584 GB/s    busy  95 % | CPU    5.622 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.640 GB/s    busy  99 % | CPU    4.443 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.433 GB/s    busy  98 % | CPU  374.087 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  636.877 ns      busy  78 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  637.367 ns      busy  78 % | CPU    1.862 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  922.545 ns      busy  70 % | CPU   10.436 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  798.574 ns      busy  75 % | CPU    8.272 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   10.695 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU    9.827 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  236.496 ns | errors 0
+SHARED gpu read    cpu idle    | GPU    7.350 GB/s    busy  96 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    7.342 GB/s    busy  96 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.266 GB/s    busy  91 % | CPU    8.242 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.430 GB/s    busy  99 % | CPU    6.455 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    7.122 GB/s    busy  96 % | CPU  257.589 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.721 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.711 GB/s    busy  98 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.578 GB/s    busy  96 % | CPU    5.588 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.670 GB/s    busy  99 % | CPU    4.460 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.436 GB/s    busy  98 % | CPU  373.901 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  637.150 ns      busy  78 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  637.125 ns      busy  78 % | CPU    1.862 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  922.948 ns      busy  71 % | CPU   10.486 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  792.674 ns      busy  75 % | CPU    8.338 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   10.688 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU    9.782 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  237.064 ns | errors 0
+T  210 s: soc 35 package 36 gpu 36 cluster0 39 cluster1 41 PEAK 37 39 39 42 46
+ALL-TESTS 1 at 1050 RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+REPEAT 40 of 40
+ALL-TESTS 2 at 1050 RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+REPEAT 40 of 40
+ALL-TESTS 3 at 1050 RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+REPEAT 40 of 40
+ALL-TESTS 4 at 1050 RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+REPEAT 40 of 40
+ALL-TESTS 5 at 1050 RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+REPEAT 40 of 40
+T  750 s: soc 28 package 29 gpu 28 cluster0 28 cluster1 28 PEAK 37 39 39 43 46
+buck1 1160000
+##### core and DDR: 1100-3200gain
+#### GPU 1000 MHz
+PLL2 0050dd66 00000004 bfe00000 lock 1 gpu 00140012
+SHARED gpu read    cpu idle    | GPU    7.256 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    7.258 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.245 GB/s    busy  91 % | CPU    8.269 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.434 GB/s    busy  99 % | CPU    6.456 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    6.972 GB/s    busy  96 % | CPU  257.308 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.551 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.539 GB/s    busy  99 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.488 GB/s    busy  96 % | CPU    5.294 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.544 GB/s    busy  99 % | CPU    4.263 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.278 GB/s    busy  99 % | CPU  381.523 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  658.170 ns      busy  78 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  660.727 ns      busy  77 % | CPU    1.862 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  943.248 ns      busy  71 % | CPU   10.475 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  815.143 ns      busy  75 % | CPU    8.352 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   10.698 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU    9.793 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  237.856 ns | errors 0
+SHARED gpu read    cpu idle    | GPU    7.251 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    7.259 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.252 GB/s    busy  91 % | CPU    8.248 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.426 GB/s    busy  99 % | CPU    6.455 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    6.970 GB/s    busy  96 % | CPU  257.464 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.533 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.549 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.495 GB/s    busy  96 % | CPU    5.377 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.554 GB/s    busy  99 % | CPU    4.280 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.280 GB/s    busy  99 % | CPU  380.589 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  658.262 ns      busy  78 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  658.746 ns      busy  78 % | CPU    1.862 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  942.644 ns      busy  71 % | CPU   10.487 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  812.512 ns      busy  75 % | CPU    8.386 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   10.705 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU    9.788 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  237.617 ns | errors 0
+T   30 s: soc 30 package 31 gpu 30 cluster0 34 cluster1 35 PEAK 33 34 33 38 39
+#### GPU 1025 MHz
+PLL2 0050dd67 00000004 c0040000 lock 1 gpu 00140012
+FAIL    bench-shared       3429.5 ms  read: invocation 16 has 0x94600000, expected 0x14600000
+T   60 s: soc 27 package 27 gpu 28 cluster0 27 cluster1 28 PEAK 33 34 35 39 41
+ALL-TESTS 1 at 1025 RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+REPEAT 40 of 40
+ALL-TESTS 2 at 1025 RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+REPEAT 40 of 40
+ALL-TESTS 3 at 1025 RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+REPEAT 40 of 40
+ALL-TESTS 4 at 1025 RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+REPEAT 40 of 40
+ALL-TESTS 5 at 1025 RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+REPEAT 40 of 40
+T  600 s: soc 26 package 28 gpu 27 cluster0 27 cluster1 27 PEAK 33 34 35 39 41
+buck1 1100000
+##### core and DDR: 1160-3200vkm
+#### GPU 1000 MHz
+PLL2 0050dd66 00000004 bfe00000 lock 1 gpu 00140012
+VKL 1000 clear 1351 frames, 676.0 FPS
+VKL 1000 cube 507 frames, 253.5 FPS
+VKL 1000 vertex 462 frames, 230.9 FPS
+VKL 1000 desktop 103 frames, 51.5 FPS
+VKL 1000 effect2d:kernel=blur 48 frames, 23.8 FPS
+VKL 1000 clear 1359 frames, 679.4 FPS
+VKL 1000 cube 505 frames, 252.1 FPS
+VKL 1000 vertex 461 frames, 230.5 FPS
+VKL 1000 desktop 103 frames, 51.5 FPS
+VKL 1000 effect2d:kernel=blur 48 frames, 23.8 FPS
+T    0 s: soc 25 package 27 gpu 25 cluster0 26 cluster1 26 PEAK 25 27 25 26 26
+#### GPU 1050 MHz
+PLL2 0050dd67 00000004 c2e80000 lock 1 gpu 00140012
+VKL 1050 clear 1397 frames, 698.4 FPS
+VKL 1050 cube 528 frames, 263.9 FPS
+VKL 1050 vertex 479 frames, 239.5 FPS
+VKL 1050 desktop 108 frames, 53.9 FPS
+VKL 1050 effect2d:kernel=blur 50 frames, 24.9 FPS
+VKL 1050 clear 1396 frames, 698.1 FPS
+VKL 1050 cube 527 frames, 263.6 FPS
+VKL 1050 vertex 479 frames, 239.5 FPS
+VKL 1050 desktop 108 frames, 53.9 FPS
+VKL 1050 effect2d:kernel=blur 50 frames, 24.9 FPS
+T   30 s: soc 26 package 27 gpu 27 cluster0 27 cluster1 27 PEAK 30 31 37 29 29
+#### GPU 1000 MHz
+PLL2 0050dd66 00000004 bfe00000 lock 1 gpu 00140012
+VKL 1000 clear 1361 frames, 680.3 FPS
+VKL 1000 cube 507 frames, 253.2 FPS
+VKL 1000 vertex 463 frames, 231.2 FPS
+VKL 1000 desktop 103 frames, 51.5 FPS
+VKL 1000 effect2d:kernel=blur 48 frames, 23.8 FPS
+VKL 1000 clear 1355 frames, 677.2 FPS
+VKL 1000 cube 506 frames, 253.1 FPS
+VKL 1000 vertex 463 frames, 231.3 FPS
+VKL 1000 desktop 103 frames, 51.5 FPS
+VKL 1000 effect2d:kernel=blur 48 frames, 23.8 FPS
+T   60 s: soc 31 package 30 gpu 23 cluster0 27 cluster1 28 PEAK 31 32 38 29 30
+#### GPU 1050 MHz
+PLL2 0050dd67 00000004 c2e80000 lock 1 gpu 00140012
+VKL 1050 clear 1391 frames, 695.5 FPS
+VKL 1050 cube 523 frames, 261.4 FPS
+VKL 1050 vertex 477 frames, 238.3 FPS
+VKL 1050 desktop 108 frames, 53.9 FPS
+VKL 1050 effect2d:kernel=blur 50 frames, 24.9 FPS
+VKL 1050 clear 1389 frames, 694.4 FPS
+VKL 1050 cube 525 frames, 262.2 FPS
+VKL 1050 vertex 477 frames, 238.6 FPS
+VKL 1050 desktop 108 frames, 53.8 FPS
+VKL 1050 effect2d:kernel=blur 50 frames, 24.9 FPS
+T   90 s: soc 29 package 31 gpu 28 cluster0 27 cluster1 27 PEAK 31 32 38 30 30
+#### GPU 1065 MHz
+PLL2 0050dd67 00000004 c3e40000 lock 1 gpu 00140012
+FAIL    bench-shared       3444.7 ms  read: invocation 72 has 0xfd600000, expected 0x7d600000
+VKL 1065 clear 1413 frames, 706.5 FPS
+VKL 1065 cube 531 frames, 265.2 FPS
+VKL 1065 vertex 483 frames, 241.7 FPS
+VKL 1065 desktop 109 frames, 54.5 FPS
+VKL 1065 effect2d:kernel=blur 51 frames, 25.3 FPS
+VKL 1065 clear 1413 frames, 706.4 FPS
+VKL 1065 cube 531 frames, 265.5 FPS
+VKL 1065 vertex 485 frames, 242.4 FPS
+VKL 1065 desktop 110 frames, 54.6 FPS
+VKL 1065 effect2d:kernel=blur 51 frames, 25.2 FPS
+T  120 s: soc 29 package 30 gpu 28 cluster0 28 cluster1 28 PEAK 31 32 38 30 30
+ALL-TESTS 1 at 1065 RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+REPEAT 40 of 40
+ALL-TESTS 2 at 1065 RC 1 == groups: render 21/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+FAIL    partial-render    12422.4 ms  mrt, attachment 6, view 0: 1 of 1048576 pixels wrong
+REPEAT 40 of 40
+T  330 s: soc 27 package 28 gpu 28 cluster0 28 cluster1 27 PEAK 31 32 38 31 30
+buck1 1160000
+##### core and DDR: 1200-2666c
+PLL3 saved 0050dd67 00000002 c3eaaaab
+#### GPU 1075 MHz
+PLL2 was 0050dd66 00000000 3fe00000
+PLL2 set 0050dd67 430c0000
+[   48.482730] powervr cac00000.gpu: [drm] FW version v1.2 (build 1 OS)
+PLL2 0050dd67 00000004 c30c0000 lock 1 gpu 00140012
+PASS    pre-cdm             256.8 ms  64 groups x 64, 4096 LCG iterations, 4 dispatches
+BENCH   pre-cdm      5 runs: min 256.7 ms, avg 280.0 ms, max 370.4 ms
+BENCH-SHARED 34 of 17 good
+ALL-TESTS RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+REPEAT xfer 20 of 20
+REPEAT image-copy 20 of 20
+T  150 s: soc 28 package 28 gpu 28 cluster0 29 cluster1 29 PEAK 35 36 38 41 44
+#### GPU 1090 MHz
+PLL2 was 0050dd67 00000000 430c0000
+PLL2 set 0050dd67 44080000
+[  220.268453] powervr cac00000.gpu: [drm] FW version v1.2 (build 1 OS)
+PLL2 0050dd67 00000004 c4080000 lock 1 gpu 00140012
+PASS    pre-cdm             255.7 ms  64 groups x 64, 4096 LCG iterations, 4 dispatches
+BENCH   pre-cdm      5 runs: min 255.7 ms, avg 258.2 ms, max 266.3 ms
+BENCH-SHARED 0 of 17 good
+FAIL    bench-shared       3497.8 ms  read: invocation 104 has 0x79600000, expected 0xf9600000
+ALL-TESTS RC 1 == groups: render 21/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+FAIL    partial-render    12234.2 ms  mrt, attachment 5, view 0: 3 of 1048576 pixels wrong
+REPEAT xfer 20 of 20
+REPEAT image-copy 20 of 20
+T  270 s: soc 28 package 27 gpu 28 cluster0 29 cluster1 29 PEAK 35 36 38 41 44
+STOP: errors at 1090
+buck1 1200000
+##### core and DDR: 1200-3200d
+#### GPU 1000 MHz
+PLL2 0050dd66 00000004 bfe00000 lock 1 gpu 00140012
+VKL 1000 clear 1358 frames, 679.5 FPS
+VKL 1000 cube 508 frames, 253.8 FPS
+VKL 1000 vertex 462 frames, 231.0 FPS
+VKL 1000 desktop 103 frames, 51.5 FPS
+VKL 1000 effect2d:kernel=blur 48 frames, 23.8 FPS
+VKL 1000 clear 1361 frames, 680.5 FPS
+VKL 1000 cube 506 frames, 252.9 FPS
+VKL 1000 vertex 460 frames, 230.2 FPS
+VKL 1000 desktop 103 frames, 51.5 FPS
+VKL 1000 effect2d:kernel=blur 48 frames, 23.8 FPS
+T    0 s: soc 27 package 27 gpu 27 cluster0 27 cluster1 27 PEAK 27 27 27 27 27
+#### GPU 1060 MHz
+PLL2 0050dd67 00000004 c2100000 lock 1 gpu 00140012
+SHARED gpu read    cpu idle    | GPU    7.431 GB/s    busy  96 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    7.426 GB/s    busy  96 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.278 GB/s    busy  91 % | CPU    8.247 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.423 GB/s    busy  99 % | CPU    6.441 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    7.071 GB/s    busy  96 % | CPU  260.659 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.526 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.524 GB/s    busy  99 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.505 GB/s    busy  95 % | CPU    5.331 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.531 GB/s    busy  99 % | CPU    4.331 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.258 GB/s    busy  99 % | CPU  388.867 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  633.137 ns      busy  77 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  633.147 ns      busy  77 % | CPU    1.862 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  918.802 ns      busy  71 % | CPU   10.469 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  789.917 ns      busy  75 % | CPU    8.326 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   10.663 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU    9.786 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  238.200 ns | errors 0
+SHARED gpu read    cpu idle    | GPU    7.430 GB/s    busy  97 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    7.431 GB/s    busy  97 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.271 GB/s    busy  91 % | CPU    8.255 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.425 GB/s    busy  99 % | CPU    6.447 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    7.071 GB/s    busy  96 % | CPU  260.648 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.521 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.524 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.494 GB/s    busy  96 % | CPU    5.292 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.533 GB/s    busy  99 % | CPU    4.323 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.263 GB/s    busy  99 % | CPU  388.200 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  633.034 ns      busy  78 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  634.046 ns      busy  77 % | CPU    1.862 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  918.269 ns      busy  71 % | CPU   10.474 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  791.531 ns      busy  75 % | CPU    8.308 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   10.691 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU    9.834 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  238.522 ns | errors 0
+VKL 1060 clear 1385 frames, 692.5 FPS
+VKL 1060 cube 531 frames, 265.3 FPS
+VKL 1060 vertex 480 frames, 240.0 FPS
+VKL 1060 desktop 109 frames, 54.3 FPS
+VKL 1060 effect2d:kernel=blur 51 frames, 25.1 FPS
+VKL 1060 clear 1393 frames, 696.4 FPS
+VKL 1060 cube 529 frames, 264.2 FPS
+VKL 1060 vertex 482 frames, 241.2 FPS
+VKL 1060 desktop 109 frames, 54.3 FPS
+VKL 1060 effect2d:kernel=blur 51 frames, 25.1 FPS
+T   90 s: soc 32 package 32 gpu 30 cluster0 30 cluster1 30 PEAK 36 38 39 43 45
+#### GPU 1075 MHz
+PLL2 0050dd67 00000004 c30c0000 lock 1 gpu 00140012
+SHARED gpu read    cpu idle    | GPU    7.465 GB/s    busy  96 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    7.466 GB/s    busy  97 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.274 GB/s    busy  91 % | CPU    8.188 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.422 GB/s    busy  99 % | CPU    6.452 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    7.147 GB/s    busy  96 % | CPU  259.562 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.564 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.542 GB/s    busy  99 % | CPU    1.863 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.488 GB/s    busy  96 % | CPU    5.240 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.561 GB/s    busy  99 % | CPU    4.284 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.294 GB/s    busy  99 % | CPU  388.135 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  627.409 ns      busy  77 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  627.471 ns      busy  77 % | CPU    1.862 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  914.233 ns      busy  71 % | CPU   10.477 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  787.206 ns      busy  75 % | CPU    8.286 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   10.681 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU    9.749 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  236.963 ns | errors 0
+SHARED gpu read    cpu idle    | GPU    7.466 GB/s    busy  96 % | CPU    0.000 GB/s | errors 0
+SHARED gpu read    cpu compute | GPU    7.466 GB/s    busy  96 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu read    cpu read    | GPU    3.269 GB/s    busy  91 % | CPU    8.249 GB/s | errors 0
+SHARED gpu read    cpu write   | GPU    1.433 GB/s    busy  99 % | CPU    6.454 GB/s | errors 0
+SHARED gpu read    cpu latency | GPU    7.138 GB/s    busy  96 % | CPU  260.337 ns | errors 0
+SHARED gpu write   cpu idle    | GPU    2.555 GB/s    busy  99 % | CPU    0.000 GB/s | errors 0
+SHARED gpu write   cpu compute | GPU    2.561 GB/s    busy  99 % | CPU    1.864 Gstep/s | errors 0
+SHARED gpu write   cpu read    | GPU    1.479 GB/s    busy  96 % | CPU    5.240 GB/s | errors 0
+SHARED gpu write   cpu write   | GPU    1.551 GB/s    busy  99 % | CPU    4.277 GB/s | errors 0
+SHARED gpu write   cpu latency | GPU    2.327 GB/s    busy  99 % | CPU  385.330 ns | errors 0
+SHARED gpu latency cpu idle    | GPU  627.248 ns      busy  77 % | CPU    0.000 GB/s | errors 0
+SHARED gpu latency cpu compute | GPU  627.672 ns      busy  77 % | CPU    1.862 Gstep/s | errors 0
+SHARED gpu latency cpu read    | GPU  914.361 ns      busy  70 % | CPU   10.447 GB/s | errors 0
+SHARED gpu latency cpu write   | GPU  786.798 ns      busy  75 % | CPU    8.289 GB/s | errors 0
+SHARED gpu idle    cpu read    | GPU    0.000 GB/s    busy   0 % | CPU   10.716 GB/s | errors 0
+SHARED gpu idle    cpu write   | GPU    0.000 GB/s    busy   0 % | CPU    9.820 GB/s | errors 0
+SHARED gpu idle    cpu latency | GPU    0.000 GB/s    busy   0 % | CPU  236.939 ns | errors 0
+VKL 1075 clear 1414 frames, 707.1 FPS
+VKL 1075 cube 536 frames, 268.0 FPS
+VKL 1075 vertex 487 frames, 243.5 FPS
+VKL 1075 desktop 110 frames, 55.0 FPS
+VKL 1075 effect2d:kernel=blur 51 frames, 25.5 FPS
+VKL 1075 clear 1425 frames, 712.4 FPS
+VKL 1075 cube 536 frames, 267.6 FPS
+VKL 1075 vertex 488 frames, 243.8 FPS
+VKL 1075 desktop 111 frames, 55.1 FPS
+VKL 1075 effect2d:kernel=blur 51 frames, 25.5 FPS
+T  180 s: soc 31 package 33 gpu 32 cluster0 31 cluster1 30 PEAK 37 39 41 44 45
+ALL-TESTS 1 at 1075 RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+REPEAT 40 of 40
+ALL-TESTS 2 at 1075 RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+REPEAT 40 of 40
+ALL-TESTS 3 at 1075 RC 0 == groups: render 22/22 second 8/8 compute 7/7 transfer 7/7 texture 2/2 sync 3/4 memory 2/2 robust 2/2 power 2/3 stress 7/7
+REPEAT 40 of 40
+T  510 s: soc 27 package 29 gpu 29 cluster0 29 cluster1 28 PEAK 37 39 41 44 45
+buck1 1200000

@@ -1,0 +1,6 @@
+== DDR 3200, core 1100, VDD1 1900 20:31:23
+gpu_clk 1000000000 pll2_d3
+HANG
+== DDR 2666, core 1100, VDD1 1800 20:37:01
+gpu_clk 1000000000 pll2_d3
+HANG
